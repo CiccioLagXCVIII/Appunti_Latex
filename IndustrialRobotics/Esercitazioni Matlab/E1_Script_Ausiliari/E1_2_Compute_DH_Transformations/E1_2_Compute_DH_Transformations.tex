@@ -1,0 +1,247 @@
+%!TEX program = xelatex
+% ==============================================================================
+% AA CONFIGURAZIONE DI BASE ED ENGINE
+% ==============================================================================
+% BB CLASSE DEL DOCUMENTO
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% AA LINGUA, FONT E TIPOGRAFIA
+% ==============================================================================
+% BB GESTIONE FONT XELATEX
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+
+% BB LOCALIZZAZIONE LINGUISTICA
+\usepackage[italian]{babel}
+
+% BB TIPOGRAFIA E MICRO-ESTENSIONI
+\usepackage[protrusion=true]{microtype}
+\raggedbottom
+
+% ==============================================================================
+% AA LAYOUT DI PAGINA E SPAZIATURA PARAGRAFI
+% ==============================================================================
+% BB GEOMETRIA DEI MARGINI
+\usepackage[left=2.4cm, right=1.6cm, top=2cm, bottom=2cm]{geometry}
+
+% BB CONTROLLO SPAZIATURA TRA PARAGRAFI
+\usepackage[skip=3pt plus 1pt minus 1pt]{parskip}
+
+% ==============================================================================
+% AA MOTORE DEI COLORI E MACRO LOCALI
+% ==============================================================================
+% BB CARICAMENTO CORE XCOLOR IN SPAZIO GRAY PURO
+\usepackage[gray]{xcolor}
+
+% ==============================================================================
+% AA MATEMATICA E SIMBOLI SCIENTIFICI
+% ==============================================================================
+% BB PACCHETTI MATEMATICI UNICODE
+\usepackage{mathtools}
+\usepackage[warnings-off={mathtools-overbracket,mathtools-colon}]{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% BB METRICHE MATRICI E FORMULE DISPLAY
+\setlength{\arraycolsep}{10pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\allowdisplaybreaks
+
+% ==============================================================================
+% AA GRAFICA ED ELEMENTI FLOTTANTI
+% ==============================================================================
+% BB MOTORE DI INCLUSIONE GRAFICA E GESTIONE RIGIDA
+\usepackage{graphicx}
+\usepackage{float}
+
+% ==============================================================================
+% AA TITOLI E STRUTTURA DEL DOCUMENTO (MONOCROMATICI NERI)
+% ==============================================================================
+% BB PACCHETTO TITLESEC
+\usepackage{titlesec}
+
+% BB FORMATTAZIONE TIPOGRAFICA (TITOLI NERI)
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{name=\section,numberless}{\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{name=\subsection,numberless}{\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titleformat{name=\subsubsection,numberless}{\normalfont\normalsize\bfseries}{}{0pt}{}
+
+% BB SPAZIATURA VERTICALE DEI TITOLI
+\titlespacing*{\section}{0pt}{1.2ex plus 0.4ex minus 0.2ex}{0.6ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1ex plus 0.3ex minus 0.2ex}{0.5ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{0.8ex plus 0.2ex minus 0.1ex}{0.4ex plus 0.1ex}
+
+% ==============================================================================
+% AA INTEGRAZIONE AMBIENTE MATLAB
+% ==============================================================================
+% BB CARICAMENTO PACCHETTO MATLAB
+\usepackage{matlab}
+
+% BB ATTIVAZIONE SEGNALIBRI E INDICE MATLAB
+\matlabmultipletitles
+\matlabhastoc
+
+% ==============================================================================
+% AA IPERTESTO, SEGNALIBRI ED ELENCHI
+% ==============================================================================
+% BB CONFIGURAZIONE HYPERREF E METADATI PDF
+\hypersetup{
+    hidelinks,
+    pdfauthor={Francesco Lo Verde},
+    pdftitle={Script Calcolo Matrici di Trasformazione Omogenea}
+}
+
+% BB SEGNALIBRI AVANZATI
+\usepackage{bookmark}
+
+% BB FORMATTAZIONE ELENCHI PUNTATI E NUMERATI
+\usepackage{enumitem}
+\setlist{itemsep=3.5pt plus 1pt minus 1pt, topsep=4pt plus 1pt minus 1pt, partopsep=0pt, parsep=1pt}
+
+\begin{document}
+
+\matlabtitle{Funzione ausiliaria: calcolo delle trasformazioni DH}
+
+La funzione ausiliaria \texttt{Compute\_DH\_Transformations} calcola in forma simbolica le matrici di trasformazione omogenea e di rotazione di un manipolatore seriale a $n$ giunti a partire dalla tabella dei parametri di \textbf{Denavit-Hartenberg (DH)}. Per ogni riga $i = 1, \dots, n$, con parametri $(\theta_i, d_i, \alpha_i, a_i)$, costruisce la matrice omogenea $^{i-1}T_i$ e ne estrae la sottomatrice di rotazione $3 \times 3$, $^{i-1}R_i$:
+\[
+    {}^{i-1}T_i = \begin{pmatrix}
+        \cos(\theta_i) & -\sin(\theta_i)\cos(\alpha_i) & \sin(\theta_i)\sin(\alpha_i)  & a_i\cos(\theta_i) \\
+        \sin(\theta_i) & \cos(\theta_i)\cos(\alpha_i)  & -\cos(\theta_i)\sin(\alpha_i) & a_i\sin(\theta_i) \\
+        0              & \sin(\alpha_i)                & \cos(\alpha_i)                 & d_i               \\
+        0              & 0                             & 0                              & 1
+    \end{pmatrix}
+\]
+
+\matlabheadingtwo{Parametri di ingresso e uscita}
+
+\begin{itemize}
+    \item \textbf{Input --- \texttt{DH\_table}}: matrice $n \times 4$ (simbolica o numerica) dei parametri DH, con colonne $[\theta, d, \alpha, a]$.
+    \item \textbf{Output --- \texttt{T\_matrices}}: array simbolico 3D ($4 \times 4 \times n$) contenente le matrici omogenee ${}^{i-1}T_i$.
+    \item \textbf{Output --- \texttt{R\_matrices}}: array simbolico 3D ($3 \times 3 \times n$) contenente le matrici di rotazione ${}^{i-1}R_i$.
+\end{itemize}
+
+\matlabheadingtwo{Codice MATLAB}
+
+\begin{matlabcode}
+function [T_matrices, R_matrices] = Compute_DH_Transformations(DH_table)
+    % COMPUTE_DH_TRANSFORMATIONS Calcola le matrici di trasformazione omogenea e rotazione
+    % per una tabella dei parametri Denavit-Hartenberg.
+    %
+    % Input:
+    %   DH_table: Matrice (n x 4) contenente i parametri DH per ogni giunto.
+    %             Le colonne rappresentano [theta, d, alpha, a].
+    %
+    % Output:
+    %   T_matrices: Array 3D (4x4xn) contenente le matrici di trasformazione omogenea.
+    %   R_matrices: Array 3D (3x3xn) contenente le matrici di rotazione estratte da T_matrices.
+
+    % Determinazione del numero di giunti
+    n = size(DH_table, 1);
+
+    % Inizializzazione delle matrici di trasformazione e rotazione
+    T_matrices = sym(zeros(4, 4, n));
+    R_matrices = sym(zeros(3, 3, n));
+
+    % Ciclo per calcolare le matrici di trasformazione e rotazione per ogni giunto
+    for i = 1:n
+        % Estrazione dei parametri DH per il giunto corrente
+        theta = DH_table(i, 1);
+        d = DH_table(i, 2);
+        alpha = DH_table(i, 3);
+        a = DH_table(i, 4);
+
+        % Calcolo della matrice di trasformazione omogenea 4x4
+        T_matrices(:,:,i) = [
+            cos(theta), -sin(theta)*cos(alpha), sin(theta)*sin(alpha), a*cos(theta);
+            sin(theta), cos(theta)*cos(alpha), -cos(theta)*sin(alpha), a*sin(theta);
+            0, sin(alpha), cos(alpha), d;
+            0, 0, 0, 1
+        ];
+
+        % Estrazione della matrice di rotazione 3x3 dalla matrice di trasformazione omogenea
+        R_matrices(:,:,i) = T_matrices(1:3, 1:3, i);
+    end
+end
+\end{matlabcode}
+
+\newpage
+\matlabheadingtwo{Esempio di utilizzo (calcolo simbolico)}
+
+Di seguito si riporta un esempio di chiamata della funzione su una tabella DH simbolica a 2 giunti che impiega tutti e quattro i parametri ($\theta$, $d$, $\alpha$, $a$).
+
+\begin{matlabcode}
+clc; clear;
+
+syms q1 q2 d1 l2 real
+DH_table = [q1, d1, sym(pi)/2, 0;
+            q2,  0,         0, l2];
+
+[T, R] = Compute_DH_Transformations(DH_table);
+
+disp('Matrice T(:,:,1) = 0T1:');
+disp(T(:,:,1));
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice T(:,:,1) = 0T1:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+$\displaystyle \begin{pmatrix}
+    \cos(q_1) & 0 & \sin(q_1)  & 0   \\
+    \sin(q_1) & 0 & -\cos(q_1) & 0   \\
+    0         & 1 & 0          & d_1 \\
+    0         & 0 & 0          & 1
+\end{pmatrix}$
+\end{matlabsymbolicoutput}
+
+\begin{matlabcode}
+disp('Matrice T(:,:,2) = 1T2:');
+disp(T(:,:,2));
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice T(:,:,2) = 1T2:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+$\displaystyle \begin{pmatrix}
+    \cos(q_2) & -\sin(q_2) & 0 & l_2\cos(q_2) \\
+    \sin(q_2) & \cos(q_2)  & 0 & l_2\sin(q_2) \\
+    0         & 0          & 1 & 0            \\
+    0         & 0          & 0 & 1
+\end{pmatrix}$
+\end{matlabsymbolicoutput}
+
+\begin{matlabcode}
+disp('Matrice R(:,:,1) = 0R1:');
+disp(R(:,:,1));
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice R(:,:,1) = 0R1:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+$\displaystyle \begin{pmatrix}
+    \cos(q_1) & 0 & \sin(q_1)  \\
+    \sin(q_1) & 0 & -\cos(q_1) \\
+    0         & 1 & 0
+\end{pmatrix}$
+\end{matlabsymbolicoutput}
+
+\begin{matlabcode}
+disp('Matrice R(:,:,2) = 1R2:');
+disp(R(:,:,2));
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice R(:,:,2) = 1R2:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+$\displaystyle \begin{pmatrix}
+    \cos(q_2) & -\sin(q_2) & 0 \\
+    \sin(q_2) & \cos(q_2)  & 0 \\
+    0         & 0          & 1
+\end{pmatrix}$
+\end{matlabsymbolicoutput}
+
+\end{document}
