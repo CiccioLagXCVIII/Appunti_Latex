@@ -3839,75 +3839,23 @@ Di conseguenza, per determinare la colonna \(i\)-esima dello Jacobiano è suffic
     \end{tikzpicture}
 \end{minipage}
 \begin{minipage}[c]{0.5\textwidth}
-    Il calcolo dello Jacobiano geometrico si basa su un approccio ricorsivo che propaga le velocità lungo la catena cinematica del manipolatore, procedendo dalla base fino all'end-effector. L'obiettivo consiste quindi nell'esprimere la velocità (sia lineare che angolare) del corpo \(i\) in funzione della velocità del corpo precedente \(i-1\) e del moto relativo introdotto dal giunto \(i\).
+    Il calcolo dello Jacobiano geometrico si basa su un approccio ricorsivo che propaga le velocità lungo la catena cinematica del manipolatore, procedendo dalla base fino all'end-effector. L'obiettivo consiste quindi nell'esprimere la velocità (sia lineare che angolare) del link \(i\) in funzione della velocità del link precedente \(i-1\) e del moto relativo introdotto dal giunto \(i\).
 \end{minipage}
 
-A tale scopo, si parte dalla relazione cinematica che esprime la posizione dell'origine del sistema di riferimento solidale al corpo \(i\) rispetto all'origine del sistema di riferimento precedente:
+A tale scopo, si parte dalle relazioni cinematiche che esprimono la posizione dell'origine e l'orientamento del sistema di riferimento \(i\) (solidale al link \(i\)) rispetto al sistema di riferimento fisso (terna base):
 \[
-    \bm{p}_i = \;^{0}\bm{p}_{i-1} + \;^{0}\bm{R}_{i-1} \;^{i-1}{\bm{r}}_{\; i-1, \; i}
+    {}^{0}\bm{p}_i = {}^{0}\bm{p}_{i-1} + {}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{r}_{i-1,i} \qquad\qquad {}^{0}\bm{R}_i = {}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{R}_i
 \]
-dove \(^{0}\bm{p}_{i-1}\) e \(^{0}\bm{R}_{i-1} \) rappresentano, rispettivamente, la posizione e l'orientamento del sistema di riferimento \(i-1\) rispetto al sistema di riferimento fisso, mentre \(^{i-1}{\bm{r}}_{\; i-1, \; i}\) è il vettore che congiunge le origini dei sistemi di riferimento \(i-1\) e \(i\) e il prodotto con la matrice di rotazione consente di esprimerlo nelle coordinate della terna base.
+dove \({}^{0}\bm{p}_{i-1}\) e \({}^{0}\bm{R}_{i-1}\) rappresentano, rispettivamente, la posizione dell'origine e l'orientamento della terna\\ \(i-1\) rispetto alla terna base, \({}^{i-1}\bm{r}_{i-1,i}\) è il vettore che congiunge le origini dei sistemi di riferimento \(i-1\) e \(i\) (riportato nella terna base tramite la premoltiplicazione per \({}^{0}\bm{R}_{i-1}\)), infine \({}^{i-1}\bm{R}_i\) è la matrice di rotazione che descrive l'orientamento relativo della terna \(i\) rispetto alla terna \(i-1\).
 
-Analogamente, per quanto riguarda gli \textbf{orientamenti}, la matrice di rotazione \(^{0}\bm{R}_i\) che descrive l'orientamento della terna \(i\) rispetto al sistema di riferimento fisso si ottiene componendo la rotazione della terna precedente, \(\bm{R}_{i-1}\), con la rotazione relativa tra la terna \(i\) e la \(i-1\), denotata con \(^{i-1}{\bm{R}}_i\):
+Per ricavare la \underline{relazione ricorsiva della velocità lineare} \({}^{0}\dot{\bm{p}}_i\), si deriva rispetto al tempo la relazione ricorsiva delle posizioni:
 \[
-    \;^{0}\bm{R}_i = \;^{0}\bm{R}_{i-1} \;^{i-1}{\bm{R}}_i
+    {}^{0}\dot{\bm{p}}_i = \frac{d}{dt} \biggl( {}^{0}\bm{p}_{i-1} + {}^{0}\bm{R}_{i-1} {}^{i-1}{\bm{r}}_{i-1,i} \biggr) = {}^{0}\dot{\bm{p}}_{i-1} + \frac{d}{dt} \biggl( {}^{0}\bm{R}_{i-1} {}^{i-1}{\bm{r}}_{i-1,i} \biggr)
 \]
-Per ricavare una relazione ricorsiva per le velocità angolari, si deriva rispetto al tempo la formula degli orientamenti applicando la regola di derivazione del prodotto:
-\[
-    \dot{\bm{R}}_i = \dot{\bm{R}}_{i-1} \;^{i-1}{\bm{R}}_i + \bm{R}_{i-1} \;^{i-1}\dot{{\bm{R}}}_i
-\]
-Sfruttando la relazione fondamentale che lega la derivata di una matrice di rotazione alla velocità angolare \(\bm{\omega}\), ossia \(\bm{S}(\bm{\omega}) = \dot{\bm{R}} \bm{R}^{T}\), e sostituendola nella derivata appena calcolata, si ottiene:
-\[
-    \bm{S}(\bm{\omega}_i)\bm{R}_i = \bm{S}(\bm{\omega}_{i-1})\bm{R}_{i-1}\;^{i-1}{\bm{R}}_i + \bm{R}_{i-1} \left( \bm{S}(\;^{i-1}{\bm{\omega}}_i) \;^{i-1}{\bm{R}}_i \right)
-\]
-in cui \(\bm{\omega}_i\) e \(\bm{\omega}_{i-1}\) sono le velocità angolari dei corpi \(i\) e \(i-1\) espresse nella terna base, mentre \(^{i-1}{\bm{\omega}}_i\) è la velocità angolare relativa del corpo \(i\) rispetto al corpo \(i-1\), espressa nella terna \(i-1\).
-
-Analizziamo ora separatamente i due termini a destra dell'equazione:
+Nel secondo termine compare la derivata del prodotto tra la matrice di rotazione \({}^{0}\bm{R}_{i-1}\) e il vettore \({}^{i-1}{\bm{r}}_{i-1,i}\), entrambi variabili nel tempo. Tale derivata tiene conto di due contributi:
 \begin{enumerate}
-    \item Il primo termine si semplifica immediatamente riconoscendo che \(\bm{R}_{i-1}\;^{i-1}{\bm{R}}_i = \bm{R}_i\), da cui segue:
-    \[
-        \bm{S}(\bm{\omega}_{i-1})\bm{R}_{i-1}\;^{i-1}{\bm{R}}_i = \bm{S}(\bm{\omega}_{i-1})\bm{R}_i
-    \]
-    \item Il secondo termine richiede invece maggiore attenzione, poiché la velocità angolare \(^{i-1}{\bm{\omega}}_i\) è espressa in una terna diversa rispetto alle altre grandezze che compaiono nell'equazione; per poter sommare i vari contributi è necessario esprimerli tutti nella stessa terna (quella base). Sfruttando l'identità \(\bm{R}_{i-1}^T\bm{R}_{i-1} = \bm{I}\) e la proprietà di trasformazione delle matrici antisimmetriche \(\bm{R}\bm{S}(\bm{\omega})\bm{R}^T = \bm{S}(\bm{R}\bm{\omega})\), il termine si riscrive come:
-    \[
-        \bm{R}_{i-1} \left( \bm{S}(\;^{i-1}{\bm{\omega}}_i) \;^{i-1}{\bm{R}}_i \right) = \underbrace{\bm{R}_{i-1} \bm{S}(\;^{i-1}{\bm{\omega}}_i) \textcolor{red}{\bm{R}_{i-1}^T}}_{= \; \bm{S}(\bm{R}\bm{\omega})}\textcolor{red}{\bm{R}_{i-1}}\;^{i-1}{\bm{R}}_i =
-    \]
-    \[
-        = \bm{S}(\bm{R}_{i-1}\;^{i-1}{\bm{\omega}}_{i}) \; \underbrace{\bm{R}_{i-1} \;^{i-1}{\bm{R}}_i}_{\bm{R}_i}
-    \]
-    dove \(\bm{R}_{i-1}\;^{i-1}{\bm{\omega}}_{i}\) rappresenta la velocità angolare relativa del giunto \(i\) espressa nelle coordinate della terna base.
-    \newpage
-    Ponendo quindi \({}^{0}\bm{\omega}_{i-1,i} = \bm{R}_{i-1}\;^{i-1}{\bm{\omega}}_i\), il secondo termine assume la forma compatta:
-    \[
-        \bm{R}_{i-1} \left( \bm{S}(\;^{i-1}{\bm{\omega}}_i) \;^{i-1}{\bm{R}}_i \right) = \bm{S}({}^{0}\bm{\omega}_{i-1,i})\bm{R}_i
-    \]
-\end{enumerate}
-
-Sostituendo le due espressioni semplificate nell'equazione di partenza e raccogliendo a destra \(\bm{R}_i\), si ottiene:
-\[
-    \bm{S}(\bm{\omega}_i)\bm{R}_i = \bm{S}(\bm{\omega}_{i-1})\bm{R}_i + \bm{S}({}^{0}\bm{\omega}_{i-1,i})\bm{R}_i
-\]
-\[
-    \bm{S}(\bm{\omega}_i)\bm{R}_i = \biggl[\bm{S}(\bm{\omega}_{i-1}) + \bm{S}({}^{0}\bm{\omega}_{i-1,i})\biggr]\bm{R}_i
-\]
-Essendo \(\bm{R}_i\) non singolare, è possibile post-moltiplicare ambo i membri per \(\bm{R}_i^T\), ricavando:
-\[
-    \bm{S}(\bm{\omega}_i) = \bm{S}(\bm{\omega}_{i-1}) + \bm{S}({}^{0}\bm{\omega}_{i-1,i})
-\]
-Poiché l'operatore \(\bm{S}(\cdot)\) è lineare, la medesima relazione vale direttamente anche per i vettori argomento, fornendo così la regola di composizione additiva per le velocità angolari:
-\[
-    \bm{\omega}_i = \bm{\omega}_{i-1} + {}^{0}\bm{\omega}_{i-1,i}
-\]
-In conclusione, la velocità angolare totale del corpo \(i\) è data dalla somma tra la velocità angolare del corpo precedente e la velocità angolare relativa fornita dal giunto \(i\).
-
-Per ricavare la velocità lineare \(\dot{\bm{p}}_i\), si deriva rispetto al tempo la relazione ricorsiva delle posizioni:
-\[
-    \dot{\bm{p}}_i = \frac{d}{dt} \biggl( \;^{0}\bm{p}_{i-1} + \;^{0}\bm{R}_{i-1} \;^{i-1}{\bm{r}}_{\; i-1, \; i} \biggr) = \;^{0}\dot{\bm{p}}_{i-1} + \frac{d}{dt} \biggl( {}^{0}\bm{R}_{i-1} \;^{i-1}{\bm{r}}_{\; i-1, \; i} \biggr)
-\]
-Nel secondo termine compare la derivata del prodotto tra la matrice di rotazione \({}^{0}\bm{R}_{i-1}\) e il vettore \({}^{i-1}{\bm{r}}_{\; i-1, \; i}\), entrambi variabili nel tempo. Tale derivata tiene conto di due contributi:
-\begin{enumerate}
-    \item la rotazione del corpo \(i-1\), descritta dalla velocità angolare \(\bm{\omega}_{i-1}\);
-    \item la variazione nel tempo del vettore \(^{i-1}{\bm{r}}_i\), che dà origine alla velocità lineare relativa.
+    \item la rotazione del link \(i-1\), descritta dalla velocità angolare \({}^{0}\bm{\omega}_{i-1}\);
+    \item la variazione nel tempo del vettore \({}^{i-1}{\bm{r}}_{i-1,i}\), che dà origine alla velocità lineare relativa.
 \end{enumerate}
 Per sviluppare questa derivata si utilizza la \textbf{formula di Poisson}, che esprime la derivata temporale di un vettore espresso in una terna rotante:
 \[
@@ -3915,31 +3863,73 @@ Per sviluppare questa derivata si utilizza la \textbf{formula di Poisson}, che e
 \]
 Applicando questo risultato al termine in esame, si ottiene:
 \[
-    \frac{d}{dt} \biggl( {}^{0}\bm{R}_{i-1} \;{}^{i-1}{\bm{r}}_{\; i-1, \; i} \biggr) = \bm{\omega} \times ({}^{0}\bm{R}_{i-1} \; \;{}^{i-1}{\bm{r}}_{\; i-1, \; i}) + {}^{0}\bm{R}_{i-1} \; \;{}^{i-1}{\dot{\bm{r}}}_{\; i-1, \; i}
+    \frac{d}{dt} \biggl( {}^{0}\bm{R}_{i-1} \;{}^{i-1}{\bm{r}}_{i-1,i} \biggr) = {}^{0}\bm{\omega}_{i-1} \times ({}^{0}\bm{R}_{i-1} \; \;{}^{i-1}{\bm{r}}_{i-1,i}) + {}^{0}\bm{R}_{i-1} \; \;{}^{i-1}{\dot{\bm{r}}}_{i-1,i}
 \]
-Il termine \({}^{0}\bm{R}_{i-1} \;{}^{i-1}{\dot{\bm{r}}}_{\; i-1, \; i}\) è, per definizione, la velocità lineare relativa del giunto \(i\) espressa nella terna base e viene indicato con \(\bm{v}_{i-1,i}\). Sostituendo nell'espressione di \(\dot{\bm{p}}_i\), si ha:
+Il termine \({}^{0}\bm{R}_{i-1} \;{}^{i-1}{\dot{\bm{r}}}_{i-1,i}\) è per definizione \({}^{0}\bm{v}_{i-1,i}\) ovvero la \textit{velocità lineare relativa dell'origine del sistema di riferimento \(i\) rispetto al sistema di riferimento \(i-1\) (dovuta esclusivamente al giunto \(i\))} espressa nella terna base. Sostituendo nell'espressione di \({}^{0}\dot{\bm{p}}_i\), si ha:
 \[
-    \dot{\bm{p}}_i = \;^{0}\dot{\bm{p}}_{i-1} + \bm{\omega} \times ({}^{0}\bm{R}_{i-1} \; \;{}^{i-1}{\bm{r}}_{\; i-1, \; i}) + \bm{v}_{i-1,i}
+    {}^{0}\dot{\bm{p}}_i = {}^{0}\dot{\bm{p}}_{i-1} + {}^{0}\bm{\omega}_{i-1} \times ({}^{0}\bm{R}_{i-1} \; \;{}^{i-1}{\bm{r}}_{i-1,i}) + {}^{0}\bm{v}_{i-1,i}
 \]
 Ricavando infine dalla relazione delle posizioni l'uguaglianza:
 \[
-    \bm{p}_i = \;^{0}\bm{p}_{i-1} + \;^{0}\bm{R}_{i-1} \;^{i-1}{\bm{r}}_{\; i-1, \; i} \qquad \longrightarrow \qquad \bm{p}_i - \;^{0}\bm{p}_{i-1} = \;^{0}\bm{R}_{i-1} \;^{i-1}{\bm{r}}_{\; i-1, \; i}
+    {}^{0}\bm{p}_i = {}^{0}\bm{p}_{i-1} + {}^{0}\bm{R}_{i-1} {}^{i-1}{\bm{r}}_{i-1,i} \qquad \longrightarrow \qquad {}^{0}\bm{p}_i - {}^{0}\bm{p}_{i-1} = {}^{0}\bm{R}_{i-1} {}^{i-1}{\bm{r}}_{i-1,i}
 \]
-si giunge alla forma finale della formula ricorsiva per la velocità lineare:
+ponendo \({}^{0}\bm{v}_i = {}^{0}\dot{\bm{p}}_i\), si giunge alla forma finale della formula ricorsiva per la velocità lineare:
 \[
-    \dot{\bm{p}}_i = \;^{0}\dot{\bm{p}}_{i-1} + \bm{\omega} \times (\bm{p}_i - \;^{0}\bm{p}_{i-1}) + \bm{v}_{i-1,i}
+    {}^{0}\bm{v}_i = {}^{0}\bm{v}_{i-1} + {}^{0}\bm{\omega}_{i-1} \times ({}^{0}\bm{p}_i - {}^{0}\bm{p}_{i-1}) + {}^{0}\bm{v}_{i-1,i}
 \]
-La velocità lineare \(\dot{\bm{p}}_i\) è quindi la somma di tre termini: \(\;^{0}\dot{\bm{p}}_{i-1}\) è la velocità di traslazione dell'origine del sistema di riferimento \(i-1\), \(\bm{\omega} \times (\bm{p}_i - \;^{0}\bm{p}_{i-1})\) è la velocità tangenziale del punto \(p_i\) indotta dalla rotazione del corpo \(i-1\) attorno all'origine \(p_{i-1}\), e \(\bm{v}_{i-1,i}\) è la velocità lineare relativa dell'origine \(p_i\) rispetto a \(p_{i-1}\) dovuta esclusivamente al moto del giunto \(i\).
+\newpage
+Quindi la velocità lineare \({}^{0}\bm{v}_i = {}^{0}\dot{\bm{p}}_i\) (dell'origine del sistema di riferimento \(i\), solidale al link \(i\), espressa rispetto al sistema di riferimento fisso) è la somma di tre termini:
+\begin{itemize}
+    \item \({}^{0}\bm{v}_{i-1}\) è la velocità lineare dell'origine del sistema di riferimento \(i-1\) espressa rispetto al sistema di riferimento fisso;
+    \item \({}^{0}\bm{\omega}_{i-1} \times ({}^{0}\bm{p}_i - {}^{0}\bm{p}_{i-1})\) è la velocità tangenziale dell'origine del sistema di riferimento \(i\) dovuta alla rotazione del link \(i-1\) (con velocità angolare \({}^{0}\bm{\omega}_{i-1}\)) attorno all'asse passante per l'origine del sistema di riferimento \(i-1\) e diretto come il vettore \({}^{0}\bm{\omega}_{i-1}\), espressa rispetto al sistema di riferimento fisso;
+    \item \({}^{0}\bm{v}_{i-1,i}\) è la velocità lineare relativa dell'origine del sistema di riferimento \(i\) rispetto al sistema di riferimento \(i-1\) (solidali ai link \(i\) e \(i-1\)) dovuta esclusivamente al giunto \(i\) (che collega i due link), espressa rispetto al sistema di riferimento fisso.
+\end{itemize}
+Per ricavare la \underline{relazione ricorsiva per le velocità angolari}, si deriva rispetto al tempo la formula di composizione degli orientamenti applicando la regola di derivazione del prodotto:
+\[
+    {}^{0}\dot{\bm{R}}_i = {}^{0}\dot{\bm{R}}_{i-1}\,{}^{i-1}\bm{R}_i + {}^{0}\bm{R}_{i-1}\,{}^{i-1}\dot{\bm{R}}_i
+\]
+Sfruttando la relazione fondamentale che lega la derivata temporale di una matrice di rotazione alla velocità angolare \(\bm{\omega}\), ossia \(\dot{\bm{R}} = \bm{S}(\bm{\omega})\bm{R}\), e sostituendola nell'espressione appena ricavata, si ottiene:
+\[
+    \bm{S}({}^{0}\bm{\omega}_i)\,{}^{0}\bm{R}_i = \bm{S}({}^{0}\bm{\omega}_{i-1})\,{}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{R}_i + {}^{0}\bm{R}_{i-1} \Bigl( \bm{S}({}^{i-1}\bm{\omega}_{i-1,i})\,{}^{i-1}\bm{R}_i \Bigr)
+\]
+dove \({}^{0}\bm{\omega}_i\) e \({}^{0}\bm{\omega}_{i-1}\) sono le velocità angolari dei link \(i\) e \(i-1\) espresse rispetto al sistema di riferimento fisso (terna base), mentre \({}^{i-1}\bm{\omega}_{i-1,i}\) è la velocità angolare relativa del link \(i\) rispetto al link \(i-1\), dovuta esclusivamente al giunto \(i\) ed espressa nel sistema di riferimento \(i-1\). Analizziamo ora separatamente i due termini a destra dell'equazione:
+\begin{enumerate}
+    \item Il primo termine si semplifica immediatamente riconoscendo che \({}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{R}_i = {}^{0}\bm{R}_i\), da cui segue:
+    \[
+        \bm{S}({}^{0}\bm{\omega}_{i-1})\,{}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{R}_i = \bm{S}({}^{0}\bm{\omega}_{i-1})\,{}^{0}\bm{R}_i
+    \]
+    \item Il secondo termine richiede maggiore attenzione, poiché la velocità angolare \({}^{i-1}\bm{\omega}_{i-1,i}\) è espressa in una terna diversa rispetto alle altre grandezze presenti nell'equazione e per poter sommare i vari contributi è necessario esprimerli tutti nella terna base. Sfruttando l'identità \({}^{0}\bm{R}_{i-1}^T\,{}^{0}\bm{R}_{i-1} = \bm{I}\) e la proprietà di similitudine delle matrici antisimmetriche \(\bm{R}\bm{S}(\bm{\omega})\bm{R}^T = \bm{S}(\bm{R}\bm{\omega})\), il termine si riscrive come:
+    \begin{align*}
+        {}^{0}\bm{R}_{i-1} \Bigl( \bm{S}({}^{i-1}\bm{\omega}_{i-1,i})\,{}^{i-1}\bm{R}_i \Bigr) &= \underbrace{{}^{0}\bm{R}_{i-1} \bm{S}({}^{i-1}\bm{\omega}_{i-1,i}) \textcolor{red}{{}^{0}\bm{R}_{i-1}^T}}_{=\,\bm{S}({}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{\omega}_{i-1,i})} \textcolor{red}{{}^{0}\bm{R}_{i-1}}\,{}^{i-1}\bm{R}_i \\
+        &= \bm{S}({}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{\omega}_{i-1,i}) \underbrace{{}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{R}_i}_{=\,{}^{0}\bm{R}_i}
+    \end{align*}
+    dove \({}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{\omega}_{i-1,i}\) rappresenta la \textit{velocità angolare relativa del link \(i\) rispetto al link \(i-1\) (dovuta esclusivamente al giunto \(i\))} espressa rispetto al sistema di riferimento fisso. Ponendo quindi \({}^{0}\bm{\omega}_{i-1,i} = {}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{\omega}_{i-1,i}\), il secondo termine assume la forma compatta:
+    \[
+        {}^{0}\bm{R}_{i-1} \Bigl( \bm{S}({}^{i-1}\bm{\omega}_{i-1,i})\,{}^{i-1}\bm{R}_i \Bigr) = \bm{S}({}^{0}\bm{\omega}_{i-1,i})\,{}^{0}\bm{R}_i
+    \]
+\end{enumerate}
 
+Sostituendo le due espressioni semplificate nell'equazione di partenza e raccogliendo a destra \({}^{0}\bm{R}_i\), si ottiene:
+\[
+    \bm{S}({}^{0}\bm{\omega}_i)\,{}^{0}\bm{R}_i = \Bigl[\bm{S}({}^{0}\bm{\omega}_{i-1}) + \bm{S}({}^{0}\bm{\omega}_{i-1,i})\Bigr]\,{}^{0}\bm{R}_i
+\]
+Essendo \({}^{0}\bm{R}_i\) ortogonale, è possibile post-moltiplicare ambo i membri per \({}^{0}\bm{R}_i^T\), ricavando:
+\[
+    \bm{S}({}^{0}\bm{\omega}_i) = \bm{S}({}^{0}\bm{\omega}_{i-1}) + \bm{S}({}^{0}\bm{\omega}_{i-1,i})
+\]
+Poiché l'operatore \(\bm{S}(\cdot)\) è lineare e iniettivo, l'uguaglianza vale direttamente anche per i vettori argomento:
+\[
+    {}^{0}\bm{\omega}_i = {}^{0}\bm{\omega}_{i-1} + {}^{0}\bm{\omega}_{i-1,i}
+\]
+In conclusione, la velocità angolare del link \(i\) rispetto alla terna base è data dalla somma tra la velocità angolare del link \(i-1\) e la velocità angolare relativa fornita dal giunto \(i\), entrambe espresse nella terna base.
 \newpage
 \subsection{Specializzazione Per Tipi di Giunto}
-Le formule ricorsive che legano la velocità di un corpo \(i\) a quella del corpo \(i-1\) sono fondamentali. Ricordiamo che la velocità angolare e lineare del link \(i\) rispetto alla terna base sono date da:
+La velocità angolare del link \(i\) e la velocità lineare dell'origine del sistema di riferimento \(i\), espresse rispetto alla terna base, sono date da:
 \begin{align*}
-    \bm{\omega}_i &= \bm{\omega}_{i-1} + \bm{\omega}_{i-1,i} \\
-    \bm{v}_i &= \bm{v}_{i-1} + \bm{\omega}_{i-1} \times \bm{p}_{i-1,i} + \bm{v}_{i-1,i}
+    {}^{0}\bm{\omega}_i &= {}^{0}\bm{\omega}_{i-1} + {}^{0}\bm{\omega}_{i-1,i} \\
+    {}^{0}\bm{v}_{i} &= {}^{0}\bm{v}_{i-1} + {}^{0}\bm{\omega}_{i-1} \times ({}^{0}\bm{p}_i - {}^{0}\bm{p}_{i-1}) + {}^{0}\bm{v}_{i-1,i}
 \end{align*}
-dove \(\bm{\omega}_{i-1,i}\) e \(\bm{v}_{i-1,i}\) rappresentano le velocità angolare e lineare relative tra la terna \(i\) e la terna \(i-1\), generate dal movimento del giunto \(i\). Queste formule generali vengono ora specializzate per i due tipi di giunti più comuni: prismatici e rotoidali.
-
+dove \({}^{0}\bm{\omega}_{i-1,i}\) rappresenta la velocità angolare relativa del link \(i\) rispetto al link \(i-1\) e \({}^{0}\bm{v}_{i-1,i}\) rappresenta la velocità lineare relativa dell'origine del sistema di riferimento \(i\) rispetto al sistema di riferimento \(i-1\), entrambe espresse rispetto alla terna base e dovute unicamente al giunto \(i\).
 \subsubsection{Giunto Prismatico (\texorpdfstring{$q_i = d_i$}{qi = di})}
 Un giunto prismatico consente unicamente un moto di traslazione lungo un asse. Per convenzione, questo asse è l'asse \(\bm{z}_{i-1}\) della terna \(i-1\).
 
@@ -4004,38 +3994,38 @@ Anche la colonna \(\bm{J}_i\) viene scomposta in due parti: una componente \(\bm
     \dot{q}_i = J \dot{q}
 \]
 
-\subsubsection{Contributo alla Velocità Lineare (\texorpdfstring{$\mathbf{J}_{Li}$}{J Li})}
+\subsubsection{Giunto Prismatico (\texorpdfstring{\(q_i = d_i\)}{qi = di})}
 \begin{itemize}
-    \item \textbf{Giunto Prismatico:} Il giunto induce una velocità di traslazione \(\dot{d}_i \bm{z}_{i-1}\) sul link \(i\). Poiché tutti i link successivi sono rigidamente connessi, questa traslazione si propaga inalterata fino all'end-effector. Di conseguenza, il contributo alla velocità lineare dell'end-effector è diretto e pari a \(\dot{d}_i \bm{z}_{i-1}\).
+    \item \textbf{Contributo Alla Velocità Lineare (\(\bm{J}_{Li}\)):} Il giunto induce una velocità di traslazione pari a \(\dot{d}_i\,{}^{0}\bm{z}_{i-1}\) sul link \(i\). Considerando bloccati tutti gli altri giunti (principio di sovrapposizione degli effetti), i link successivi si comportano come un unico corpo rigido e tale traslazione si propaga inalterata fino all'end-effector. Di conseguenza, il contributo Alla Velocità Lineare dell'end-effector è diretto e pari a \(\dot{d}_i\,{}^{0}\bm{z}_{i-1}\):
     \[
-        \dot{q}_i \bm{J}_{Li} = \dot{d}_i \bm{z}_{i-1} \quad \longrightarrow \quad \bm{J}_{Li} = \bm{z}_{i-1}
+        \bm{J}_{Li}\dot{q}_i = \dot{d}_i\,{}^{0}\bm{z}_{i-1} \quad \longrightarrow \quad \bm{J}_{Li} = {}^{0}\bm{z}_{i-1}
     \]
 
-    \item \textbf{Giunto Rotoidale:} La rotazione del giunto \(i\) con velocità angolare \(\bm{\omega} = \dot{\vartheta}_i \bm{z}_{i-1}\) induce una velocità lineare su ogni punto della catena cinematica successiva. L'asse di rotazione è la retta con direzione \(\bm{z}_{i-1}\) e passante per l'origine della terna \(i-1\), ovvero il punto \(\bm{p}_{i-1}\).
-    La velocità lineare indotta su un punto generico \(\bm{p}_e\) (l'end-effector) dalla rotazione attorno a tale asse è data dalla formula della velocità tangenziale:
+    \item \textbf{Contributo Alla Velocità Angolare (\(\bm{J}_{Ai}\)):} Un giunto prismatico genera esclusivamente una traslazione. Come visto nella relazione ricorsiva, \({}^{0}\bm{\omega}_i = {}^{0}\bm{\omega}_{i-1}\); propagando questa relazione fino all'end-effector, il giunto prismatico non introduce alcuna variazione nella velocità angolare e il suo contributo è quindi nullo:
+    \[
+        \bm{J}_{Ai}\dot{q}_i = \bm{0} \quad \longrightarrow \quad \bm{J}_{Ai} = \bm{0} \in \mathbb{R}^{3 \times 1}
+    \]
+\end{itemize}
+
+\subsubsection{Giunto Rotoidale (\texorpdfstring{\(q_i = \vartheta_i\)}{qi = thetai})}
+\begin{itemize}
+    % L'asse di rotazione è la retta con direzione \({}^{0}\bm{z}_{i-1}\) passante per l'origine della terna \(i-1\), individuata dal vettore posizione \({}^{0}\bm{p}_{i-1}\).
+    \item \textbf{Contributo Alla Velocità Lineare (\(\bm{J}_{Li}\)):} La rotazione del giunto \(i\) con velocità angolare relativa \({}^{0}\bm{\omega}_{i-1,i} = \dot{\vartheta}_i\,{}^{0}\bm{z}_{i-1}\) induce una velocità lineare su ogni punto della catena cinematica successiva (considerando bloccati gli altri giunti). La velocità lineare indotta sull'origine della terna end-effector (di posizione \({}^{0}\bm{p}_e\)) dalla rotazione attorno a tale asse è data dalla formula della velocità tangenziale:
     \[
         \bm{v} = \bm{\omega} \times \bm{r}
     \]
-    dove \(\bm{r}\) è il vettore che congiunge un qualsiasi punto sull'asse di rotazione al punto \(\bm{p}_e\). Scegliendo come punto sull'asse l'origine \(\bm{p}_{i-1}\), il "braccio" della rotazione è il vettore \((\bm{p}_e - \bm{p}_{i-1})\).
-    Pertanto, il contributo alla velocità lineare dell'end-effector è:
+    dove \(\bm{r}\) è il vettore che congiunge un qualsiasi punto dell'asse di rotazione all'origine della terna end-effector. Scegliendo come punto sull'asse l'origine della terna \(i-1\), il braccio della rotazione è \(({}^{0}\bm{p}_e - {}^{0}\bm{p}_{i-1})\). Pertanto, il contributo alla velocità lineare dell'end-effector è:
     \[
-        \dot{q}_i \bm{J}_{Li} = (\dot{\vartheta}_i \bm{z}_{i-1}) \times (\bm{p}_e - \bm{p}_{i-1})
+        \bm{J}_{Li}\dot{q}_i = (\dot{\vartheta}_i\,{}^{0}\bm{z}_{i-1}) \times ({}^{0}\bm{p}_e - {}^{0}\bm{p}_{i-1})
     \]
-    Semplificando \(\dot{q}_i = \dot{\vartheta}_i\), otteniamo:
+    Semplificando \(\dot{q}_i = \dot{\vartheta}_i\), si ottiene:
     \[
-        \bm{J}_{Li} = \bm{z}_{i-1} \times (\bm{p}_e - \bm{p}_{i-1})
-    \]
-\end{itemize}
-\subsubsection{Contributo alla Velocità Angolare(\texorpdfstring{$\mathbf{J}_{Ai}$}{J Ai})}
-\begin{itemize}
-    \item \textbf{Giunto Prismatico:} Un giunto prismatico genera solo traslazione. Come visto, \(\bm{\omega}_i = \bm{\omega}_{i-1}\), e propagando questa relazione fino all'end-effector, si nota che un giunto prismatico non introduce alcuna variazione nella velocità angolare. Il suo contributo è quindi nullo.
-    \[
-         \bm{J}_{Ai} \dot{q}_i = \bm{0} \quad \longrightarrow \quad \bm{J}_{Ai} = \bm{0} \in \mathbb{R}^{3 \times 1}
+        \bm{J}_{Li} = {}^{0}\bm{z}_{i-1} \times ({}^{0}\bm{p}_e - {}^{0}\bm{p}_{i-1})
     \]
 
-    \item \textbf{Giunto Rotoidale:} Un giunto rotoidale induce una velocità angolare relativa \(\dot{\vartheta}_i \bm{z}_{i-1}\). Poiché i link successivi (dal \(i+1\) all'end-effector) formano una catena cinematica rigida, questa rotazione si trasmette a tutti i corpi successivi, incluso l'end-effector. Il contributo alla velocità angolare dell'end-effector è quindi esattamente \(\dot{\vartheta}_i \bm{z}_{i-1}\).
+    \item \textbf{Contributo Alla Velocità Angolare (\(\bm{J}_{Ai}\)):} Un giunto rotoidale induce una velocità angolare relativa pari a \(\dot{\vartheta}_i\,{}^{0}\bm{z}_{i-1}\). Considerando bloccati i giunti successivi, i link dall'\(i\)-esimo fino all'end-effector si muovono solidalmente e tale velocità angolare si trasmette inalterata fino all'end-effector:
     \[
-        \dot{q}_i \bm{J}_{Ai} = \dot{\vartheta}_i \bm{z}_{i-1} \quad \longrightarrow \quad \bm{J}_{Ai} = \bm{z}_{i-1}
+        \bm{J}_{Ai}\dot{q}_i = \dot{\vartheta}_i\,{}^{0}\bm{z}_{i-1} \quad \longrightarrow \quad \bm{J}_{Ai} = {}^{0}\bm{z}_{i-1}
     \]
 \end{itemize}
 \newpage
@@ -4161,9 +4151,9 @@ In questa sezione si applica il metodo sistematico per il calcolo dello Jacobian
     Il primo passo consiste nel definire le matrici di trasformazione omogenea che descrivono la posizione e l'orientamento di ciascuna terna solidale ai bracci rispetto alla terna base. Applicando la convenzione di Denavit-Hartenberg e adottando, per semplicità di notazione, la forma compatta \(c_i = \cos(q_i)\), \(s_i = \sin(q_i)\), \(c_{ij} = \cos(q_i + q_j)\) e \(s_{ij} = \sin(q_i + q_j)\), si ottengono le seguenti matrici:
     \[
         \resizebox{\linewidth}{!}{\(\displaystyle
-        \;^{0}{\bm{T}}_0 = \bm{I}_{4 \times 4}
+        {}^{0}{\bm{T}}_0 = \bm{I}_{4 \times 4}
         \quad
-        \;^{0}{\bm{T}}_1 =
+        {}^{0}{\bm{T}}_1 =
         \begin{bmatrix}
             c_1 & -s_1 & 0 & l_1 c_1 \\
             s_1 & c_1 & 0 & l_1 s_1 \\
@@ -4171,7 +4161,7 @@ In questa sezione si applica il metodo sistematico per il calcolo dello Jacobian
             0 & 0 & 0 & 1
         \end{bmatrix}
         \quad
-        \;^{0}{\bm{T}}_2 =
+        {}^{0}{\bm{T}}_2 =
         \begin{bmatrix}
             c_{12} & -s_{12} & 0 & l_1 c_1 + l_2 c_{12} \\
             s_{12} & c_{12} & 0 & l_1 s_1 + l_2 s_{12} \\
@@ -4193,7 +4183,7 @@ dove \(\bm{z}_0\) è l'asse di rotazione del giunto 1 e \((\bm{p}_{0,e} - \bm{p}
 \begin{itemize}
     \item \textbf{Asse di rotazione \(\bm{z}_0\):} Il primo giunto ruota attorno all'asse \(z\) della terna base (terna 0); questo vettore è quindi, per definizione:
     \[ \bm{z}_0 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \]
-    \item \textbf{Vettore leva \(\bm{p}_{0,e}\):} È il vettore posizione dell'end-effector rispetto alla terna base e si estrae direttamente dalla quarta colonna della matrice di trasformazione totale \(\;^{0}{\bm{T}}_2\). Poiché l'origine del giunto 1 coincide con quella della terna base, si ha \(\bm{p}_{0,0} = \bm{0}\) e il braccio di leva si riduce semplicemente a \(\bm{p}_{0,e}\):
+    \item \textbf{Vettore leva \(\bm{p}_{0,e}\):} È il vettore posizione dell'end-effector rispetto alla terna base e si estrae direttamente dalla quarta colonna della matrice di trasformazione totale \({}^{0}{\bm{T}}_2\). Poiché l'origine del giunto 1 coincide con quella della terna base, si ha \(\bm{p}_{0,0} = \bm{0}\) e il braccio di leva si riduce semplicemente a \(\bm{p}_{0,e}\):
     \[ \bm{p}_{0,e} = \begin{bmatrix} l_1 c_1 + l_2 c_{12} \\ l_1 s_1 + l_2 s_{12} \\ 0 \end{bmatrix} \]
 \end{itemize}
 Sostituendo tali vettori nelle formule del giunto rotoidale, si ottengono la parte angolare (\(\bm{J}_{A1}\)) e quella lineare (\(\bm{J}_{L1}\)) della colonna. La componente angolare risulta immediatamente:
