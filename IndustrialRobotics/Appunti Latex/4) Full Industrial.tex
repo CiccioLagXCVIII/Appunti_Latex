@@ -3520,24 +3520,31 @@ Dove \(\operatorname{tr}(A)\) è la \textbf{traccia} della matrice \(A\). Nel ca
 Questo risultato conferma che ogni matrice di rotazione pura ha un determinante pari a \(+1\). Questo significa che le rotazioni sono trasformazioni che preservano il volume e l'orientamento del sistema di coordinate.
 \newpage
 \subsection{Integrazione Numerica dell'Orientamento}
-Un'applicazione pratica cruciale della cinematica differenziale emerge nella simulazione numerica del moto di un corpo rigido. L'obiettivo è aggiornare la matrice di orientamento \(\bm{R}_k\) al tempo \(t_k\) a \(\bm{R}_{k+1}\) al tempo \(t_{k+1} = t_k + T_s\), dove \(T_s\) è il passo di integrazione. Un approccio ingenuo, basato su un'integrazione di Eulero esplicita, potrebbe essere:
+Un'applicazione pratica cruciale della cinematica differenziale consiste nella simulazione numerica del moto di un corpo rigido. L'obiettivo è nel calcolare la matrice di orientamento \(\bm{R}_{k+1}\) all'istante \(t_{k+1} = t_k + T_s\) a partire dalla matrice \(\bm{R}_k\) nota all'istante \(t_k\), dove \(T_s\) rappresenta il passo di integrazione. Un approccio basato sul metodo di integrazione di Eulero esplicito, porterebbe a scrivere:
 \[
-    \bm{R}_{k+1} = \bm{R}_k + \dot{\bm{R}}_k \cdot T_s \quad (\textbf{Approccio Errato})
+    \bm{R}_{k+1} = \bm{R}_k + \dot{\bm{R}}_k T_s \quad (\textbf{Approccio Errato})
 \]
-Questo metodo è intrinsecamente fallace perché lo spazio delle matrici di rotazione, \(SO(3)\), non è uno spazio vettoriale. La semplice addizione di una matrice (come \(\dot{\bm{R}}_k T_s\)) a una matrice di rotazione non garantisce che il risultato sia ancora una matrice di rotazione valida. In generale, \(\bm{R}_{k+1}\) perderà la proprietà di ortogonalità (\(\bm{R}^T\bm{R} \neq \bm{I}\)), portando a deformazioni e instabilità numerica nella simulazione.
+Questo metodo è fallace poiché il gruppo speciale ortogonale \(SO(3)\), a cui appartengono le matrici di rotazione, non è uno spazio vettoriale ed è chiuso rispetto al prodotto e non rispetto alla somma. Sommando alla matrice \(\bm{R}_k \in SO(3)\) il termine incrementale \(\dot{\bm{R}}_k T_s \notin SO(3)\), non c'è garanzia che il risultato sia ancora una matrice di rotazione valida. In generale, \(\bm{R}_{k+1}\) perderà la proprietà di ortogonalità (\(\bm{R}_{k+1}^T\bm{R}_{k+1} \neq \bm{I}\)), introducendo deformazioni geometriche e instabilità numerica nella simulazione.
 
-La soluzione corretta si fonda sull'integrazione analitica dell'equazione differenziale matriciale \(\dot{\bm{R}}(t) = \bm{R}(t)\bm{S}(\bm{\omega}(t))\). Se si assume che la velocità angolare \(\bm{\omega}\) sia approssimativamente costante durante il piccolo intervallo di tempo \(T_s\), la soluzione assume la forma:
+L'approccio corretto, noto come \textbf{Integrazione Geometrica}, si fonda sull'integrazione analitica dell'equazione differenziale matriciale \(\dot{\bm{R}}(t) = \bm{R}(t)\bm{S}(\bm{\omega}(t))\). Assumendo che il vettore velocità angolare \(\bm{\omega}\) sia espresso rispetto alla \textit{terna mobile} (solidale al corpo rigido) e che \(\bm{\omega}\) rimanga approssimativamente costante durante il piccolo intervallo di tempo \(T_s\), la soluzione esatta sull'intervallo è data da:
 \[
-    \bm{R}(t_k+T_s) = \bm{R}(t_k) \cdot \exp\left( \bm{S}(\bm{\omega}_k) T_s \right)
+    \bm{R}_{k+1} = \bm{R}_k \exp\left( \bm{S}(\bm{\omega}_k) T_s \right)
 \]
-dove \(\exp(\cdot)\) denota l'operatore \textbf{esponenziale di matrice}. Questo approccio, noto come \textbf{integrazione geometrica}, è matematicamente corretto perché l'esponenziale di una matrice anti-simmetrica è \textbf{sempre} una matrice di rotazione appartenente a \(SO(3)\). La validità di questa affermazione può essere verificata come segue:
+dove \(\exp(\cdot)\) denota l'operatore \textbf{esponenziale di matrice}. Questa tecnica è matematicamente rigorosa: poiché \(SO(3)\) è chiuso rispetto alla moltiplicazione, il prodotto tra \(\bm{R}_k \in SO(3)\) e la matrice esponenziale restituirà certamente una matrice di rotazione valida, a patto di dimostrare che anche \(\exp(\bm{S}(\bm{\omega}_k) T_s)\) appartenga a \(SO(3)\).
+
+Per appartenere a \(SO(3)\), la matrice esponenziale deve soddisfare due requisiti: essere ortogonale e avere determinante unitario. L'ortogonalità si verifica facilmente sfruttando le proprietà dell'esponenziale e l'anti-simmetria della matrice \(\bm{S}\) (per cui \(\bm{S}^T = -\bm{S}\)):
 \begin{align*}
-    \left[\exp\left(\bm{S}T_s\right)\right]^T \left[\exp\left(\bm{S}T_s\right)\right] &= \exp\left((\bm{S}T_s)^T\right) \exp\left(\bm{S}T_s\right) & \text{(proprietà dell'esponenziale di matrice)} \\
-    &= \exp\left(\bm{S}^T T_s\right) \exp\left(\bm{S}T_s\right) \\
-    &= \exp\left(-\bm{S} T_s\right) \exp\left(\bm{S}T_s\right) & \text{(poiché \(\bm{S}\) è anti-simmetrica)} \\
-    &= \bm{I} & \text{(poiché \(e^{-A}e^{A} = I\))}
+    \left[\exp\left(\bm{S}(\bm{\omega}_k)T_s\right)\right]^T \left[\exp\left(\bm{S}(\bm{\omega}_k)T_s\right)\right] &= \exp\left((\bm{S}(\bm{\omega}_k)T_s)^T\right) \exp\left(\bm{S}(\bm{\omega}_k)T_s\right) \\
+    &= \exp\left(\bm{S}(\bm{\omega}_k)^T T_s\right) \exp\left(\bm{S}(\bm{\omega}_k)T_s\right) \\
+    &= \exp\left(-\bm{S}(\bm{\omega}_k) T_s\right) \exp\left(\bm{S}(\bm{\omega}_k)T_s\right) = \bm{I}
 \end{align*}
-Questo metodo garantisce che l'orientamento aggiornato rimanga sempre sulla varietà \(SO(3)\), preservando la struttura geometrica del problema ed evitando gli artefatti numerici dell'integrazione Euleriana.
+Per quanto riguarda la condizione sul determinante, si ricorre all'identità di Jacobi, secondo cui per qualsiasi matrice quadrata \(\bm{A}\) vale la relazione \(\det(\exp(\bm{A})) = e^{\operatorname{tr}(\bm{A})}\). Poiché \(\bm{S}(\bm{\omega}_k)\) è una matrice anti-simmetrica, gli elementi sulla sua diagonale principale sono tutti nulli; questa proprietà si conserva anche moltiplicando la matrice per lo scalare \(T_s\), rendendo la traccia pari a zero. Si ottiene pertanto:
+\[
+    \det\left(\exp\left(\bm{S}(\bm{\omega}_k)T_s\right)\right) = e^{\operatorname{tr}(\bm{S}(\bm{\omega}_k)T_s)} = e^0 = 1
+\]
+Questo metodo garantisce che l'orientamento aggiornato rimanga confinato sulla varietà \(SO(3)\), preservando la struttura geometrica del problema ed evitando gli artefatti numerici dell'integrazione euleriana.
+
+Si noti, infine, che la formulazione appena descritta dipende dal sistema di riferimento scelto per rappresentare la velocità angolare. Se \(\bm{\omega}\) fosse espressa nella \textit{terna fissa} (di base), derivando la condizione di ortogonalità \(\bm{R}\bm{R}^T = \bm{I}\) si porrebbe \(\bm{S}(\bm{\omega}) = \dot{\bm{R}}\bm{R}^T\). Moltiplicando a destra per \(\bm{R}\), si otterrebbe l'equazione differenziale \(\dot{\bm{R}}\bm{R}^T\bm{R} = \bm{S}(\bm{\omega})\bm{R}\), ovvero \(\dot{\bm{R}} = \bm{S}(\bm{\omega})\bm{R}\). In questo caso, l'aggiornamento geometrico rimarrebbe concettualmente identico, ma prevederebbe la pre-moltiplicazione dell'esponenziale di matrice: \(\bm{R}_{k+1} = \exp\left( \bm{S}(\bm{\omega}_k) T_s \right) \bm{R}_k\).
 \newpage
 \section{Velocità Angolare}
 In generale, la relazione fondamentale che lega la variazione di orientamento alla velocità angolare è espressa da \(\bm{S}(\bm{\omega}) = \dot{\bm{R}}\bm{R}^{T} =\). Tuttavia, nella pratica l'orientamento viene spesso descritto tramite rappresentazioni specifiche come la notazione asse-angolo, gli angoli di Eulero oppure la terna Roll-Pitch-Yaw. Di conseguenza, è necessario mettere in relazione la velocità angolare direttamente con le derivate temporali di questi parametri.
@@ -3692,7 +3699,7 @@ Essendo le tre equazioni lineari rispetto alle derivate temporali degli angoli \
 \]
 La matrice \(\bm{M}\) è invertibile se e solo se il suo determinante è non nullo, ovvero:
 \[
-    \det(\bm{M}) = 1 \cdot (-s_\phi^2 c_\theta - c_\phi^2 c_\theta) = -c_\theta (s_\phi^2 + c_\phi^2) = -\cos\theta
+    \det(\bm{M}) =  (+1) \cdot \left[ (-s_{\phi})(c_{\theta}s_{\phi}) - (c_{\theta}c_{\phi})(c_{\phi}) \right]
 \]
 Quando \(\cos\theta = 0\), ossia per \(\theta = \pm 90^\circ\), la matrice diventa singolare. Questa condizione è nota come \textbf{singolarità di rappresentazione} (o \textbf{gimbal lock}): in tale configurazione si perde un grado di libertà e non è più possibile risalire univocamente alle velocità degli angoli \(\dot{\phi}, \dot{\theta}, \dot{\psi}\) a partire da una velocità angolare \(\bm{\omega}\) assegnata.\subsection{Derivata Formula Di Rodrigues}
 Infine, si considera la rappresentazione asse-angolo, formalizzata dalla formula di Rodrigues. La matrice di rotazione è definita da un asse (versore) \(\bm{r}\) e un angolo \(\theta(t)\):
@@ -3791,7 +3798,7 @@ In questo sistema, \(\bm{J}_{Li}\) e \(\bm{J}_{Ai}\) sono i due vettori che comp
 Di conseguenza, per determinare la colonna \(i\)-esima dello Jacobiano è sufficiente analizzare l'effetto cinematico prodotto dalla sola velocità del giunto \(i\), ponendo nulle tutte le altre velocità di giunto (\(\dot{q}_j = 0\) per \(j \neq i\)).
 \newpage
 
-\subsubsection{Calcolo Dettagliato Dello Jacobiano Geometrico}
+\subsection{Calcolo Dettagliato Dello Jacobiano Geometrico}
 
 \begin{minipage}[c]{0.48\textwidth}
     \begin{tikzpicture}[
