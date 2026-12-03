@@ -4142,13 +4142,13 @@ Da questa proprietà consegue una distinzione netta tra due tipologie di direzio
 \subsection{Esempio: Jacobiano Geometrico Del Robot Planare RR}
 In questa sezione si applica il metodo sistematico per il calcolo dello Jacobiano geometrico, lo strumento matematico fondamentale che mette in relazione le velocità dei giunti di un robot con le velocità lineari e angolari del suo end-effector. L'analisi è svolta su un robot planare a due giunti rotoidali (RR), come mostrato in figura.
 
-\begin{minipage}[r]{0.25\textwidth}
+\begin{minipage}[c]{0.25\textwidth}
     \centering
     \includegraphics[width=0.99\linewidth]{RobotRRPlanare.png}
 \end{minipage}
 \hfill
 \begin{minipage}[c]{0.73\textwidth}
-    Il primo passo consiste nel definire le matrici di trasformazione omogenea che descrivono la posizione e l'orientamento di ciascuna terna solidale ai bracci rispetto alla terna base. Applicando la convenzione di Denavit-Hartenberg e adottando, per semplicità di notazione, la forma compatta \(c_i = \cos(q_i)\), \(s_i = \sin(q_i)\), \(c_{ij} = \cos(q_i + q_j)\) e \(s_{ij} = \sin(q_i + q_j)\), si ottengono le seguenti matrici:
+    Il primo passo consiste nel definire le matrici di trasformazione omogenea che descrivono la posizione e l'orientamento di ciascuna terna solidale ai bracci rispetto alla terna precedente. Applicando la convenzione di Denavit-Hartenberg e adottando, per semplicità di notazione, la forma compatta \(c_i = \cos(q_i)\) e \(s_i = \sin(q_i)\), si ottengono le seguenti matrici:
     \[
         \resizebox{\linewidth}{!}{\(\displaystyle
         {}^{0}{\bm{T}}_0 = \bm{I}_{4 \times 4}
@@ -4161,16 +4161,16 @@ In questa sezione si applica il metodo sistematico per il calcolo dello Jacobian
             0 & 0 & 0 & 1
         \end{bmatrix}
         \quad
-        {}^{0}{\bm{T}}_2 =
+        {}^{1}{\bm{T}}_2 =
         \begin{bmatrix}
-            c_{12} & -s_{12} & 0 & l_1 c_1 + l_2 c_{12} \\
-            s_{12} & c_{12} & 0 & l_1 s_1 + l_2 s_{12} \\
+            c_2 & -s_2 & 0 & l_2 c_2 \\
+            s_2 & c_2 & 0 & l_2 s_2 \\
             0 & 0 & 1 & 0 \\
             0 & 0 & 0 & 1
         \end{bmatrix}
         \)}
     \]
-    Da queste matrici verranno estratti i vettori necessari per costruire le colonne dello Jacobiano.
+    Per ottenere la trasformazione dell'end-effector rispetto alla terna base, ovvero \({}^{0}{\bm{T}}_2\), è sufficiente moltiplicare le matrici relative: \({}^{0}{\bm{T}}_2 = {}^{0}{\bm{T}}_1 {}^{1}{\bm{T}}_2\). Da queste matrici verranno estratti i vettori necessari per costruire le colonne dello Jacobiano.
 \end{minipage}
 
 Nel caso in esame, lo Jacobiano \(\bm{J}(\bm{q})\) è una matrice \(6 \times 2\) (poiché l'end-effector si muove nello spazio 3D e il robot ha 2 gradi di libertà), le cui colonne \(\bm{J}_i\) rappresentano il contributo del giunto \(i\)-esimo alla velocità dell'end-effector.
@@ -4282,13 +4282,13 @@ La matrice Jacobiana \(\bm{J}\) è lo strumento matematico che collega lo spazio
 
     \item \textbf{Rango Pieno E Rango Carente:} Si dice che la matrice \(\bm{J}\) ha \textit{rango pieno} quando il suo rango raggiunge il valore massimo possibile, ovvero $\rho(\bm{J}) = \min\{m, n\}$; in questa condizione, il robot gode della massima manovrabilità consentita dalla propria struttura. Se invece, in una certa configurazione \(\bm{q}\), il rango diminuisce risultando $\rho(\bm{J}) < \min\{m, n\}$, la matrice è detta \textit{rango-carente} (o \textit{rank-deficient}) e il robot si trova in una \textbf{singolarità}.
 
-    \item \textbf{Matrice Singolare E Non Singolare (Per Matrici Quadrate):} Nel caso comune di robot non ridondanti, in cui il numero di giunti \(n\) è uguale al numero di gradi di libertà dell'end-effector \(m\), lo Jacobiano è una matrice quadrata ($\bm{J} \in \mathbb{R}^{n \times n}$):
+    \item \textbf{Matrice Singolare E Non Singolare (Per Matrici Quadrate):} Nel caso comune di robot non ridondanti, in cui il numero di giunti \(n\) è uguale alla dimensione dello spazio operativo \(m\) (numero di variabili necessarie per descrivere la posa), lo Jacobiano è una matrice quadrata ($\bm{J} \in \mathbb{R}^{n \times n}$):
     \begin{itemize}
         \item Una matrice quadrata è detta \textbf{non singolare} se ha rango pieno ($\rho(\bm{J}) = n$). Questa condizione equivale ad affermare che il suo determinante è non nullo ($\det(\bm{J}) \neq 0$) e che esiste un'unica matrice inversa $\bm{J}^{-1}$, tale che $\bm{J}\bm{J}^{-1} = \bm{J}^{-1}\bm{J} = \bm{I}$. L'invertibilità è cruciale perché permette di calcolare in modo univoco le velocità dei giunti \(\dot{\bm{q}}\) necessarie per ottenere una data velocità dell'end-effector \(\bm{\dot{r}}\) tramite la relazione \(\dot{\bm{q}} = \bm{J}^{-1}\bm{\dot{r}}\).
         \item Una matrice quadrata è invece detta \textbf{singolare} se non è invertibile, il che accade precisamente quando è rango-carente ($\rho(\bm{J}) < n$), ovvero quando il suo determinante è nullo. In una configurazione singolare, il robot perde uno o più gradi di libertà e non è più possibile ricondurre univocamente le velocità cartesiane a quelle dei giunti.
     \end{itemize}
 
-    \item \textbf{Immagine (O Spazio delle Colonne):} L'\textit{immagine} di \(\bm{J}\), indicata con $R(\bm{J})$, è il sottospazio vettoriale generato dalle colonne di \(\bm{J}\). In termini pratici, rappresenta l'insieme di \textbf{tutte le possibili velocità dell'end-effector} \(\bm{\dot{r}}\) che il robot può generare:
+    \item \textbf{Spazio Immagine:} Lo \textit{Spazio Immagine} di \(\bm{J}\), indicata con $R(\bm{J})$, è il sottospazio vettoriale generato dalle colonne di \(\bm{J}\). In termini pratici, rappresenta l'insieme di \textbf{tutte le possibili velocità dell'end-effector} \(\bm{\dot{r}}\) che il robot può generare:
     \[
         R(\bm{J}) = \{\bm{\dot{r}} \in \mathbb{R}^{m} \mid \exists \dot{\bm{q}} \in \mathbb{R}^{n} \text{ tale che } \bm{\dot{r}} = \bm{J}\dot{\bm{q}}\}
     \]
@@ -4314,18 +4314,16 @@ La matrice Jacobiana \(\bm{J}\) è lo strumento matematico che collega lo spazio
     \]
     Questa relazione mostra che, se il rango diminuisce in una singolarità, la dimensione dello spazio nullo aumenta. Pertanto, anche per un robot non ridondante, in una configurazione singolare compare un nucleo non banale, che si manifesta come un moto istantaneo dei giunti privo di effetto sul movimento dell'end-effector.
 
-    \item \textbf{Sottospazi Fondamentali E Decomposizione Ortogonale:} Per una comprensione completa della trasformazione operata da \(\bm{J}\), si analizzano i quattro sottospazi fondamentali: l'immagine \(R(\bm{J})\) e il nucleo \(N(\bm{J})\), insieme ai corrispondenti sottospazi della trasposta, \(R(\bm{J}^T)\) e \(N(\bm{J}^T)\). Questi sottospazi permettono di decomporre gli spazi di partenza (velocità dei giunti, \(\mathbb{R}^n\)) e di arrivo (velocità dell'end-effector, \(\mathbb{R}^m\)) in componenti ortogonali:
-    \[
-    \begin{cases}
-        R(\bm{J}) \oplus N(\bm{J}^T) = \mathbb{R}^{m} \\
-        R(\bm{J}^T) \oplus N(\bm{J}) = \mathbb{R}^{n}
-    \end{cases}
-    \]
+    \item \textbf{Sottospazi Fondamentali e Decomposizione Ortogonale:} Per una comprensione completa della trasformazione operata da \(\bm{J}\), si analizzano i quattro sottospazi fondamentali: l'immagine \(R(\bm{J})\) e il nucleo \(N(\bm{J})\), insieme ai corrispondenti sottospazi della trasposta, \(R(\bm{J}^T)\) e \(N(\bm{J}^T)\). Questi sottospazi permettono di decomporre gli spazi di partenza (velocità dei giunti, \(\mathbb{R}^n\)) e di arrivo (velocità dell'end-effector, \(\mathbb{R}^m\)) in componenti ortogonali:
+    \begin{align*}
+        R(\bm{J}) \oplus N(\bm{J}^T) &= \mathbb{R}^{m} \\
+        R(\bm{J}^T) \oplus N(\bm{J}) &= \mathbb{R}^{n}
+    \end{align*}
     Il simbolo \(\oplus\) denota la \textit{somma diretta}, a indicare che ogni vettore dello spazio considerato può essere scritto in modo \textbf{unico} come somma di un vettore appartenente a ciascuno dei due sottospazi.
 
-    La seconda relazione, $R(\bm{J}^T) \oplus N(\bm{J}) = \mathbb{R}^{n}$, è particolarmente significativa:
+    La seconda relazione, \(R(\bm{J}^T) \oplus N(\bm{J}) = \mathbb{R}^{n}\), è particolarmente significativa:
     \begin{itemize}
-        \item Lo spazio \(R(\bm{J}^T)\) è l'insieme delle velocità dei giunti ``efficienti'', ossia quelle che producono un movimento dell'end-effector.
+        \item Lo spazio \(R(\bm{J}^T)\) è l'insieme delle velocità dei giunti "efficienti", ossia quelle che producono un movimento dell'end-effector a norma minima, senza componenti di moto interno.
         \item Lo spazio \(N(\bm{J})\) è l'insieme delle velocità dei giunti che corrispondono a moti interni (inefficienti dal punto di vista del movimento dell'end-effector).
     \end{itemize}
     Tale decomposizione mostra dunque che qualsiasi vettore di velocità dei giunti \(\dot{\bm{q}}\) può essere scomposto in modo univoco in una componente che muove l'end-effector e in una componente che non lo fa.
@@ -4790,6 +4788,7 @@ Questo risultato differisce dalla velocità desiderata $\bm{v}_e$ quindi a presc
 Nel caso in cui la velocità assegnata $\bm{v}_e$ fosse stata già pienamente ammissibile (ad esempio diretta lungo la retta tangenziale), la proiezione ortogonale avrebbe preservato integralmente il vettore di comando, garantendo la soluzione esatta $\bm{v}_{\text{actual}} = \bm{v}_e$.
 
 \newpage
+
 \section{Ellissoidi di Manipolabilità}
 Gli \textbf{ellissoidi di manipolabilità} sono lo strumento geometrico che ci permette di capire "quanto bene" il robot possa muoversi in una certa direzione. Essi rappresentano una mappa delle prestazioni cinematiche del robot in una specifica configurazione $\bm{q}$.
 
