@@ -4643,7 +4643,7 @@ Per superare questi limiti e formulare una soluzione generale, si ricorre alla \
 \begin{itemize}
     \item Se \(\bm{J}\) è quadrata e non singolare, la pseudo-inversa coincide con l'inversa classica: \(\bm{J}^\dagger = \bm{J}^{-1}\).
     \item Per un robot ridondante (\(n > m\)) con Jacobiana a rango pieno (\(\rho(\bm{J}) = m\)), si utilizza la \textbf{pseudo-inversa destra}: \( \bm{J}^\dagger = \bm{J}^T(\bm{J}\bm{J}^T)^{-1} \).
-    \item Per un robot sottodeterminato (\(m > n\)) con Jacobiana a rango pieno (\(\rho(\bm{J}) = n\)), si impiega la \textbf{pseudo-inversa sinistra}: \( \bm{J}^\dagger = (\bm{J}^T\bm{J})^{-1}\bm{J}^T \).
+    \item Per un robot sovradeterminato (\(m > n\)) con Jacobiana a rango pieno (\(\rho(\bm{J}) = n\)), si impiega la \textbf{pseudo-inversa sinistra}: \( \bm{J}^\dagger = (\bm{J}^T\bm{J})^{-1}\bm{J}^T \).
 \end{itemize}
 Quando un robot è ridondante, il sistema \(\bm{J}\dot{\bm{q}} = \bm{v}_e\) ammette infinite soluzioni. La pseudo-inversa permette di caratterizzarle tutte scomponendo la soluzione generale in due componenti ortogonali:
 % \[

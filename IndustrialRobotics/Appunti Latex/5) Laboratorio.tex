@@ -70,7 +70,7 @@
 \usepackage{tabularx}
 \usepackage{listings}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, quotes}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, quotes, backgrounds}
 
 % AA Link, Riferimenti Ed Elenchi
 \usepackage[unicode]{hyperref}
@@ -1352,6 +1352,623 @@ I principali punti di forza includono:
 \newpage
 % AA Parte 3 - Sistemi Di Attuazione E Servomotori
 
+\section{Servomotori}
+In un sistema robotico gli \textbf{attuatori} generano le forze e le coppie necessarie a produrre movimenti lineari e rotazioni lungo la catena cinematica.
+
+La scelta degli attuatori per un determinato manipolatore dipende principalmente dalle \textbf{specifiche di progetto} e dall'\textbf{ambiente operativo}. In particolare si deve valutare il \textbf{task} che si deve svolgere, il \textbf{payload} (carico), la \textbf{velocità di esecuzione} e sopratutto \textbf{costo complessivo} e \textbf{cinematica del robot}
+
+Nei sistemi robotici industriali, il sistema di attuazione complessivo può essere schematizzato mediante una catena a blocchi che descrive il flusso di potenza dall'alimentazione fino al carico meccanico.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.7\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily,
+        % Stili dei blocchi principali
+        block/.style={
+            rectangle,
+            rounded corners=3pt,
+            minimum height=1.5cm,
+            align=center,
+            line width=0.9pt,
+            text=black!90
+        },
+        supply/.style={
+            block,
+            minimum width=3.0cm,
+            minimum height=1.15cm,
+            fill=yellow!65!orange!25,
+            draw=orange!70!black
+        },
+        amp/.style={
+            block,
+            minimum width=3.0cm,
+            fill=yellow!65!orange!25,
+            draw=orange!70!black
+        },
+        servo/.style={
+            block,
+            minimum width=2.8cm,
+            fill=cyan!18!blue!15,
+            draw=blue!65!black
+        },
+        trans/.style={
+            block,
+            minimum width=3.2cm,
+            fill=olive!25!green!15,
+            draw=olive!70!black
+        },
+        % Stili delle frecce di flusso di potenza
+        ctrlarrow/.style={
+            -{Stealth[length=7.5pt, width=7pt]},
+            line width=2.4pt,
+            draw=teal!80!green
+        },
+        pwrarrow/.style={
+            -{Stealth[length=7.5pt, width=7pt]},
+            line width=2.4pt,
+            draw=red!80!black
+        },
+        lossarrow/.style={
+            -{Stealth[length=6.5pt, width=6pt]},
+            line width=2.0pt,
+            draw=black!45
+        },
+        % Stili per annotazioni e frecce puntatore
+        annot/.style={
+            align=center,
+            font=\sffamily\small,
+            text=black!85
+        },
+        pointer/.style={
+            -{Stealth[length=4.5pt, width=3.5pt]},
+            line width=0.7pt,
+            draw=black!65
+        }
+    ]
+
+        % ================= BLOCCHI PRINCIPALI =================
+        \node[supply] (supply) at (0, 3.05) {\textbf{Sorgente di}\\\textbf{Alimentazione}};
+        \node[amp]    (amp)    at (0, 0)    {\textbf{Amplificatore}\\\textbf{di Potenza}};
+        \node[servo]  (servo)  at (4.4, 0)  {\textbf{Servomotore}};
+        \node[trans]  (trans)  at (8.9, 0)  {\textbf{Trasmissione}\\{\footnotesize (ingranaggi meccanici)}};
+
+        % ================= RIQUADRI DI RAGGRUPPAMENTO (SFONDO) =================
+        \begin{scope}[on background layer]
+            % Riquadro esterno tratteggiato (Sistema di Attuazione)
+            \draw[
+                rounded corners=6pt,
+                dashed,
+                line width=0.9pt,
+                draw=black!50,
+                fill=black!2
+            ] (-2.12, -1.42) rectangle (10.95, 1.62);
+
+            % Riquadro rosso (Unità di Attuazione)
+            \draw[
+                rounded corners=4pt,
+                line width=1.3pt,
+                draw=red!80!black,
+                fill=red!3
+            ] (-1.95, -1.25) rectangle (6.25, 1.45);
+        \end{scope}
+
+        % Etichetta del riquadro rosso (posizionata in modo pulito all'interno in alto a destra)
+        \node[
+            anchor=north east,
+            font=\sffamily\footnotesize\bfseries,
+            text=red!80!black
+        ] at (6.15, 1.38) {UNITÀ DI ATTUAZIONE};
+
+        % ================= FLUSSI DI POTENZA =================
+        % Ingresso di controllo (elettrico)
+        \draw[ctrlarrow] (-3.25, 0) -- (amp.west);
+        \node[font=\small] at (-2.68, 0.38) {$P_c$};
+
+        % Alimentazione primaria
+        \draw[pwrarrow] (supply.south) -- (amp.north);
+        \node[font=\small] at (0.38, 2.02) {$P_p$};
+
+        % Da amplificatore a servomotore
+        \draw[pwrarrow] (amp.east) -- (servo.west);
+        \node[font=\small] at (2.25, 0.38) {$P_a$};
+
+        % Da servomotore a trasmissione
+        \draw[pwrarrow] (servo.east) -- (trans.west);
+        \node[font=\small] at (6.78, 0.38) {$P_m$};
+
+        % Potenza meccanica utile in uscita
+        \draw[pwrarrow] (trans.east) -- (12.25, 0);
+        \node[font=\small] at (11.55, 0.38) {$P_u$};
+
+        % ================= PERDITE DISSIPATIVE =================
+        \draw[lossarrow] (amp.south)   -- (0, -2.25);
+        \node[font=\small] at (0.42, -1.85) {$P_{da}$};
+
+        \draw[lossarrow] (servo.south) -- (4.4, -2.25);
+        \node[font=\small] at (4.82, -1.85) {$P_{ds}$};
+
+        \draw[lossarrow] (trans.south) -- (8.9, -2.25);
+        \node[font=\small] at (9.32, -1.85) {$P_{dt}$};
+
+        % ================= ANNOTAZIONI E PUNTATORI =================
+        % Natura del segnale di controllo
+        \node[annot] (lbl_elec) at (-2.68, -1.85) {Segnale\\elettrico};
+        \draw[pointer] (lbl_elec.north) -- (-2.68, -0.22);
+
+        % Natura della potenza di alimentazione e attuazione
+        \node[annot] (lbl_energy) at (3.65, 2.85) {Elettrica, idraulica\\o pneumatica};
+        \draw[pointer] (2.25, 2.50) -- (0.72, 2.05);
+        \draw[pointer] (3.15, 2.40) -- (2.32, 0.62);
+
+        % Natura della potenza meccanica
+        \node[annot] (lbl_mech) at (8.9, 2.45) {Meccanica};
+        \draw[pointer] (8.25, 2.22) -- (6.85, 0.62);
+        \draw[pointer] (9.55, 2.22) -- (11.48, 0.62);
+
+        % Descrizione perdite dissipative
+        \node[annot] (lbl_loss) at (4.4, -3.20) {Perdite di potenza per effetti dissipativi (es. attrito)};
+        \draw[pointer] (2.30, -2.95) -- (0.18, -2.32);
+        \draw[pointer] (4.40, -2.95) -- (4.40, -2.32);
+        \draw[pointer] (6.50, -2.95) -- (8.72, -2.32);
+
+    \end{tikzpicture}%
+    }
+\end{figure}
+L'architettura si articola in quattro stadi principali:
+
+\begin{enumerate}
+    \item \textbf{Sorgente Di Alimentazione (\textit{Power Supply}):} Fornisce la potenza $P_p$ (di natura elettrica, idraulica o pneumatica) necessaria al funzionamento del sistema.
+    \item \textbf{Amplificatore Di Potenza (\textit{Power Amplifier}):} Riceve il segnale di comando a bassa potenza $P_c$ proveniente dall'unità di controllo e modula la potenza proveniente dalla sorgente di alimentazione $P_p$, erogando verso il motore la potenza di alimentazione controllata $P_a$ (elettrica, idraulica o pneumatica).
+    \item \textbf{Servomotore:} Rappresenta l'elemento di conversione energetica vero e proprio, che trasforma la potenza $P_a$ in potenza meccanica $P_m$ all'albero motore. Insieme al \textit{Power Amplifier}, il servomotore costituisce l'\textbf{Unità Di Attuazione} (\textit{Actuation Unit}).
+    \item \textbf{Trasmissione Meccanica:} Adatta velocità e coppia meccanica generate dal servomotore, trasferendo al giunto la potenza meccanica utile $P_u$.
+\end{enumerate}
+
+In ogni stadio della catena, una frazione della potenza in ingresso viene inevitabilmente dissipata a causa di fenomeni irreversibili (come attriti meccanici o perdite)
+
+Il \textbf{trasduttore} è un dispositivo in grado di convertire una forma di energia in un'altra. Come sappiamo, in robotica si usano principalmente dei \textbf{trasduttori elettrici}, che convertono una forma di energia non elettrica in un energia elettrica. L'unità di attuazione (\textit{Power Amplifier} + \textit{Servomotor}) è a tutti gli effetti un trasduttore operante nel verso della generazione di moto: riceve potenza elettrica e la converte in \textbf{energia meccanica} utilizzabile per movimentare i giunti del robot.
+
+Dal punto di vista fisico il processo di trasduzione implica una conversione di \textbf{energia}, nella modellazione ci si riferisce comunemente alla \textbf{potenza} $P$, definita come la variazione di energia del sistema nell'unità di tempo:
+
+\[
+P = \frac{\Delta E_{\text{sys}}}{\Delta t}
+\]
+
+Tale scelta deriva dal fatto che la potenza è una grandezza facilmente misurabile in tempo reale (espressa comunemente, come prodotto tra potenza e tempo, ad esempio in $\text{kWh}$).
+\newpage
+Nei diversi domini fisici coinvolti nella catena di attuazione, la potenza si esprime come prodotto di una variabile di sforzo per una variabile di flusso:
+
+\begin{itemize}
+    \item \textbf{Dominio Elettrico:} $\text{tensione} \cdot \text{corrente}$
+    \item \textbf{Dominio Fluidico (Idraulico/Pneumatico):} $\text{pressione} \cdot \text{portata}$ (\textit{pressure} $\cdot$ \textit{flow rate})
+    \item \textbf{Dominio Meccanico Traslatorio:} $\text{forza} \cdot \text{velocità lineare}$
+    \item \textbf{Dominio Meccanico Rotatorio:} $\text{coppia} \cdot \text{velocità angolare}$.
+\end{itemize}
+
+L'indicatore fondamentale per valutare la qualità energetica di ciascuno stadio è l'\textbf{efficienza} o \textbf{rendimento} $\eta$, definito come il rapporto tra la potenza utile in uscita e la potenza assorbita in ingresso:
+
+\[
+\eta = \frac{P_{\text{out}}}{P_{\text{in}}}
+\]
+
+I servomotori impiegati nei sistemi robotici si classificano in \textbf{tre categorie principali} in base alla natura dell'energia primaria utilizzata per il funzionamento:
+
+\begin{enumerate}
+    \item \textbf{Servomotori Pneumatici:} alimentati tramite energia pneumatica (aria compressa)
+    \item \textbf{Servomotori Idraulici (Oleodinamici):} alimentati tramite energia idraulica (olio in pressione)
+    \item \textbf{Servomotori Elettrici:} alimentati tramite energia elettrica.
+\end{enumerate}
+
+È importante osservare che la tipologia energetica del servomotore \textbf{non implica una particolare classe di azionamento}. Diverse tecnologie di attuazione possono infatti essere impiegate per ottenere esattamente lo stesso tipo di movimento all'uscita
+
+\subsection{Servomotori Pneumatici}
+I servomotori pneumatici convertono l'\textbf{energia pneumatica} in \textbf{energia meccanica} attraverso un processo di compressione ed espansione di un fluido gassoso (tipicamente aria) all'interno di una camera dedicata, la cui geometria dipende dalla configurazione costruttiva dell'attuatore:
+
+\[
+\text{Energia Pneumatica} \Longrightarrow \text{Pistone + Camera Di Espansione} \Longrightarrow \text{Energia Meccanica}
+\]
+
+In ambito industriale e robotico, gli attuatori pneumatici (prevalentemente di tipo lineare) trovano largo impiego nelle linee di produzione automatizzate come \textbf{attuatori lineari ad un asse} e nella \textit{Soft Robotics} sotto forma di \textbf{muscoli artificiali di McKibben}
+
+L'utilizzo di attuatori pneumatici comporta specifici vantaggi e limiti operativi:
+
+\begin{itemize}
+    \item \textbf{Vantaggi:}
+    \begin{itemize}
+        \item La semplicità costruttiva in quanto la struttuta meccanica basata sull'espansione del fluido in camera è semplice e robusta
+        \item Possono operare in sicurezza in contesti nei quali la presenza di energia elettrica o di agenti chimici non è ammessa
+        \item Il costo dei singoli attuatori risulta generalmente ridotto.
+    \end{itemize}
+    \item \textbf{Svantaggi:}
+    \begin{itemize}
+        \item La comprimibilità dell'aria varia con le condizioni operative e possibili contaminazioni del fluido (ad esempio residui di olio di lubrificazione provenienti dal compressore) rendono complesso il posizionamento di precisione. Per ottenere un controllo accurato è necessario integrare componenti dedicati per la regolazione del fluido, come \textbf{regolatori di pressione}
+        \item L'utilizzo richiede apparecchiature aggiuntive per la generazione e il trattamento dell'energia pneumatica, prima fra tutte il \textbf{compressore}.
+    \end{itemize}
+\end{itemize}
+\newpage
+\subsection{Servomotori Idraulici}
+
+I servomotori idraulici (o oleodinamici) convertono l'\textbf{energia idraulica} di un fluido incomprimibile (olio in pressione) in \textbf{energia meccanica}, sia rotativa (servomotori idraulici rotativi) sia lineare (cilindri o pistoni idraulici), avvalendosi di una centrale di pompaggio e di valvole di regolazione:
+\[
+\text{Energia Idraulica} \Longrightarrow \text{Pompa / Valvole Di Controllo} \Longrightarrow \text{Energia Meccanica}
+\]
+In un tipico circuito oleodinamico di attuazione lineare, un motore aziona una pompa che preleva l'olio da un serbatoio e lo invia verso il circuito in pressione, protetto da una valvola di massima pressione. Il flusso verso le camere dell'attuatore lineare è modulato da una \textbf{servovalvola}, mentre sensori di pressione e di posizione forniscono il \textit{feedback} necessario al controllo. L'utilizzo di attuatori idraulici comporta specifici vantaggi e limiti operativi:
+\begin{itemize}
+    \item \textbf{Vantaggi:}
+    \begin{itemize}
+        \item Permettono di generare forze e coppie elevate
+        \item A parità di potenza erogata, l'attuatore montato sul giunto presenta dimensioni e masse molto contenute
+        \item Consentono di sviluppare coppie elevate a velocità ridotte senza la necessità di stadi di riduzione meccanica
+        \item Il fluido oleodinamico stesso garantisce la lubrificazione continua delle parti meccaniche interne in movimento.
+    \end{itemize}
+    \item \textbf{Svantaggi:}
+    \begin{itemize}
+        \item Richiedono l'utilizzo di un \textbf{serbatoio dell'olio} e di una \textbf{pompa idraulica}
+        \item Sono soggetti a possibili \textbf{perdite di olio} (con conseguenti problemi di pulizia ambientale) e richiedono la sostituzione periodica degli elementi di tenuta e filtraggio (come paraoli e filtri)
+        \item Le perdite nelle valvole, nelle tubazioni e nella pompa riducono il rendimento complessivo del sistema
+        \item L'investimento iniziale è oneroso
+    \end{itemize}
+\end{itemize}
+
+\subsection{Servomotori Elettrici}
+
+I servomotori elettrici rappresentano la soluzione di riferimento nella grande maggioranza dei manipolatori robotici (bracci antropomorfi, pinze e altri sistemi di manipolazione), poiché offrono un controllo estremamente preciso di \textbf{posizione}, \textbf{velocità} e \textbf{coppia}, convertendo direttamente l'energia elettrica in energia meccanica:
+
+\[
+\text{Energia Elettrica} \Longrightarrow \text{Energia Meccanica}
+\]
+
+Dal punto di vista strutturale, un servomotore elettrico è un \textbf{motore elettrico} (realizzabile secondo diverse tecnologie costruttive) integrato con un \textbf{sistema di retroazione (\textit{feedback})}. Tale retroazione è affidata tipicamente a \textbf{encoder}, \textbf{resolver} o \textbf{sensori a effetto Hall}, i quali forniscono in tempo reale le informazioni sulla posizione angolare e sulla velocità effettiva dell'albero motore.
+
+L'utilizzo di attuatori elettrici comporta specifici vantaggi e limiti operativi:
+
+\begin{itemize}
+    \item \textbf{Vantaggi:}
+    \begin{itemize}
+        \item L'energia elettrica è facilmente reperibile in qualsiasi contesto industriale e civile
+        \item Non richiedono centrali fluidiche, tubazioni in pressione o compressori dedicati
+        \item Esistono numerose varianti sul mercato per tecnologia costruttiva, fattore di forma e specifiche prestazionali
+        \item Presentano rendimenti energetici sensibilmente superiori rispetto alle controparti pneumatiche e idrauliche
+        \item Garantiscono elevata affidabilità e interventi manutentivi ridotti.
+    \end{itemize}
+    \newpage
+    \item \textbf{Svantaggi:}
+    \begin{itemize}
+        \item Nel mantenere una posizione fissa sotto carico, il motore assorbe corrente continua per generare la coppia senza smaltire efficacemente il calore mediante ventilazione dovuta al moto, tendendo al surriscaldamento
+        \item In assenza di alimentazione il motore perde la coppia, rendendo spesso indispensabili freni elettromeccanici di emergenza
+        \item In ambienti a rischio di esplosione o incendio, i motori elettrici devono essere dotati di specifici dispositivi e involucri di protezione per impedire l'innesco di scintille
+        \item I modelli di servomotori più avanzati richiedono leggi di controllo ed elettronica di pilotaggio complesse.
+    \end{itemize}
+\end{itemize}
+
+La larga diffusione dei servomotori elettrici nella robotica deriva dal fatto che:
+
+\begin{itemize}
+    \item Permettono un elevata risoluzione garantendo posizionamenti dell'ordine del millesimo di giro associato a tempi di risposta molto bassi
+    \item Offrono prestazioni elevate mantenendo contenute le masse a bordo dei link
+    \item Sono disponibili in un ampio intervallo di potenze, dalle decine di Watt ($\text{W}$) fino a diversi Kilowatt ($\text{kW}$)
+    \item Offrono elevata Precisione, Accuratezza e Ripetibilità nel posizionamento, fondamentali in robotica.
+\end{itemize}
+
+Nel posizionamento dell'\textit{End-Effector} di un manipolatore, il risultato finale dipende dall'azione congiunta di tre sottosistemi:
+\[
+\text{Posizionamento} = \text{Sensori} + \text{Cinematica} + \text{Attuatori}
+\]
+Richiamando l'analogia del bersaglio per caratterizzare la qualità del posizionamento ripetuto nel tempo, si distinguono tre scenari fondamentali:
+\begin{itemize}
+    \item \textbf{Bassa Accuratezza E Bassa Precisione:} I punti raggiunti risultano ampiamente dispersi e lontani dal riferimento desiderato
+    \item \textbf{Bassa Accuratezza E Alta Precisione:} I posizionamenti sono molto concentrati tra loro, ma affetti da uno scostamento sistematico rispetto al bersaglio
+    \item \textbf{Alta Accuratezza E Alta Precisione:} Tutti i posizionamenti convergono strettamente attorno al valore obiettivo. La capacità del sistema di mantenere tale coerenza al ripetersi delle operazioni lungo l'asse temporale definisce la \textbf{ripetibilità} del manipolatore.
+\end{itemize}
+
+Quando in robotica si parla di \textbf{servomotore elettrico}, non ci si riferisce a una singola macchina elettrica isolata, bensì a un \textbf{sistema complesso in anello chiuso} che integra il motore elettrico, il circuito di pilotaggio (\textit{Motor Driver}) e i sensori di retroazione (sensore di corrente ed encoder).
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.75\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily,
+        % Stili dei blocchi
+        ctrl/.style={
+            rectangle,
+            rounded corners=3pt,
+            minimum width=2.10cm,
+            minimum height=1.10cm,
+            align=center,
+            line width=0.9pt,
+            fill=black!3,
+            draw=black!75,
+            text=black!90
+        },
+        driver/.style={
+            rectangle,
+            rounded corners=3pt,
+            minimum width=1.85cm,
+            minimum height=1.10cm,
+            align=center,
+            line width=0.9pt,
+            fill=yellow!65!orange!22,
+            draw=orange!70!black,
+            text=black!90
+        },
+        currsens/.style={
+            rectangle,
+            rounded corners=3pt,
+            minimum width=2.05cm,
+            minimum height=0.85cm,
+            align=center,
+            line width=0.9pt,
+            fill=orange!22,
+            draw=orange!75!black,
+            text=black!90
+        },
+        motor/.style={
+            circle,
+            minimum size=1.10cm,
+            line width=1.0pt,
+            fill=cyan!18!blue!20,
+            draw=blue!65!black,
+            text=blue!65!black,
+            font=\sffamily\large\bfseries
+        },
+        greenblk/.style={
+            rectangle,
+            rounded corners=3pt,
+            align=center,
+            line width=0.9pt,
+            fill=olive!25!green!18,
+            draw=olive!70!black,
+            text=black!90
+        },
+        sum/.style={
+            circle,
+            minimum size=0.60cm,
+            line width=1.0pt,
+            fill=white,
+            draw=black!80
+        },
+        % Stili linee e frecce
+        sig/.style={
+            -{Stealth[length=5.5pt, width=4.5pt]},
+            line width=1.1pt,
+            draw=black!80
+        },
+        currsig/.style={
+            -{Stealth[length=5.5pt, width=4.5pt]},
+            line width=1.1pt,
+            draw=orange!85!black
+        },
+        shaft/.style={
+            line width=2.2pt,
+            draw=black!65
+        },
+        siglbl/.style={
+            align=center,
+            font=\sffamily\scriptsize,
+            text=black!85
+        }
+    ]
+
+        % ================= CATENA DIRETTA =================
+        \node[sum]      (sum1)     at (0, 0)     {};
+        \node[ctrl]     (pos_ctrl) at (2.70, 0)  {\small\textbf{Controllore}\\\small\textbf{di Posizione}};
+        \node[sum]      (sum2)     at (5.40, 0)  {};
+        \node[ctrl]     (spd_ctrl) at (8.10, 0)  {\small\textbf{Controllore}\\\small\textbf{di Velocità}};
+        \node[driver]   (driver)   at (11.95, 0) {\small\textbf{Driver}\\\small\textbf{Motore}};
+        \node[motor]    (motor)    at (14.55, 0) {M};
+        \node[greenblk, minimum width=1.45cm, minimum height=0.80cm] (load) at (16.95, 0) {\small\textbf{Carico}};
+
+        % ================= SENSORI E DERIVATORE =================
+        \node[currsens] (curr_sens) at (13.44, 1.50) {\footnotesize\textbf{Sensore di}\\\footnotesize\textbf{Corrente}};
+        \node[greenblk, minimum width=1.85cm, minimum height=0.95cm] (encoder) at (14.55, -1.50) {\footnotesize\textbf{Sensore}\\{\scriptsize (Encoder)}};
+        \node[ctrl, minimum width=1.05cm, minimum height=1.05cm] (diff) at (5.40, -1.65) {$\displaystyle\frac{d}{dt}$};
+
+        % ================= RIQUADRO ROSSO (SERVOMOTORE) =================
+        \begin{scope}[on background layer]
+            \draw[
+                rounded corners=5pt,
+                line width=1.3pt,
+                draw=red!80!black,
+                fill=red!3
+            ] (10.65, -2.25) rectangle (15.75, 2.55);
+        \end{scope}
+
+        \node[
+            anchor=north west,
+            font=\sffamily\footnotesize\bfseries,
+            text=red!80!black
+        ] at (10.80, 2.45) {SERVOMOTORE};
+
+        % ================= COLLEGAMENTI CATENA DIRETTA =================
+        % Riferimento posizione
+        \draw[sig] (-1.75, 0) -- (sum1.west);
+        \node[siglbl] at (-1.05, 0.50) {Riferimento\\posizione};
+        \node[font=\sffamily\footnotesize\bfseries] at (-0.42, 0.18) {$+$};
+
+        % Errore posizione
+        \draw[sig] (sum1.east) -- (pos_ctrl.west);
+        \node[siglbl] at (0.98, 0.50) {Errore\\posizione};
+
+        % Riferimento velocità
+        \draw[sig] (pos_ctrl.east) -- (sum2.west);
+        \node[siglbl] at (4.42, 0.50) {Riferimento\\velocità};
+        \node[font=\sffamily\footnotesize\bfseries] at (4.98, 0.18) {$+$};
+
+        % Errore velocità
+        \draw[sig] (sum2.east) -- (spd_ctrl.west);
+        \node[siglbl] at (6.38, 0.50) {Errore\\velocità};
+
+        % Segnale di controllo
+        \draw[sig] (spd_ctrl.east) -- (driver.west);
+        \node[siglbl] at (9.90, 0.50) {Segnale di\\controllo};
+
+        % Da Driver a Motore
+        \draw[sig] (driver.east) -- (motor.west);
+
+        % Accoppiamento meccanico Motore -> Carico e Motore -> Encoder
+        \draw[shaft] (motor.east) -- (load.west);
+        \draw[line width=1.2pt, draw=black!75] (motor.south) -- (encoder.north);
+
+        % ================= ANELLO DI CORRENTE (ARANCIONE) =================
+        \fill[orange!85!black] (13.44, 0) circle (2.2pt);
+        \draw[currsig] (13.44, 0) -- (curr_sens.south);
+        \draw[currsig] (curr_sens.west) -| (spd_ctrl.north);
+        \node[font=\sffamily\footnotesize\bfseries, text=orange!85!black] at (8.36, 0.80) {$-$};
+        \node[siglbl, text=orange!80!black] at (9.38, 1.74) {\textbf{Feedback corrente}};
+
+        % ================= ANELLI DI POSIZIONE E VELOCITÀ =================
+        % Linea principale di retroazione posizione
+        \draw[sig] (encoder.south) -- (14.55, -3.05) -| (sum1.south);
+        \node[font=\sffamily\footnotesize\bfseries] at (0.24, -0.46) {$-$};
+
+        % Diramazione verso il derivatore (velocità)
+        \fill[black!80] (5.40, -3.05) circle (2.2pt);
+        \draw[sig] (5.40, -3.05) -- (diff.south);
+        \draw[sig] (diff.north) -- (sum2.south);
+        \node[font=\sffamily\footnotesize\bfseries] at (5.64, -0.46) {$-$};
+
+        % Indicatore direzionale Feedback posizione
+        \draw[
+            -{Stealth[length=6pt, width=5.5pt]},
+            line width=2.0pt,
+            draw=violet!75!black
+        ] (10.15, -2.75) -- (7.05, -2.75);
+        \node[siglbl, text=violet!75!black] at (8.60, -2.48) {\textbf{Feedback posizione}};
+
+    \end{tikzpicture}%
+    }
+\end{figure}
+
+Il controllo del carico avviene attraverso tre anelli di retroazione annidati:
+
+\begin{enumerate}
+    \item \textbf{Anello Esterno Di Posizione:} Confronta il segnale di \textit{Riferimento Posizione} con il \textit{Feedback Posizione} misurato dall'encoder solidale al motore (\texttt{M}). L'\textit{Errore Posizione} risultante alimenta il \textbf{Position Controller}, che genera in uscita il \textit{Riferimento Velocità}.
+    \item \textbf{Anello Intermedio Di Velocità:} La velocità effettiva del motore viene ricavata derivando nel tempo ($\frac{d}{dt}$) il segnale di posizione proveniente dall'encoder e sottraendola al riferimento di velocità. L'\textit{Errore Velocità} entra nello \textbf{Speed Controller}, il quale produce il \textit{Segnale Di Controllo} destinato al \textbf{Motor Driver}.
+    \item \textbf{Anello Interno Di Corrente:} Un \textbf{Current Sensor} misura la corrente effettivamente erogata dal \textit{Motor Driver} agli avvolgimenti del motore e la retroaziona negativamente sullo stadio di controllo della velocità/coppia, garantendo la regolazione fine della coppia e la protezione del motore da sovracorrenti.
+\end{enumerate}
+
+La tecnologia costruttiva del motore elettrico influenza direttamente sia le strategie di controllo ad alto livello, sia l'architettura del elettronico di basso livello. Nonostante la varietà di soluzioni costruttive esistenti, la prima classificazione fondamentale dei motori elettrici si basa sulla tipologia di segnale elettrico utilizzato per l'alimentazione e il controllo:
+
+\begin{itemize}
+    \item \textbf{Motori DC (\textit{Direct Current}):} Alimentati in corrente continua, caratterizzati da una tensione e da una direzione della corrente mantenute costanti nel tempo.
+    \item \textbf{Motori AC (\textit{Alternating Current}):} Alimentati in corrente alternata, nei quali sia la polarità della tensione sia il verso della corrente si invertono periodicamente secondo un andamento tipicamente sinusoidale.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        font=\sffamily,
+        axis/.style={
+            -{Stealth[length=5.5pt, width=4.5pt]},
+            line width=0.9pt,
+            draw=black!80
+        },
+        wave/.style={
+            line width=1.6pt,
+            draw=red!80!black
+        },
+        refline/.style={
+            dashed,
+            line width=0.6pt,
+            draw=black!30
+        },
+        notebox/.style={
+            rectangle,
+            rounded corners=2.5pt,
+            fill=black!3,
+            draw=black!15,
+            inner sep=4.5pt,
+            align=left,
+            font=\sffamily\scriptsize,
+            text=black!85
+        }
+    ]
+
+        % ================= GRAFICO 1: CORRENTE CONTINUA (DC) =================
+        \begin{scope}[xshift=0cm]
+            % Titolo
+            \node[font=\sffamily\normalsize\bfseries, text=black!90] at (2.4, 2.95)
+                {Corrente Continua (DC)};
+
+            % Assi cartesiani
+            \draw[axis] (-0.45, 0) -- (5.15, 0) node[right, font=\small] {$t$};
+            \draw[axis] (0, -1.40) -- (0, 2.40) node[above, font=\small] {$V$};
+            \node[font=\small, text=black!80] at (-0.22, -0.24) {$O$};
+
+            % Forma d'onda DC costante
+            \draw[wave] (0, 0.95) -- (4.75, 0.95);
+            \draw[line width=0.8pt, draw=black!80] (-0.08, 0.95) -- (0.08, 0.95);
+            \node[left, font=\scriptsize, text=black!85] at (-0.08, 0.95) {$V_{\text{DC}}$};
+
+            % Nota esplicativa
+            \node[notebox, anchor=west] at (0.28, 1.78)
+                {La polarità della tensione e il verso\\ della corrente rimangono costanti.};
+        \end{scope}
+
+        % ================= GRAFICO 2: CORRENTE ALTERNATA (AC) =================
+        \begin{scope}[xshift=7.2cm]
+            % Titolo
+            \node[font=\sffamily\normalsize\bfseries, text=black!90] at (2.4, 2.95)
+                {Corrente Alternata (AC)};
+
+            % Linee di riferimento per i valori di picco
+            \draw[refline] (0,  0.95) -- (4.85,  0.95);
+            \draw[refline] (0, -0.95) -- (4.85, -0.95);
+
+            % Assi cartesiani
+            \draw[axis] (-0.45, 0) -- (5.15, 0) node[right, font=\small] {$t$};
+            \draw[axis] (0, -1.40) -- (0, 2.40) node[above, font=\small] {$V$};
+            \node[font=\small, text=black!80] at (-0.22, -0.24) {$O$};
+
+            % Tacche dei picchi
+            \draw[line width=0.8pt, draw=black!80] (-0.08,  0.95) -- (0.08,  0.95);
+            \draw[line width=0.8pt, draw=black!80] (-0.08, -0.95) -- (0.08, -0.95);
+            \node[left, font=\scriptsize, text=black!85] at (-0.08,  0.95) {$+V_0$};
+            \node[left, font=\scriptsize, text=black!85] at (-0.08, -0.95) {$-V_0$};
+
+            % Forma d'onda sinusoidale AC (periodo T = 2 unità)
+            \draw[wave, smooth, variable=\x, domain=0:4.75, samples=120]
+                plot (\x, {0.95 * sin(180 * \x)});
+
+            % Indicazione del periodo T
+            \draw[refline] (1.5, -0.95) -- (1.5, -1.35);
+            \draw[refline] (3.5, -0.95) -- (3.5, -1.35);
+            \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, line width=0.65pt, draw=black!65]
+                (1.5, -1.26) -- node[below, font=\scriptsize, text=black!80] {$T$} (3.5, -1.26);
+
+            % Nota esplicativa
+            \node[notebox, anchor=west] at (0.28, 1.78)
+                {La polarità della tensione e il verso della\\ corrente si invertono periodicamente.};
+        \end{scope}
+
+    \end{tikzpicture}
+    \caption{Confronto tra l'andamento temporale della tensione in corrente continua (DC, a sinistra) e in corrente alternata sinusoidale (AC, a destra).}
+    \label{fig:confronto_dc_ac}
+\end{figure}
+
+Nei circuiti alimentati in \textbf{corrente alternata}, il verso della corrente si inverte periodicamente a una determinata frequenza. Di conseguenza, quando nel circuito sono presenti elementi dotati di ``memoria'' energetica come \textbf{induttori} o \textbf{condensatori} la corrente che fluisce verso il carico subisce uno \textbf{sfasamento} $\theta$ (in ritardo o in anticipo) rispetto alla forma d'onda della tensione. Questo fa sì che una quota dell'energia elettrica non venga convertita in lavoro utile, ma viaggi periodicamente avanti e indietro tra il carico e la sorgente di alimentazione. Nel regime sinusoidale si definiscono quindi tre grandezze energetiche, legate geometricamente dal \textbf{triangolo delle potenze}:
+
+\begin{itemize}
+    \item \textbf{Potenza Attiva O Effettiva ($P$):} Esprime la potenza effettivamente convertita in lavoro meccanico o dissipata in calore, misurata in Watt ($\text{W}$):
+    \[
+    P = V I \cos\theta = S \cos\theta
+    \]
+    \item \textbf{Potenza Reattiva ($Q$):} Rappresenta la potenza scambiata ciclicamente con gli elementi induttivi e capacitivi del circuito, misurata in voltampere reattivi ($\text{var}$):
+    \[
+    Q = V I \sin\theta = S \sin\theta
+    \]
+    \item \textbf{Potenza Apparente ($S$):} È la combinazione vettoriale delle precedenti, misurata in voltampere ($\text{VA}$):
+    \[
+    S = V I = \sqrt{P^2 + Q^2}
+    \]
+\end{itemize}
+
+Nei sistemi industriali AC si impiega inoltre frequentemente l'alimentazione \textbf{trifase} (\textit{Three-phase AC}), costituita da tre forme d'onda sinusoidali emesse simultaneamente e sfasate reciprocamente di $120^\circ$ elettrici.
+
+Nei circuiti in \textbf{corrente continua}, la tensione e il verso della corrente sono \textbf{costanti}. Pertanto, in regime stazionario, la presenza di capacità o avvolgimenti induttivi non genera sfasamenti tra corrente e tensione, eliminando le problematiche legate alla potenza reattiva.
+
+Occorre tuttavia precisare che l'aggettivo \textit{costante} si riferisce alla \textbf{direzione del flusso di corrente} e non implica che i valori istantanei di tensione e corrente utilizzati per pilotare un motore DC siano necessariamente fissi. Nella pratica di controllo si impiega ampiamente la \textbf{modulazione a larghezza di impulso (\textit{PWM, Pulse Width Modulation})}: mantenendo fissa la polarità e il periodo del segnale, si varia la frazione di tempo in cui la tensione rimane a livello alto detta \textbf{\textit{Duty Cycle}} (ad esempio $0\%$, $25\%$, $50\%$, $75\%$, $100\%$) ottenendo così una \textbf{tensione media efficace} (\textit{Average Voltage}) regolabile con continuità per controllare velocità e coppia del motore.
+\newpage
 \section{Il Motore Elettrico DC Con Spazzole (Brushed)}
 
 \subsection{Architettura E Principio Di Funzionamento}
@@ -1544,12 +2161,12 @@ Sostituendo \(F = I_a L B\), si ottiene:
 \]
 dove \(\alpha\) è l'angolo tra la direzione del raggio \(r\) e la forza \(F\). Il fattore \(\sin(\alpha)\) descrive la variazione del braccio delle forze durante la rotazione. In particolare:
 \begin{itemize}
-    \item \textbf{Coppia Massima (\(\alpha = 90^\circ\)):} Le forze sono tangenti alla traiettoria circolare e il loro braccio è massimo, pari a \(r\).
-    \item \textbf{Coppia Nulla (\(\alpha = 0^\circ\) o \(\alpha = 180^\circ\)):} Le forze sono allineate con il raggio, il braccio è nullo e non viene generato alcun momento risultante attorno all'asse.
+    \item \textbf{$\alpha = 90^\circ$ (Coppia Massima):} Le forze sono tangenti alla traiettoria circolare e il loro braccio è massimo, pari a \(r\).
+    \item \textbf{$\alpha = 0^\circ$ (Coppia Nulla):} La spira è allineata all'asse neutro, quindi non viene generata nessuna forza e di conseguneza nessuna coppia
 \end{itemize}
 Una singola spira alimentata (in corrente continua) sviluppa quindi una coppia che varia con l'angolo di rotazione e presenta posizioni in cui la coppia è nulla. Se il rotore si arresta esattamente in una di queste posizioni, la sola spira potrebbe non generare una coppia iniziale sufficiente a riavviarlo.
 
-Nei motori reali tale discontinuità viene superata adottando commutatori a elevato numero di lamelle (tipicamente \(12 \div 48\)) e facendo in modo che le spazzole commutino la corrente così da far lavorare le bobine prevalentemente nell'intervallo angolare a rendimento massimo (\(\alpha \approx 90^\circ\)). La coppia complessiva \(\tau_m\), risultante dalla sovrapposizione di molteplici contributi sfalsati nello spazio, presenta un profilo temporale quasi costante, riducendo al minimo l'ondulazione residua (\textbf{ripple di coppia}).
+Per risolvere il fatto che ci sono valori di \(\alpha\) per cui la coppia è nulla, si utilizza il sistema collettore-spazzole: la spira corrente viene disconnessa dall'alimentazione e viene connessa un'altra spira che si trova in una posizione in cui \(\alpha\) è vantaggioso per creare la coppia. Per questo motivo si utlizzano collettori con un numero elevato di lamelle (tipicamente \(12 \div 48\)) per fare in modo che le bobine in conduzione siano prevalentemente nell'intervallo angolare a rendimento massimo (\(\alpha \approx 90^\circ\)).
 
 \subsubsection{Forza Contro-Elettromotrice E Bilancio Di Armatura}
 Quando il rotore è in movimento, i conduttori dell'avvolgimento di indotto ruotano all'interno del campo magnetico generato dallo statore. In base alla \textbf{legge di Faraday-Neumann-Lenz}, questo moto relativo con velocità angolare meccanica $\omega_m$ ($\si{\radian\per\second}$) provoca una variazione nel tempo del flusso magnetico concatenato con le bobine, inducendo una tensione interna nei conduttori.

@@ -4,6 +4,12 @@ Risposta Armonica E Relativo Modulo
 Collegamento A Stella (BLDC)
 Stadio Di Potenza (BLDC)
 Quadratura Segnale/Campo Magnetico
+Caratteristiche Statiche Sensori: Non Idealità
+Sensori Propriocettivi: Sensori Di Posizione Lineari
+Encoder Assoluti:
+	Nella Codifica Di Gray, La Decodifica Viene Fatta Tramite XOR Bit
+	A Bit Dal MSB Al LSB
 
+	Differenza Tra Singolo Giro E Multi Giro
 
 Differenza Tra Mobilità E Destrezza
