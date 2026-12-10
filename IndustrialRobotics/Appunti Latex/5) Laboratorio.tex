@@ -1353,11 +1353,9 @@ I principali punti di forza includono:
 % AA Parte 3 - Sistemi Di Attuazione E Servomotori
 
 \section{Servomotori}
-In un sistema robotico gli \textbf{attuatori} generano le forze e le coppie necessarie a produrre movimenti lineari e rotazioni lungo la catena cinematica.
+In un sistema robotico gli \textbf{attuatori} generano le forze e le coppie necessarie a produrre movimenti lineari e rotatori lungo la catena cinematica. La loro scelta per un determinato manipolatore dipende principalmente dalle \textbf{specifiche di progetto} e dall'\textbf{ambiente operativo}; in particolare, occorre valutare il \textbf{task} da svolgere, il \textbf{payload} (carico), la \textbf{velocità di esecuzione} e, soprattutto, il \textbf{costo complessivo} e la \textbf{cinematica del robot}.
 
-La scelta degli attuatori per un determinato manipolatore dipende principalmente dalle \textbf{specifiche di progetto} e dall'\textbf{ambiente operativo}. In particolare si deve valutare il \textbf{task} che si deve svolgere, il \textbf{payload} (carico), la \textbf{velocità di esecuzione} e sopratutto \textbf{costo complessivo} e \textbf{cinematica del robot}
-
-Nei sistemi robotici industriali, il sistema di attuazione complessivo può essere schematizzato mediante una catena a blocchi che descrive il flusso di potenza dall'alimentazione fino al carico meccanico.
+In ambito industriale, l'intero sistema di attuazione può essere schematizzato mediante una catena a blocchi che descrive il flusso di potenza dall'alimentazione fino al carico meccanico.
 
 \begin{figure}[htbp]
     \centering
@@ -1515,36 +1513,32 @@ Nei sistemi robotici industriali, il sistema di attuazione complessivo può esse
     \end{tikzpicture}%
     }
 \end{figure}
-L'architettura si articola in quattro stadi principali:
 
+Tale architettura si articola in quattro stadi principali:
 \begin{enumerate}
-    \item \textbf{Sorgente Di Alimentazione (\textit{Power Supply}):} Fornisce la potenza $P_p$ (di natura elettrica, idraulica o pneumatica) necessaria al funzionamento del sistema.
-    \item \textbf{Amplificatore Di Potenza (\textit{Power Amplifier}):} Riceve il segnale di comando a bassa potenza $P_c$ proveniente dall'unità di controllo e modula la potenza proveniente dalla sorgente di alimentazione $P_p$, erogando verso il motore la potenza di alimentazione controllata $P_a$ (elettrica, idraulica o pneumatica).
-    \item \textbf{Servomotore:} Rappresenta l'elemento di conversione energetica vero e proprio, che trasforma la potenza $P_a$ in potenza meccanica $P_m$ all'albero motore. Insieme al \textit{Power Amplifier}, il servomotore costituisce l'\textbf{Unità Di Attuazione} (\textit{Actuation Unit}).
-    \item \textbf{Trasmissione Meccanica:} Adatta velocità e coppia meccanica generate dal servomotore, trasferendo al giunto la potenza meccanica utile $P_u$.
+    \item \textbf{Sorgente di alimentazione} (\textit{Power Supply}): fornisce la potenza $P_p$ (di natura elettrica, idraulica o pneumatica) necessaria al funzionamento del sistema.
+    \item \textbf{Amplificatore di potenza} (\textit{Power Amplifier}): riceve il segnale di comando a bassa potenza $P_c$ dall'unità di controllo e modula la potenza $P_p$, erogando verso il motore la potenza controllata $P_a$.
+    \item \textbf{Servomotore}: rappresenta l'elemento di conversione energetica vero e proprio, trasformando $P_a$ in potenza meccanica $P_m$ all'albero motore. Insieme all'amplificatore di potenza costituisce l'\textbf{unità di attuazione} (\textit{Actuation Unit}).
+    \item \textbf{Trasmissione meccanica}: adatta la velocità e la coppia generate dal servomotore, trasferendo al giunto la potenza utile $P_u$.
 \end{enumerate}
 
-In ogni stadio della catena, una frazione della potenza in ingresso viene inevitabilmente dissipata a causa di fenomeni irreversibili (come attriti meccanici o perdite)
+In ogni stadio della catena una frazione della potenza in ingresso viene inevitabilmente dissipata a causa di fenomeni irreversibili, come attriti meccanici o perdite.
 
-Il \textbf{trasduttore} è un dispositivo in grado di convertire una forma di energia in un'altra. Come sappiamo, in robotica si usano principalmente dei \textbf{trasduttori elettrici}, che convertono una forma di energia non elettrica in un energia elettrica. L'unità di attuazione (\textit{Power Amplifier} + \textit{Servomotor}) è a tutti gli effetti un trasduttore operante nel verso della generazione di moto: riceve potenza elettrica e la converte in \textbf{energia meccanica} utilizzabile per movimentare i giunti del robot.
+Un \textbf{trasduttore} è un dispositivo in grado di convertire una forma di energia in un'altra. In robotica si utilizzano principalmente \textbf{trasduttori elettrici}, che trasformano un'energia non elettrica in energia elettrica. L'unità di attuazione (amplificatore di potenza e servomotore) opera a tutti gli effetti come un trasduttore dedicato alla generazione di moto: riceve potenza elettrica e la converte nell'\textbf{energia meccanica} utilizzabile per movimentare i giunti del robot.
 
-Dal punto di vista fisico il processo di trasduzione implica una conversione di \textbf{energia}, nella modellazione ci si riferisce comunemente alla \textbf{potenza} $P$, definita come la variazione di energia del sistema nell'unità di tempo:
-
+Sebbene dal punto di vista fisico il processo di trasduzione implichi una conversione di \textbf{energia}, nella modellazione ci si riferisce comunemente alla \textbf{potenza} $P$, definita come la variazione di energia del sistema nell'unità di tempo:
 \[
-P = \frac{\Delta E_{\text{sys}}}{\Delta t}
+P = \frac{\Delta E_{\text{sys}}}{\Delta t}.
 \]
-
-Tale scelta deriva dal fatto che la potenza è una grandezza facilmente misurabile in tempo reale (espressa comunemente, come prodotto tra potenza e tempo, ad esempio in $\text{kWh}$).
-\newpage
-Nei diversi domini fisici coinvolti nella catena di attuazione, la potenza si esprime come prodotto di una variabile di sforzo per una variabile di flusso:
+Tale scelta deriva dal fatto che la potenza è una grandezza facilmente misurabile in tempo reale, a differenza dell'energia. Nei diversi domini fisici coinvolti nella catena di attuazione, la potenza si esprime come prodotto di una variabile di sforzo per una variabile di flusso:
 
 \begin{itemize}
     \item \textbf{Dominio Elettrico:} $\text{tensione} \cdot \text{corrente}$
-    \item \textbf{Dominio Fluidico (Idraulico/Pneumatico):} $\text{pressione} \cdot \text{portata}$ (\textit{pressure} $\cdot$ \textit{flow rate})
+    %\item \textbf{Dominio Fluidico (Idraulico/Pneumatico):} $\text{pressione} \cdot \text{portata}$ (\textit{pressure} $\cdot$ \textit{flow rate})
     \item \textbf{Dominio Meccanico Traslatorio:} $\text{forza} \cdot \text{velocità lineare}$
     \item \textbf{Dominio Meccanico Rotatorio:} $\text{coppia} \cdot \text{velocità angolare}$.
 \end{itemize}
-
+\newpage
 L'indicatore fondamentale per valutare la qualità energetica di ciascuno stadio è l'\textbf{efficienza} o \textbf{rendimento} $\eta$, definito come il rapporto tra la potenza utile in uscita e la potenza assorbita in ingresso:
 
 \[
@@ -1562,11 +1556,12 @@ I servomotori impiegati nei sistemi robotici si classificano in \textbf{tre cate
 È importante osservare che la tipologia energetica del servomotore \textbf{non implica una particolare classe di azionamento}. Diverse tecnologie di attuazione possono infatti essere impiegate per ottenere esattamente lo stesso tipo di movimento all'uscita
 
 \subsection{Servomotori Pneumatici}
-I servomotori pneumatici convertono l'\textbf{energia pneumatica} in \textbf{energia meccanica} attraverso un processo di compressione ed espansione di un fluido gassoso (tipicamente aria) all'interno di una camera dedicata, la cui geometria dipende dalla configurazione costruttiva dell'attuatore:
-
-\[
-\text{Energia Pneumatica} \Longrightarrow \text{Pistone + Camera Di Espansione} \Longrightarrow \text{Energia Meccanica}
-\]
+I servomotori pneumatici convertono l'\textbf{energia pneumatica} in \textbf{energia meccanica} attraverso un processo di compressione ed espansione di un fluido gassoso (tipicamente aria) all'interno di una camera dedicata grazie ad un pistone, la cui geometria dipende dalla configurazione costruttiva dell'attuatore:
+\begin{comment}
+    \[
+        \text{Energia Pneumatica} \Longrightarrow \text{Pistone + Camera Di Espansione} \Longrightarrow \text{Energia Meccanica}
+    \]
+\end{comment}
 
 In ambito industriale e robotico, gli attuatori pneumatici (prevalentemente di tipo lineare) trovano largo impiego nelle linee di produzione automatizzate come \textbf{attuatori lineari ad un asse} e nella \textit{Soft Robotics} sotto forma di \textbf{muscoli artificiali di McKibben}
 
@@ -1585,22 +1580,25 @@ L'utilizzo di attuatori pneumatici comporta specifici vantaggi e limiti operativ
         \item L'utilizzo richiede apparecchiature aggiuntive per la generazione e il trattamento dell'energia pneumatica, prima fra tutte il \textbf{compressore}.
     \end{itemize}
 \end{itemize}
-\newpage
+
 \subsection{Servomotori Idraulici}
 
-I servomotori idraulici (o oleodinamici) convertono l'\textbf{energia idraulica} di un fluido incomprimibile (olio in pressione) in \textbf{energia meccanica}, sia rotativa (servomotori idraulici rotativi) sia lineare (cilindri o pistoni idraulici), avvalendosi di una centrale di pompaggio e di valvole di regolazione:
-\[
-\text{Energia Idraulica} \Longrightarrow \text{Pompa / Valvole Di Controllo} \Longrightarrow \text{Energia Meccanica}
-\]
-In un tipico circuito oleodinamico di attuazione lineare, un motore aziona una pompa che preleva l'olio da un serbatoio e lo invia verso il circuito in pressione, protetto da una valvola di massima pressione. Il flusso verso le camere dell'attuatore lineare è modulato da una \textbf{servovalvola}, mentre sensori di pressione e di posizione forniscono il \textit{feedback} necessario al controllo. L'utilizzo di attuatori idraulici comporta specifici vantaggi e limiti operativi:
+I servomotori idraulici convertono l'\textbf{energia idraulica} di un fluido (olio in pressione) in \textbf{energia meccanica}, sia rotativa sia lineare, avvalendosi di una centrale di pompaggio e di valvole di regolazione
+\begin{comment}
+    \[
+        \text{Energia Idraulica} \Longrightarrow \text{Pompa / Valvole Di Controllo} \Longrightarrow \text{Energia Meccanica}
+    \]
+\end{comment}
+
+In un tipico circuito idraulico di attuazione lineare, un motore aziona una pompa che preleva l'olio da un serbatoio e lo invia verso il circuito in pressione. Il flusso viene indirizzato verso le camere dell'attuatore lineare è modulato da una \textbf{servovalvola}, mentre sensori di pressione e di posizione forniscono il \textit{feedback} necessario al controllo. L'utilizzo di attuatori idraulici comporta specifici vantaggi e limiti operativi:
 \begin{itemize}
     \item \textbf{Vantaggi:}
     \begin{itemize}
-        \item Permettono di generare forze e coppie elevate
+        \item Permettono di generare forze e coppie elevate anche senza stadi di riduzione meccanica
         \item A parità di potenza erogata, l'attuatore montato sul giunto presenta dimensioni e masse molto contenute
-        \item Consentono di sviluppare coppie elevate a velocità ridotte senza la necessità di stadi di riduzione meccanica
         \item Il fluido oleodinamico stesso garantisce la lubrificazione continua delle parti meccaniche interne in movimento.
     \end{itemize}
+    \newpage
     \item \textbf{Svantaggi:}
     \begin{itemize}
         \item Richiedono l'utilizzo di un \textbf{serbatoio dell'olio} e di una \textbf{pompa idraulica}
@@ -1613,10 +1611,11 @@ In un tipico circuito oleodinamico di attuazione lineare, un motore aziona una p
 \subsection{Servomotori Elettrici}
 
 I servomotori elettrici rappresentano la soluzione di riferimento nella grande maggioranza dei manipolatori robotici (bracci antropomorfi, pinze e altri sistemi di manipolazione), poiché offrono un controllo estremamente preciso di \textbf{posizione}, \textbf{velocità} e \textbf{coppia}, convertendo direttamente l'energia elettrica in energia meccanica:
-
-\[
-\text{Energia Elettrica} \Longrightarrow \text{Energia Meccanica}
-\]
+\begin{comment}
+    \[
+        \text{Energia Elettrica} \Longrightarrow \text{Energia Meccanica}
+    \]
+\end{comment}
 
 Dal punto di vista strutturale, un servomotore elettrico è un \textbf{motore elettrico} (realizzabile secondo diverse tecnologie costruttive) integrato con un \textbf{sistema di retroazione (\textit{feedback})}. Tale retroazione è affidata tipicamente a \textbf{encoder}, \textbf{resolver} o \textbf{sensori a effetto Hall}, i quali forniscono in tempo reale le informazioni sulla posizione angolare e sulla velocità effettiva dell'albero motore.
 
@@ -1627,11 +1626,10 @@ L'utilizzo di attuatori elettrici comporta specifici vantaggi e limiti operativi
     \begin{itemize}
         \item L'energia elettrica è facilmente reperibile in qualsiasi contesto industriale e civile
         \item Non richiedono centrali fluidiche, tubazioni in pressione o compressori dedicati
-        \item Esistono numerose varianti sul mercato per tecnologia costruttiva, fattore di forma e specifiche prestazionali
-        \item Presentano rendimenti energetici sensibilmente superiori rispetto alle controparti pneumatiche e idrauliche
-        \item Garantiscono elevata affidabilità e interventi manutentivi ridotti.
+        \item Esistono numerose varianti sul mercato
+        \item Hanno rendimenti energetici superiori rispetto alle controparti pneumatiche e idrauliche
+        \item Garantiscono elevata affidabilità
     \end{itemize}
-    \newpage
     \item \textbf{Svantaggi:}
     \begin{itemize}
         \item Nel mantenere una posizione fissa sotto carico, il motore assorbe corrente continua per generare la coppia senza smaltire efficacemente il calore mediante ventilazione dovuta al moto, tendendo al surriscaldamento
@@ -1654,6 +1652,7 @@ Nel posizionamento dell'\textit{End-Effector} di un manipolatore, il risultato f
 \[
 \text{Posizionamento} = \text{Sensori} + \text{Cinematica} + \text{Attuatori}
 \]
+\newpage
 Richiamando l'analogia del bersaglio per caratterizzare la qualità del posizionamento ripetuto nel tempo, si distinguono tre scenari fondamentali:
 \begin{itemize}
     \item \textbf{Bassa Accuratezza E Bassa Precisione:} I punti raggiunti risultano ampiamente dispersi e lontani dal riferimento desiderato
@@ -1661,14 +1660,14 @@ Richiamando l'analogia del bersaglio per caratterizzare la qualità del posizion
     \item \textbf{Alta Accuratezza E Alta Precisione:} Tutti i posizionamenti convergono strettamente attorno al valore obiettivo. La capacità del sistema di mantenere tale coerenza al ripetersi delle operazioni lungo l'asse temporale definisce la \textbf{ripetibilità} del manipolatore.
 \end{itemize}
 
-Quando in robotica si parla di \textbf{servomotore elettrico}, non ci si riferisce a una singola macchina elettrica isolata, bensì a un \textbf{sistema complesso in anello chiuso} che integra il motore elettrico, il circuito di pilotaggio (\textit{Motor Driver}) e i sensori di retroazione (sensore di corrente ed encoder).
+In robotica, il termine \textbf{servomotore elettrico} non indica un semplice motore isolato, bensì un \textbf{sistema in anello chiuso} che integra l'attuatore, lo stadio di potenza (\textit{Driver Motore}) e i sensori di retroazione (encoder e sensore di corrente).
 
 \begin{figure}[htbp]
     \centering
-    \resizebox{0.75\textwidth}{!}{%
+    \resizebox{\textwidth}{!}{%
     \begin{tikzpicture}[
         font=\sffamily,
-        % Stili dei blocchi
+        % AA Stili dei blocchi
         ctrl/.style={
             rectangle,
             rounded corners=3pt,
@@ -1727,7 +1726,7 @@ Quando in robotica si parla di \textbf{servomotore elettrico}, non ci si riferis
             fill=white,
             draw=black!80
         },
-        % Stili linee e frecce
+        % AA Stili linee e frecce
         sig/.style={
             -{Stealth[length=5.5pt, width=4.5pt]},
             line width=1.1pt,
@@ -1749,117 +1748,127 @@ Quando in robotica si parla di \textbf{servomotore elettrico}, non ci si riferis
         }
     ]
 
-        % ================= CATENA DIRETTA =================
-        \node[sum]      (sum1)     at (0, 0)     {};
-        \node[ctrl]     (pos_ctrl) at (2.70, 0)  {\small\textbf{Controllore}\\\small\textbf{di Posizione}};
-        \node[sum]      (sum2)     at (5.40, 0)  {};
-        \node[ctrl]     (spd_ctrl) at (8.10, 0)  {\small\textbf{Controllore}\\\small\textbf{di Velocità}};
-        \node[driver]   (driver)   at (11.95, 0) {\small\textbf{Driver}\\\small\textbf{Motore}};
-        \node[motor]    (motor)    at (14.55, 0) {M};
-        \node[greenblk, minimum width=1.45cm, minimum height=0.80cm] (load) at (16.95, 0) {\small\textbf{Carico}};
+        % AA Catena diretta
+        \node[sum]      (sum1)      at (0, 0)     {};
+        \node[ctrl]     (pos_ctrl)  at (2.70, 0)  {\small\textbf{Controllore}\\\small\textbf{di Posizione}};
+        \node[sum]      (sum2)      at (5.40, 0)  {};
+        \node[ctrl]     (spd_ctrl)  at (8.10, 0)  {\small\textbf{Controllore}\\\small\textbf{di Velocità}};
+        \node[sum]      (sum3)      at (10.80, 0) {};
+        \node[ctrl]     (curr_ctrl) at (13.50, 0) {\small\textbf{Controllore}\\\small\textbf{di Corrente}};
+        \node[driver]   (driver)    at (17.35, 0) {\small\textbf{Driver}\\\small\textbf{Motore}};
+        \node[motor]    (motor)     at (19.95, 0) {M};
+        \node[greenblk, minimum width=1.45cm, minimum height=0.80cm] (load) at (22.35, 0) {\small\textbf{Carico}};
 
-        % ================= SENSORI E DERIVATORE =================
-        \node[currsens] (curr_sens) at (13.44, 1.50) {\footnotesize\textbf{Sensore di}\\\footnotesize\textbf{Corrente}};
-        \node[greenblk, minimum width=1.85cm, minimum height=0.95cm] (encoder) at (14.55, -1.50) {\footnotesize\textbf{Sensore}\\{\scriptsize (Encoder)}};
+        % AA Sensori e derivatore
+        \node[currsens] (curr_sens) at (18.84, 1.50) {\footnotesize\textbf{Sensore di}\\\footnotesize\textbf{Corrente}};
+        \node[greenblk, minimum width=1.85cm, minimum height=0.95cm] (encoder) at (19.95, -1.50) {\footnotesize\textbf{Sensore}\\{\scriptsize (Encoder)}};
         \node[ctrl, minimum width=1.05cm, minimum height=1.05cm] (diff) at (5.40, -1.65) {$\displaystyle\frac{d}{dt}$};
 
-        % ================= RIQUADRO ROSSO (SERVOMOTORE) =================
+        % AA Riquadro rosso (servomotore)
         \begin{scope}[on background layer]
             \draw[
                 rounded corners=5pt,
                 line width=1.3pt,
                 draw=red!80!black,
                 fill=red!3
-            ] (10.65, -2.25) rectangle (15.75, 2.55);
+            ] (16.05, -2.25) rectangle (21.15, 2.55);
         \end{scope}
 
         \node[
             anchor=north west,
             font=\sffamily\footnotesize\bfseries,
             text=red!80!black
-        ] at (10.80, 2.45) {SERVOMOTORE};
+        ] at (16.20, 2.45) {SERVOMOTORE};
 
-        % ================= COLLEGAMENTI CATENA DIRETTA =================
-        % Riferimento posizione
+        % AA Collegamenti catena diretta
+        % BB Riferimento posizione
         \draw[sig] (-1.75, 0) -- (sum1.west);
         \node[siglbl] at (-1.05, 0.50) {Riferimento\\posizione};
         \node[font=\sffamily\footnotesize\bfseries] at (-0.42, 0.18) {$+$};
 
-        % Errore posizione
+        % BB Errore posizione
         \draw[sig] (sum1.east) -- (pos_ctrl.west);
         \node[siglbl] at (0.98, 0.50) {Errore\\posizione};
 
-        % Riferimento velocità
+        % BB Riferimento velocità
         \draw[sig] (pos_ctrl.east) -- (sum2.west);
         \node[siglbl] at (4.42, 0.50) {Riferimento\\velocità};
         \node[font=\sffamily\footnotesize\bfseries] at (4.98, 0.18) {$+$};
 
-        % Errore velocità
+        % BB Errore velocità
         \draw[sig] (sum2.east) -- (spd_ctrl.west);
         \node[siglbl] at (6.38, 0.50) {Errore\\velocità};
 
-        % Segnale di controllo
-        \draw[sig] (spd_ctrl.east) -- (driver.west);
-        \node[siglbl] at (9.90, 0.50) {Segnale di\\controllo};
+        % BB Riferimento corrente
+        \draw[sig] (spd_ctrl.east) -- (sum3.west);
+        \node[siglbl] at (9.82, 0.50) {Riferimento\\corrente};
+        \node[font=\sffamily\footnotesize\bfseries] at (10.38, 0.18) {$+$};
 
-        % Da Driver a Motore
+        % BB Errore corrente
+        \draw[sig] (sum3.east) -- (curr_ctrl.west);
+        \node[siglbl] at (11.78, 0.50) {Errore\\corrente};
+
+        % BB Segnale di controllo
+        \draw[sig] (curr_ctrl.east) -- (driver.west);
+        \node[siglbl] at (15.30, 0.50) {Segnale di\\controllo};
+
+        % BB Da Driver a Motore
         \draw[sig] (driver.east) -- (motor.west);
 
-        % Accoppiamento meccanico Motore -> Carico e Motore -> Encoder
+        % BB Accoppiamento meccanico Motore -> Carico e Motore -> Encoder
         \draw[shaft] (motor.east) -- (load.west);
         \draw[line width=1.2pt, draw=black!75] (motor.south) -- (encoder.north);
 
-        % ================= ANELLO DI CORRENTE (ARANCIONE) =================
-        \fill[orange!85!black] (13.44, 0) circle (2.2pt);
-        \draw[currsig] (13.44, 0) -- (curr_sens.south);
-        \draw[currsig] (curr_sens.west) -| (spd_ctrl.north);
-        \node[font=\sffamily\footnotesize\bfseries, text=orange!85!black] at (8.36, 0.80) {$-$};
-        \node[siglbl, text=orange!80!black] at (9.38, 1.74) {\textbf{Feedback corrente}};
+        % AA Anello di corrente (arancione)
+        \fill[orange!85!black] (18.84, 0) circle (2.2pt);
+        \draw[currsig] (18.84, 0) -- (curr_sens.south);
+        \draw[currsig] (curr_sens.west) -| (sum3.north);
+        \node[font=\sffamily\footnotesize\bfseries, text=orange!85!black] at (11.06, 0.46) {$-$};
+        \node[siglbl, text=orange!80!black] at (14.30, 1.74) {\textbf{Feedback corrente}};
 
-        % ================= ANELLI DI POSIZIONE E VELOCITÀ =================
-        % Linea principale di retroazione posizione
-        \draw[sig] (encoder.south) -- (14.55, -3.05) -| (sum1.south);
+        % AA Anelli di posizione e velocità
+        % BB Linea principale di retroazione posizione
+        \draw[sig] (encoder.south) -- (19.95, -3.05) -| (sum1.south);
         \node[font=\sffamily\footnotesize\bfseries] at (0.24, -0.46) {$-$};
 
-        % Diramazione verso il derivatore (velocità)
+        % BB Diramazione verso il derivatore (velocità)
         \fill[black!80] (5.40, -3.05) circle (2.2pt);
         \draw[sig] (5.40, -3.05) -- (diff.south);
         \draw[sig] (diff.north) -- (sum2.south);
         \node[font=\sffamily\footnotesize\bfseries] at (5.64, -0.46) {$-$};
 
-        % Indicatore direzionale Feedback posizione
+        % BB Indicatore direzionale Feedback posizione
         \draw[
             -{Stealth[length=6pt, width=5.5pt]},
             line width=2.0pt,
             draw=violet!75!black
-        ] (10.15, -2.75) -- (7.05, -2.75);
-        \node[siglbl, text=violet!75!black] at (8.60, -2.48) {\textbf{Feedback posizione}};
+        ] (14.50, -2.75) -- (11.40, -2.75);
+        \node[siglbl, text=violet!75!black] at (12.95, -2.48) {\textbf{Feedback posizione}};
 
     \end{tikzpicture}%
     }
 \end{figure}
 
-Il controllo del carico avviene attraverso tre anelli di retroazione annidati:
+Il controllo del carico avviene tramite tre anelli di retroazione in cascata, organizzati dal più esterno al più interno:
 
 \begin{enumerate}
-    \item \textbf{Anello Esterno Di Posizione:} Confronta il segnale di \textit{Riferimento Posizione} con il \textit{Feedback Posizione} misurato dall'encoder solidale al motore (\texttt{M}). L'\textit{Errore Posizione} risultante alimenta il \textbf{Position Controller}, che genera in uscita il \textit{Riferimento Velocità}.
-    \item \textbf{Anello Intermedio Di Velocità:} La velocità effettiva del motore viene ricavata derivando nel tempo ($\frac{d}{dt}$) il segnale di posizione proveniente dall'encoder e sottraendola al riferimento di velocità. L'\textit{Errore Velocità} entra nello \textbf{Speed Controller}, il quale produce il \textit{Segnale Di Controllo} destinato al \textbf{Motor Driver}.
-    \item \textbf{Anello Interno Di Corrente:} Un \textbf{Current Sensor} misura la corrente effettivamente erogata dal \textit{Motor Driver} agli avvolgimenti del motore e la retroaziona negativamente sullo stadio di controllo della velocità/coppia, garantendo la regolazione fine della coppia e la protezione del motore da sovracorrenti.
+    \item \textbf{Anello esterno di posizione:} confronta la posizione desiderata con quella misurata dall'encoder. Sulla base dell'errore risultante, il \textit{Controllore di Posizione} calcola il riferimento di velocità.
+    \item \textbf{Anello intermedio di velocità:} ricava la velocità effettiva derivando nel tempo ($\frac{d}{dt}$) il segnale dell'encoder e la confronta con il riferimento ricevuto. L'errore così ottenuto guida il \textit{Controllore di Velocità}, che genera il riferimento di corrente (proporzionale alla coppia richiesta).
+    \item \textbf{Anello interno di corrente:} misura la corrente erogata agli avvolgimenti e la confronta con il riferimento di corrente. Il \textit{Controllore di Corrente} genera quindi il segnale di comando per il driver, garantendo una regolazione precisa della coppia e proteggendo il motore da sovracorrenti.
 \end{enumerate}
 
-La tecnologia costruttiva del motore elettrico influenza direttamente sia le strategie di controllo ad alto livello, sia l'architettura del elettronico di basso livello. Nonostante la varietà di soluzioni costruttive esistenti, la prima classificazione fondamentale dei motori elettrici si basa sulla tipologia di segnale elettrico utilizzato per l'alimentazione e il controllo:
-
+I motori elettrici sono classificati in:
 \begin{itemize}
-    \item \textbf{Motori DC (\textit{Direct Current}):} Alimentati in corrente continua, caratterizzati da una tensione e da una direzione della corrente mantenute costanti nel tempo.
-    \item \textbf{Motori AC (\textit{Alternating Current}):} Alimentati in corrente alternata, nei quali sia la polarità della tensione sia il verso della corrente si invertono periodicamente secondo un andamento tipicamente sinusoidale.
+    \item \textbf{Motori DC (A Corrente Diretta):} Questi motori sono alimentati da una corrente continua in cui il valore della tensione e il verso della corrente sono costanti nel tempo
+    \item \textbf{Motori AC (A Corrente Alternata):} Questi motori sono alimentati da una corrente alternata, ovvero una una corrente dove la polarità e il verso della corrente si invertono periodicamente a una determinata frequenza seguendo una sinusoide
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure}[h]
     \centering
     \begin{tikzpicture}[
         font=\sffamily,
         axis/.style={
-            -{Stealth[length=5.5pt, width=4.5pt]},
+            -{Stealth[length=5pt, width=4pt]},
             line width=0.9pt,
             draw=black!80
         },
@@ -1942,33 +1951,32 @@ La tecnologia costruttiva del motore elettrico influenza direttamente sia le str
         \end{scope}
 
     \end{tikzpicture}
-    \caption{Confronto tra l'andamento temporale della tensione in corrente continua (DC, a sinistra) e in corrente alternata sinusoidale (AC, a destra).}
-    \label{fig:confronto_dc_ac}
 \end{figure}
+\newpage
 
-Nei circuiti alimentati in \textbf{corrente alternata}, il verso della corrente si inverte periodicamente a una determinata frequenza. Di conseguenza, quando nel circuito sono presenti elementi dotati di ``memoria'' energetica come \textbf{induttori} o \textbf{condensatori} la corrente che fluisce verso il carico subisce uno \textbf{sfasamento} $\theta$ (in ritardo o in anticipo) rispetto alla forma d'onda della tensione. Questo fa sì che una quota dell'energia elettrica non venga convertita in lavoro utile, ma viaggi periodicamente avanti e indietro tra il carico e la sorgente di alimentazione. Nel regime sinusoidale si definiscono quindi tre grandezze energetiche, legate geometricamente dal \textbf{triangolo delle potenze}:
+Quando nei circuiti in \textbf{corrente alternata} sono presenti anche dei elementi con "memoria" energetica (come \textbf{condensatori} o \textbf{induttori}) la corrente che fluisce verso il carico subisce uno sfasamento $\theta$ in anticipo o in ritardo e di conseguenza non tutta l'energia elettrica viene convertita in energia meccanica ma una parte rimbalza avanti e indietro periodicamente (seguendo la sinusoide) tra il carico e la sorgente di alimentazione. Quando si parla di regime sinusoidale si definiscono tre grandezze energetiche (\textbf{tiangolo delle Potenze}):
 
 \begin{itemize}
-    \item \textbf{Potenza Attiva O Effettiva ($P$):} Esprime la potenza effettivamente convertita in lavoro meccanico o dissipata in calore, misurata in Watt ($\text{W}$):
+    \item \textbf{Potenza Attiva ($P$):} Esprime la potenza effettivamente convertita in energia meccanica o dissipata in calore, misurata in Watt ($\text{W}$):
     \[
-    P = V I \cos\theta = S \cos\theta
+        P = V I \cos\theta
     \]
     \item \textbf{Potenza Reattiva ($Q$):} Rappresenta la potenza scambiata ciclicamente con gli elementi induttivi e capacitivi del circuito, misurata in voltampere reattivi ($\text{var}$):
     \[
-    Q = V I \sin\theta = S \sin\theta
+    Q = V I \sin\theta
     \]
     \item \textbf{Potenza Apparente ($S$):} È la combinazione vettoriale delle precedenti, misurata in voltampere ($\text{VA}$):
     \[
-    S = V I = \sqrt{P^2 + Q^2}
+        S = V I = \sqrt{P^2 + Q^2}
     \]
 \end{itemize}
+Nei sistemi industriali AC si impiega inoltre frequentemente l'alimentazione \textbf{trifase}, costituita da tre forme d'onda sinusoidali emesse simultaneamente e sfasate reciprocamente di $120^\circ$ elettrici.
 
-Nei sistemi industriali AC si impiega inoltre frequentemente l'alimentazione \textbf{trifase} (\textit{Three-phase AC}), costituita da tre forme d'onda sinusoidali emesse simultaneamente e sfasate reciprocamente di $120^\circ$ elettrici.
+Nei circuiti in \textbf{corrente continua}, la tensione e il verso della corrente sono \textbf{costanti}, quindi la presenza di condensatori o induttori non genera sfasamenti tra corrente e tensione. Bisogna precisare che \textit{costante} si riferisce alla \textbf{direzione del flusso di corrente} e non implica che i valori istantanei di tensione e corrente utilizzati per pilotare un motore DC siano necessariamente fissi.
 
-Nei circuiti in \textbf{corrente continua}, la tensione e il verso della corrente sono \textbf{costanti}. Pertanto, in regime stazionario, la presenza di capacità o avvolgimenti induttivi non genera sfasamenti tra corrente e tensione, eliminando le problematiche legate alla potenza reattiva.
-
-Occorre tuttavia precisare che l'aggettivo \textit{costante} si riferisce alla \textbf{direzione del flusso di corrente} e non implica che i valori istantanei di tensione e corrente utilizzati per pilotare un motore DC siano necessariamente fissi. Nella pratica di controllo si impiega ampiamente la \textbf{modulazione a larghezza di impulso (\textit{PWM, Pulse Width Modulation})}: mantenendo fissa la polarità e il periodo del segnale, si varia la frazione di tempo in cui la tensione rimane a livello alto detta \textbf{\textit{Duty Cycle}} (ad esempio $0\%$, $25\%$, $50\%$, $75\%$, $100\%$) ottenendo così una \textbf{tensione media efficace} (\textit{Average Voltage}) regolabile con continuità per controllare velocità e coppia del motore.
+Nella pratica di controllo si impiega ampiamente la \textbf{modulazione a larghezza di impulso (\textit{PWM, Pulse Width Modulation})}: mantenendo fissa la polarità e il periodo del segnale, si varia il rapporto tra l'intervallo di tempo in cui il segnale resta alto e il perido totale dell'onda detto \textbf{\textit{Duty Cycle}} (ad esempio $0\%$, $25\%$, $50\%$, $75\%$, $100\%$) ottenendo così una \textbf{tensione media efficace} (\textit{Average Voltage}) regolabile con continuità per controllare velocità e coppia del motore.
 \newpage
+
 \section{Il Motore Elettrico DC Con Spazzole (Brushed)}
 
 \subsection{Architettura E Principio Di Funzionamento}
@@ -2166,7 +2174,7 @@ dove \(\alpha\) è l'angolo tra la direzione del raggio \(r\) e la forza \(F\). 
 \end{itemize}
 Una singola spira alimentata (in corrente continua) sviluppa quindi una coppia che varia con l'angolo di rotazione e presenta posizioni in cui la coppia è nulla. Se il rotore si arresta esattamente in una di queste posizioni, la sola spira potrebbe non generare una coppia iniziale sufficiente a riavviarlo.
 
-Per risolvere il fatto che ci sono valori di \(\alpha\) per cui la coppia è nulla, si utilizza il sistema collettore-spazzole: la spira corrente viene disconnessa dall'alimentazione e viene connessa un'altra spira che si trova in una posizione in cui \(\alpha\) è vantaggioso per creare la coppia. Per questo motivo si utlizzano collettori con un numero elevato di lamelle (tipicamente \(12 \div 48\)) per fare in modo che le bobine in conduzione siano prevalentemente nell'intervallo angolare a rendimento massimo (\(\alpha \approx 90^\circ\)).
+Per risolvere il fatto che ci sono valori di \(\alpha\) per cui la coppia è nulla, si utilizza il sistema collettore-spazzole che alimenta periodicamente (con la rotazione del rotore) la spira che si trova in una posizione in cui \(\alpha\) è vantaggioso per creare la coppia. Per questo motivo si utilizzano collettori con un numero elevato di lamelle (tipicamente \(12 \div 48\)) per fare in modo che le bobine in conduzione siano prevalentemente nell'intervallo angolare a rendimento massimo (\(\alpha \approx 90^\circ\)).
 
 \subsubsection{Forza Contro-Elettromotrice E Bilancio Di Armatura}
 Quando il rotore è in movimento, i conduttori dell'avvolgimento di indotto ruotano all'interno del campo magnetico generato dallo statore. In base alla \textbf{legge di Faraday-Neumann-Lenz}, questo moto relativo con velocità angolare meccanica $\omega_m$ ($\si{\radian\per\second}$) provoca una variazione nel tempo del flusso magnetico concatenato con le bobine, inducendo una tensione interna nei conduttori.
@@ -2246,9 +2254,9 @@ E di conseguenza le equazioni di forza contro elettromotrice e di coppia del rot
 \end{align*}
 Da questo risulta che la coppia $\tau_m$ dipende solo dalla corrente di armatura $I_{a}$ mentre la tensione regola solo la velocità angolare $\omega_m$
 
-Nei \textbf{Motori A Eccitazione Separata}, i circuiti dello statore e del rotore dipendono da due alimentazioni indipendenti statorico e rotorico fanno capo a due alimentatori indipendenti a tensione $V_{\text{ecc}}$ e $V_a$.
+Nei \textbf{Motori A Magneti Permanenti}, i circuiti dello statore e del rotore dipendono da due alimentazioni indipendenti $V_{\text{ecc}}$ e $V_a$.
 
-Nei servomotori con \textbf{Avvolgimento Di Eccitazione}, la relazione tra la coppia e velocità angolare dipende dalla connessione tra il circuito dello statore e il circuito del rotore
+Nei \textbf{Motori Con Avvolgimento Di Eccitazione}, la relazione tra la coppia e velocità angolare dipende dalla connessione tra il circuito dello statore e il circuito del rotore
 
 \subsubsection{Motore Con Eccitazione In Parallelo (Shunt)}
 Nel \textbf{Motore Shunt} (O Con Eccitazione In Derivazione) il circuito di eccitazione e il circuito di armatura sono collegati in parallelo.
@@ -2329,7 +2337,7 @@ Nel \textbf{Motore Shunt} (O Con Eccitazione In Derivazione) il circuito di ecci
         \end{tikzpicture}%
     }
 \end{figure}
-Al fine di minimizzare la corrente assorbita per la generazione del campo magnetico dello statore, si deve avere che $I_{ecc} \ll I_{a}$. Per questo motivo, negli avvolgimenti di eccitazione si utilizzano delle spire sottili e quindi avranno una resistenza $R_{ecc}$ elevata, di conseguenza la corrente di eccitazione, data da $I_{\text{ecc}} = V / R_{\text{ecc}}$ sarà ridotta e produrrà un flusso magnetico costante e privo di oscillazioni.
+Si deve minimizzare la corrente assorbita dalla generazione del campo magnetico dello statore, e quindi si deve avere che $I_{ecc} \ll I_{a}$. Per questo motivo, negli avvolgimenti di eccitazione si utilizzano delle spire sottili e quindi avranno una resistenza $R_{ecc}$ elevata, di conseguenza la corrente di eccitazione, data da $I_{\text{ecc}} = V / R_{\text{ecc}}$ sarà ridotta e produrrà un flusso magnetico costante e privo di oscillazioni.
 
 Per ottenere la caratteristica meccanica a regime stazionario, si considera l'equazione alla maglia d'armatura $V = E_a + R_a I_a$. Andando a sostituire l'equazione della corrente ricavata tramite l'equazione della coppia $\tau_{m}$ si ottiene:
 \[
@@ -2569,8 +2577,8 @@ Il flusso complessivo per polo è la somma (nella configurazione additiva standa
 \]
 In questo modo si ottiene un comportamento ottimizzato:
 \begin{itemize}
-    \item \textbf{All'avvio O Per Carichi Elevati:} La corrente di armatura $I_a$ che transita nella bobina serie incrementa notevolmente il flusso $\Phi_{\text{tot}}$, generando una coppia di spunto sensibilmente maggiore rispetto a un equivalente motore Shunt puro.
-    \item \textbf{A vuoto O Per Distacco Improvviso Del Carico:} Al tendere di $\tau_m \to 0$, la corrente $I_a$ si azzera e il contributo serie svanisce, ma permane il flusso base $\Phi_{\text{sh}}$ imposto dall'avvolgimento in parallelo; la velocità a vuoto converge quindi stabilmente a un valore finito $\omega_0 = V / (K_e \Phi_{\text{sh}})$, eliminando alla radice il rischio di fuga e danneggiamento meccanico tipico del motore Serie.
+    \item \textbf{All'Avvio E Per Carichi Elevati:} Allo spunto ($\omega_m = 0$), la forza controelettromotrice è nulla ($E_a = 0$) e l'equazione di bilancio si riduce a $V_a = [R_a + (R_a + R_{ecc})] I_a$, portando la corrente di armatura al suo valore massimo (analogamente, per carichi elevati $\omega_m$ ed $E_a$ diminuiscono, facendo crescere $I_a$). L'elevata corrente $I_a$ che attraversa l'avvolgimento serie incrementa sensibilmente il flusso totale $\Phi_{\text{tot}} = \Phi_{\text{sh}} + c_f I_a$. Poiché $\tau_m = K_t \Phi_{\text{tot}} I_a$, l'azione combinata di corrente e flusso genera una coppia di spunto elevata, simile a quella della configurazione in serie.
+    \item \textbf{A Vuoto O Per Distacco Improvviso Del Carico:} Al tendere di $\tau_m \to 0$, la corrente $I_a$ tende a zero e il contributo dell'avvolgimento serie svanisce, lasciando attivo il solo flusso $\Phi_{\text{sh}}$. Di conseguenza, la velocità a vuoto rimane limitata al valore finito $\omega_0 = V_a / (K_e \Phi_{\text{sh}})$ imposto dal circuito shunt, eliminando il rischio di fuga e danneggiamento meccanico tipico del motore in serie.
 \end{itemize}
 \newpage
 
@@ -2728,30 +2736,28 @@ Di contro, l'adozione di questa tecnologia comporta alcuni \textbf{svantaggi}:
 \subsection{Il Motore BLDC Trifase E Il Circuito Di Pilotaggio Ad Inverter}
 
 \subsubsection{Configurazione Trifase E Relazioni Elettromeccaniche}
-I motori BLDC impiegati in ambito robotico adottano tipicamente una configurazione di tipo \textbf{trifase sincrono}, in cui lo statore ospita tre avvolgimenti indipendenti sfasati geometricamente nello spazio di $120^\circ$ elettrici.\\
-Indicando con $p$ il \textbf{numero di coppie polari} del rotore, un giro meccanico completo ($360^\circ$ meccanici) corrisponde a $p$ cicli completi del campo magnetico ($p \cdot 360^\circ$ elettrici). Di conseguenza, il legame tra l'angolo meccanico del rotore $\theta_m$ e l'angolo elettrico $\theta_e$ è espresso dalla relazione:
+I motori BLDC impiegati in ambito robotico adottano tipicamente una configurazione di tipo \textbf{trifase sincrono}, in cui lo statore ospita tre avvolgimenti indipendenti sfasati geometricamente nello spazio di $120^\circ$ elettrici. Indicando con $p$ il \textbf{numero di coppie polari} del rotore, un giro meccanico completo ($360^\circ$ meccanici) corrisponde a $p$ cicli completi del campo magnetico ($p \cdot 360^\circ$ elettrici). Di conseguenza, il legame tra l'angolo meccanico del rotore $\theta_m$ e l'angolo elettrico $\theta_e$ è espresso dalla relazione:
 \[
     \theta_e = p \cdot \theta_m
 \]
-Derivando rispetto al tempo, si ottiene che la pulsazione elettrica $\omega_e$ delle correnti statoriche è direttamente proporzionale alla velocità angolare meccanica $\omega_m$ dell'albero:
+Derivando rispetto al tempo, si ottiene che la frequenza $\omega_e$ delle correnti statoriche è direttamente proporzionale alla velocità angolare meccanica $\omega_m$ dell'albero:
 \[
     \omega_e = p \cdot \omega_m
 \]
-
 \subsubsection{Architettura Dell'Inverter A Ponte Trifase E Del Sistema Di Pilotaggio}
-Nei motori Brushless DC (BLDC), l'assenza del sistema collettore-spazzole richiede che il controllo dell'ampiezza, della frequenza e del verso delle correnti di fase sia affidato a un convertitore statico di potenza, denominato \textbf{Inverter Trifase A Ponte Intero}, governato da una logica di commutazione elettronica.
-
+Nei motori Brushless DC (BLDC) non è presente il sistema collettore-spazzole. La commutazione del verso della corrente negli avvolgimenti deve quindi essere realizzata elettronicamente, in modo che la corrente si mantenga perpendicolare al campo magnetico e il verso della coppia resti costante. Questa funzione è svolta dall' \textbf{Inverter Trifase A Ponte Intero}, governato da un'opportuna logica di commutazione.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{BLDCHBridgeDriver.jpg}
+    \includegraphics[width=0.55\textwidth]{BLDCHBridgeDriver.jpg}
     % Schema Funzionale Del Sistema Di Pilotaggio Di Un Motore BLDC: A Sinistra, L'Architettura Con Sensori Di Hall ($H_1, H_2, H_3$), Circuito Di Decodifica E Ponte Trifase A Sei Transistor Collegato Alle Fasi Statoriche ($\phi_A, \phi_B, \phi_C$). A Destra, Il Principio Di Formazione Dei Poli Magnetici Statorici In Una Configurazione Trifase A 12 Poli.
 \end{figure}
+Lo statore è costituito da tre fasi (ovvero sei avvolgimenti), identificate dalle linee $\phi_A$ (in nero), $\phi_B$ (in rosso) e $\phi_C$ (in blu). Ciascuna fase comprende due avvolgimenti collegati tra loro da un conduttore e sono connesse a stella tramite un conduttore comune (in verde), il cui nodo di unione, detto centro-stella, non è accessibile dall'esterno. Ogni fase è quindi collegata con un capo al centro-stella e con l'altro capo al ramo dell'inverter.
 
-Lo statore presenta 3 fasi (ovvero 6 avvolgimenti), identificati dalle linee $\phi_A$ (in nero), $\phi_B$ (in rosso) e $\phi_C$ (in blu) e collegati elettricamente a stella tramite un conduttore comune (in verde). Il centro-stella non è accessibile dall'esterno. Ciascun avvolgimento è connesso a un capo al centro-stella (cioè il nodo in cui i tre avvolgimenti si incontrano) e all'altro capo al ramo corrispondente.
+Poiché le fasi sono tre, anche il ponte è formato da tre rami in parallelo (\textit{legs}). Ogni ramo è collegato una coppia di transistor in serie: il transistor \textit{High-Side} collega il ramo, e quindi il terminale della fase corrispondente, al polo positivo dell'alimentazione $V_{+}$. Il transistor inferiore (\textit{Low-Side}) lo collega invece a massa.
 
-La struttura del ponte trifase è formata da tre rami in parallelo (\textit{legs}), ciascuno dedicato a una specifica fase del motore ($\phi_A, \phi_B, \phi_C$). Ogni ramo è collegato a una coppia di transistor disposti in serie: il transistor superiore (\textit{High-Side}) connette il terminale dell'avvolgimento di fase al polo positivo dell'alimentazione $V_{+}$, mentre il transistor inferiore (\textit{Low-Side}) lo connette a massa. Questi due transistor ricevono i segnali di comando da un \textit{Decoder}, che decodifica la posizione del rotore rilevata tramite sensori di Hall e li attiva o disattiva in modo da commutare correttamente la corrente nello statore, mantenendo così costante il verso della coppia. A ciascun transistor è sempre associato un \textbf{Diodo Di Ricircolo}, che permette alle correnti induttive generate dagli avvolgimenti dello statore di continuare a scorrere durante gli istanti di commutazione dei transistor.
+I transistor sono pilotati dalle uscite di un \textit{Decoder}, che riceve in ingresso i segnali dei sensori a effetto Hall. Questi sensori sono solidali allo statore e sfasati tra loro di $120^\circ$ elettrici, e permettono di rilevare la posizione del rotore. Sulla base di tale informazione, il decoder stabilisce quali transistor attivare e quali disattivare. Di conseguenza determina quali rami alimentare e quali lasciare flottanti, secondo la \textbf{Logica Di Commutazione Six-Step}. In questo modo, ogni volta che il campo magnetico in cui è immersa la spira cambia polarità (da Nord a Sud o viceversa), il verso della corrente viene commutato mantenendola perpendicolare al campo magnetico e il verso della coppia resta costante.
 
-Un aspetto critico per ogni ramo riguarda la commutazione dei transistor complementari (ovvero collegati allo stesso ramo). Per evitare che entrambi conducano contemporaneamente, generando un cortocircuito diretto tra $V_+$ e la massa, i segnali provenienti dal decoder e applicati alle basi (o ai gate nel caso di MOSFET) vengono separati da un breve intervallo di guardia, noto come \textbf{Tempo Morto} (\textit{dead-time}).
+Un aspetto critico riguarda la commutazione dei due transistor appartenenti allo stesso ramo. Se entrambi entrassero in conduzione nello stesso istante, si genererebbe un cortocircuito diretto tra $V_+$ e la massa. Per evitarlo, tra un'uscita del decoder e la successiva, applicate alle basi (o ai gate, nel caso di MOSFET), si interpone un breve intervallo di protezione, noto come \textbf{Tempo Morto} (\textit{dead-time}). A ciascun transistor è inoltre associato un \textbf{Diodo Di Ricircolo}. Durante la commutazione del transistor, questo diodo consente alla corrente induttiva degli avvolgimenti di fase di continuare a scorrere.
 
 \newpage
 
