@@ -1,0 +1,224 @@
+%!TEX program = xelatex
+% ==============================================================================
+% RACCOLTA UNIFICATA ESERCITAZIONI MATLAB - INDUSTRIAL ROBOTICS
+% ==============================================================================
+\documentclass[11pt, a4paper, twoside]{article}
+
+% --- Lingua, Font XeLaTeX e Tipografia ---
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage[italian]{babel}
+\usepackage[protrusion=true]{microtype}
+\raggedbottom
+
+% --- Geometria fronte-retro (interno 2.4cm per rilegatura, esterno 1.6cm) ---
+\usepackage[inner=2.4cm, outer=1.6cm, top=2.0cm, bottom=2.0cm, headheight=24pt, headsep=0.35cm]{geometry}
+\usepackage[skip=3pt plus 1pt minus 1pt]{parskip}
+
+% --- Colori: RGB solo per copertina E0, DeviceGray puro per tutto il resto ---
+\usepackage[table]{xcolor}
+\definecolor{primaryNavy}{RGB}{20, 52, 85}
+\definecolor{accentBlue}{RGB}{41, 128, 185}
+\definecolor{slateGray}{RGB}{108, 117, 125}
+
+\definecolor{bwDark}{gray}{0.12}
+\definecolor{bwMid}{gray}{0.45}
+
+% --- Matematica Unicode e macro condivise ---
+\usepackage{mathtools}
+\usepackage[warnings-off={mathtools-overbracket,mathtools-colon}]{unicode-math}
+\setmathfont{Latin Modern Math}
+\setlength{\arraycolsep}{10pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\allowdisplaybreaks
+
+\newcommand{\sigA}{\boldsymbol{\sigma_A}}
+\newcommand{\sigB}{\boldsymbol{\sigma_B}}
+\newcommand{\sigC}{\boldsymbol{\sigma_C}}
+\newcommand{\sigone}{\symbf{\sigma}_1}
+\newcommand{\sigtwo}{\symbf{\sigma}_2}
+\newcommand{\sigthree}{\symbf{\sigma}_3}
+\newcommand{\sigfour}{\symbf{\sigma}_4}
+\newcommand{\sigfive}{\symbf{\sigma}_5}
+\newcommand{\sigsix}{\symbf{\sigma}_6}
+\newcommand{\sigseven}{\symbf{\sigma}_7}
+\newsavebox{\rotpagebox}
+
+% --- Grafica, Tabelle, Inclusione Modulare e Pagine Bianche ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{docmute}
+\usepackage{emptypage}
+
+% --- Titoli dei sottoparagrafi interni ---
+\usepackage{titlesec}
+\titleformat{name=\section,numberless}{\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{name=\subsection,numberless}{\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{name=\subsubsection,numberless}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2ex plus 0.4ex minus 0.2ex}{0.6ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1ex plus 0.3ex minus 0.2ex}{0.5ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{0.8ex plus 0.2ex minus 0.1ex}{0.4ex plus 0.1ex}
+
+% --- Ambiente MATLAB (usa ./matlab.sty) ---
+\usepackage{matlab}
+\renewcommand{\matlabtitle}[1]{}
+
+% --- Metadati PDF, Bookmark ed Elenchi ---
+\hypersetup{
+    hidelinks,
+    pdfauthor={Francesco Lo Verde},
+    pdftitle={Esercitazioni MATLAB - Industrial Robotics}
+}
+\usepackage{bookmark}
+\usepackage{enumitem}
+\setlist{itemsep=3.5pt plus 1pt minus 1pt, topsep=4pt plus 1pt minus 1pt, partopsep=0pt, parsep=1pt}
+\setcounter{tocdepth}{2}
+
+% ==============================================================================
+% PIÈ DI PAGINA E TITOLO SOTTOLINEATO SEMPLICE (B/N)
+% ==============================================================================
+\usepackage{fancyhdr}
+
+\fancypagestyle{exstyle}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\small\sffamily\bfseries\color{bwDark}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% Rende coerente anche la pagina dell'indice (numero in basso a destra)
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\small\sffamily\bfseries\color{bwDark}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Uso: \esercitazione[opzionale]{Codice}{Titolo pagina e indice}
+\newcommand{\esercitazione}[3][]{%
+  \cleardoublepage
+  \pagestyle{exstyle}%
+  \phantomsection
+  \addcontentsline{toc}{section}{\textbf{#2} --- #3}%
+  \noindent{\Large\bfseries #3\strut\par}%
+  \nobreak\vspace{1pt}%
+  {\color{bwDark}\hrule height 1.1pt}%
+  \nobreak\vspace{0.45em}%
+}
+
+\newcommand{\appendiceruotata}[2]{%
+  \clearpage
+  \phantomsection\addcontentsline{toc}{subsection}{#1}%
+  \input{#2}%
+  \clearpage
+}
+
+\begin{document}
+
+% ---------- Frontespizio (Pag. 1 + retro pag. 2 bianco) -
+\graphicspath{{../E0_Frontespizio_Esercitazioni/Images/}}
+\input{../E0_Frontespizio_Esercitazioni/E0_Frontespizio_Esercitazioni.tex}
+\thispagestyle{empty}
+\mbox{}\newpage
+\setcounter{page}{3}
+
+% ---------- Indice Generale (Pag. 3) -
+\pagestyle{plain}
+\renewcommand{\contentsname}{Indice delle Esercitazioni}
+\tableofcontents
+
+% ---------- E1.1 e E1.2: Script Ausiliari -
+\esercitazione{E1.1}{Funzione: Calcolo Matrice Di Rotazione}
+\input{../E1_Script_Ausiliari/E1_1_Compute_Rotation_Matrix/E1_1_Compute_Rotation_Matrix.tex}
+
+\esercitazione{E1.2}{Funzione: Calcolo Trasformazioni DH}
+\input{../E1_Script_Ausiliari/E1_2_Compute_DH_Transformations/E1_2_Compute_DH_Transformations.tex}
+
+% ---------- E2: Asse-angolo -
+\esercitazione{E2}{Rappresentazione Asse-Angolo}
+\graphicspath{{../E2_RappresentazioneAsseAngolo/E2_Images/}}
+\input{../E2_RappresentazioneAsseAngolo/E2_RappresentazioneAsseAngolo.tex}
+
+% ---------- E3: Angoli di Eulero -
+\esercitazione{E3}{Rappresentazione Angoli Di Eulero (ZXZ, ZXY, RPY)}
+\graphicspath{{../E3_RappresentazioneAngoliDiEulero/E3_Images/}}
+\input{../E3_RappresentazioneAngoliDiEulero/E3_RappresentazioneAngoliDiEulero.tex}
+
+% ---------- E4.1: Sferico Tipo I -
+\esercitazione{E4.1}{Cinematica Diretta Manipolatore Sferico Tipo I}
+\graphicspath{{../E4_1_CinematicaDirettaManipolatoreSfericoTipoI/E4_1_Images/}}
+\input{../E4_1_CinematicaDirettaManipolatoreSfericoTipoI/E4_1_CinematicaDirettaManipolatoreSfericoTipoI.tex}
+
+% ---------- E4.2: SCARA -
+\esercitazione{E4.2}{Cinematica Diretta Manipolatore SCARA}
+\graphicspath{{../E4_2_CinematicaDirettaManipolatoreSCARA/E4_2_Images/}}
+\input{../E4_2_CinematicaDirettaManipolatoreSCARA/E4_2_CinematicaDirettaManipolatoreSCARA.tex}
+
+% ---------- E4.3: Antropomorfo + Appendici -
+\esercitazione{E4.3}{Cinematica Diretta Manipolatore Antropomorfo}
+\graphicspath{{../E4_3_CinematicaDirettaManipolatoreAntropomorfo/E4_3_Images/}}
+\input{../E4_3_CinematicaDirettaManipolatoreAntropomorfo/E4_3_1_CinematicaDirettaManipolatoreAntropomorfo.tex}
+\appendiceruotata{Appendice E3.3.A - Matrice Trasformazione Omogenea Completa \texorpdfstring{${}^0T_6$}{0T6}}{../E4_3_CinematicaDirettaManipolatoreAntropomorfo/E4_3_2_CinematicaDirettaManipolatoreAntropomorfo.tex}
+\appendiceruotata{Appendice E3.3.B - Matrice di rotazione \texorpdfstring{${}^0R_6$}{0R6}}{../E4_3_CinematicaDirettaManipolatoreAntropomorfo/E4_3_3_CinematicaDirettaManipolatoreAntropomorfo.tex}
+\appendiceruotata{Appendice E3.3.C - Vettore di posizione \texorpdfstring{${}^0p_6$}{0p6}}{../E4_3_CinematicaDirettaManipolatoreAntropomorfo/E4_3_4_CinematicaDirettaManipolatoreAntropomorfo.tex}
+
+% ---------- E4.4: Sferico Tipo II -
+\esercitazione{E4.4}{Cinematica Diretta Manipolatore Sferico Tipo II}
+\graphicspath{{../E4_4_CinematicaDirettaManipolatoreSfericoTipoII/E4_4_Images/}}
+\input{../E4_4_CinematicaDirettaManipolatoreSfericoTipoII/E4_4_CinematicaDirettaManipolatoreSfericoTipoII.tex}
+
+% ---------- E4.5: Polso sferico -
+\esercitazione{E4.5}{Cinematica Diretta Polso Sferico}
+\graphicspath{{../E4_5_CinematicaDirettaPolsoSferico/E4_5_Images/}}
+\input{../E4_5_CinematicaDirettaPolsoSferico/E4_5_CinematicaDirettaPolsoSferico.tex}
+
+% ---------- E4.6.1: Stanford (CD) + Appendici -
+\esercitazione{E4.6.1}{Cinematica Diretta Manipolatore Di Stanford}
+\graphicspath{{../E4_6_1_CinematicaDirettaManipolatoreStanford/E4_6_1_Images/}}
+\input{../E4_6_1_CinematicaDirettaManipolatoreStanford/E4_6_1_1_CinematicaDirettaManipolatoreStanford.tex}
+\appendiceruotata{Appendice E3.6.1.A - Matrice Trasformazione Omogenea Completa \texorpdfstring{${}^0T_6$}{0T6}}{../E4_6_1_CinematicaDirettaManipolatoreStanford/E4_6_1_2_CinematicaDirettaManipolatoreStanford.tex}
+\appendiceruotata{Appendice E3.6.1.B - Matrice di rotazione \texorpdfstring{${}^0R_6$}{0R6}}{../E4_6_1_CinematicaDirettaManipolatoreStanford/E4_6_1_3_CinematicaDirettaManipolatoreStanford.tex}
+
+% ---------- E4.6.2: Disaccoppiamento Stanford + Appendice -
+\esercitazione[Disaccoppiamento Polso-Struttura (Stanford)]{E4.6.2}{Disaccoppiamento Polso-Struttura Portante Manipolatore Stanford}
+\graphicspath{{../E4_6_2_DisaccoppiamentoPolsoStrutturaPortante/E4_6_2_Images/}}
+\begingroup
+\lstset{mathescape=true, escapeinside={(*@}{@*)}}
+\input{../E4_6_2_DisaccoppiamentoPolsoStrutturaPortante/E4_6_2_1_DisaccoppiamentoPolsoStrutturaPortante.tex}
+\endgroup
+\appendiceruotata{Appendice E3.6.2.A - Matrice Trasformazione Omogenea Completa \texorpdfstring{${}^0T_6$}{0T6}}{../E4_6_2_DisaccoppiamentoPolsoStrutturaPortante/E4_6_2_2_DisaccoppiamentoPolsoStrutturaPortante.tex}
+
+% ---------- E5: Cinematica inversa e spazi operativi RRR -
+\esercitazione[Cinematica Inversa E Spazi Operativi (RRR)]{E5}{Cinematica Inversa E Spazi Operativi Manipolatore RRR Planare}
+\graphicspath{{../E5_CinematicaInversaSpaziOperativiManipolatoreRRR/E5_Images/}}
+\input{../E5_CinematicaInversaSpaziOperativiManipolatoreRRR/E5_CinematicaInversaSpaziOperativiManipolatoreRRR.tex}
+
+% ---------- E6: Cinematica inversa Stanford -
+\esercitazione[Cinematica Inversa E Singolarità (Stanford)]{E6}{Cinematica Inversa E Analisi Singolarità Manipolatore Di Stanford}
+\graphicspath{{../E6_CinematicaInversaManipolatoreStanford/E6_Images/}}
+\input{../E6_CinematicaInversaManipolatoreStanford/E6_CinematicaInversaManipolatoreStanford.tex}
+
+% ---------- E7: Velocità angolare e RPY -
+\esercitazione{E7}{Relazione Tra Velocità Angolare E Angoli Di Eulero RPY}
+\input{../E7_RelazioneVettoreVelocitaAngoliEulero/E7_RelazioneVettoreVelocitaAngoliEulero.tex}
+
+% ---------- E8: Jacobiano geometrico RR -
+\esercitazione[Jacobiano Geometrico Manipolatore RR]{E8}{Calcolo E Analisi Dello Jacobiano Geometrico Manipolatore Planare RR}
+\input{../E8_CodiceCalcoloJacobianoGeometrico/E8_CodiceCalcoloJacobianoGeometrico.tex}
+
+% ---------- E9: Analisi mobilità RRR -
+\esercitazione[Analisi Mobilità E Spazi (RRR)]{E9}{Analisi Mobilità E Spazi Fondamentali Manipolatore Planare RRR}
+\graphicspath{{../E9_AnalisiMobilitàRRRPlanare/E9_Images/}}
+\input{../E9_AnalisiMobilitàRRRPlanare/E9_AnalisiMobilitàRRRPlanare.tex}
+
+% ---------- E10: Newton e gradiente -
+\esercitazione[Metodi Newton E Gradiente]{E10}{Cinematica Inversa Con Algoritmo Di Newton E Del Gradiente}
+\graphicspath{{../E10_AlgoritmoNewtonEGradiente/E10_Images/}}
+\input{../E10_AlgoritmoNewtonEGradiente/E10_AlgoritmoNewtonEGradiente.tex}
+
+\end{document}
