@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -e
 
-# Usa la cartella corrente se contiene main.tex, altrimenti la cartella dello script
-if [ ! -f "main.tex" ]; then
+# Usa la cartella corrente se contiene Full_Esercitazioni.tex, altrimenti la cartella dello script
+if [ ! -f "Full_Esercitazioni.tex" ]; then
   cd "$(dirname "$0")"
 fi
-if [ ! -f "main.tex" ]; then
-  echo "ERRORE: main.tex non trovato nella cartella corrente." >&2
+if [ ! -f "Full_Esercitazioni.tex" ]; then
+  echo "ERRORE: Full_Esercitazioni.tex non trovato nella cartella corrente." >&2
   exit 1
 fi
 
@@ -15,24 +15,25 @@ fi
 FORCE_BN_PAGES="65,66"
 
 BUILD_LOG=$(mktemp)
-trap 'rm -f "$BUILD_LOG"' EXIT
+GS_LOG=$(mktemp)
+trap 'rm -f "$BUILD_LOG" "$GS_LOG"' EXIT
 
-echo "==> Compilazione di main.tex con XeLaTeX..."
-if ! latexmk -xelatex -interaction=nonstopmode main.tex >"$BUILD_LOG" 2>&1; then
+echo "==> Compilazione di Full_Esercitazioni.tex con XeLaTeX..."
+if ! latexmk -xelatex -interaction=nonstopmode Full_Esercitazioni.tex >"$BUILD_LOG" 2>&1; then
   echo "" >&2
-  echo "ERRORE durante la compilazione di main.tex!" >&2
+  echo "ERRORE durante la compilazione di Full_Esercitazioni.tex!" >&2
   echo "----------------------------------------------------------------------" >&2
-  if [ -f "main.log" ]; then
-    grep -n -A 4 "^!" main.log | head -n 40 >&2 || true
+  if [ -f "Full_Esercitazioni.log" ]; then
+    grep -n -A 4 "^!" Full_Esercitazioni.log | head -n 40 >&2 || true
   fi
   echo "----------------------------------------------------------------------" >&2
   tail -n 20 "$BUILD_LOG" >&2
   exit 1
 fi
 
-TOTAL_PAGES=$(pdfinfo main.pdf | awk -F: '/^Pages:/ {gsub(/ /,"",$2); print $2}')
+TOTAL_PAGES=$(pdfinfo Full_Esercitazioni.pdf | awk -F: '/^Pages:/ {gsub(/ /,"",$2); print $2}')
 TOTAL_SHEETS=$(( (TOTAL_PAGES + 1) / 2 ))
-echo "==> OK! main.pdf: $TOTAL_PAGES pagine ($TOTAL_SHEETS fogli fronte-retro)"
+echo "==> OK! Full_Esercitazioni.pdf: $TOTAL_PAGES pagine ($TOTAL_SHEETS fogli fronte-retro)"
 
 if ! command -v gs >/dev/null 2>&1; then
   echo "ERRORE: Ghostscript ('gs') non installato, impossibile analizzare/dividere il PDF." >&2
@@ -40,7 +41,7 @@ if ! command -v gs >/dev/null 2>&1; then
 fi
 
 echo "==> Analisi inchiostro CMYK..."
-COLOR_PAGES=$(gs -o - -sDEVICE=inkcov main.pdf 2>&1 | LC_ALL=C awk -v skip="$FORCE_BN_PAGES" '
+COLOR_PAGES=$(gs -o - -sDEVICE=inkcov Full_Esercitazioni.pdf 2>&1 | LC_ALL=C awk -v skip="$FORCE_BN_PAGES" '
   BEGIN {
     n = split(skip, arr, /[, ]+/)
     for (i = 1; i <= n; i++) if (arr[i] != "") forced_bn[arr[i]+0] = 1
@@ -90,19 +91,27 @@ COL_P=0
 BN_P=0
 
 if [ "$COLOR_LIST" != "-" ]; then
-  gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dDOPDFMARKS=false \
-    -sPageList="$COLOR_LIST" -sOutputFile=pagineColori.pdf main.pdf
+  if ! gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dPreserveAnnots=false -dNOOUTLINES \
+      -sPageList="$COLOR_LIST" -sOutputFile=pagineColori.pdf Full_Esercitazioni.pdf >"$GS_LOG" 2>&1; then
+    echo "ERRORE durante la creazione di pagineColori.pdf:" >&2
+    cat "$GS_LOG" >&2
+    exit 1
+  fi
   COL_P=$(pdfinfo pagineColori.pdf | awk -F: '/^Pages:/ {gsub(/ /,"",$2); print $2}')
 fi
 
 if [ "$BN_LIST" != "-" ]; then
-  gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dDOPDFMARKS=false \
-    -sPageList="$BN_LIST" -sOutputFile=pagineBiancoNero.pdf main.pdf
+  if ! gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dPreserveAnnots=false -dNOOUTLINES \
+      -sPageList="$BN_LIST" -sOutputFile=pagineBiancoNero.pdf Full_Esercitazioni.pdf >"$GS_LOG" 2>&1; then
+    echo "ERRORE durante la creazione di pagineBiancoNero.pdf:" >&2
+    cat "$GS_LOG" >&2
+    exit 1
+  fi
   BN_P=$(pdfinfo pagineBiancoNero.pdf | awk -F: '/^Pages:/ {gsub(/ /,"",$2); print $2}')
 fi
 
 echo "----------------------------------------------------------------------"
-echo " Pagine singole a COLORI (per stampa mista da file unico main.pdf):"
+echo " Pagine singole a COLORI (per stampa mista da file unico Full_Esercitazioni.pdf):"
 echo "   ${COLOR_PAGES:-nessuna}"
 echo ""
 if [ "$COL_P" -gt 0 ]; then
