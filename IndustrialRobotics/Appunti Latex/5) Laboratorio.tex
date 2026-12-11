@@ -3192,12 +3192,22 @@ Quando il Wave Generator viene montato all'interno del FlexSpline, la deformazio
 
 Quando il motore mette in rotazione oraria il Wave Generator, l'asse maggiore dell'ellisse ruota con esso, propagando l'onda di deformazione elastica lungo la circonferenza del FlexSpline e spostando progressivamente le zone di ingranamento. Poiché la Circular Spline è bloccata al telaio e possiede due denti in più rispetto alla boccola flessibile ($z_{\text{FS}} = z_{\text{CS}} - 2$), a ogni giro completo ($360^\circ$) del Wave Generator il FlexSpline non si ritrova nella posizione angolare di partenza, ma è costretto a scalare indietro di esattamente \textbf{due denti} rispetto alla corona fissa.
 
-Nella configurazione standard (con Circular Spline fissa a telaio, ingresso sul Wave Generator e uscita sul FlexSpline), il rapporto di trasmissione $\tau_{\text{HD}}$ è quindi dato dal rapporto tra lo spostamento angolare compiuto dal FlexSpline in un giro (pari a $z_{\text{FS}} - z_{\text{CS}}$ denti) e il numero totale dei suoi denti $z_{\text{FS}}$:
+Nella configurazione standard (Circular Spline fissa a telaio, ingresso sul Wave Generator e uscita sulla Flexspline), il rapporto di trasmissione $\tau_{\text{HD}} = \frac{\omega_{\text{FS}}}{\omega_{\text{WG}}}$ si ricava applicando la \textbf{formula di Willis}.
+
+Ponendosi nel sistema di riferimento solidale al Wave Generator, e supponendo che tutto il sistema ruoti con una velocità angolare $-\omega_{\text{WG}}$, le velocità relative di Flexspline (FS) e Circular Spline (CS) risultano $\omega'_{\text{FS}} = \omega_{\text{FS}} - \omega_{\text{WG}}$ e $\omega'_{\text{CS}} = \omega_{\text{CS}} - \omega_{\text{WG}}$. Il rapporto di Willis $p_0$ è quindi:
 \[
-    \boxed{\tau_{\text{HD}} = \frac{\omega_{\text{out}}}{\omega_{\text{in}}} = \frac{\omega_{\text{FS}}}{\omega_{\text{WG}}} = -\frac{z_{\text{CS}} - z_{\text{FS}}}{z_{\text{FS}}} = -\frac{2}{z_{\text{FS}}}}
-    \label{eq:formula_hd}
+    p_0 = \frac{\omega_{\text{FS}} - \omega_{\text{WG}}}{\omega_{\text{CS}} - \omega_{\text{WG}}}
 \]
-Il segno negativo evidenzia che l'albero di uscita solidale al FlexSpline ruota in verso opposto rispetto all'albero motore collegato al Wave Generator.
+Poiché in tale riferimento la FS e la CS ingranano internamente come due ruote dentate ordinarie (mantenendo lo stesso verso di rotazione), il rapporto di trasmissione relativo vale $p_0 = +\frac{z_{\text{CS}}}{z_{\text{FS}}}$. Uguagliando le due espressioni e imponendo la condizione di vincolo sulla Circular Spline ($\omega_{\text{CS}} = 0$), si ottiene:
+\[
+    \frac{\omega_{\text{FS}} - \omega_{\text{WG}}}{-\omega_{\text{WG}}} = \frac{z_{\text{CS}}}{z_{\text{FS}}}
+    \quad\Longrightarrow\quad
+    1 - \underbrace{\frac{\omega_{\text{FS}}}{\omega_{\text{WG}}}}_{\tau_{\text{HD}}} = \frac{z_{\text{CS}}}{z_{\text{FS}}}
+\]
+Isolando $\tau_{\text{HD}}$, si giunge infine all'espressione del rapporto di trasmissione:
+\[
+    \tau_{\text{HD}} = 1 - \frac{z_{\text{CS}}}{z_{\text{FS}}} = \frac{z_{\text{FS}} - z_{\text{CS}}}{z_{\text{FS}}} = - \frac{z_{\text{CS}} - z_{\text{FS}}}{z_{\text{FS}}}
+\]
 
 \paragraph{Esempio Analitico Di Calcolo}
 Si consideri un riduttore Harmonic Drive avente un FlexSpline con $z_{\text{FS}} = 200$ denti e una Circular Spline con $z_{\text{CS}} = 202$ denti. Applicando la relazione appena ricavata, il rapporto di trasmissione vale:

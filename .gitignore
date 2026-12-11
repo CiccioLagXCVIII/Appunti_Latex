@@ -110,8 +110,8 @@ promptRiscrizione.md
 ## =================================================================
 ## RACCOLTA PDF ESERCITAZIONI E SCRIPT POST-COMPILAZIONE
 ## =================================================================
-collectEsercitazioni.ps1
 **/E0_PDF_Esercitazioni/
 **/E10_PDF_Esercitazioni/
 .agents/
 IndustrialRobotics/Appunti Latex/corrispondenzeMatlab.md
+appuntiBLDC.md
