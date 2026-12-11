@@ -3229,22 +3229,21 @@ L'impiego dei riduttori armonici nei manipolatori robotici è dettato da specifi
 % AA Parte 5 - Attuazione Cedevole E Soft Robotics
 
 \section{Attuazione Cedevole E Soft Robotics}
-
-La \textit{Robotica Industriale}  si basa sul principio della \textbf{Massima Rigidezza Strutturale} per  elevata accuratezza. In contesti di interazione uomo-robot o per la manipolazione di oggetti fragili, tale rigidezza può introdurre vincoli operativi. La \textbf{Soft Robotics} supera questi limiti integrando elementi deformabili e elastici che consentono movimenti più sicuri. I principali vantaggi sono:
+La \textit{Soft Robotics} consiste nell'integrazione di elementi elastici o deformabili nella catena cinematica, tipicamente nei giunti (tramite attuatori cedevoli) o nell'End Effector (\textit{soft gripper}), al fine di consentire la manipolazione di oggetti fragili o irregolari e assorbire impatti. I principali vantaggi sono:
 
 \begin{enumerate}
-    \item \textbf{Sicurezza Intrinseca (\textit{Intrinsic Safety})}: La cedevolezza strutturale permette al robot di assorbire parte dell'energia di un urto attraverso la deformazione passiva dei suoi elementi elastici. In caso di collisione con una persona, questa proprietà contribuisce a ridurre le forze di contatto, aumentando la sicurezza anche in presenza di guasti ai sensori o al sistema di controllo, prima ancora dell'intervento dei sistemi elettronici di emergenza.
+    \item \textbf{Sicurezza Intrinseca}: La presenza di elementi elastici permette al robot di assorbire parte dell'energia di un urto deformandosi. In caso di collisione con una persona, questo riduce subito le forze di contatto, garantendo una protezione meccanica immediata ancora prima che intervengano i sensori o i sistemi elettronici di emergenza.
 
-    \item \textbf{Attenuazione Dei Carichi Impulsivi}: Durante una collisione con un ostacolo rigido, la rapida decelerazione può generare picchi di forza e coppia che sollecitano gli ingranaggi e gli altri componenti della trasmissione. La cedevolezza meccanica attenua questi picchi, agendo come un filtro passa-basso e riducendo i carichi impulsivi trasmessi all'albero motore, con potenziali benefici in termini di protezione e durata dei componenti.
+    \item \textbf{Attenuazione Carichi Impulsivi}: Quando il robot urta un ostacolo rigido, la frenata improvvisa genera picchi di forza molto intensi che rischiano di danneggiare ingranaggi e trasmissioni. La cedevolezza meccanica smorza questi colpi comportandosi come un filtro passa-basso: protegge così l'albero motore e il riduttore, aumentandone la durata nel tempo.
 
-    \item \textbf{Accumulo E Restituzione Di Energia Elastica}: Analogamente al sistema muscolo-tendineo biologico, gli elementi elastici possono immagazzinare energia potenziale durante la deformazione e restituirla successivamente durante il movimento. L'energia accumulata è espressa da
+    \item \textbf{Accumulo E Restituzione Energia}: In modo simile ai muscoli e ai tendini biologici, gli elementi elastici possono immagazzinare energia quando si deformano e rilasciarla nella fase successiva del movimento. Nel caso di un giunto rotazionale, l'energia accumulata è data da:
     \[
-        E = \frac{1}{2} k \Delta x^2
+        E = \frac{1}{2} k \Delta \theta^2
     \]
-    dove $k$ è la rigidezza elastica e $\Delta x$ è la deformazione. Il recupero di questa energia può ridurre il fabbisogno energetico dell'attuatore e consentire picchi di potenza meccanica superiori a quelli erogabili istantaneamente dal motore da solo, risultando particolarmente utile nei movimenti dinamici, come salti e lanci.
+    dove $k$ è la rigidezza elastica e $\Delta \theta$ è la deformazione angolare (o analogamente $\Delta x$ per un moto lineare). Recuperare questa energia permette di ridurre i consumi nei movimenti ripetitivi e di ottenere picchi di potenza superiori a quelli del solo motore, risultando molto utile in compiti veloci e dinamici come il \textit{pick-and-place} ad alta frequenza.
 \end{enumerate}
 
-\subsection{Muscoli Pneumatici Artificiali (PAM - Pneumatic Artificial Muscles)}
+\subsection{Muscoli Pneumatici Artificiali (Pneumatic Artificial Muscles)}
 
 Tra i principali attuatori cedevoli a fluido si distinguono i \textbf{Muscoli Pneumatici Artificiali} (\textit{PAM}), noti prevalentemente nella configurazione a \textbf{muscoli di McKibben}, originariamente introdotti da Joseph L. McKibben negli anni '50 per applicazioni biomediche e protesiche.
 
@@ -3262,7 +3261,7 @@ L'immissione di aria a pressione $p$ induce la dilatazione radiale della membran
 \end{equation}
 
 Dove $\theta_b$ è l'angolo di intreccio istantaneo e $\theta_{b0}$ quello iniziale a riposo. Al raggiungimento dell'angolo critico di equilibrio cinematico $\theta_b \approx 54^\circ 44'$, il termine geometrico in parentesi si annulla, portando a zero la forza tensile netta per qualsiasi livello di pressione. L'escursione utile di contrazione assiale è limitata al $20\% \div 30\%$ della lunghezza a riposo $l_0$.
-
+\newpage
 \subsubsection{Regimi Operativi Fondamentali}
 
 L'equilibrio meccanico del muscolo artificiale si suddivide in due modalità di esercizio:
@@ -3341,11 +3340,12 @@ La figura descrive la realizzazione costruttiva di un attuatore lineare SEA deri
 \begin{minipage}[t]{0.48\textwidth}
     La catena meccanica è composta da:
     \begin{enumerate}
-        \item Motore elettrico DC accoppiato a un riduttore epicicloidale (\textbf{DC motor with gearbox});
-        \item Vite a ricircolo di sfere (\textbf{ball screw}) e chiocciola flangiata (\textbf{ball nut plate}) per la conversione rotazione-traslazione;
-        \item Carrello mobile d'azionamento (\textbf{moving sub-assembly}) scorrevole su guide rettificate parallele (\textbf{guide rods});
-        \item Coppia di molle elicoidali in acciaio precaricate e montate in opposizione (\textbf{springs}), interposte tra chiocciola e asta condotta;
-        \item Stelo d'uscita (\textbf{moving rod}) provvisto di testata terminale per il collegamento al carico (\textbf{load connection terminal}).
+        \item motore elettrico DC accoppiato a un riduttore epicicloidale
+        \item vite a ricircolo di sfere per la conversione rotazione-traslazione
+        \item carrello mobile scorrevole su guide rettificate parallele
+        \item coppia di molle elicoidali in acciaio montate in contrapposizione
+        \item sensore per la misura della deformazione $\Delta x$ delle molle, necessaria per stimare la forza tramite la legge di Hooke
+        \item elemento terminale dell'attuatore, dotato di attacco per l'\textit{end-effector} o per il collegamento al \textit{link} successivo
     \end{enumerate}
 \end{minipage}
 \hfill
@@ -3353,7 +3353,7 @@ La figura descrive la realizzazione costruttiva di un attuatore lineare SEA deri
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.99\linewidth]{SEAStruct.jpg}
-        \caption{Spaccato costruttivo di attuatore lineare SEA a ricircolo di sfere con molle contrapposte.}
+        \caption{Spaccato costruttivo di un attuatore lineare SEA a ricircolo di sfere con molle contrapposte.}
     \end{figure}
 \end{minipage}
 \newpage
