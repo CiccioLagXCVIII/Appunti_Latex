@@ -1227,9 +1227,10 @@ E di conseguenza:
 Tale soluzione degenera quando \( c(\theta) = 0 \) (ovvero \( \theta = \pm\frac{\pi}{2} \)), in questo caso è infatti possibile determinare soltanto la somma o la differenza di \( \psi \) e \( \phi \).
 
 \newpage
-\subsection{Angoli RPY (Roll - Pitch - Yaw)}
-Un'altra terna di angoli di Eulero trae origine da una descrizione delle rotazioni usata frequentemente in campo (aero)nautico. Tali sono gli angoli RPY cioè \textbf{Roll}--\textbf{Pitch}--\textbf{Yaw}, ovvero, rispettivamente, per il moto di rollio, beccheggio e imbardata di uno scafo.\\
-In questo caso, la terna di angoli $\boldsymbol{\alpha} = [\phi \; \theta \; \psi]^T$ rappresenta rotazioni definite rispetto a una terna fissa solidale al baricentro dello scafo.
+\subsection{Angoli RPY (Roll--Pitch--Yaw)}
+Un'altra rappresentazione minima dell'orientamento trae origine dalla descrizione delle rotazioni usata in ambito (aero)nautico. Questi sono gli angoli RPY, ovvero \textbf{Roll} (rollio), \textbf{Pitch} (beccheggio) e \textbf{Yaw} (imbardata), che descrivono l'assetto di uno scafo o di un velivolo.
+
+In questo caso, la terna di angoli $\boldsymbol{\alpha} = [\phi \; \theta \; \psi]^T$ rappresenta una sequenza di rotazioni definite rispetto agli assi di una \textbf{terna fissa} di riferimento.
 
 \begin{center}
     \begin{tikzpicture}
@@ -1238,23 +1239,22 @@ In questo caso, la terna di angoli $\boldsymbol{\alpha} = [\phi \; \theta \; \ps
         \draw[->] (0,0,0) -- (0,3,0) node[below right] {$\mathbf{y}$};
         \draw[->] (0,0,0) -- (0,0,3) node[left] {$\mathbf{z}$};
 
-        \filldraw[black] (0,0,0) circle (1pt) node[anchor=south west] {${O}$};
+        \filldraw[black] (0,0,0) circle (1pt) node[anchor=south west] {$O$};
 
-        \draw[->] (2,0.5,0) arc[start angle=-270, end angle=-90, radius=0.5] node[right] {${\theta}$};
-
-        \draw[->] (0,2.75,1.3) arc[start angle=-180, end angle=0, radius=0.5] node[right] {$\phi$};
-
-        \draw[->] (0.75,0,2.5) arc[start angle=0, end angle=150, radius=0.5] node[left] {$\psi$};
+        % Angoli coerenti con X -> psi, Y -> theta, Z -> phi
+        \draw[->] (2,0.5,0) arc[start angle=-270, end angle=-90, radius=0.5] node[right] {$\psi$};
+        \draw[->] (0,2.75,1.3) arc[start angle=-180, end angle=0, radius=0.5] node[right] {$\theta$};
+        \draw[->] (0.75,0,2.5) arc[start angle=0, end angle=150, radius=0.5] node[left] {$\phi$};
     \end{tikzpicture}
 \end{center}
 
-La rotazione complessiva di cui gli angoli RPY sono rappresentativi viene costruita come segue:
+La rotazione complessiva rappresentata dagli angoli RPY viene costruita applicando in sequenza tre rotazioni elementari intorno agli assi della terna fissa:
 \begin{itemize}
-    \item Si ruota la terna fissa dell'angolo $\psi$ intorno all'asse $X$ (Rollio - Roll); tale rotazione è descritta dalla matrice di rotazione $R_X(\psi)$.
-    \item Si ruota la terna fissa dell'angolo $\theta$ intorno all'asse $Y$ (Beccheggio - Pitch); tale rotazione è descritta dalla matrice di rotazione $R_Y(\theta)$.
-    \item Si ruota la terna fissa dell'angolo $\phi$ intorno all'asse $Z$ (Imbardata - Yaw); tale rotazione è descritta dalla matrice di rotazione $R_Z(\phi)$.
+    \item Rotazione dell'angolo $\psi$ intorno all'asse fisso $X$ (Imbardata -- \textit{Yaw}), descritta da $\mathbf{R}_X(\psi)$;
+    \item Rotazione dell'angolo $\theta$ intorno all'asse fisso $Y$ (Beccheggio -- \textit{Pitch}), descritta da $\mathbf{R}_Y(\theta)$;
+    \item Rotazione dell'angolo $\phi$ intorno all'asse fisso $Z$ (Rollio -- \textit{Roll}), descritta da $\mathbf{R}_Z(\phi)$.
 \end{itemize}
-Dove:
+Le corrispondenti matrici di rotazione elementari sono:
 \[
 \resizebox{\linewidth}{!}{$
     \displaystyle
@@ -1263,37 +1263,35 @@ Dove:
         1 & 0 & 0 \\
         0 & \cos(\psi) & -\sin(\psi) \\
         0 & \sin(\psi) & \cos(\psi)
-    \end{bmatrix}
+    \end{bmatrix},
     \quad
     \mathbf{R}_{Y}(\theta) =
     \begin{bmatrix}
         \cos(\theta) & 0 & \sin(\theta) \\
         0 & 1 & 0 \\
         -\sin(\theta) & 0 & \cos(\theta)
-    \end{bmatrix}
+    \end{bmatrix},
     \quad
     \mathbf{R}_{Z}(\phi) =
     \begin{bmatrix}
         \cos(\phi) & -\sin(\phi) & 0 \\
         \sin(\phi) & \cos(\phi) & 0 \\
         0 & 0 & 1
-    \end{bmatrix}
+    \end{bmatrix}.
 $}
 \]
-La rotazione globale della terna, essendo ottenuta per composizione di rotazioni definite rispetto a una terna fissa, è data dal prodotto delle matrici elementari. La sequenza di rotazioni X-Y-Z corrisponde a un prodotto matriciale in ordine inverso Z-Y-X:
-
+Poiché le rotazioni sono definite rispetto a una terna fissa, la rotazione globale si ottiene \textbf{premoltiplicando} le matrici elementari. La sequenza di rotazioni $X$--$Y$--$Z$ corrisponde quindi al prodotto matriciale in ordine inverso $Z$--$Y$--$X$:
 \[
-    \mathbf{R}(\boldsymbol{\alpha}) = \mathbf{R}_{Z}(\phi) \cdot  \mathbf{R}_{Y}(\theta) \cdot \mathbf{R}_{X}(\psi)
+    \mathbf{R}(\boldsymbol{\alpha}) = \mathbf{R}_{Z}(\phi)\,\mathbf{R}_{Y}(\theta)\,\mathbf{R}_{X}(\psi).
 \]
-
-Facendo i calcoli la matrice di rotazione risultante è:
+Svolgendo il prodotto, e indicando per compattezza $c(\cdot) = \cos(\cdot)$ e $s(\cdot) = \sin(\cdot)$, la matrice di rotazione risultante è:
 \[
-    R(\boldsymbol{\alpha}) =
+    \mathbf{R}(\boldsymbol{\alpha}) =
     \begin{bmatrix}
         c(\phi) c(\theta) & c(\phi) s(\theta) s(\psi) - s(\phi) c(\psi) & c(\phi) s(\theta) c(\psi) + s(\phi) s(\psi) \\
         s(\phi) c(\theta) & s(\phi) s(\theta) s(\psi) + c(\phi) c(\psi) & s(\phi) s(\theta) c(\psi) - c(\phi) s(\psi) \\
         -s(\theta) & c(\theta) s(\psi) & c(\theta) c(\psi)
-    \end{bmatrix},
+    \end{bmatrix}.
 \]
 dove $c$ e $s$ sono le abbreviazioni, rispettivamente di $\cos$ e $\sin$.
 
@@ -2129,18 +2127,18 @@ Le principali sfide di questo problema includono:
     \item L'eventualità che, a causa della struttura del manipolatore, non esistano soluzioni ammissibili.
 \end{itemize}
 \newpage
-\subsection{Spazio dei Giunti e Spazio di Lavoro}
+\subsection{Spazio di Lavoro (Workspace)}
 Per analizzare l'esistenza di soluzioni al problema della cinematica inversa, si definiscono due insiemi fondamentali che caratterizzano lo spazio di lavoro di un manipolatore:
 
 \begin{itemize}
-    \item \textbf{Workspace Primario \( W_{S1} \) (Spazio Raggiungibile)}: È l'insieme di tutti i punti \( p \) che l'end-effector del manipolatore è in grado di raggiungere con \textit{almeno un} orientamento \( \phi \) (o una rotazione \( R \)). Se un punto si trova al di fuori di questo spazio, il problema della cinematica inversa non ammette soluzioni. Al contrario, se un punto \( p \) appartiene a \( W_{S1} \), esiste almeno una configurazione dei giunti che permette di raggiungerlo.
+    \item \textbf{Workspace Primario \( WS_{1} \) (Spazio Raggiungibile)}: È l'insieme di tutti i punti \( p \) che l'end-effector del manipolatore è in grado di raggiungere con \textit{almeno un} orientamento \( \phi \) (o una rotazione \( R \)). Se un punto si trova al di fuori di questo spazio, il problema della cinematica inversa non ammette soluzioni. Al contrario, se un punto \( p \) appartiene a \( WS_{1} \), esiste almeno una configurazione dei giunti che permette di raggiungerlo.
         \begin{flalign*}
             & WS_{1} = \biggl\{ p \in \mathbb{R}^{3} \; : \; \exists \, q \; : \; f(q) = p\biggr\}\\
             & p \; \notin \; WS_{1} \quad\longrightarrow\quad \nexists \; q\\
             & p \; \in \; WS_{1} \quad\longrightarrow\quad \exists \; q
         \end{flalign*}
 
-    \item \textbf{Workspace Secondario \( W_{S2} \) (Spazio di Destrezza)}: È l'insieme dei punti \( p \) che l'end-effector può raggiungere con \textit{qualsiasi} orientamento fisicamente realizzabile. Un punto appartenente a \( W_{S2} \) garantisce la massima destrezza del manipolatore, poiché la sua posizione può essere raggiunta con un'orientazione arbitraria.
+    \item \textbf{Workspace Secondario \( WS_{2} \) (Spazio di Destrezza)}: È l'insieme dei punti \( p \) che l'end-effector può raggiungere con \textit{qualsiasi} orientamento. Un punto appartenente a \( WS_{2} \) garantisce la massima destrezza del manipolatore, poiché la sua posizione può essere raggiunta con un'orientazione arbitraria.
     \[
         WS_{2} = \biggl\{ p \in \mathbb{R}^{3} \; : \forall \, \bm{R} \in SO(3) \; \exists \, q \; : \; ^{0}A_{n}(q) =
         \begin{bmatrix}
@@ -2429,7 +2427,7 @@ Una volta calcolati i valori numerici di $\sin(q_1)$ e $\cos(q_1)$ risolvendo il
 
 
 \subsubsection*{Approccio Alternativo Basato Sulla Geometria Vettoriale}
-Un modo alternativo per affrontare il problema è considerare la cinematica diretta in forma vettoriale. La posizione dell'end effector $P(x,y)$ è la somma dei vettori posizione dei due bracci. Utilizzando le matrici di rotazione $R(\theta)$:
+Un modo alternativo per affrontare il problema è considerare la cinematica diretta in forma vettoriale. La posizione dell'\textit{end-effector} $P(x,y)$ è data dalla somma dei vettori posizione dei due bracci. Utilizzando le matrici di rotazione $R(\theta)$, si ottiene:
 \[
     \begin{bmatrix}
         x \\
@@ -2447,26 +2445,40 @@ Un modo alternativo per affrontare il problema è considerare la cinematica dire
         l_2 \\
         0
     \end{bmatrix}}_{\text{Vettore del secondo braccio}}
-\]
-Questa equazione può essere riordinata per isolare il contributo del primo braccio:
-\[
-    \begin{bmatrix}
-        x \\
-        y
-    \end{bmatrix}
-    -R(q_1 + q_2)
-    \begin{bmatrix}
-        l_2 \\
-        0
-    \end{bmatrix}
     =
     R(q_1)
     \begin{bmatrix}
         l_1 \\
         0
     \end{bmatrix}
+    +
+    R(q_1)R(q_2)
+    \begin{bmatrix}
+        l_2 \\
+        0
+    \end{bmatrix}.
 \]
-Questa formulazione è la base per un'altra tecnica di soluzione della cinematica inversa, dove tipicamente si eleva al quadrato la norma di entrambi i lati per eliminare $q_1$ e risolvere prima per $q_2$. Da lì, si può poi ricavare $q_1$ e infine l'orientamento $\phi$ dell'end-effector. Questo approccio geometrico è spesso più intuitivo e porta alla stessa soluzione finale.
+Raccogliendo $R(q_1)$, l'equazione può essere riscritta come:
+\[
+    \begin{bmatrix}
+        x \\
+        y
+    \end{bmatrix}
+    =
+    R(q_1) \left(
+    \begin{bmatrix}
+        l_1 \\
+        0
+    \end{bmatrix}
+    +
+    R(q_2)
+    \begin{bmatrix}
+        l_2 \\
+        0
+    \end{bmatrix}
+    \right).
+\]
+A questo punto, si può calcolare la norma quadra ad entrambi i membri e siccome $R(q_1)$ è una matrice di rotazione (ortogonale) si ha che $\|R \, v\|^{2} = \|v\|^{2}$ e di conseguenza $q_1$ scompare e si può risolvere per $q_2$. Avendo $q_2$ si sostituisce nell'equazione di partenza che si può risolvere per $q_1$ e infine calcolare l'orientamento come $q_1 + q_2$
 \newpage
 \subsubsection*{Caso Del Manipolatore RRR Planare}
 Estendendo le osservazioni fatte per il manipolatore RR planare al caso del manipolatore RRR planare, la cinematica diretta può essere espressa come segue:

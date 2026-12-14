@@ -1,0 +1,54 @@
+Introduzione:
+  Struttura Meccanica dei Robot:
+    ☐ Robot A Base Fissa (Manipolatori)
+    ☐ Robot Mobili
+    ☐ Robotica Industriale
+  Modellistica, Pianificazione, E Controllo Di Robot:
+    ☐ Modellistica
+    ☐ Pianificazione Del Movimento
+    ☐ Controllo del Movimento
+Cinematica:
+  Posa di un Corpo Rigido:
+    ✔ Matrice Di Rotazione @done(26-12-14)
+  Rappresentazioni Orientamento:
+    ✔ Rappresentazione Asse - Angolo @done(26-12-14)
+    ✔ Angoli Di Eulero @done(26-12-14)
+    ✔ Angoli RPY (Roll - Pitch - Yaw) @done(26-12-14)
+  Trasformazioni Omogenee:
+    ✔ Matrice Trasformazione Omogenea @done(26-12-14)
+  Cinematica Diretta:
+    ✔ Catena Aperta @done(26-12-14)
+    ✔ Convenzione di Denavit-Hartenberg @done(26-12-15)
+  Cinematica Inversa:
+    ✔ Spazio di Lavoro (Workspace) @done(26-12-14 15:57)
+    ✔ Cinematica Manipolatore RR Planare @done(26-12-14 15:57)
+    ✔ Disaccoppiamento Polso - Struttura Portante @done(26-12-13)
+    ✔ Esempio: Disaccoppiamento Manipolatore Stanford @done(26-12-13)
+  Il Problema Cinematico Inverso:
+    ✔ Metodo Newton @done(26-12-14)
+    ✔ Metodo Graadiente @done(26-12-14)
+Cinematica Differenziale E Statica:
+  Cinematica Differenziale:
+    ☐ Derivazione Formale Tramite Sistemi Di Riferimento
+    ☐ Integrazione Numerica dell’Orientamento
+  Velocità Angolare:
+    ☐ Rotazioni Elementari
+    ☐ Angoli di Eulero ZYX
+    ☐ Derivata Formula Di Rodrigues
+  Jacobiano Analitico e Geometrico:
+    ☐ Jacobiano Analitico
+    ☐ Jacobiano Geometrico
+    ☐ Calcolo Dettagliato Dello Jacobiano Geometrico
+    ☐ Specializzazione Per Tipi di Giunto
+    ☐ Costruzione Dello Jacobiano Colonna per Colonna
+    ☐ Calcolo Jacobiano Tramite Cinematica Diretta
+    ☐ Analisi Della Mobilità Tramite Jacobiano
+    ☐ Esempio: Jacobiano Geometrico Del Robot Planare RR
+    ☐ Relazione tra Singolarità e Jacobiano
+    ☐ Spazio Dei Giunti E Spazio Dei Compiti
+    ☐ Analisi Della Mobilità Robot RRR Planare
+    ☐ Cinematica Differenziale Inversa
+    ☐ Esempio: Comportamento In Singolarità Per Il Robot RR Planare
+  Ellissoidi di Manipolabilità:
+    ☐ Ellissoide Di Manipolabilità In Velocità
+    ☐ Ellissoide Di Manipolabilità In Forza
