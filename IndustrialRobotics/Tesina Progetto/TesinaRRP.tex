@@ -1,0 +1,452 @@
+% AA IMPOSTAZIONI DI BASE DEL DOCUMENTO E MOTORE TIPOGRAFICO
+\documentclass[11pt, a4paper]{report}
+
+% BB Localizzazione e Codifica
+\usepackage[italian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% BB Famiglie Tipografiche
+\usepackage{newpxtext}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[scaled=0.88]{zi4}
+
+% BB Microtipografia e Spaziatura Paragrafi
+\usepackage[protrusion=true, expansion=false]{microtype}
+\usepackage{parskip}
+
+% AA GEOMETRIA DI PAGINA E DISTRIBUZIONE SPAZI
+
+% BB Margini e Layout
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=2.3cm,
+    right=2.3cm,
+    top=2.5cm,
+    bottom=2.5cm,
+    headheight=22pt,
+    footskip=30pt
+}
+
+% AA PALETTE COLORI E DESIGN SYSTEM
+
+\usepackage[table]{xcolor}
+
+% BB Colori del Documento (Identità Aziendale/Tecnica)
+\definecolor{primaryNavy}{RGB}{20, 52, 85}     % Colore Per Titoli
+\definecolor{accentBlue}{RGB}{41, 128, 185}    % Colore Secondario
+\definecolor{slateGray}{RGB}{108, 117, 125}    % Grigio Tecnico
+\definecolor{softBg}{RGB}{248, 249, 250}       % Sfondo Codice E Box
+\definecolor{borderGray}{RGB}{222, 226, 230}   % Bordo Separatori
+
+% BB Palette Sintassi per il Codice (Stile VS Code)
+\definecolor{codepurple}{RGB}{204, 120, 220}
+\definecolor{codecyan}{RGB}{78, 201, 176}
+\definecolor{codeorange}{RGB}{206, 145, 120}
+\definecolor{codegreen}{RGB}{106, 153, 85}
+\definecolor{codeblue}{RGB}{86, 156, 214}
+\definecolor{codegray}{rgb}{0.5, 0.5, 0.5}
+
+% AA Header E Footer
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}              % Reset Impostazioni
+
+% BB Testata Pagine
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\footnotesize\color{slateGray}\leftmark}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{primaryNavy}manipolatoreRRP}
+
+% BB Piè di Pagina Pagine
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\sffamily\footnotesize\color{primaryNavy}\thepage}
+
+% BB Ridefinizione Stile Plain
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\sffamily\footnotesize\color{primaryNavy}\thepage}
+}
+
+% AA Struttura Gerarchica Dei Titoli
+
+\usepackage{titlesec}
+
+% BB Formato Dei Capitoli
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily}
+  {\flushright\fontsize{46}{46}\selectfont\bfseries\color{primaryNavy!25}\thechapter}
+  {-20pt}
+  {\huge\bfseries\color{primaryNavy}}
+  [\vspace{4pt}{\color{primaryNavy!40}\titlerule[1pt]}]
+
+\titlespacing*{\chapter}{0pt}{10pt}{25pt}
+
+% BB Formato Sezioni, Sottosezioni e Paragrafi
+\titleformat{\section}
+  {\normalfont\sffamily\LARGE\bfseries\color{primaryNavy}}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\sffamily\Large\bfseries\color{primaryNavy!90}}{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\large\bfseries\color{slateGray}}{\thesubsubsection}{1em}{}
+
+% AA Strumenti Matematici, Grafici E Tabelle
+
+% BB Pacchetti Matematici
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{newpxmath}
+\usepackage{bm}
+\usepackage{siunitx}
+\setlength{\arraycolsep}{10pt}
+
+% BB Grafica E Diagrammi
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{./Images/}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, quotes}
+\usepackage{dirtree}
+
+% BB Stile Didascalie Immagini
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{
+    font={small},
+    labelfont={bf,sf,color=primaryNavy},
+    textfont={color=black!85},
+    labelsep=quad,
+    skip=8pt
+}
+\captionsetup[sub]{
+    font={footnotesize},
+    labelfont={bf,sf,color=primaryNavy}
+}
+
+% BB Tabelle
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\renewcommand{\arraystretch}{1.25}
+
+% AA Blocchi Di Codice
+
+\usepackage{listings}
+
+% BB Stile Di Base Per Tutti I Linguaggi
+\lstdefinestyle{baseStyle}{
+    backgroundcolor=\color{softBg},
+    commentstyle=\color{codegreen}\itshape,
+    stringstyle=\color{codeorange},
+    basicstyle=\footnotesize\ttfamily,
+    breaklines=true,
+    breakatwhitespace=false,
+    keepspaces=true,
+    numbers=none,
+    frame=leftline,
+    framerule=2pt,
+    rulecolor=\color{primaryNavy!40},
+    xleftmargin=10pt,
+    framexleftmargin=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    captionpos=b,
+    keywordstyle=\bfseries,
+}
+
+% BB Stili Linguaggi Specifici (Bash, Python, XML)
+\lstdefinestyle{bashStyle}{
+    style=baseStyle,
+    language=bash,
+    keywordstyle={\color{codeblue}\bfseries},
+    morekeywords={echo, ls, cd, mkdir, rm, cp, mv, sudo, apt-get, if, then, else, fi, for, in, do, done, while, case, esac, function},
+}
+
+\lstdefinestyle{pythonStyle}{
+    style=baseStyle,
+    language=Python,
+    keywordstyle=[1]{\color{codepurple}\bfseries},
+    keywordstyle=[2]{\color{codeblue}},
+    keywordstyle=[3]{\color{codecyan}\itshape},
+    morekeywords={
+        True, False, None, self, as, with, and, or, not, is, in,
+        def, class, import, from, return, if, else, elif, for, while,
+        try, except, finally, raise, pass, lambda, yield, global, nonlocal
+    },
+    morekeywords=[2]{
+        print, len, range, int, str, float, list, dict, set, tuple, type,
+        open, super, isinstance, zip, enumerate, map, filter
+    },
+    morekeywords=[3]{
+        __init__, __str__, __repr__
+    },
+    sensitive=true,
+}
+
+\lstdefinestyle{XMLStyle}{
+    style=baseStyle,
+    language=XML,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    morekeywords={version, encoding},
+    otherkeywords={=},
+    stringstyle=\color{codeorange},
+    tagstyle=\color{codeblue},
+    ndkeywordstyle=\color{codecyan},
+}
+
+% AA Collegamenti Riferimenti Ed Elenchi
+
+% BB Collegamenti Ipertestuali
+\usepackage[unicode]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryNavy,
+    urlcolor=accentBlue,
+    citecolor=accentBlue,
+    pdftitle={Tesina Industrial Robotics - Manipolatore RRP},
+    pdfauthor={Francesco Lo Verde},
+    pdfpagemode=UseOutlines,
+}
+\usepackage{bookmark}
+
+% BB Riferimenti Incrociati Ed Elenchi
+\usepackage[italian,capitalize]{cleveref}
+\usepackage{enumitem}
+\setlist{noitemsep, topsep=4pt, leftmargin=1.5em}
+
+% AA Macro Personalizzate E Comandi Aggiuntivi
+
+% BB Formattazione Commenti Dirtree
+\renewcommand{\DTcomment}[1]{%
+  \dotfill\parbox[t]{7cm}{\raggedright\DTstylecomment{#1}}%
+}
+
+\usepackage{comment}
+
+\begin{document}
+% --- Pagina del Titolo ---
+\begin{titlepage}
+    \centering
+    \sffamily
+
+    % --- SEZIONE SUPERIORE: LOGO E UNIVERSITÀ ---
+    \vspace*{0.2cm}
+    \includegraphics[width=0.34\textwidth]{LogoUnipg.png}\par
+    \vspace{0.8cm}
+
+    {\scshape\Large\bfseries\color{primaryNavy} Università degli Studi di Perugia\par}
+    \vspace{0.25cm}
+    {\large\bfseries\color{slateGray} Dipartimento di Ingegneria\par}
+
+    \vfill
+
+    % --- SEZIONE CENTRALE: CORSO E TITOLO ---
+    {\Large\bfseries\color{accentBlue} CORSO DI INDUSTRIAL ROBOTICS\par}
+    \vspace{0.6cm}
+
+    \begin{minipage}{0.95\linewidth}
+        \centering
+        {\fontsize{22}{28}\selectfont \bfseries \color{primaryNavy} Sviluppo Di Un Package ROS Per La Modellazione E L'Analisi Cinematica Di Un Manipolatore RRP (3 DOF)\par}
+    \end{minipage}
+
+    \vspace{0.7cm}
+    {\color{accentBlue}\rule{0.65\linewidth}{1.4pt}}\par
+
+    \vfill
+
+    % --- SEZIONE INFERIORE: DATI DELLO STUDENTE ---
+    \begin{minipage}{0.85\linewidth}
+        \large
+        \begin{tabular}{@{} l l}
+            \multicolumn{2}{l}{\textbf{\color{primaryNavy}Studente:}} \\
+            \addlinespace[0.4em]
+            Nome:  & \textbf{Francesco Lo Verde} \\
+            Email: & \texttt{francesco.loverde@studenti.unipg.it} \\
+        \end{tabular}
+    \end{minipage}
+
+    \vspace{1.5cm}
+
+    % --- PIÈ DI PAGINA: ANNO ACCADEMICO ---
+    {\large\bfseries\color{slateGray} Anno Accademico 2025--2026\par}
+    \vspace*{0.2cm}
+
+\end{titlepage}
+
+\chapter{Introduzione}
+\section{Obiettivi Del Progetto}
+Questo report documenta lo sviluppo di un pacchetto \textbf{Robot Operating System (ROS)} denominato \texttt{manipolatoreRRP}, mirato alla simulazione, al controllo e all'analisi cinematica di un manipolatore robotico a tre gradi di libertà (RRP - Rotatorio, Rotatorio, Prismatico) con end-effector fisso orientato verso il basso.
+
+L'obiettivo primario è la creazione di un ambiente virtuale integrato che permetta di validare la cinematica diretta (calcolata analiticamente tramite la convenzione di Denavit-Hartenberg) e di implementare la cinematica inversa, il controllo dei limiti fisici dei giunti e l'analisi delle singolarità geometriche.
+
+\subsection{Il Manipolatore RRP}
+La struttura del manipolatore sviluppato (mostrata in Figura~\ref{fig:modello_robot}) si basa su una catena cinematica seriale a tre gradi di libertà principali più un End-Effector fisso, progettata per coniugare pulizia geometrica e realismo meccanico. Per evitare l'effetto visivo irrealistico dello scorrimento dell'intera guida lineare, la scatola del giunto prismatico è solidale al braccio precedente, consentendo solo allo stelo interno di scorrere fisicamente. Ciascun giunto rotatorio è inoltre protetto visivamente da sfere estetiche per eliminare vuoti d'aria o compenetrazioni geometriche.
+\begin{figure}[htbp]
+    \includegraphics[width=0.75\linewidth]{isoViewNoBg.png}
+    \caption{Modello 3D del manipolatore RRP.}
+    \label{fig:modello_robot}
+\end{figure}
+
+\chapter{Strumenti E Architettura Del Sistema}
+\label{chap:strumenti_tecnologie}
+
+\section{Il Framework ROS (Robot Operating System)}
+L'infrastruttura software sfrutta le potenzialità di \textbf{ROS (Robot Operating System) Noetic}. La modularità del framework ha consentito di separare nettamente la definizione geometrica del manipolatore dalla logica algoritmica di controllo e calcolo cinematico.
+
+L'interconnessione tra i nodi avviene dinamicamente mediante la pubblicazione e sottoscrizione sul topic \texttt{/joint\_states} e l'interrogazione dell'albero delle trasformazioni (\texttt{/tf}). A seconda dell'argomento di lancio impostato dall'utente, il sistema si adatta a due diverse topologie di comunicazione, illustrate nei grafi ROS di Figura~\ref{fig:ros_graphs}.
+
+\section{Struttura del Package \texttt{manipolatoreRRP}}
+Il progetto è strutturato come un package ROS standard denominato \texttt{manipolatoreRRP}. Di seguito viene riportato l'albero effettivo dei file che compongono l'architettura:
+
+\dirtree{%
+.1 manipolatoreRRP.
+.2 CMakeLists.txt\DTcomment{File di configurazione ROS}.
+.2 package.xml\DTcomment{File delle dipendenze ROS}.
+.2 config.
+.3 robotParameters.yaml\DTcomment{Parametri fisici del robot}.
+.2 launch.
+.3 manipolatoreRRP.launch\DTcomment{File di avvio}.
+.2 rviz.
+.3 manipolatoreRRP.rviz\DTcomment{File di configurazione RViz}.
+.2 scripts.
+.3 directKinematics.py\DTcomment{Script per la cinematica diretta}.
+.3 inverseKinematics.py\DTcomment{Script per la cinematica inversa}.
+.3 jointController.py\DTcomment{Script per il controllo dei giunti}.
+.3 kinematicsUtils.py\DTcomment{File di utilità per la cinematica}.
+.3 tfPrinter.py\DTcomment{Node listener per la stampa della posa}.
+.2 urdf.
+.3 manipolatoreRRP.urdf.xacro\DTcomment{Descrizione geometrica}.
+}
+
+\chapter{Modellazione Cinematica Del Manipolatore}
+\label{chap:modellazione_cinematica}
+
+La modellazione cinematica descrive matematicamente le relazioni geometriche tra le coordinate dei giunti di un manipolatore e la posa (posizione e orientamento) dell'organo terminale nello spazio tridimensionale. Per l'analisi del manipolatore a tre gradi di libertà (RRP) in oggetto, si è adottato il formalismo cinematico basato sulla convenzione di Denavit-Hartenberg.
+
+Nel caso di giunti rotatori, la variabile di giunto è l'angolo \(\theta_i = q_i\), mentre per i giunti prismatici la variabile è l'estensione lineare \(d_i\). La composizione dei quattro movimenti elementari associati a questi parametri si traduce nella matrice di trasformazione omogenea standard \({}^{i-1}T_i\):
+\[
+\scalebox{0.8}{$
+    {}^{i-1}T_i =
+    \begin{pmatrix}
+        \cos\theta_i & -\sin\theta_i\cos\alpha_i & \sin\theta_i\sin\alpha_i & a_i\cos\theta_i \\
+        \sin\theta_i & \cos\theta_i\cos\alpha_i & -\cos\theta_i\sin\alpha_i & a_i\sin\theta_i \\
+        0 & \sin\alpha_i & \cos\alpha_i & d_i \\
+        0 & 0 & 0 & 1
+    \end{pmatrix}
+$}
+\]
+
+Applicando questa convenzione al manipolatore RRP in esame, si definisce la tabella dei parametri DH riportata in Tabella~\ref{tab:dh_rrp}. I parametri costanti integrano rigorosamente gli offset strutturali dovuti alle sfere estetiche dei giunti (di raggio \(r_{g} = 0.05\) m) e alla scatola di guida cubica del giunto prismatico (di lato \(b = 0.10\) m).
+
+\begin{table}[htbp]
+    \centering
+    \resizebox{0.6\textwidth}{!}{
+        \begin{tabular}{|c|c|c|c|c|c|}
+            \hline
+            \textbf{Trasformazione} & \textbf{\# Link} & \(\bm{\theta_i}\) & \(\bm{d_i}\) & \(\bm{a_i}\) & \(\bm{\alpha_i}\) \\
+            \hline
+            $RF_{0} \to RF_{1}$ & 1 & $q_{1}$ & $d_{1} = 2r_g + l_1 + r_g$ & 0 & $-\frac{\pi}{2}$ \\
+            \hline
+            $RF_{1} \to RF_{2}$ & 2 & $q_{2}$ & 0 & $a_{2} = r_g + l_2 + \frac{b}{2}$ & $\frac{\pi}{2}$ \\
+            \hline
+            $RF_{2} \to RF_{EE}$ & 3 & 0 & $d_{3} = q_3 - \left(l_3 + \frac{b}{2}\right)$ & 0 & $-\pi$ \\
+            \hline
+        \end{tabular}
+    }
+    \caption{Parametri di Denavit-Hartenberg per il manipolatore RRP.}
+    \label{tab:dh_rrp}
+\end{table}
+
+La cinematica diretta del manipolatore esprime la posa del frame dell'end-effector (\(RF_{EE}\)) rispetto al frame alla base della colonna (\(RF_0\)), ed è ricavata dal prodotto ordinato delle matrici di trasformazione omogenea locali:
+\[
+    {}^{0}T_{EE} = {{}^{0}T_1}(q_1) \cdot {{}^{1}T_2}(q_2) \cdot {{}^{2}T_{EE}}(q_3)
+\]
+
+
+\chapter{Analisi Della Trasformazione Cinematica}
+\label{chap:analisi_cinematica}
+
+La validazione analitica e numerica rappresenta una fase fondamentale per assicurare che il modello cinematico implementato in simulazione corrisponda coerentemente alle equazioni geometriche teoriche. A tale scopo, è stato sviluppato uno script di analisi in Python che interroga in tempo reale le trasformazioni fornite dal sistema di coordinate di ROS.
+
+\section{Validazione Della Posa Nella Configurazione Di Home}
+\label{sec:validazione_posa}
+
+La validazione numerica del sistema è stata condotta ponendo il manipolatore nella configurazione geometrica fondamentale di "Home", caratterizzata da valori di giunto nulli:
+\[
+    \mathbf{q}_{home} = [q_1, q_2, q_3]^T = [0.0 \text{ rad}, 0.0 \text{ rad}, 0.0 \text{ m}]^T
+\]
+
+All'avvio del sistema tramite il file \texttt{manipolatoreRRP.launch} con interfaccia grafica attiva, i giunti vengono posizionati di default a zero. In questa condizione, lo script \texttt{tfPrinter.py} intercetta la trasformazione spaziale e produce a terminale il seguente output:
+
+\begin{verbatim}
+[tfPrinter] -----------------------------------------------------
+[tfPrinter] Trasformazione Da 'endEffector' A 'world':
+[tfPrinter] Timestamp: 1791791903.3231
+[tfPrinter] Posizione End Effector (Traslazione X, Y, Z):  [ 2.5501, 0.0000, 0.3501 ]
+[tfPrinter] Quaternione (Orientamento X, Y, Z, W):  [ 1.0000, -0.0000, 0.0001, 0.0000 ]
+
+[tfPrinter] Matrice Trasformazione Omogenea world - endEffector:
+[[ 1.   -0.    0.    2.55]
+ [-0.   -1.   -0.    0.  ]
+ [ 0.    0.   -1.    0.35]
+ [ 0.    0.    0.    1.  ]]
+\end{verbatim}
+\newpage
+\subsection{Correlazione Analitica Con Il Modello Geometrico}
+\label{subsec:discussione_risultati}
+
+Per validare rigorosamente la correttezza della catena cinematica, si confrontano i valori misurati a terminale con la risoluzione analitica basata sulle matrici di Denavit-Hartenberg. Le trasformazioni geometriche globali che collegano il frame \texttt{world} al frame \texttt{endEffector} sono descritte dall'espressione:
+\[
+    {}^{world}T_{EE} = {{}^{world}T_{base}} \cdot {{}^{base}T_0} \cdot {{}^{0}T_1}(q_1) \cdot {{}^{1}T_2}(q_2) \cdot {{}^{2}T_{EE}}(q_3)
+\]
+
+Utilizzando i parametri geometrici estratti dal Parameter Server di ROS (\(worldBase = 2.0\) m, \(baseHeight = 0.05\) m) e i corrispondenti parametri di Denavit-Hartenberg derivati (\(d_1 = 0.70\) m, \(a_2 = 0.55\) m, \(d_3 = q_3 - 0.40\) m), si impostano i valori della posa di Home (\(q_1 = q_2 = q_3 = 0\)).
+
+Le matrici omogenee elementari assumono la forma:
+\[
+    {}^{world}T_{base} = \begin{pmatrix} 1 & 0 & 0 & 2.0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
+    {}^{base}T_{0} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.05 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\]
+\[
+    {}^{0}T_{1} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & -1 & 0 & 0.70 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
+    {}^{1}T_{2} = \begin{pmatrix} 1 & 0 & 0 & 0.55 \\ 0 & 0 & -1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
+    {}^{2}T_{EE} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & -0.40 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\]
+
+Moltiplicando in sequenza le trasformazioni relative alla sola catena mobile del manipolatore (\({}^{0}T_{EE} = {{}^{0}T_1} \cdot {{}^{1}T_2} \cdot {{}^{2}T_{EE}}\)), si ottiene la matrice omogenea locale:
+\[
+    {}^{0}T_{EE} = \begin{pmatrix} 1 & 0 & 0 & 0.55 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0.30 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\]
+
+Infine, applicando la rototraslazione iniziale rispetto all'origine globale (\({}^{world}T_{endEffector} = {{}^{world}T_{base}} \cdot {{}^{base}T_0} \cdot {{}^{0}T_{EE}}\)), si giunge alla matrice globale analitica:
+\[
+    {}^{world}T_{endEffector} =
+    \begin{pmatrix}
+        1 & 0 & 0 & 2.55 \\
+        0 & -1 & 0 & 0.00 \\
+        0 & 0 & -1 & 0.35 \\
+        0 & 0 & 0 & 1
+    \end{pmatrix}
+\]
+
+\chapter{Conclusioni}
+\label{chap:conclusioni}
+
+\section{Validazione Funzionale e Robustezza del Workspace}
+La validazione del sistema si è basata sul confronto rigoroso tra i dati numerici estratti dall'albero delle trasformazioni (\texttt{tf2}) e le relazioni geometriche teoriche. L'analisi della configurazione di Home (\(q = [0, 0, 0]^T\)) ha evidenziato una corrispondenza coerente tra i vettori di posizione e di orientamento teorici e quelli registrati dallo script di monitoraggio \texttt{tfPrinter.py}, confermando la corretta mappatura dei parametri di Denavit-Hartenberg.
+
+Un contributo significativo in termini di robustezza del codice è rappresentato dall'integrazione di verifiche preventive all'interno del modulo delle utilità cinematiche (\texttt{kinematicsUtils.py}). Prima dell'elaborazione delle equazioni della cinematica inversa, il software interroga le funzioni \texttt{checkWorkspace} e \texttt{checkJointLimits} per escludere coordinate cartesiane non fisicamente raggiungibili o potenzialmente dannose per l'integrità strutturale del robot.
+
+A riprova di tale affidabilità, i test eseguiti su coordinate geometricamente non ammissibili (come il punto cartesiano target \([2.4, 0.1, 0.4]^T\) espresso in metri) hanno confermato l'attivazione immediata delle routine di salvaguardia. Nel caso specifico, il sistema ha correttamente intercettato e segnalato una violazione del workspace interno, rilevando che la distanza dal giunto di spalla (\(0.5408\) m) risultava inferiore al limite fisico minimo consentito (\(0.5523\) m), bloccando di conseguenza il calcolo numerico ed evitando l'insorgenza di output indeterminati.
+
+L'integrazione dell'analisi delle singolarità geometriche tramite lo studio in tempo reale del determinante Jacobiano (\(\det(J)\)) completa lo spettro di sicurezza del controllore, allertando l'utente in caso di singolarità di spalla (raggio orizzontale nullo, \(d_3 \sin(q_2) + a_2 \cos(q_2) \to 0\)) o di singolarità prismatica (\(d_3 \to 0\)).
+\end{document}

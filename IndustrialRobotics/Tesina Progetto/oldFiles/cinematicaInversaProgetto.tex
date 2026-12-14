@@ -140,64 +140,10 @@
 
 \begin{document}
 
-% --- Pagina del Titolo ---
-\begin{titlepage}
-    \centering
-    \sffamily
-
-    % --- SEZIONE SUPERIORE: LOGO E UNIVERSITÀ ---
-    \vspace*{0.2cm}
-    \includegraphics[width=0.34\textwidth]{Images/Tesina/LogoUnipg.png}\par
-    \vspace{0.8cm}
-
-    {\scshape\Large\bfseries\color{primaryNavy} Università degli Studi di Perugia\par}
-    \vspace{0.25cm}
-    {\large\bfseries\color{slateGray} Dipartimento di Ingegneria\par}
-
-    \vfill
-
-    % --- SEZIONE CENTRALE: CORSO E TITOLO ---
-    {\Large\bfseries\color{accentBlue} CORSO DI INDUSTRIAL ROBOTICS\par}
-    \vspace{0.6cm}
-
-    \begin{minipage}{0.95\linewidth}
-        \centering
-        {\fontsize{22}{28}\selectfont \bfseries \color{primaryNavy} Analisi Della Cinematica Inversa, Spazio Operativo E Studio Delle Singolarità Di Un Manipolatore RRP (3 DOF)\par}
-    \end{minipage}
-
-    \vspace{0.7cm}
-    {\color{accentBlue}\rule{0.65\linewidth}{1.4pt}}\par
-
-    \vfill
-
-    % --- SEZIONE INFERIORE: DATI DELLO STUDENTE ---
-    \begin{minipage}{0.85\linewidth}
-        \large
-        \begin{tabular}{@{} l l}
-            \multicolumn{2}{l}{\textbf{\color{primaryNavy}Studente:}} \\
-            \addlinespace[0.4em]
-            Nome:  & \textbf{Francesco Lo Verde} \\
-            Email: & \texttt{francesco.loverde@studenti.unipg.it} \\
-        \end{tabular}
-    \end{minipage}
-
-    \vspace{1.5cm}
-
-    % --- PIÈ DI PAGINA: ANNO ACCADEMICO ---
-    {\large\bfseries\color{slateGray} Anno Accademico 2025--2026\par}
-    \vspace*{0.2cm}
-
-\end{titlepage}
-
-\tableofcontents
-\cleardoublepage
-
-% AA CAPITOLO 1
-
-\chapter{Risoluzione Analitica Della Cinematica Inversa}
+\section{Risoluzione Analitica Della Cinematica Inversa}
 \label{chap:cinematica_inversa}
 
-\section{Coordinate Del Target E Decomposizione Matriciale}
+\subsection{Coordinate Del Target E Decomposizione Matriciale}
 Le coordinate target sono espresse originariamente rispetto al sistema di riferimento globale $\text{RF}_{\text{world}}$, e devono pertanto essere trasformate nel sistema di riferimento del primo giunto ($\text{RF}_0$). Rispetto a $\text{RF}_{\text{world}}$, l'origine del primo giunto $\text{RF}_0$ è posizionata a $+2.0\text{ m}$ lungo l'asse $X$ e sollevata di $+\text{baseHeight} = +0.05\text{ m}$ lungo l'asse $Z$. Di conseguenza, le coordinate del target espresse rispetto a $\text{RF}_0$ si ottengono sottraendo tali offset:
 \begin{align*}
 x &= x_{\text{Target}} - 2.0 \\
@@ -445,7 +391,7 @@ $}
 \]
 Partendo \textbf{sempre} da questo sistema di equazioni non lineari in tre incognite ($q_1, q_2, q_3$), per risolvere la cinematica inversa occorre applicare manipolazioni algebriche mirate a disaccoppiare progressivamente le variabili, isolandone una per volta.
 
-\section{Calcolo Di $q_3$ (Giunto Prismatico)}
+\subsection{Calcolo Di $q_3$ (Giunto Prismatico)}
 Ricordando che la norma quadra di un vettore è data da $|| \bm{v} ||^2 = x^2 + y^2 + z^2$, calcolandola per le prime due componenti cartesiane si ottiene:
 \begin{align*}
     \biggl[d_3 \sin(q_2) \cos(q_1) + a_2 \cos(q_1) \cos(q_2)\biggr]^{2} &=\biggl[ \biggl(d_3 \sin(q_2) + a_2 \cos(q_2)\biggr) \cos(q_1) \biggr]^{2} = \\
@@ -503,7 +449,7 @@ violando in ogni circostanza la corsa fisica massima consentita ($0.35\text{ m}$
     $}
 \]
 
-\section{Calcolo Di $q_2$ (Giunto Di Spalla)}
+\subsection{Calcolo Di $q_2$ (Giunto Di Spalla)}
 Avendo determinato univocamente $q_3$, è noto anche il valore associato dell'offset $d_3 = q_3 - \left(l_3 + \frac{\text{boxSize}}{2}\right)$.
 
 Quadrando e sommando le prime due componenti del vettore ${}^{0}d_{\text{EE}}$:
@@ -638,7 +584,7 @@ Y_{\text{Back}} = -d_3 r - a_2(z - d_1)
 \]
 è strettamente positivo (essendo $-d_3 > 0$, $r > 0$, $a_2 > 0$ e $z - d_1 \le 0$). Di conseguenza l'angolo $q_{2,\text{Back}}$ assume valori strettamente positivi compresi nel secondo quadrante ($q_{2,\text{Back}} \in [90^\circ, 180^\circ]$), violando ampiamente il limite massimo superiore del giunto ($q_{2,\max} = \frac{\pi}{4} = +45^\circ$). La soluzione $q_{2,\text{Back}}$ non è pertanto fisicamente raggiungibile, ma viene conservata nel codice per rigore algebrico.
 
-\section{Calcolo Di $q_1$ (Giunto Di Base)}
+\subsection{Calcolo Di $q_1$ (Giunto Di Base)}
 Avendo ricavato $q_{2}$, si procede alla determinazione di $q_{1}$ impiegando le prime due componenti cartesiane del vettore ${}^{0}d_{\text{EE}}$:
 \begin{align*}
     x &= d_3 \sin(q_2) \cos(q_1) + a_2 \cos(q_1) \cos(q_2)\\
@@ -673,10 +619,10 @@ Nel caso singolare in cui $|\text{denom}| < 10^{-6}$ (singolarità di spalla con
 
 % AA CAPITOLO 2
 
-\chapter{Analisi Dello Spazio Di Lavoro E Ammissibilità}
+\section{Analisi Dello Spazio Di Lavoro E Ammissibilità}
 \label{chap:spazio_lavoro}
 
-\section{Spazio Operativo Primario ($WS_{1}$)}
+\subsection{Spazio Operativo Primario ($WS_{1}$)}
 Lo \textbf{Spazio Operativo Primario} $WS_{1}$ (Spazio Raggiungibile) rappresenta l'insieme di tutti i punti cartesiani che l'End-Effector può intercettare con almeno una configurazione ammissibile dei giunti. Poiché il primo giunto rotatorio consente una rotazione completa attorno all'asse verticale ($q_1 \in [-\pi, \pi]$), lo spazio operativo $WS_{1}$ presenta una simmetria cilindrica perfetta rispetto all'asse $Z_0$.
 
 Lo spazio tridimensionale è pertanto generato dalla rotazione completa attorno all'asse $Z_0$ di una sezione piana descritta nel piano verticale $(r, z)$, dove $r = \sqrt{x^2 + y^2}$ rappresenta la distanza radiale dall'asse verticale di rotazione e $z$ identifica la quota rispetto all'origine del frame locale $\text{RF}_0$.
@@ -745,7 +691,7 @@ in cui l'angolo $q_{2}(r, z)$ corrisponde alla configurazione frontale della cin
   q_2 = \text{atan2}\biggl(d_{3} \cdot r - a_{2} (z - d_1), \; a_{2} \cdot r + d_{3} (z - d_1)\biggr)
 \]
 
-\section{Soluzioni Ammissibili Per $q_3$}
+\subsection{Soluzioni Ammissibili Per $q_3$}
 La variabile $q_{3}$ definisce la traslazione dello stelo prismatico, limitata superiormente dalla lunghezza fisica del link $l_3 = 0.35\text{ m}$:
 \[
     q_3 \in [0, \; l_{3}] \quad\longrightarrow\quad q_{3} \in [0, \; 0.35]\text{ m}
@@ -765,14 +711,14 @@ Ne consegue che l'offset $d_3$ appartiene strettamente all'intervallo:
 \]
 assumendo valori unicamente negativi. Ciò garantisce che l'End-Effector si trovi costantemente al di sotto del box prismatico, rispettando un franco minimo di $0.05\text{ m}$ e uno sbraccio massimo di $0.40\text{ m}$.
 
-\section{Soluzioni Ammissibili Per $q_2$}
+\subsection{Soluzioni Ammissibili Per $q_2$}
 La variabile $q_{2}$ individua la rotazione della spalla attorno all'asse $Z_{1}$ della convenzione DH (asse locale $Y$ in URDF). I limiti imposti sono:
 \[
     q_2 \in \left[-\frac{\pi}{2}, \; \frac{\pi}{4}\right]\text{ rad} \quad\longrightarrow\quad q_{2} \in [-1.571, \; 0.785]\text{ rad} \quad ([-90^\circ, \; 45^\circ])
 \]
 Il limite inferiore $q_{2, \min} = -\frac{\pi}{2}$ ($-90^\circ$) corrisponde al braccio orientato verticalmente verso l'alto (parallelo alla colonna Link 1), eliminando ridondanze cinematiche poiché ogni punto nello spazio retrostante viene coperto ruotando la base azimutale $q_1$. Il limite superiore $q_{2, \max} = \frac{\pi}{4}$ ($+45^\circ$) arresta l'inclinazione del braccio verso il basso per prevenire urti e auto-collisioni con la colonna, escludendo contemporaneamente la soluzione all'indietro $q_{2,\text{Back}}$.
 
-\section{Soluzioni Ammissibili Per $q_1$}
+\subsection{Soluzioni Ammissibili Per $q_1$}
 La variabile $q_{1}$ definisce l'angolo di rotazione del giunto azimutale di base attorno all'asse verticale $Z_0$:
 \[
     q_1 \in [-\pi, \; \pi]\text{ rad} \quad\longrightarrow\quad q_{1} \in [-3.142, \; 3.142]\text{ rad} \quad ([-180^\circ, \; 180^\circ])
@@ -782,10 +728,10 @@ La posizione di Home $q_1 = 0$ allinea il robot lungo la direzione positiva dell
 
 % AA CAPITOLO 3
 
-\chapter{Analisi Delle Singolarità Cinematiche}
+\section{Analisi Delle Singolarità Cinematiche}
 \label{chap:singolarita}
 
-\section{Matrice Jacobiana Posizionale}
+\subsection{Matrice Jacobiana Posizionale}
 I punti di singolarità cinematica rappresentano configurazioni nello spazio dei giunti in cui il manipolatore subisce una caduta locale di rango, perdendo la capacità di sviluppare velocità cartesiane lungo determinate direzioni dello spazio operativo. In tali condizioni le velocità di giunto necessarie per inseguire una traiettoria cartesiana regolare tenderebbero teoricamente a infinito.
 
 Tali condizioni si individuano esaminando la \textbf{matrice Jacobiana Posizionale} $\bm{J}_p(\bm{q})$, la quale mappa le velocità dei giunti $\bm{\dot{q}} = [\dot{q}_1, \dot{q}_2, \dot{q}_3]^T$ nelle velocità lineari del TCP $\bm{\dot{p}} = [\dot{x}, \dot{y}, \dot{z}]^T$:
@@ -851,7 +797,7 @@ L'annullamento del determinante produce due condizioni di singolarità indipende
     \text{Condizione 2 (Singolarità di spalla):} \quad & d_3 \sin(q_2) + a_2 \cos(q_2) = 0
 \end{align*}
 \newpage
-\section{Analisi Della Singolarità Del Giunto Prismatico ($d_3 = 0$)}
+\subsection{Analisi Della Singolarità Del Giunto Prismatico ($d_3 = 0$)}
 La prima condizione $d_3 = 0$ corrisponderebbe geometricamente all'annullamento della distanza tra l'origine di $\text{RF}_{\text{EE}}$ e l'origine di $\text{RF}_2$.
 
 Considerando i vincoli fisici dello stelo ($q_3 \in [0, \; 0.35]\text{ m}$):
@@ -860,7 +806,7 @@ Considerando i vincoli fisici dello stelo ($q_3 \in [0, \; 0.35]\text{ m}$):
 \]
 Poiché il valore massimo ammissibile è pari a $-0.05\text{ m}$ (in battuta sul box), la coordinata $d_3$ è strettamente negativa e \textbf{non può mai annullarsi}. Tale singolarità risulta pertanto \textbf{fisicamente non raggiungibile}.
 
-\section{Analisi Della Singolarità Di Allineamento ($r = 0$)}
+\subsection{Analisi Della Singolarità Di Allineamento ($r = 0$)}
 La seconda condizione si manifesta quando la proiezione radiale sul piano orizzontale si annulla:
 \[
 d_3 \sin(q_2) + a_2 \cos(q_2) = 0
@@ -893,5 +839,7 @@ I vincoli fisici imposti sul giunto di spalla limitano l'escursione all'interval
 Essendo il limite fisico massimo pari a $+45^\circ$, l'angolo minimo di singolarità di spalla ($53.97^\circ$) si colloca interamente all'esterno dello spazio di lavoro del manipolatore.
 
 La singolarità di spalla risulta pertanto \textbf{fisicamente non raggiungibile}, confermando che la progettazione dei limiti di corsa garantisce la piena regolarità cinematica del manipolatore in ogni punto ammissibile.
+
+
 
 \end{document}
