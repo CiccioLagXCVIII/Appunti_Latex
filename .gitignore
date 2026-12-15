@@ -113,9 +113,9 @@ promptRiscrizione.md
 **/E0_PDF_Esercitazioni/
 **/E10_PDF_Esercitazioni/
 .agents/
-IndustrialRobotics/Appunti Latex/corrispondenzeMatlab.md
-IndustrialRobotics/Appunti Latex/appuntiBLDC.md
-IndustrialRobotics/Tesina Progetto/daCorreggere.md
+IndustrialRobotics/AppuntiLatex/corrispondenzeMatlab.md
+IndustrialRobotics/AppuntiLatex/appuntiBLDC.md
+IndustrialRobotics/TesinaProgetto/daCorreggere.md
 
 # Agent skills locali
 .agents/skills/

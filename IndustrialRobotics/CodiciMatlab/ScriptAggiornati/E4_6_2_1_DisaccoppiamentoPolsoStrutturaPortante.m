@@ -1,7 +1,7 @@
 %[text] # Disaccoppiamento Polso-Struttura Portante Nel Manipolatore Di Stanford
 %%
 %[text] ## Cinematica Diretta Della Struttura Portante Sferica
-%[text]{"align":"center"} ![Disaccoppiamento Cinematica Diretta 1](../../Esercitazioni Matlab/E3_6_2_DisaccoppiamentoPolsoStrutturaPortante/E3_6_2_Images/image_0.jpeg)
+%[text]{"align":"center"} ![Disaccoppiamento Cinematica Diretta 1](../../EsercitazioniMatlab/E4_6_2_DisaccoppiamentoPolsoStrutturaPortante/E4_6_2_Images/image_0.jpeg)
 clc; clear; close all;
 % Definizione Variabili Simboliche
 syms q1 q2 q3 d2 real;
@@ -34,7 +34,7 @@ disp(T03);
 %[text]{"align":"center"} $= \\begin{pmatrix} c(q_{1})c(q_{2}) & -s(q_{1}) & c(q_{1})s(q_{2}) & c(q_{1})s(q_{2})q_{3} - s(q_{1})d_{2} \\\\ s(q_{1})c(q_{2}) & c(q_{1}) & s(q_{1})s(q_{2}) & s(q_{1})s(q_{2})q_{3} + c(q_{1})d_{2}\\\\ -s(q_{2}) & 0 & c(q_{2}) & c(q_{2})q_{3}\\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$
 %%
 %[text] ## Cinematica Diretta Del Polso Sferico
-%[text]{"align":"center"} ![Disaccoppiamento Cinematica Diretta 2](../../Esercitazioni Matlab/E3_6_2_DisaccoppiamentoPolsoStrutturaPortante/E3_6_2_Images/image_1.jpeg)
+%[text]{"align":"center"} ![Disaccoppiamento Cinematica Diretta 2](../../EsercitazioniMatlab/E4_6_2_DisaccoppiamentoPolsoStrutturaPortante/E4_6_2_Images/image_1.jpeg)
 % Definizione Variabili Simboliche
 syms q4 q5 q6 d6 real;
 

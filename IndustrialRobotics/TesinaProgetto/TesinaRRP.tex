@@ -1,7 +1,8 @@
-% AA IMPOSTAZIONI DI BASE DEL DOCUMENTO E MOTORE TIPOGRAFICO
+% AA Impostazioni Di Base E Tipografia
+
 \documentclass[11pt, a4paper]{report}
 
-% BB Localizzazione e Codifica
+% BB Localizzazione E Codifica
 \usepackage[italian]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -11,13 +12,13 @@
 \usepackage[scaled=0.92]{helvet}
 \usepackage[scaled=0.88]{zi4}
 
-% BB Microtipografia e Spaziatura Paragrafi
+% BB Microtipografia E Paragrafi
 \usepackage[protrusion=true, expansion=false]{microtype}
 \usepackage{parskip}
 
-% AA GEOMETRIA DI PAGINA E DISTRIBUZIONE SPAZI
+% AA Geometria Di Pagina E Layout
 
-% BB Margini e Layout
+% BB Margini
 \usepackage{geometry}
 \geometry{
     a4paper,
@@ -29,93 +30,81 @@
     footskip=30pt
 }
 
-% AA PALETTE COLORI E DESIGN SYSTEM
+% BB Palette Colori
+\usepackage{xcolor}
 
-\usepackage[table]{xcolor}
+% CC Colori Del Documento
+\definecolor{primaryNavy}{RGB}{20, 52, 85}
+\definecolor{accentBlue}{RGB}{41, 128, 185}
+\definecolor{slateGray}{RGB}{108, 117, 125}
+\definecolor{borderGray}{RGB}{222, 226, 230}
 
-% BB Colori del Documento (Identità Aziendale/Tecnica)
-\definecolor{primaryNavy}{RGB}{20, 52, 85}     % Colore Per Titoli
-\definecolor{accentBlue}{RGB}{41, 128, 185}    % Colore Secondario
-\definecolor{slateGray}{RGB}{108, 117, 125}    % Grigio Tecnico
-\definecolor{softBg}{RGB}{248, 249, 250}       % Sfondo Codice E Box
-\definecolor{borderGray}{RGB}{222, 226, 230}   % Bordo Separatori
+% CC Colori Output Terminale
+\definecolor{termCyan}{RGB}{0, 128, 145}
+\definecolor{termGreen}{RGB}{24, 128, 56}
+\definecolor{termValue}{RGB}{33, 37, 41}
 
-% BB Palette Sintassi per il Codice (Stile VS Code)
-\definecolor{codepurple}{RGB}{204, 120, 220}
-\definecolor{codecyan}{RGB}{78, 201, 176}
-\definecolor{codeorange}{RGB}{206, 145, 120}
-\definecolor{codegreen}{RGB}{106, 153, 85}
-\definecolor{codeblue}{RGB}{86, 156, 214}
-\definecolor{codegray}{rgb}{0.5, 0.5, 0.5}
-
-% AA Header E Footer
-
+% BB Intestazioni E Piè Di Pagina
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\fancyhf{}              % Reset Impostazioni
+\fancyhf{}
 
-% BB Testata Pagine
+% CC Stile Principale
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \headrulewidth\hfill}}
 \fancyhead[L]{\sffamily\footnotesize\color{slateGray}\leftmark}
 \fancyhead[R]{\sffamily\footnotesize\bfseries\color{primaryNavy}manipolatoreRRP}
-
-% BB Piè di Pagina Pagine
 \renewcommand{\footrulewidth}{0pt}
 \fancyfoot[C]{\sffamily\footnotesize\color{primaryNavy}\thepage}
 
-% BB Ridefinizione Stile Plain
+% CC Stile Plain
 \fancypagestyle{plain}{
     \fancyhf{}
     \renewcommand{\headrulewidth}{0pt}
     \fancyfoot[C]{\sffamily\footnotesize\color{primaryNavy}\thepage}
 }
 
-% AA Struttura Gerarchica Dei Titoli
-
+% BB Stile Dei Titoli
 \usepackage{titlesec}
 
-% BB Formato Dei Capitoli
+% CC Capitoli
 \titleformat{\chapter}[display]
   {\normalfont\sffamily}
-  {\flushright\fontsize{46}{46}\selectfont\bfseries\color{primaryNavy!25}\thechapter}
+  {\raggedleft\fontsize{46}{46}\selectfont\bfseries\color{primaryNavy!25}\thechapter}
   {-20pt}
   {\huge\bfseries\color{primaryNavy}}
   [\vspace{4pt}{\color{primaryNavy!40}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-25pt}{12pt}
 
-\titlespacing*{\chapter}{0pt}{10pt}{25pt}
-
-% BB Formato Sezioni, Sottosezioni e Paragrafi
+% CC Sezioni E Sottosezioni
 \titleformat{\section}
   {\normalfont\sffamily\LARGE\bfseries\color{primaryNavy}}{\thesection}{1em}{}
-
+\titlespacing*{\section}{0pt}{12pt}{4pt}
 \titleformat{\subsection}
   {\normalfont\sffamily\Large\bfseries\color{primaryNavy!90}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
 
-\titleformat{\subsubsection}
-  {\normalfont\sffamily\large\bfseries\color{slateGray}}{\thesubsubsection}{1em}{}
+% AA Matematica, Grafica E Tabelle
 
-% AA Strumenti Matematici, Grafici E Tabelle
-
-% BB Pacchetti Matematici
-\usepackage{amsmath, amssymb, amsfonts}
-\usepackage{mathtools}
+% BB Matematica
+\usepackage{amsmath}
 \usepackage{newpxmath}
 \usepackage{bm}
-\usepackage{siunitx}
 \setlength{\arraycolsep}{10pt}
 
 % BB Grafica E Diagrammi
 \usepackage{graphicx}
-\usepackage{float}
 \graphicspath{{./Images/}}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, quotes}
 \usepackage{dirtree}
 
-% BB Stile Didascalie Immagini
+% CC Formattazione Commenti Dirtree
+\renewcommand{\DTcomment}[1]{%
+  \dotfill\parbox[t]{7cm}{\raggedright\DTstylecomment{#1}}%
+}
+
+% BB Didascalie
 \usepackage{caption}
-\usepackage{subcaption}
 \captionsetup{
     font={small},
     labelfont={bf,sf,color=primaryNavy},
@@ -123,89 +112,47 @@
     labelsep=quad,
     skip=8pt
 }
-\captionsetup[sub]{
-    font={footnotesize},
-    labelfont={bf,sf,color=primaryNavy}
-}
 
-% BB Tabelle
+% BB Tabelle Ed Elenchi
 \usepackage{booktabs}
-\usepackage{array}
-\usepackage{multirow}
-\usepackage{tabularx}
 \renewcommand{\arraystretch}{1.25}
+\usepackage{enumitem}
+\setlist{noitemsep, topsep=4pt, leftmargin=1.5em}
 
-% AA Blocchi Di Codice
+% AA Output Terminale
 
+% BB Configurazione Listings
 \usepackage{listings}
-
-% BB Stile Di Base Per Tutti I Linguaggi
-\lstdefinestyle{baseStyle}{
-    backgroundcolor=\color{softBg},
-    commentstyle=\color{codegreen}\itshape,
-    stringstyle=\color{codeorange},
-    basicstyle=\footnotesize\ttfamily,
+\lstdefinestyle{terminalStyle}{
+    language={},
+    backgroundcolor={},
+    columns=fullflexible,
+    keepspaces=true,
     breaklines=true,
     breakatwhitespace=false,
-    keepspaces=true,
     numbers=none,
-    frame=leftline,
-    framerule=2pt,
-    rulecolor=\color{primaryNavy!40},
-    xleftmargin=10pt,
-    framexleftmargin=6pt,
     showspaces=false,
     showstringspaces=false,
     showtabs=false,
     tabsize=4,
-    captionpos=b,
-    keywordstyle=\bfseries,
+    basicstyle=\color{termValue}\footnotesize\fontfamily{zi4}\fontseries{b}\selectfont,
+    keywordstyle={},
+    commentstyle={},
+    stringstyle={},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{borderGray},
+    framesep=5pt,
+    xleftmargin=5pt,
+    xrightmargin=5pt,
+    framexleftmargin=0pt,
+    moredelim=[is][\color{termCyan}\fontfamily{zi4}\fontseries{b}\selectfont]{<t>}{</t>},
+    moredelim=[is][\color{termGreen}\fontfamily{zi4}\fontseries{b}\selectfont]{<r>}{</r>},
 }
 
-% BB Stili Linguaggi Specifici (Bash, Python, XML)
-\lstdefinestyle{bashStyle}{
-    style=baseStyle,
-    language=bash,
-    keywordstyle={\color{codeblue}\bfseries},
-    morekeywords={echo, ls, cd, mkdir, rm, cp, mv, sudo, apt-get, if, then, else, fi, for, in, do, done, while, case, esac, function},
-}
+% AA Collegamenti Ipertestuali
 
-\lstdefinestyle{pythonStyle}{
-    style=baseStyle,
-    language=Python,
-    keywordstyle=[1]{\color{codepurple}\bfseries},
-    keywordstyle=[2]{\color{codeblue}},
-    keywordstyle=[3]{\color{codecyan}\itshape},
-    morekeywords={
-        True, False, None, self, as, with, and, or, not, is, in,
-        def, class, import, from, return, if, else, elif, for, while,
-        try, except, finally, raise, pass, lambda, yield, global, nonlocal
-    },
-    morekeywords=[2]{
-        print, len, range, int, str, float, list, dict, set, tuple, type,
-        open, super, isinstance, zip, enumerate, map, filter
-    },
-    morekeywords=[3]{
-        __init__, __str__, __repr__
-    },
-    sensitive=true,
-}
-
-\lstdefinestyle{XMLStyle}{
-    style=baseStyle,
-    language=XML,
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{codeblue},
-    morekeywords={version, encoding},
-    otherkeywords={=},
-    stringstyle=\color{codeorange},
-    tagstyle=\color{codeblue},
-    ndkeywordstyle=\color{codecyan},
-}
-
-% AA Collegamenti Riferimenti Ed Elenchi
-
-% BB Collegamenti Ipertestuali
+% BB Hyperref E Segnalibri
 \usepackage[unicode]{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -217,21 +164,6 @@
     pdfpagemode=UseOutlines,
 }
 \usepackage{bookmark}
-
-% BB Riferimenti Incrociati Ed Elenchi
-\usepackage[italian,capitalize]{cleveref}
-\usepackage{enumitem}
-\setlist{noitemsep, topsep=4pt, leftmargin=1.5em}
-
-% AA Macro Personalizzate E Comandi Aggiuntivi
-
-% BB Formattazione Commenti Dirtree
-\renewcommand{\DTcomment}[1]{%
-  \dotfill\parbox[t]{7cm}{\raggedright\DTstylecomment{#1}}%
-}
-
-\usepackage{comment}
-
 \begin{document}
 % --- Pagina del Titolo ---
 \begin{titlepage}
@@ -255,7 +187,7 @@
 
     \begin{minipage}{0.95\linewidth}
         \centering
-        {\fontsize{22}{28}\selectfont \bfseries \color{primaryNavy} Sviluppo Di Un Package ROS Per La Modellazione E L'Analisi Cinematica Di Un Manipolatore RRP (3 DOF)\par}
+        {\fontsize{22}{28}\selectfont \bfseries \color{primaryNavy} Sviluppo di un package ROS\\ per la modellazione e l'analisi di un \\manipolatore RRP (3 DOF)\par}
     \end{minipage}
 
     \vspace{0.7cm}
@@ -283,29 +215,68 @@
 \end{titlepage}
 
 \chapter{Introduzione}
-\section{Obiettivi Del Progetto}
+\section{Obiettivi del progetto}
 Questo report documenta lo sviluppo di un pacchetto \textbf{Robot Operating System (ROS)} denominato \texttt{manipolatoreRRP}, mirato alla simulazione, al controllo e all'analisi cinematica di un manipolatore robotico a tre gradi di libertà (RRP - Rotatorio, Rotatorio, Prismatico) con end-effector fisso rispetto al terzo link (orientato verso il basso in configurazione di riposo).
 
 L'obiettivo primario è la creazione di un ambiente virtuale integrato che permetta di validare la cinematica diretta (calcolata analiticamente tramite la convenzione di Denavit-Hartenberg) e di implementare la cinematica inversa, il controllo dei limiti fisici dei giunti e l'analisi delle singolarità geometriche.
 
-\subsection{Il Manipolatore RRP}
+\subsection{Il manipolatore RRP}
 Nella struttura del manipolatore (Figura~\ref{fig:modello_robot}), la scatola del giunto prismatico è solidale al secondo link così da far scorrere il terzo link al suo interno, evitando l'effetto visivo di un link ``volante''. I giunti rotatori sono rappresentati visivamente da sfere.
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\linewidth]{isoViewNoBg.png}
-    \caption{Modello 3D del manipolatore RRP.}
+    \begin{minipage}[b]{0.48\linewidth}
+        \centering
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (img) at (0,0) {%
+                \includegraphics[width=\linewidth]{robotModelView_noBg.png}%
+            };
+            \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+                \fill[white] (0.00, 0.39) rectangle (0.11, 0.58);
+
+                % --- RF world vettoriale (sposta solo W per traslare tutto il blocco) ---
+                \coordinate (W) at (0.032, 0.470);
+                \draw[-, >=stealth, thick, red!80!black]   (W) -- ++( 0.028, -0.022); % Asse X
+                \draw[-, >=stealth, thick, green!65!black] (W) -- ++( 0.062,  0.018); % Asse Y
+                \draw[-, >=stealth, thick, blue!85!black]  (W) -- ++(-0.009,  0.095); % Asse Z
+                \node[anchor=north, font=\scriptsize\ttfamily, inner sep=1pt] at ([yshift=-6pt]W) {world};
+            \end{scope}
+        \end{tikzpicture}
+        % {\small (a) Modello 3D URDF in configurazione di Home.}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.48\linewidth}
+        \centering
+        \begin{tikzpicture}
+            % Immagine di base (RViz con Show Names = false)
+            \node[anchor=south west, inner sep=0] (img) at (0,0) {%
+                \includegraphics[width=\linewidth]{urdfTF_noBg.png}%
+            };
+            \begin{scope}[x={(img.south east)}, y={(img.north west)},
+                        every node/.style={font=\scriptsize\ttfamily, inner sep=1.5pt}]
+
+                \node[below]       at (0.025, 0.50) {world};
+                \node[below left]  at (0.45, 0.025) {base};
+                \node[left]        at (0.525, 0.1) {$\text{RF}_{0}$};
+                \node[above left]  at (0.425, 0.80) {$\text{RF}_{1}$};
+                \node[above right] at (0.9, 0.825) {$\text{RF}_2$};
+                \node[below]       at (0.85, 0.075) {endEffector};
+            \end{scope}
+        \end{tikzpicture}
+        % {\small (b) Sistemi di riferimento (TF) del modello URDF.}
+    \end{minipage}
+    \caption{Rappresentazione del manipolatore RRP in RViz: a sinistra il modello geometrico in configurazione di Home e a destra la catena dei sistemi di riferimento (TF).}
     \label{fig:modello_robot}
 \end{figure}
-
-\chapter{Strumenti E Architettura Del Sistema}
+\chapter{Strumenti e architettura del sistema}
 \label{chap:strumenti_tecnologie}
 
-\section{Il Framework ROS}
+\section{Il framework ROS}
 Il sistema è implementato in \textbf{ROS Noetic}, separando la descrizione geometrica del manipolatore dalla logica di calcolo e controllo cinematico.
 
-L'interconnessione tra i nodi avviene mediante il topic \texttt{/joint\_states}, sottoscritto da \texttt{robot\_state\_publisher} per calcolare e pubblicare in tempo reale l'albero delle trasformazioni (\texttt{/tf}) visualizzato in \texttt{rviz}. In base all'argomento di lancio \texttt{gui}, il sistema opera in due modalità: con \texttt{gui:=True} avvia \texttt{joint\_state\_publisher\_gui} e \texttt{tfPrinter.py}, mentre con \texttt{gui:=False} la pubblicazione avviene su \texttt{/joint\_states} tramite \texttt{jointController.py}, evitando conflitti tra publisher concorrenti.
+L'interconnessione tra i nodi avviene mediante il topic \texttt{/joint\_states}, sottoscritto da \texttt{robot\_state\_publisher} per calcolare e pubblicare in tempo reale l'albero delle trasformazioni (\texttt{/tf}) visualizzato in \texttt{rviz}. I parametri geometrici e i limiti di escursione sono centralizzati in \texttt{robotParameters.yaml}, letto sia dal modello Xacro sia dagli script Python tramite il Parameter Server (con lettura diretta del file YAML come fallback).
 
-\section{Struttura Del Package \texttt{manipolatoreRRP}}
+In base all'argomento di lancio \texttt{gui}, il sistema opera in due modalità: con \texttt{gui:=True} avvia \texttt{joint\_state\_publisher\_gui} e \texttt{tfPrinter.py}, mentre con \texttt{gui:=False} la pubblicazione su \texttt{/joint\_states} è affidata a \texttt{jointController.py}, evitando conflitti tra publisher concorrenti. Quest'ultimo fornisce un'interfaccia interattiva per cinematica diretta e inversa, supporta espressioni angolari simboliche tramite \texttt{SymPy} (es.\ \texttt{-pi/4}) e pubblica i comandi a $20\,\text{Hz}$ con interpolazione esponenziale per assicurare transizioni fluide in \texttt{rviz}.
+
+\section{Struttura del package \texttt{manipolatoreRRP}}
 La struttura dei file del package è riportata di seguito:
 
 \dirtree{%
@@ -328,7 +299,7 @@ La struttura dei file del package è riportata di seguito:
 .3 manipolatoreRRP.urdf.xacro\DTcomment{Descrizione geometrica}.
 }
 
-\chapter{Modellazione Cinematica Del Manipolatore}
+\chapter{Modellazione cinematica del manipolatore}
 \label{chap:modellazione_cinematica}
 La cinematica del manipolatore è formalizzata tramite la convenzione standard di Denavit-Hartenberg (DH), in cui ogni trasformazione tra frame consecutivi è data dalla matrice omogenea:
 \[
@@ -342,7 +313,7 @@ La cinematica del manipolatore è formalizzata tramite la convenzione standard d
     \end{pmatrix}
 $}
 \]
-I parametri DH del manipolatore e le relative costanti geometriche sono riportati in Tabella~\ref{tab:dh_rrp}.
+I parametri DH del manipolatore e le relative costanti geometriche sono riportati in Tabella~\ref{tab:dh_rrp}, dove $r_g$ è il raggio delle sfere dei giunti rotoidali e $b$ è il lato del box del giunto prismatico.
 \begin{table}[htbp]
     \centering
     \begin{minipage}[c]{0.62\textwidth}
@@ -379,7 +350,7 @@ La cinematica diretta della catena mobile è data da ${}^{0}T_{\text{EE}} = {}^{
     {}^{\text{world}}T_{\text{EE}} = {}^{\text{world}}T_{0} \cdot {}^{0}T_{\text{EE}} = {}^{\text{world}}T_{\text{base}} \cdot {}^{\text{base}}T_{0} \cdot {}^{0}T_1(q_1) \cdot {}^{1}T_2(q_2) \cdot {}^{2}T_{\text{EE}}(q_3).
 \]
 
-\section{Cinematica Inversa E Limiti Di Giunto}
+\section{Cinematica inversa e limiti di giunto}
 
 I vincoli meccanici imposti sul modello (caricati da \texttt{robotParameters.yaml}) limitano le variabili di giunto agli intervalli:
 \[
@@ -404,7 +375,7 @@ q_1 &= \operatorname{atan2}\!\Big(y \cdot \operatorname{sgn}(\Delta),\; x \cdot 
 \end{align*}
 In presenza di singolarità di allineamento ($|\Delta| < 10^{-6}$), l'angolo $q_1$ risulta indeterminato e viene convenzionalmente impostato a $0.0\ \text{rad}$.
 
-\section{Spazio Di Lavoro E Analisi Delle Singolarità}
+\section{Spazio di lavoro e analisi delle singolarità}
 
 La distanza euclidea $r_D = \sqrt{x^2 + y^2 + (z - d_1)^2} = \sqrt{a_2^2 + d_3^2}$ dal centro del giunto di spalla definisce il guscio sferico dello spazio operativo raggiungibile:
 \[
@@ -423,49 +394,51 @@ Il suo annullamento individua due condizioni critiche:
     \item \textbf{Singolarità di spalla ($d_3 \sin(q_2) + a_2 \cos(q_2) = 0$):} richiederebbe $\tan(q_2) = -a_2/d_3$, ovvero $q_{2,\text{sing}} \in [53.97^\circ,\; 84.81^\circ]$, intervallo interamente esterno al limite superiore progettato ($q_{2,\max} = +45^\circ$).
 \end{itemize}
 
-\chapter{Analisi Della Trasformazione Cinematica}
+\chapter{Analisi della trasformazione cinematica}
 \label{chap:analisi_cinematica}
 
-\section{Validazione Della Posa Nella Configurazione Di Home}
+\section{Validazione della posa nella configurazione di Home}
 \label{sec:validazione_posa}
 La coerenza tra modello URDF ed equazioni DH è stata verificata avviando \texttt{manipolatoreRRP.launch} con \texttt{gui:=True} nella configurazione di ``Home'':
 \[
     \mathbf{q}_{\text{home}} = [q_1, q_2, q_3]^T = [0.0\,\text{rad},\; 0.0\,\text{rad},\; 0.0\,\text{m}]^T
 \]
 In questa configurazione, \texttt{tfPrinter.py} restituisce:
-\begin{verbatim}
-[tfPrinter] -----------------------------------------------------
-[tfPrinter] Trasformazione Da 'endEffector' A 'world':
-[tfPrinter] Timestamp: 1791791903.3231
-[tfPrinter] Posizione End Effector (Traslazione X, Y, Z):  [ 2.5501, 0.0000, 0.3501 ]
-[tfPrinter] Quaternione (Orientamento X, Y, Z, W):  [ 1.0000, -0.0000, 0.0001, 0.0000 ]
+\begin{lstlisting}[style=terminalStyle]
+<t>[tfPrinter] -----------------------------------------------------</t>
+<t>[tfPrinter] Trasformazione Da 'endEffector' A 'world':</t>
+<t>[tfPrinter] Timestamp:</t> 1791791903.3231
+<r>[tfPrinter] Posizione End Effector (Traslazione X, Y, Z):</r>  [ 2.5501, 0.0000, 0.3501 ]
+<r>[tfPrinter] Quaternione (Orientamento X, Y, Z, W):</r>  [ 1.0000, -0.0000, 0.0001, 0.0000 ]
 
-[tfPrinter] Matrice Trasformazione Omogenea world - endEffector:
+<r>[tfPrinter] Matrice Trasformazione Omogenea world - endEffector:</r>
 [[ 1.   -0.    0.    2.55]
  [-0.   -1.   -0.    0.  ]
  [ 0.    0.   -1.    0.35]
  [ 0.    0.    0.    1.  ]]
-\end{verbatim}
+\end{lstlisting}
 \noindent\textit{Nota:} la differenza rispetto ai valori teorici $[2.5500, 0.0000, 0.3500]$ è dovuta alla discretizzazione dello slider di \texttt{joint\_state\_publisher\_gui} sul secondo giunto.
 \newpage
-\subsection{Correlazione Analitica Con Il Modello Geometrico}
+\subsection{Correlazione analitica con il modello geometrico}
 \label{subsec:discussione_risultati}
 
-Per validare la correttezza della catena cinematica, si confrontano i valori dati da \texttt{tfPrinter.py} con la risoluzione analitica basata sulle matrici di Denavit-Hartenberg. Utilizzando i parametri geometrici estratti dal Parameter Server di ROS  (\texttt{worldBase} $= 2.0\ \text{m}$, \texttt{baseHeight} $= 0.05\ \text{m}$) e la corrispondente tabella di DH (Tabella~\ref{tab:dh_rrp}) si ottiene
+Per validare la correttezza della catena cinematica, si confrontano i valori dati da \texttt{tfPrinter.py} con la risoluzione analitica basata sulle matrici di Denavit-Hartenberg. Utilizzando i parametri geometrici estratti dal Parameter Server di ROS  (\texttt{worldBase} $= 2.0\ \text{m}$, \texttt{baseHeight} $= 0.05\ \text{m}$) e la corrispondente tabella di DH (Tabella~\ref{tab:dh_rrp}) si ottiene:
+{\setlength{\arraycolsep}{5pt}
 \[
     {}^{0}T_{1} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & -1 & 0 & 0.70 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
     {}^{1}T_{2} = \begin{pmatrix} 1 & 0 & 0 & 0.55 \\ 0 & 0 & -1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
     {}^{2}T_{\text{EE}} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & -0.40 \\ 0 & 0 & 0 & 1 \end{pmatrix}
 \]
+}
 Considerando inoltre le traslazioni fisse da \texttt{world} alla base (${}^{\text{world}}T_{\text{base}}$) e lungo lo spessore della base (${}^{\text{base}}T_0$):
 \[
     {}^{\text{world}}T_{\text{base}} = \begin{pmatrix} 1 & 0 & 0 & 2.0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
     {}^{\text{base}}T_{0} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.05 \\ 0 & 0 & 0 & 1 \end{pmatrix}
 \]
 
-La matrice di trasformazione omogenea che collega il frame \texttt{world} al frame \texttt{endEffector} valutata in $\mathbf{q}_{\text{Home}}$ è data da:
+La matrice di trasformazione omogenea che collega il frame \texttt{world} al frame \texttt{endEffector} valutata in $\mathbf{q}_{\text{home}}$ è data da:
 \begin{align*}
-    {}^{\text{world}}T_{\text{EE}}(\mathbf{q_{Home}}) &= {}^{\text{world}}T_{\text{base}} \cdot {}^{\text{base}}T_0 \cdot {}^{0}T_1(q_{1}) \cdot {}^{1}T_2(q_2) \cdot {}^{2}T_{\text{EE}}(q_3)\\
+    {}^{\text{world}}T_{\text{EE}}(\mathbf{q}_{\text{home}}) &= {}^{\text{world}}T_{\text{base}} \cdot {}^{\text{base}}T_0 \cdot {}^{0}T_1(q_{1}) \cdot {}^{1}T_2(q_2) \cdot {}^{2}T_{\text{EE}}(q_3)\\
     &=  \begin{pmatrix}
             1 & 0 & 0 & 2.55 \\
             0 & -1 & 0 & 0.00 \\
@@ -475,10 +448,33 @@ La matrice di trasformazione omogenea che collega il frame \texttt{world} al fra
 \end{align*}
 Il confronto con la matrice estratta da \texttt{/tf} in Sezione~\ref{sec:validazione_posa} conferma la coincidenza tra il modello analitico DH e la simulazione URDF.
 
+\section{Validazione della cinematica diretta e inversa}
+\label{sec:validazione_ik}
+Per verificare il comportamento del manipolatore anche al di fuori della configurazione di Home, il nodo \texttt{jointController.py} è stato validato tramite un test in cui a partire da configurazioni di giunto ammissibili $\mathbf{q}$ si calcola la posa $\mathbf{p}$ tramite cinematica diretta e la si usa come target alla cinematica inversa, verificando i valori di $\mathbf{q}$ e valutando il determinante dello Jacobiano $\det(J_p)$. I risultati sono riassunti in Tabella~\ref{tab:test_cinematica}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Configurazione} & $\mathbf{q} = [q_1,\; q_2,\; q_3]^T$ & $\mathbf{p}_{\text{world}} = [x,\; y,\; z]^T\ [\text{m}]$ & $\det(J_p)$ \\
+        \hline
+        Home & $[0,\; 0,\; 0]^T$ & $[2.55,\; 0,\; 0.35]^T$ & $0.220000$ \\
+        \hline
+        Test 1 & $[\frac{\pi}{2},\; -\frac{\pi}{4},\; 0.2]^T$ & $[2,\; 0.5303,\; 0.9975]^T$ & $0.106066$ \\
+        \hline
+        Test 2 & $[-\frac{\pi}{3},\; \frac{\pi}{6},\; 0.1]^T$ & $[2.1632,\; -0.2826,\; 0.2152]^T$ & $0.097894$ \\
+        \hline
+    \end{tabular}
+    \caption{Configurazioni di validazione tra cinematica diretta e inversa ($q_1, q_2$ in rad e $q_3$ in m).}
+    \label{tab:test_cinematica}
+\end{table}
+
+In tutti i casi analizzati, la cinematica inversa recupera esattamente i valori di giunto originari a meno dell'arrotondamento numerico e $\det(J_p)$ rimane lontano da zero, confermando l'assenza di singolarità all'interno dello spazio di lavoro.
 \chapter{Conclusioni}
 \label{chap:conclusioni}
 
 Il package \texttt{manipolatoreRRP} integra in un unico ambiente ROS la modellazione parametrica URDF/Xacro, la risoluzione analitica della cinematica diretta e inversa e la verifica in tempo reale tramite \texttt{tf2}, con piena corrispondenza tra modello teorico e simulazione.
 
-La robustezza del controllore è garantita dai controlli preventivi di \texttt{kinematicsUtils.py}: \texttt{checkWorkspace} filtra i target non raggiungibili prima del calcolo inverso, mentre \texttt{checkJointLimits} e \texttt{checkSingleJointLimit} assicurano il rispetto dei limiti meccanici in entrambe le modalità operative. Ad esempio, sul target non ammissibile $[2.4,\; 0.1,\; 0.4]^T\,\text{m}$, il sistema intercetta correttamente la violazione del guscio interno ($r_D = 0.5408\,\text{m} < r_{D,\min} = 0.5523\,\text{m}$), bloccando il calcolo. Infine, il monitoraggio in tempo reale del determinante dello Jacobiano posizionale affianca i vincoli geometrici per segnalare eventuali configurazioni prossime a singolarità.
+La robustezza del progetto è garantita dai controlli preventivi implementati in \texttt{kinematicsUtils.py}: \texttt{checkWorkspace} filtra i target non raggiungibili prima del calcolo inverso, mentre \texttt{checkJointLimits} e \texttt{checkSingleJointLimit} assicurano il rispetto dei limiti meccanici in entrambe le modalità operative. Infine, il monitoraggio del determinante dello Jacobiano permette di verificare la distanza dalle configurazioni singolari.
 \end{document}

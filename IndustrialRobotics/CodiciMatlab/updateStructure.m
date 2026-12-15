@@ -1,7 +1,7 @@
 function updateStructure(filtroNomi)
 % UPDATESTRUCTURE Rigenera i Live Script (.mlx), esporta le figure a 300 DPI
-% e aggiorna le cartelle E*_Images in "Esercitazioni Matlab" tracciando ogni
-% operazione in tempo reale su "Codici Matlab\logEsecuzione.txt".
+% e aggiorna le cartelle E*_Images in "EsercitazioniMatlab" tracciando ogni
+% operazione in tempo reale su "CodiciMatlab\logEsecuzione.txt".
 %
 % Uso:
 %   updateStructure()                  % Elabora tutti i 15 script E*.m
@@ -14,25 +14,24 @@ function updateStructure(filtroNomi)
         filtroNomi = cellstr(filtroNomi);
     end
 
-    % Individuazione cartella radice "Codici Matlab"
+    % Individuazione cartella radice "CodiciMatlab"
     rootDir = fileparts(mfilename('fullpath'));
     if isempty(rootDir)
         rootDir = pwd;
     end
     [~, currFolderName] = fileparts(rootDir);
-    if strcmpi(currFolderName, 'Script Aggiornati') || strcmpi(currFolderName, 'Notebook Aggiornati')
+    if strcmpi(currFolderName, 'ScriptAggiornati') || strcmpi(currFolderName, 'NotebookAggiornati')
         rootDir = fileparts(rootDir);
     end
 
-    industrialDir    = fileparts(rootDir);
-    scriptDir        = fullfile(rootDir, 'Script Aggiornati');
-    notebookDir      = fullfile(rootDir, 'Notebook Aggiornati');
-    imgOutDir        = fullfile(rootDir, 'Immagini Script Aggiornate');
-    esercitazioniDir = fullfile(industrialDir, 'Esercitazioni Matlab');
+    scriptDir        = fullfile(rootDir, 'ScriptAggiornati');
+    notebookDir      = fullfile(rootDir, 'NotebookAggiornati');
+    imgOutDir        = fullfile(rootDir, 'ImmaginiScriptAggiornate');
+    esercitazioniDir = fullfile(industrialDir, 'EsercitazioniMatlab');
     logFile          = fullfile(rootDir, 'logEsecuzione.txt');
 
     if ~isfolder(scriptDir)
-        error('Cartella "Script Aggiornati" non trovata in: %s', rootDir);
+        error('Cartella "ScriptAggiornati" non trovata in: %s', rootDir);
     end
     if ~isfolder(notebookDir), mkdir(notebookDir); end
     if ~isfolder(imgOutDir),   mkdir(imgOutDir);   end
@@ -48,7 +47,7 @@ function updateStructure(filtroNomi)
     end
     close all force;
 
-    % Selezione e ordinamento dei file E*.m in "Script Aggiornati"
+    % Selezione e ordinamento dei file E*.m in "ScriptAggiornati"
     files = dir(fullfile(scriptDir, 'E*.m'));
     if ~isempty(files)
         [~, idxSort] = sort({files.name});
@@ -90,7 +89,7 @@ function updateStructure(filtroNomi)
         end
     end
 
-    % Ricopia subito le funzioni ausiliarie in "Notebook Aggiornati"
+    % Ricopia subito le funzioni ausiliarie in "NotebookAggiornati"
     helpers = {'Compute_DH_Transformations.m', 'Compute_Rotation_Matrix.m'};
     for h = 1:numel(helpers)
         srcH = fullfile(scriptDir, helpers{h});
@@ -225,7 +224,7 @@ function updateStructure(filtroNomi)
                 continue;
             end
 
-            % --- Passo 6: Sostituzione Cartella <Prefisso>_Images in Esercitazioni Matlab ---
+            % --- Passo 6: Sostituzione Cartella <Prefisso>_Images in EsercitazioniMatlab ---
             try
                 if ~isfolder(targetExDir)
                     error('Cartella esercitazione non trovata: %s', targetExDir);
@@ -273,10 +272,10 @@ function updateStructure(filtroNomi)
                     end
                 end
 
-                ScriviLog(logFile, sprintf('6. Sostituzione Cartella %s In "Esercitazioni Matlab\\%s" OK', ...
+                ScriviLog(logFile, sprintf('6. Sostituzione Cartella %s In "EsercitazioniMatlab\\%s" OK', ...
                     imgFolderName, cartellaEsercitazione));
             catch ME
-                ScriviLog(logFile, sprintf('6. Sostituzione Cartella %s In "Esercitazioni Matlab\\%s" ERRORE: %s', ...
+                ScriviLog(logFile, sprintf('6. Sostituzione Cartella %s In "EsercitazioniMatlab\\%s" ERRORE: %s', ...
                     imgFolderName, cartellaEsercitazione, ME.message));
                 continue;
             end
@@ -306,7 +305,7 @@ function updateStructure(filtroNomi)
             continue;
         end
 
-        % --- Passo 8: Spostamento del .mlx in "Notebook Aggiornati" ---
+        % --- Passo 8: Spostamento del .mlx in "NotebookAggiornati" ---
         try
             [okMvMlx, msgMvMlx] = movefile(tempMlx, destMlx, 'f');
             if ~okMvMlx
@@ -316,9 +315,9 @@ function updateStructure(filtroNomi)
                     error('Impossibile spostare %s in %s: %s', tempMlx, destMlx, msgMvMlx);
                 end
             end
-            ScriviLog(logFile, '8. Spostamento In Notebook Aggiornati OK');
+            ScriviLog(logFile, '8. Spostamento In NotebookAggiornati OK');
         catch ME
-            ScriviLog(logFile, sprintf('8. Spostamento In Notebook Aggiornati ERRORE: %s', ME.message));
+            ScriviLog(logFile, sprintf('8. Spostamento In NotebookAggiornati ERRORE: %s', ME.message));
             continue;
         end
     end
