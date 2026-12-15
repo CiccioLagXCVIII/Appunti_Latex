@@ -284,13 +284,14 @@
 
 \chapter{Introduzione}
 \section{Obiettivi Del Progetto}
-Questo report documenta lo sviluppo di un pacchetto \textbf{Robot Operating System (ROS)} denominato \texttt{manipolatoreRRP}, mirato alla simulazione, al controllo e all'analisi cinematica di un manipolatore robotico a tre gradi di libertà (RRP - Rotatorio, Rotatorio, Prismatico) con end-effector fisso orientato verso il basso.
+Questo report documenta lo sviluppo di un pacchetto \textbf{Robot Operating System (ROS)} denominato \texttt{manipolatoreRRP}, mirato alla simulazione, al controllo e all'analisi cinematica di un manipolatore robotico a tre gradi di libertà (RRP - Rotatorio, Rotatorio, Prismatico) con end-effector fisso rispetto al terzo link (orientato verso il basso in configurazione di riposo).
 
 L'obiettivo primario è la creazione di un ambiente virtuale integrato che permetta di validare la cinematica diretta (calcolata analiticamente tramite la convenzione di Denavit-Hartenberg) e di implementare la cinematica inversa, il controllo dei limiti fisici dei giunti e l'analisi delle singolarità geometriche.
 
 \subsection{Il Manipolatore RRP}
-La struttura del manipolatore sviluppato (mostrata in Figura~\ref{fig:modello_robot}) si basa su una catena cinematica seriale a tre gradi di libertà principali più un End-Effector fisso, progettata per coniugare pulizia geometrica e realismo meccanico. Per evitare l'effetto visivo irrealistico dello scorrimento dell'intera guida lineare, la scatola del giunto prismatico è solidale al braccio precedente, consentendo solo allo stelo interno di scorrere fisicamente. Ciascun giunto rotatorio è inoltre protetto visivamente da sfere estetiche per eliminare vuoti d'aria o compenetrazioni geometriche.
+Nella struttura del manipolatore (Figura~\ref{fig:modello_robot}), la scatola del giunto prismatico è solidale al secondo link così da far scorrere il terzo link al suo interno, evitando l'effetto visivo di un link ``volante''. I giunti rotatori sono rappresentati visivamente da sfere.
 \begin{figure}[htbp]
+    \centering
     \includegraphics[width=0.75\linewidth]{isoViewNoBg.png}
     \caption{Modello 3D del manipolatore RRP.}
     \label{fig:modello_robot}
@@ -299,13 +300,13 @@ La struttura del manipolatore sviluppato (mostrata in Figura~\ref{fig:modello_ro
 \chapter{Strumenti E Architettura Del Sistema}
 \label{chap:strumenti_tecnologie}
 
-\section{Il Framework ROS (Robot Operating System)}
-L'infrastruttura software sfrutta le potenzialità di \textbf{ROS (Robot Operating System) Noetic}. La modularità del framework ha consentito di separare nettamente la definizione geometrica del manipolatore dalla logica algoritmica di controllo e calcolo cinematico.
+\section{Il Framework ROS}
+Il sistema è implementato in \textbf{ROS Noetic}, separando la descrizione geometrica del manipolatore dalla logica di calcolo e controllo cinematico.
 
-L'interconnessione tra i nodi avviene dinamicamente mediante la pubblicazione e sottoscrizione sul topic \texttt{/joint\_states} e l'interrogazione dell'albero delle trasformazioni (\texttt{/tf}). A seconda dell'argomento di lancio impostato dall'utente, il sistema si adatta a due diverse topologie di comunicazione, illustrate nei grafi ROS di Figura~\ref{fig:ros_graphs}.
+L'interconnessione tra i nodi avviene mediante il topic \texttt{/joint\_states}, sottoscritto da \texttt{robot\_state\_publisher} per calcolare e pubblicare in tempo reale l'albero delle trasformazioni (\texttt{/tf}) visualizzato in \texttt{rviz}. In base all'argomento di lancio \texttt{gui}, il sistema opera in due modalità: con \texttt{gui:=True} avvia \texttt{joint\_state\_publisher\_gui} e \texttt{tfPrinter.py}, mentre con \texttt{gui:=False} la pubblicazione avviene su \texttt{/joint\_states} tramite \texttt{jointController.py}, evitando conflitti tra publisher concorrenti.
 
-\section{Struttura del Package \texttt{manipolatoreRRP}}
-Il progetto è strutturato come un package ROS standard denominato \texttt{manipolatoreRRP}. Di seguito viene riportato l'albero effettivo dei file che compongono l'architettura:
+\section{Struttura Del Package \texttt{manipolatoreRRP}}
+La struttura dei file del package è riportata di seguito:
 
 \dirtree{%
 .1 manipolatoreRRP.
@@ -322,17 +323,14 @@ Il progetto è strutturato come un package ROS standard denominato \texttt{manip
 .3 inverseKinematics.py\DTcomment{Script per la cinematica inversa}.
 .3 jointController.py\DTcomment{Script per il controllo dei giunti}.
 .3 kinematicsUtils.py\DTcomment{File di utilità per la cinematica}.
-.3 tfPrinter.py\DTcomment{Node listener per la stampa della posa}.
+.3 tfPrinter.py\DTcomment{Nodo listener TF per la stampa della posa}.
 .2 urdf.
 .3 manipolatoreRRP.urdf.xacro\DTcomment{Descrizione geometrica}.
 }
 
 \chapter{Modellazione Cinematica Del Manipolatore}
 \label{chap:modellazione_cinematica}
-
-La modellazione cinematica descrive matematicamente le relazioni geometriche tra le coordinate dei giunti di un manipolatore e la posa (posizione e orientamento) dell'organo terminale nello spazio tridimensionale. Per l'analisi del manipolatore a tre gradi di libertà (RRP) in oggetto, si è adottato il formalismo cinematico basato sulla convenzione di Denavit-Hartenberg.
-
-Nel caso di giunti rotatori, la variabile di giunto è l'angolo \(\theta_i = q_i\), mentre per i giunti prismatici la variabile è l'estensione lineare \(d_i\). La composizione dei quattro movimenti elementari associati a questi parametri si traduce nella matrice di trasformazione omogenea standard \({}^{i-1}T_i\):
+La cinematica del manipolatore è formalizzata tramite la convenzione standard di Denavit-Hartenberg (DH), in cui ogni trasformazione tra frame consecutivi è data dalla matrice omogenea:
 \[
 \scalebox{0.8}{$
     {}^{i-1}T_i =
@@ -344,49 +342,97 @@ Nel caso di giunti rotatori, la variabile di giunto è l'angolo \(\theta_i = q_i
     \end{pmatrix}
 $}
 \]
-
-Applicando questa convenzione al manipolatore RRP in esame, si definisce la tabella dei parametri DH riportata in Tabella~\ref{tab:dh_rrp}. I parametri costanti integrano rigorosamente gli offset strutturali dovuti alle sfere estetiche dei giunti (di raggio \(r_{g} = 0.05\) m) e alla scatola di guida cubica del giunto prismatico (di lato \(b = 0.10\) m).
-
+I parametri DH del manipolatore e le relative costanti geometriche sono riportati in Tabella~\ref{tab:dh_rrp}.
 \begin{table}[htbp]
     \centering
-    \resizebox{0.6\textwidth}{!}{
-        \begin{tabular}{|c|c|c|c|c|c|}
+    \begin{minipage}[c]{0.62\textwidth}
+        \centering
+        \small
+        \begin{tabular}{|c|c|c|c|c|}
             \hline
-            \textbf{Trasformazione} & \textbf{\# Link} & \(\bm{\theta_i}\) & \(\bm{d_i}\) & \(\bm{a_i}\) & \(\bm{\alpha_i}\) \\
+            \textbf{Link} & \(\bm{\theta_i}\) & \(\bm{d_i}\) & \(\bm{a_i}\) & \(\bm{\alpha_i}\) \\
             \hline
-            $RF_{0} \to RF_{1}$ & 1 & $q_{1}$ & $d_{1} = 2r_g + l_1 + r_g$ & 0 & $-\frac{\pi}{2}$ \\
+            1 & $q_{1}$ & $d_{1} = 2r_g + l_1 + r_g$ & $0$ & $-\frac{\pi}{2}$ \\
             \hline
-            $RF_{1} \to RF_{2}$ & 2 & $q_{2}$ & 0 & $a_{2} = r_g + l_2 + \frac{b}{2}$ & $\frac{\pi}{2}$ \\
+            2 & $q_{2}$ & $0$ & $a_{2} = r_g + l_2 + \frac{b}{2}$ & $\frac{\pi}{2}$ \\
             \hline
-            $RF_{2} \to RF_{EE}$ & 3 & 0 & $d_{3} = q_3 - \left(l_3 + \frac{b}{2}\right)$ & 0 & $-\pi$ \\
+            3 & $0$ & $d_{3} = q_3 - \left(l_3 + \frac{b}{2}\right)$ & $0$ & $-\pi$ \\
             \hline
         \end{tabular}
-    }
-    \caption{Parametri di Denavit-Hartenberg per il manipolatore RRP.}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.34\textwidth}
+        \centering
+        \small
+        $\begin{aligned}
+            l_1 &= 0.55\,\text{m} & r_g &= 0.05\,\text{m} \\
+            l_2 &= 0.45\,\text{m} & b   &= 0.10\,\text{m} \\
+            l_3 &= 0.35\,\text{m} & d_1 &= 0.70\,\text{m} \\
+                &                 & a_2 &= 0.55\,\text{m}
+        \end{aligned}$
+    \end{minipage}
+    \caption{Parametri di Denavit-Hartenberg e costanti geometriche del manipolatore RRP.}
     \label{tab:dh_rrp}
 \end{table}
 
-La cinematica diretta del manipolatore esprime la posa del frame dell'end-effector (\(RF_{EE}\)) rispetto al frame alla base della colonna (\(RF_0\)), ed è ricavata dal prodotto ordinato delle matrici di trasformazione omogenea locali:
+La cinematica diretta della catena mobile è data da ${}^{0}T_{\text{EE}} = {}^{0}T_1(q_1)\,{}^{1}T_2(q_2)\,{}^{2}T_{\text{EE}}(q_3)$. Includendo la posa fissa della base rispetto a \texttt{world} (\texttt{worldBase} $= 2.0\,\text{m}$ lungo $X$, \texttt{baseHeight} $= 0.05\,\text{m}$ lungo $Z$), la trasformazione globale risulta:
 \[
-    {}^{0}T_{EE} = {{}^{0}T_1}(q_1) \cdot {{}^{1}T_2}(q_2) \cdot {{}^{2}T_{EE}}(q_3)
+    {}^{\text{world}}T_{\text{EE}} = {}^{\text{world}}T_{0} \cdot {}^{0}T_{\text{EE}} = {}^{\text{world}}T_{\text{base}} \cdot {}^{\text{base}}T_{0} \cdot {}^{0}T_1(q_1) \cdot {}^{1}T_2(q_2) \cdot {}^{2}T_{\text{EE}}(q_3).
 \]
 
+\section{Cinematica Inversa E Limiti Di Giunto}
+
+I vincoli meccanici imposti sul modello (caricati da \texttt{robotParameters.yaml}) limitano le variabili di giunto agli intervalli:
+\[
+q_1 \in [-\pi,\; \pi]\ \text{rad}, \qquad
+q_2 \in \left[-\frac{\pi}{2},\; \frac{\pi}{4}\right]\ \text{rad}, \qquad
+q_3 \in [0,\; 0.35]\ \text{m} \;\Longrightarrow\; d_3 \in [-0.40,\; -0.05]\ \text{m}.
+\]
+
+Dato un punto target cartesiano $(x_{\text{target}}, y_{\text{target}}, z_{\text{target}})$ espresso nel frame \texttt{world}, si esegue prima la traslazione nel frame alla base:
+\[
+x = x_{\text{target}} - \texttt{worldBase}, \qquad
+y = y_{\text{target}}, \qquad
+z = z_{\text{target}} - \texttt{baseHeight},
+\]
+e si calcola la proiezione radiale $r = \sqrt{x^2 + y^2}$.
+
+Disaccoppiando analiticamente le equazioni della cinematica diretta si ottiene la soluzione in forma chiusa compatibile con i limiti fisici (configurazione frontale):
+\begin{align*}
+q_3 &= \left(l_3 + \frac{b}{2}\right) - \sqrt{x^2 + y^2 + (z - d_1)^2 - a_2^2}, \qquad d_3 = q_3 - \left(l_3 + \frac{b}{2}\right), \\[4pt]
+q_2 &= \operatorname{atan2}\!\Big(d_3 r - a_2 (z - d_1),\; a_2 r + d_3 (z - d_1)\Big), \\[4pt]
+q_1 &= \operatorname{atan2}\!\Big(y \cdot \operatorname{sgn}(\Delta),\; x \cdot \operatorname{sgn}(\Delta)\Big), \qquad \text{con } \Delta = d_3 \sin(q_2) + a_2 \cos(q_2).
+\end{align*}
+In presenza di singolarità di allineamento ($|\Delta| < 10^{-6}$), l'angolo $q_1$ risulta indeterminato e viene convenzionalmente impostato a $0.0\ \text{rad}$.
+
+\section{Spazio Di Lavoro E Analisi Delle Singolarità}
+
+La distanza euclidea $r_D = \sqrt{x^2 + y^2 + (z - d_1)^2} = \sqrt{a_2^2 + d_3^2}$ dal centro del giunto di spalla definisce il guscio sferico dello spazio operativo raggiungibile:
+\[
+r_{D,\min} = \sqrt{a_2^2 + \left(\frac{b}{2}\right)^2} \approx 0.5523\ \text{m}, \qquad
+r_{D,\max} = \sqrt{a_2^2 + \left(l_3 + \frac{b}{2}\right)^2} \approx 0.6801\ \text{m},
+\]
+affiancato dal vincolo sul raggio minimo nel piano orizzontale $r \ge \frac{b}{2} = 0.05\ \text{m}$ e dal rispetto dei limiti angolari di $q_1$ e $q_2$.
+
+Per la valutazione delle singolarità cinematiche, dallo Jacobiano posizionale $J_p(\mathbf{q}) \in \mathbb{R}^{3\times 3}$ si ricava il determinante (indipendente da $q_1$):
+\[
+\det\!\big(J_p(\mathbf{q})\big) = -d_3\,\big[d_3 \sin(q_2) + a_2 \cos(q_2)\big].
+\]
+Il suo annullamento individua due condizioni critiche:
+\begin{itemize}
+    \item \textbf{Singolarità prismatica ($d_3 = 0$):} fisicamente irraggiungibile, poiché i limiti di corsa impongono $d_3 \in [-0.40,\; -0.05]\ \text{m}$.
+    \item \textbf{Singolarità di spalla ($d_3 \sin(q_2) + a_2 \cos(q_2) = 0$):} richiederebbe $\tan(q_2) = -a_2/d_3$, ovvero $q_{2,\text{sing}} \in [53.97^\circ,\; 84.81^\circ]$, intervallo interamente esterno al limite superiore progettato ($q_{2,\max} = +45^\circ$).
+\end{itemize}
 
 \chapter{Analisi Della Trasformazione Cinematica}
 \label{chap:analisi_cinematica}
 
-La validazione analitica e numerica rappresenta una fase fondamentale per assicurare che il modello cinematico implementato in simulazione corrisponda coerentemente alle equazioni geometriche teoriche. A tale scopo, è stato sviluppato uno script di analisi in Python che interroga in tempo reale le trasformazioni fornite dal sistema di coordinate di ROS.
-
 \section{Validazione Della Posa Nella Configurazione Di Home}
 \label{sec:validazione_posa}
-
-La validazione numerica del sistema è stata condotta ponendo il manipolatore nella configurazione geometrica fondamentale di "Home", caratterizzata da valori di giunto nulli:
+La coerenza tra modello URDF ed equazioni DH è stata verificata avviando \texttt{manipolatoreRRP.launch} con \texttt{gui:=True} nella configurazione di ``Home'':
 \[
-    \mathbf{q}_{home} = [q_1, q_2, q_3]^T = [0.0 \text{ rad}, 0.0 \text{ rad}, 0.0 \text{ m}]^T
+    \mathbf{q}_{\text{home}} = [q_1, q_2, q_3]^T = [0.0\,\text{rad},\; 0.0\,\text{rad},\; 0.0\,\text{m}]^T
 \]
-
-All'avvio del sistema tramite il file \texttt{manipolatoreRRP.launch} con interfaccia grafica attiva, i giunti vengono posizionati di default a zero. In questa condizione, lo script \texttt{tfPrinter.py} intercetta la trasformazione spaziale e produce a terminale il seguente output:
-
+In questa configurazione, \texttt{tfPrinter.py} restituisce:
 \begin{verbatim}
 [tfPrinter] -----------------------------------------------------
 [tfPrinter] Trasformazione Da 'endEffector' A 'world':
@@ -400,53 +446,39 @@ All'avvio del sistema tramite il file \texttt{manipolatoreRRP.launch} con interf
  [ 0.    0.   -1.    0.35]
  [ 0.    0.    0.    1.  ]]
 \end{verbatim}
+\noindent\textit{Nota:} la differenza rispetto ai valori teorici $[2.5500, 0.0000, 0.3500]$ è dovuta alla discretizzazione dello slider di \texttt{joint\_state\_publisher\_gui} sul secondo giunto.
 \newpage
 \subsection{Correlazione Analitica Con Il Modello Geometrico}
 \label{subsec:discussione_risultati}
 
-Per validare rigorosamente la correttezza della catena cinematica, si confrontano i valori misurati a terminale con la risoluzione analitica basata sulle matrici di Denavit-Hartenberg. Le trasformazioni geometriche globali che collegano il frame \texttt{world} al frame \texttt{endEffector} sono descritte dall'espressione:
-\[
-    {}^{world}T_{EE} = {{}^{world}T_{base}} \cdot {{}^{base}T_0} \cdot {{}^{0}T_1}(q_1) \cdot {{}^{1}T_2}(q_2) \cdot {{}^{2}T_{EE}}(q_3)
-\]
-
-Utilizzando i parametri geometrici estratti dal Parameter Server di ROS (\(worldBase = 2.0\) m, \(baseHeight = 0.05\) m) e i corrispondenti parametri di Denavit-Hartenberg derivati (\(d_1 = 0.70\) m, \(a_2 = 0.55\) m, \(d_3 = q_3 - 0.40\) m), si impostano i valori della posa di Home (\(q_1 = q_2 = q_3 = 0\)).
-
-Le matrici omogenee elementari assumono la forma:
-\[
-    {}^{world}T_{base} = \begin{pmatrix} 1 & 0 & 0 & 2.0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
-    {}^{base}T_{0} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.05 \\ 0 & 0 & 0 & 1 \end{pmatrix}
-\]
+Per validare la correttezza della catena cinematica, si confrontano i valori dati da \texttt{tfPrinter.py} con la risoluzione analitica basata sulle matrici di Denavit-Hartenberg. Utilizzando i parametri geometrici estratti dal Parameter Server di ROS  (\texttt{worldBase} $= 2.0\ \text{m}$, \texttt{baseHeight} $= 0.05\ \text{m}$) e la corrispondente tabella di DH (Tabella~\ref{tab:dh_rrp}) si ottiene
 \[
     {}^{0}T_{1} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & -1 & 0 & 0.70 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
     {}^{1}T_{2} = \begin{pmatrix} 1 & 0 & 0 & 0.55 \\ 0 & 0 & -1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
-    {}^{2}T_{EE} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & -0.40 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+    {}^{2}T_{\text{EE}} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & -0.40 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\]
+Considerando inoltre le traslazioni fisse da \texttt{world} alla base (${}^{\text{world}}T_{\text{base}}$) e lungo lo spessore della base (${}^{\text{base}}T_0$):
+\[
+    {}^{\text{world}}T_{\text{base}} = \begin{pmatrix} 1 & 0 & 0 & 2.0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
+    {}^{\text{base}}T_{0} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0.05 \\ 0 & 0 & 0 & 1 \end{pmatrix}
 \]
 
-Moltiplicando in sequenza le trasformazioni relative alla sola catena mobile del manipolatore (\({}^{0}T_{EE} = {{}^{0}T_1} \cdot {{}^{1}T_2} \cdot {{}^{2}T_{EE}}\)), si ottiene la matrice omogenea locale:
-\[
-    {}^{0}T_{EE} = \begin{pmatrix} 1 & 0 & 0 & 0.55 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0.30 \\ 0 & 0 & 0 & 1 \end{pmatrix}
-\]
-
-Infine, applicando la rototraslazione iniziale rispetto all'origine globale (\({}^{world}T_{endEffector} = {{}^{world}T_{base}} \cdot {{}^{base}T_0} \cdot {{}^{0}T_{EE}}\)), si giunge alla matrice globale analitica:
-\[
-    {}^{world}T_{endEffector} =
-    \begin{pmatrix}
-        1 & 0 & 0 & 2.55 \\
-        0 & -1 & 0 & 0.00 \\
-        0 & 0 & -1 & 0.35 \\
-        0 & 0 & 0 & 1
-    \end{pmatrix}
-\]
+La matrice di trasformazione omogenea che collega il frame \texttt{world} al frame \texttt{endEffector} valutata in $\mathbf{q}_{\text{Home}}$ è data da:
+\begin{align*}
+    {}^{\text{world}}T_{\text{EE}}(\mathbf{q_{Home}}) &= {}^{\text{world}}T_{\text{base}} \cdot {}^{\text{base}}T_0 \cdot {}^{0}T_1(q_{1}) \cdot {}^{1}T_2(q_2) \cdot {}^{2}T_{\text{EE}}(q_3)\\
+    &=  \begin{pmatrix}
+            1 & 0 & 0 & 2.55 \\
+            0 & -1 & 0 & 0.00 \\
+            0 & 0 & -1 & 0.35 \\
+            0 & 0 & 0 & 1
+        \end{pmatrix}
+\end{align*}
+Il confronto con la matrice estratta da \texttt{/tf} in Sezione~\ref{sec:validazione_posa} conferma la coincidenza tra il modello analitico DH e la simulazione URDF.
 
 \chapter{Conclusioni}
 \label{chap:conclusioni}
 
-\section{Validazione Funzionale e Robustezza del Workspace}
-La validazione del sistema si è basata sul confronto rigoroso tra i dati numerici estratti dall'albero delle trasformazioni (\texttt{tf2}) e le relazioni geometriche teoriche. L'analisi della configurazione di Home (\(q = [0, 0, 0]^T\)) ha evidenziato una corrispondenza coerente tra i vettori di posizione e di orientamento teorici e quelli registrati dallo script di monitoraggio \texttt{tfPrinter.py}, confermando la corretta mappatura dei parametri di Denavit-Hartenberg.
+Il package \texttt{manipolatoreRRP} integra in un unico ambiente ROS la modellazione parametrica URDF/Xacro, la risoluzione analitica della cinematica diretta e inversa e la verifica in tempo reale tramite \texttt{tf2}, con piena corrispondenza tra modello teorico e simulazione.
 
-Un contributo significativo in termini di robustezza del codice è rappresentato dall'integrazione di verifiche preventive all'interno del modulo delle utilità cinematiche (\texttt{kinematicsUtils.py}). Prima dell'elaborazione delle equazioni della cinematica inversa, il software interroga le funzioni \texttt{checkWorkspace} e \texttt{checkJointLimits} per escludere coordinate cartesiane non fisicamente raggiungibili o potenzialmente dannose per l'integrità strutturale del robot.
-
-A riprova di tale affidabilità, i test eseguiti su coordinate geometricamente non ammissibili (come il punto cartesiano target \([2.4, 0.1, 0.4]^T\) espresso in metri) hanno confermato l'attivazione immediata delle routine di salvaguardia. Nel caso specifico, il sistema ha correttamente intercettato e segnalato una violazione del workspace interno, rilevando che la distanza dal giunto di spalla (\(0.5408\) m) risultava inferiore al limite fisico minimo consentito (\(0.5523\) m), bloccando di conseguenza il calcolo numerico ed evitando l'insorgenza di output indeterminati.
-
-L'integrazione dell'analisi delle singolarità geometriche tramite lo studio in tempo reale del determinante Jacobiano (\(\det(J)\)) completa lo spettro di sicurezza del controllore, allertando l'utente in caso di singolarità di spalla (raggio orizzontale nullo, \(d_3 \sin(q_2) + a_2 \cos(q_2) \to 0\)) o di singolarità prismatica (\(d_3 \to 0\)).
+La robustezza del controllore è garantita dai controlli preventivi di \texttt{kinematicsUtils.py}: \texttt{checkWorkspace} filtra i target non raggiungibili prima del calcolo inverso, mentre \texttt{checkJointLimits} e \texttt{checkSingleJointLimit} assicurano il rispetto dei limiti meccanici in entrambe le modalità operative. Ad esempio, sul target non ammissibile $[2.4,\; 0.1,\; 0.4]^T\,\text{m}$, il sistema intercetta correttamente la violazione del guscio interno ($r_D = 0.5408\,\text{m} < r_{D,\min} = 0.5523\,\text{m}$), bloccando il calcolo. Infine, il monitoraggio in tempo reale del determinante dello Jacobiano posizionale affianca i vincoli geometrici per segnalare eventuali configurazioni prossime a singolarità.
 \end{document}

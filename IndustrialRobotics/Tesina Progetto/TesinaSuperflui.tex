@@ -1174,6 +1174,17 @@ Il confronto tra il calcolo analitico e l'output dello script rivela un allineam
 \end{itemize}
 
 La perfetta corrispondenza tra la formulazione di Denavit-Hartenberg, lo sviluppo fisico in URDF e i valori letti in simulazione valida la correttezza geometrica e lo sviluppo software del manipolatore RRP.
+\section{Conclusioni}
+\label{chap:conclusioni}
+
+\subsection{Validazione Funzionale E Robustezza Del Workspace}
+La validazione del sistema si è basata sul confronto rigoroso tra i dati numerici estratti dall'albero delle trasformazioni (\texttt{tf2}) e le relazioni geometriche teoriche. L'analisi della configurazione di Home (\(\mathbf{q} = [0, 0, 0]^T\)) ha evidenziato una corrispondenza coerente tra i vettori di posizione e di orientamento teorici e quelli registrati dallo script di monitoraggio \texttt{tfPrinter.py}, confermando la corretta mappatura dei parametri di Denavit-Hartenberg.
+
+Un contributo significativo in termini di robustezza del codice è rappresentato dall'integrazione di verifiche preventive all'interno del modulo delle utilità cinematiche (\texttt{kinematicsUtils.py}). Prima dell'elaborazione delle equazioni della cinematica inversa, il software interroga la funzione \texttt{checkWorkspace} per escludere a priori coordinate cartesiane esterne allo spazio di lavoro. Dopo il calcolo (e durante l'acquisizione degli input nella modalità diretta), le funzioni \texttt{checkJointLimits} e \texttt{checkSingleJointLimit} verificano il rispetto dei limiti meccanici dei giunti.
+
+A riprova di tale affidabilità, i test eseguiti su coordinate geometricamente non ammissibili (come il punto cartesiano target \([2.4, 0.1, 0.4]^T\) espresso in metri) hanno confermato l'attivazione immediata delle routine di salvaguardia. Nel caso specifico, il sistema ha correttamente intercettato e segnalato una violazione del workspace interno, rilevando che la distanza dal giunto di spalla (\(0.5408\) m) risultava inferiore al limite fisico minimo consentito (\(0.5523\) m), bloccando di conseguenza il calcolo numerico ed evitando l'insorgenza di output indeterminati.
+
+L'integrazione dell'analisi delle singolarità geometriche tramite lo studio in tempo reale del determinante Jacobiano ($\det(J_p(\mathbf{q}))$) completa lo spettro di sicurezza del controllore: pur risultando sia la singolarità di spalla ($d_3 \sin(q_2) + a_2 \cos(q_2) = 0$) sia quella prismatica ($d_3 = 0$) fisicamente escluse dai limiti di corsa progettati, il monitoraggio continuo garantisce la segnalazione immediata di eventuali configurazioni prossime alla perdita di mobilità.
 
 \newpage
 \appendix
