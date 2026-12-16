@@ -1609,13 +1609,64 @@ La \textbf{cinematica inversa} (sintesi) si occupa del problema opposto: determi
 \]
 Questa funzione può ammettere nessuna, una o molteplici soluzioni.
 
-\subsubsection*{Workspace Primario e Secondario}
-All'interno dello \textbf{Spazio Operativo}, lo \textbf{Spazio di Lavoro} (Workspace) è definito come l'insieme dei punti che l'origine della terna utensile può raggiungere.
-Si distinguono due categorie principali:
+\subsection{Spazio di Lavoro (Workspace)}
+All'interno dello \textbf{Spazio Operativo}, si individua lo \textbf{Spazio di Lavoro} (Workspace) definito come l'insieme dei punti che l'origine della terna utensile può raggiungere. Il \textit{Workspace} si divide in:
+
 \begin{itemize}
-    \item \textbf{Workspace Raggiungibile (Primario)}: È l'insieme dei punti che l'origine della terna utensile può raggiungere assumendo almeno un orientamento ammissibile dell'End Effector.
-    \item \textbf{Spazio di Destrezza (Secondario)}: È il sottoinsieme del workspace raggiungibile in cui l'origine della terna utensile può essere posizionata mantenendo qualsiasi orientamento desiderato dell'End Effector.
+    \item \textbf{Workspace Primario \( WS_{1} \) (Spazio Raggiungibile)}: È l'insieme di tutti i punti \( p \) che l'end-effector del manipolatore è in grado di raggiungere con \textit{almeno un} orientamento \( \phi \) (o una rotazione \( R \)). Se un punto si trova al di fuori di questo spazio, il problema della cinematica inversa non ammette soluzioni. Al contrario, se un punto \( p \) appartiene a \( WS_{1} \), esiste almeno una configurazione dei giunti che permette di raggiungerlo.
+        \begin{flalign*}
+            & WS_{1} = \biggl\{ p \in \mathbb{R}^{3} \; : \; \exists \, q \; : \; f(q) = p\biggr\}\\
+            & p \; \notin \; WS_{1} \quad\longrightarrow\quad \nexists \; q\\
+            & p \; \in \; WS_{1} \quad\longrightarrow\quad \exists \; q
+        \end{flalign*}
+
+    \item \textbf{Workspace Secondario \( WS_{2} \) (Spazio di Destrezza)}: È l'insieme dei punti \( p \) che l'end-effector può raggiungere con \textit{qualsiasi} orientamento. Un punto appartenente a \( WS_{2} \) garantisce la massima destrezza del manipolatore, poiché la sua posizione può essere raggiunta con un'orientazione arbitraria.
+    \[
+        WS_{2} = \biggl\{ p \in \mathbb{R}^{3} \; : \forall \, \bm{R} \in SO(3) \; \exists \, q \; : \; ^{0}A_{n}(q) =
+        \begin{bmatrix}
+            \bm{R} & \bm{p}\\
+            \bm{0}_{1\times 3} & 1
+        \end{bmatrix}
+        \biggr\}
+    \]
 \end{itemize}
+
+Per definizione, lo Spazio di Destrezza è un sottoinsieme dello Spazio Raggiungibile (\( W_{S2} \subseteq W_{S1} \)). Lo spazio di lavoro complessivo del manipolatore è determinato dalla sua geometria e dai vincoli meccanici imposti sui suoi giunti.
+
+La risolvibilità del problema della cinematica inversa è garantita solo se la posa desiderata (posizione e orientamento) appartiene allo spazio di lavoro del manipolatore.
+\newpage
+\subsubsection*{Esempio}
+Consideriamo un manipolatore planare \textbf{RR} (due giunti rotoidali). I suoi spazi di lavoro primario e secondario dipendono dalla relazione tra le lunghezze dei suoi due bracci, \( l_1 \) e \( l_2 \).
+
+\paragraph{Caso 1: \(l_1 \neq l_2\)}
+In questa configurazione, gli spazi di lavoro sono definiti come segue:
+\begin{itemize}
+    \item \textbf{Spazio Operativo Primario (\(WS_1\))}: È una corona circolare centrata nell'origine, con raggio interno \(|l_1 - l_2|\) e raggio esterno \(l_1 + l_2\). Questi limiti rappresentano, rispettivamente, la minima e la massima distanza che l'end-effector può raggiungere dall'origine.
+    $$
+        WS_{1} = \big\{ p \in \mathbb{R}^2 : |l_{1} - l_{2}| \leq \|p\| \leq l_{1} + l_{2} \big\}.
+    $$
+
+    \item \textbf{Spazio Operativo Secondario (\(WS_2\))}: È l'insieme vuoto, poiché non esiste alcun punto che possa essere raggiunto con un orientamento arbitrario.
+    $$
+    WS_2 = \emptyset.
+    $$
+\end{itemize}
+
+\paragraph{Caso 2: \(l_1 = l_2 = l\)}
+Quando i due bracci hanno la stessa lunghezza, gli spazi di lavoro cambiano come segue:
+\begin{itemize}
+    \item \textbf{Spazio Operativo Primario (\(WS_1\))}: Diventa un disco pieno centrato nell'origine con raggio \(2l\). La distanza massima è la somma delle lunghezze (\(l+l=2l\)), mentre la minima è zero, ottenibile quando i bracci sono ripiegati l'uno sull'altro.
+    $$
+    WS_1 = \big\{ p \in \mathbb{R}^2 : \|p\| \leq 2l \big\}.
+    $$
+
+    \item \textbf{Spazio Operativo Secondario (\(WS_2\))}: Si riduce al solo punto di origine. L'origine è l'unico punto che può essere raggiunto con qualsiasi orientamento dell'end-effector.
+    $$
+    WS_2 = \{0\}.
+    $$
+\end{itemize}
+
+\newpage
 
 \newpage
 \subsection{Catena Aperta}
@@ -2126,64 +2177,6 @@ Le principali sfide di questo problema includono:
     \item La possibilità che le equazioni ammettano soluzioni multiple o infinite.
     \item L'eventualità che, a causa della struttura del manipolatore, non esistano soluzioni ammissibili.
 \end{itemize}
-\newpage
-\subsection{Spazio di Lavoro (Workspace)}
-Per analizzare l'esistenza di soluzioni al problema della cinematica inversa, si definiscono due insiemi fondamentali che caratterizzano lo spazio di lavoro di un manipolatore:
-
-\begin{itemize}
-    \item \textbf{Workspace Primario \( WS_{1} \) (Spazio Raggiungibile)}: È l'insieme di tutti i punti \( p \) che l'end-effector del manipolatore è in grado di raggiungere con \textit{almeno un} orientamento \( \phi \) (o una rotazione \( R \)). Se un punto si trova al di fuori di questo spazio, il problema della cinematica inversa non ammette soluzioni. Al contrario, se un punto \( p \) appartiene a \( WS_{1} \), esiste almeno una configurazione dei giunti che permette di raggiungerlo.
-        \begin{flalign*}
-            & WS_{1} = \biggl\{ p \in \mathbb{R}^{3} \; : \; \exists \, q \; : \; f(q) = p\biggr\}\\
-            & p \; \notin \; WS_{1} \quad\longrightarrow\quad \nexists \; q\\
-            & p \; \in \; WS_{1} \quad\longrightarrow\quad \exists \; q
-        \end{flalign*}
-
-    \item \textbf{Workspace Secondario \( WS_{2} \) (Spazio di Destrezza)}: È l'insieme dei punti \( p \) che l'end-effector può raggiungere con \textit{qualsiasi} orientamento. Un punto appartenente a \( WS_{2} \) garantisce la massima destrezza del manipolatore, poiché la sua posizione può essere raggiunta con un'orientazione arbitraria.
-    \[
-        WS_{2} = \biggl\{ p \in \mathbb{R}^{3} \; : \forall \, \bm{R} \in SO(3) \; \exists \, q \; : \; ^{0}A_{n}(q) =
-        \begin{bmatrix}
-            \bm{R} & \bm{p}\\
-            \bm{0}_{1\times 3} & 1
-        \end{bmatrix}
-        \biggr\}
-    \]
-\end{itemize}
-
-Per definizione, lo Spazio di Destrezza è un sottoinsieme dello Spazio Raggiungibile (\( W_{S2} \subseteq W_{S1} \)). Lo spazio di lavoro complessivo del manipolatore è determinato dalla sua geometria e dai vincoli meccanici imposti sui suoi giunti.
-
-La risolvibilità del problema della cinematica inversa è garantita solo se la posa desiderata (posizione e orientamento) appartiene allo spazio di lavoro del manipolatore.
-
-\subsubsection*{Esempio}
-Consideriamo un manipolatore planare \textbf{RR} (due giunti rotoidali). I suoi spazi di lavoro primario e secondario dipendono dalla relazione tra le lunghezze dei suoi due bracci, \( l_1 \) e \( l_2 \).
-
-\paragraph{Caso 1: \(l_1 \neq l_2\)}
-In questa configurazione, gli spazi di lavoro sono definiti come segue:
-\begin{itemize}
-    \item \textbf{Spazio Operativo Primario (\(WS_1\))}: È una corona circolare centrata nell'origine, con raggio interno \(|l_1 - l_2|\) e raggio esterno \(l_1 + l_2\). Questi limiti rappresentano, rispettivamente, la minima e la massima distanza che l'end-effector può raggiungere dall'origine.
-    $$
-        WS_{1} = \big\{ p \in \mathbb{R}^2 : |l_{1} - l_{2}| \leq \|p\| \leq l_{1} + l_{2} \big\}.
-    $$
-
-    \item \textbf{Spazio Operativo Secondario (\(WS_2\))}: È l'insieme vuoto, poiché non esiste alcun punto che possa essere raggiunto con un orientamento arbitrario.
-    $$
-    WS_2 = \emptyset.
-    $$
-\end{itemize}
-
-\paragraph{Caso 2: \(l_1 = l_2 = l\)}
-Quando i due bracci hanno la stessa lunghezza, gli spazi di lavoro cambiano come segue:
-\begin{itemize}
-    \item \textbf{Spazio Operativo Primario (\(WS_1\))}: Diventa un disco pieno centrato nell'origine con raggio \(2l\). La distanza massima è la somma delle lunghezze (\(l+l=2l\)), mentre la minima è zero, ottenibile quando i bracci sono ripiegati l'uno sull'altro.
-    $$
-    WS_1 = \big\{ p \in \mathbb{R}^2 : \|p\| \leq 2l \big\}.
-    $$
-
-    \item \textbf{Spazio Operativo Secondario (\(WS_2\))}: Si riduce al solo punto di origine. L'origine è l'unico punto che può essere raggiunto con qualsiasi orientamento dell'end-effector.
-    $$
-    WS_2 = \{0\}.
-    $$
-\end{itemize}
-
 \newpage
 \subsection{Cinematica Manipolatore RR Planare}
 
@@ -3559,7 +3552,7 @@ Questo metodo garantisce che l'orientamento aggiornato rimanga confinato sulla v
 Si noti, infine, che la formulazione appena descritta dipende dal sistema di riferimento scelto per rappresentare la velocità angolare. Se \(\bm{\omega}\) fosse espressa nella \textit{terna fissa} (di base), derivando la condizione di ortogonalità \(\bm{R}\bm{R}^T = \bm{I}\) si porrebbe \(\bm{S}(\bm{\omega}) = \dot{\bm{R}}\bm{R}^T\). Moltiplicando a destra per \(\bm{R}\), si otterrebbe l'equazione differenziale \(\dot{\bm{R}}\bm{R}^T\bm{R} = \bm{S}(\bm{\omega})\bm{R}\), ovvero \(\dot{\bm{R}} = \bm{S}(\bm{\omega})\bm{R}\). In questo caso, l'aggiornamento geometrico rimarrebbe concettualmente identico, ma prevederebbe la pre-moltiplicazione dell'esponenziale di matrice: \(\bm{R}_{k+1} = \exp\left( \bm{S}(\bm{\omega}_k) T_s \right) \bm{R}_k\).
 \newpage
 \section{Velocità Angolare}
-In generale, la relazione fondamentale che lega la variazione di orientamento alla velocità angolare è espressa da \(\bm{S}(\bm{\omega}) = \dot{\bm{R}}\bm{R}^{T} =\). Tuttavia, nella pratica l'orientamento viene spesso descritto tramite rappresentazioni specifiche come la notazione asse-angolo, gli angoli di Eulero oppure la terna Roll-Pitch-Yaw. Di conseguenza, è necessario mettere in relazione la velocità angolare direttamente con le derivate temporali di questi parametri.
+In generale, la relazione fondamentale che lega la variazione di orientamento alla velocità angolare è espressa da \(\bm{S}(\bm{\omega}) = \dot{\bm{R}}\bm{R}^{T}\). Tuttavia, nella pratica l'orientamento viene spesso descritto tramite rappresentazioni specifiche come la notazione asse-angolo, gli angoli di Eulero oppure la terna Roll-Pitch-Yaw. Di conseguenza, è necessario mettere in relazione la velocità angolare direttamente con le derivate temporali di questi parametri.
 \subsection{Rotazioni Elementari}
 Si consideri una rotazione di un angolo \(\phi(t)\), variabile nel tempo, attorno all'asse \(x\). La matrice di rotazione associata è:
 \[
@@ -3633,7 +3626,7 @@ Questo risultato conferma in modo rigoroso l'intuizione fisica: una rotazione at
 
 \newpage
 \subsection{Angoli di Eulero ZYX}
-Consideriamo un orientamento rappresentato tramite angoli di Eulero ZYX (equivalente a una sequenza Roll-Pitch-Yaw rispetto agli assi fissi). La matrice di rotazione complessiva è data dal prodotto:
+Consideriamo un orientamento rappresentato tramite angoli di Eulero ZYX (rotazioni successive attorno agli assi della terna mobile), che equivale matematicamente a una rappresentazione RPY (rotazioni XYZ attorno agli assi della terna fissa). La matrice di rotazione complessiva è data dal prodotto:
 \[
     \bm{R}_{RPY}(\phi, \theta, \psi) = \bm{R}_z(\phi)\bm{R}_y(\theta)\bm{R}_x(\psi)
 \]
@@ -3858,7 +3851,7 @@ A tale scopo, si parte dalle relazioni cinematiche che esprimono la posizione de
 \[
     {}^{0}\bm{p}_i = {}^{0}\bm{p}_{i-1} + {}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{r}_{i-1,i} \qquad\qquad {}^{0}\bm{R}_i = {}^{0}\bm{R}_{i-1}\,{}^{i-1}\bm{R}_i
 \]
-dove \({}^{0}\bm{p}_{i-1}\) e \({}^{0}\bm{R}_{i-1}\) rappresentano, rispettivamente, la posizione dell'origine e l'orientamento della terna\\ \(i-1\) rispetto alla terna base, \({}^{i-1}\bm{r}_{i-1,i}\) è il vettore che congiunge le origini dei sistemi di riferimento \(i-1\) e \(i\) (riportato nella terna base tramite la premoltiplicazione per \({}^{0}\bm{R}_{i-1}\)), infine \({}^{i-1}\bm{R}_i\) è la matrice di rotazione che descrive l'orientamento relativo della terna \(i\) rispetto alla terna \(i-1\).
+dove \({}^{0}\bm{p}_{i-1}\) e \({}^{0}\bm{R}_{i-1}\) rappresentano rispettivamente, la posizione dell'origine e l'orientamento della terna\\ \(i-1\) rispetto alla terna base, \({}^{i-1}\bm{r}_{i-1,i}\) è il vettore che congiunge le origini dei sistemi di riferimento \(i-1\) e \(i\) (riportato nella terna base tramite la premoltiplicazione per \({}^{0}\bm{R}_{i-1}\)), infine \({}^{i-1}\bm{R}_i\) è la matrice di rotazione che descrive l'orientamento relativo della terna \(i\) rispetto alla terna \(i-1\).
 
 Per ricavare la \underline{relazione ricorsiva della velocità lineare} \({}^{0}\dot{\bm{p}}_i\), si deriva rispetto al tempo la relazione ricorsiva delle posizioni:
 \[

@@ -9,39 +9,40 @@ Introduzione:
     ✔ Controllo del Movimento @done(14-12-2026)
 Cinematica:
   Posa di un Corpo Rigido:
-    ✔ Matrice Di Rotazione @done(26-12-14)
+    ✔ Matrice Di Rotazione @done(14-12-26)
   Rappresentazioni Orientamento:
-    ✔ Rappresentazione Asse - Angolo @done(26-12-14)
-    ✔ Angoli Di Eulero @done(26-12-14)
-    ✔ Angoli RPY (Roll - Pitch - Yaw) @done(26-12-14)
+    ✔ Rappresentazione Asse - Angolo @done(14-12-26)
+    ✔ Angoli Di Eulero @done(14-12-26)
+    ✔ Angoli RPY (Roll - Pitch - Yaw) @done(14-12-26)
   Trasformazioni Omogenee:
-    ✔ Matrice Trasformazione Omogenea @done(26-12-14)
+    ✔ Matrice Trasformazione Omogenea @done(14-12-26)
   Cinematica Diretta:
-    ✔ Catena Aperta @done(26-12-14)
+    ✔ Spazio Dei Giunti E Spazio Operativo @done(14-12-2026)
+    ✔ Spazio di Lavoro (Workspace) @done(14-12-26)
+    ✔ Catena Aperta @done(14-12-26)
     ✔ Convenzione di Denavit-Hartenberg @done(26-12-15)
   Cinematica Inversa:
-    ✔ Spazio di Lavoro (Workspace) @done(26-12-14 15:57)
-    ✔ Cinematica Manipolatore RR Planare @done(26-12-14 15:57)
-    ✔ Disaccoppiamento Polso - Struttura Portante @done(26-12-13)
-    ✔ Esempio: Disaccoppiamento Manipolatore Stanford @done(26-12-13)
+    ✔ Cinematica Manipolatore RR Planare @done(14-12-26)
+    ✔ Disaccoppiamento Polso - Struttura Portante @done(13-12-26)
+    ✔ Esempio: Disaccoppiamento Manipolatore Stanford @done(13-12-26)
   Il Problema Cinematico Inverso:
-    ✔ Metodo Newton @done(26-12-14)
-    ✔ Metodo Graadiente @done(26-12-14)
+    ✔ Metodo Newton @done(14-12-26)
+    ✔ Metodo Graadiente @done(14-12-26)
 Cinematica Differenziale E Statica:
   Cinematica Differenziale:
-    ☐ Derivazione Formale Tramite Sistemi Di Riferimento
-    ☐ Integrazione Numerica dell’Orientamento
+    ✔ Derivazione Formale Tramite Sistemi Di Riferimento @done(15-12-2026)
+    ✔ Integrazione Numerica dell’Orientamento @done(15-12-2026)
   Velocità Angolare:
-    ☐ Rotazioni Elementari
-    ☐ Angoli di Eulero ZYX
-    ☐ Derivata Formula Di Rodrigues
+    ✔ Rotazioni Elementari @done(15-12-2026)
+    ✔ Angoli di Eulero ZYX @done(15-12-2026)
+    ✔ Derivata Formula Di Rodrigues @done(15-12-2026)
   Jacobiano Analitico e Geometrico:
-    ☐ Jacobiano Analitico
-    ☐ Jacobiano Geometrico
-    ☐ Calcolo Dettagliato Dello Jacobiano Geometrico
-    ☐ Specializzazione Per Tipi di Giunto
-    ☐ Costruzione Dello Jacobiano Colonna per Colonna
-    ☐ Calcolo Jacobiano Tramite Cinematica Diretta
+    ✔ Jacobiano Analitico @done(15-12-2026)
+    ✔ Jacobiano Geometrico @done(15-12-2026)
+    ✔ Calcolo Dettagliato Dello Jacobiano Geometrico @done(15-12-2026)
+    ✔ Specializzazione Per Tipi di Giunto @done(15-12-2026)
+    ✔ Costruzione Dello Jacobiano Colonna per Colonna @done(15-12-2026)
+    ✔ Calcolo Jacobiano Tramite Cinematica Diretta @done(15-12-2026)
     ☐ Analisi Della Mobilità Tramite Jacobiano
     ☐ Esempio: Jacobiano Geometrico Del Robot Planare RR
     ☐ Relazione tra Singolarità e Jacobiano
