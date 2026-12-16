@@ -43,11 +43,11 @@ Cinematica Differenziale E Statica:
     ✔ Specializzazione Per Tipi di Giunto @done(15-12-2026)
     ✔ Costruzione Dello Jacobiano Colonna per Colonna @done(15-12-2026)
     ✔ Calcolo Jacobiano Tramite Cinematica Diretta @done(15-12-2026)
-    ☐ Analisi Della Mobilità Tramite Jacobiano
-    ☐ Esempio: Jacobiano Geometrico Del Robot Planare RR
-    ☐ Relazione tra Singolarità e Jacobiano
-    ☐ Spazio Dei Giunti E Spazio Dei Compiti
-    ☐ Analisi Della Mobilità Robot RRR Planare
+    ✔ Analisi Della Mobilità Tramite Jacobiano @done(16-12-2026)
+    ✔ Esempio: Jacobiano Geometrico Del Robot Planare RR @done(16-12-2026)
+    ✔ Relazione tra Singolarità e Jacobiano @done(16-12-2026)
+    ✔ Spazio Dei Giunti E Spazio Dei Compiti @done(16-12-2026)
+    ✔ Analisi Della Mobilità Robot RRR Planare @done(16-12-2026)
     ☐ Cinematica Differenziale Inversa
     ☐ Esempio: Comportamento In Singolarità Per Il Robot RR Planare
   Ellissoidi di Manipolabilità:

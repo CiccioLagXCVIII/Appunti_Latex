@@ -4328,7 +4328,7 @@ La matrice Jacobiana \(\bm{J}\) è lo strumento matematico che collega lo spazio
 
     La seconda relazione, \(R(\bm{J}^T) \oplus N(\bm{J}) = \mathbb{R}^{n}\), è particolarmente significativa:
     \begin{itemize}
-        \item Lo spazio \(R(\bm{J}^T)\) è l'insieme delle velocità dei giunti "efficienti", ossia quelle che producono un movimento dell'end-effector a norma minima, senza componenti di moto interno.
+        \item Lo spazio \(R(\bm{J}^T)\) è l'insieme delle velocità dei giunti a norma minima che permettono di realizzare la velocità dell'End Effector
         \item Lo spazio \(N(\bm{J})\) è l'insieme delle velocità dei giunti che corrispondono a moti interni (inefficienti dal punto di vista del movimento dell'end-effector).
     \end{itemize}
     Tale decomposizione mostra dunque che qualsiasi vettore di velocità dei giunti \(\dot{\bm{q}}\) può essere scomposto in modo univoco in una componente che muove l'end-effector e in una componente che non lo fa.
@@ -4551,15 +4551,14 @@ Questa matrice finale, di dimensioni $2 \times 3$, costituisce lo strumento anal
 \newpage
 \paragraph{Analisi di Caso 1: Robot Ripiegato (Configurazione Non Singolare)}
 \mbox{}\\ % Forza l'inizio di una nuova linea
-Per tradurre in pratica quanto appena ricavato, si analizza dapprima una configurazione specifica lontana dai limiti dello spazio di lavoro: $\bm{q}_1 = [0, \pi/2, -\pi/2]^T$. Come mostra la figura, in questa posa il robot risulta parzialmente ripiegato su sé stesso.
-
+Si analizza una configurazione interna allo spazio di lavoro non singolare $\bm{q}_1 = [0, \pi/2, -\pi/2]^T$. Come mostrato in figura, in questa posa il manipolatore risulta parzialmente ripiegato su sé stesso.
 \begin{minipage}[b]{0.33\textwidth}
     \centering
     \includegraphics[width=0.75\linewidth]{ConfigurazioneQ1.png}
 \end{minipage}
 \hfill
 \begin{minipage}[b]{0.65\textwidth}
-    Per prima cosa, si valuta lo Jacobiano in questa configurazione sostituendo i valori degli angoli nella matrice $\bm{J}_r(\bm{q})$ derivata al passo precedente, ottenendo:
+    Sostituendo i valori degli angoli nella matrice $\bm{J}_r(\bm{q})$ precedentemente derivata, si ottiene lo Jacobiano valutato in $\bm{q}_1$:
     \[
         \bm{J}_r(\bm{q}_1) =
         \begin{bmatrix}
@@ -4568,35 +4567,47 @@ Per tradurre in pratica quanto appena ricavato, si analizza dapprima una configu
         \end{bmatrix}
     \]
 \end{minipage}
+\subparagraph{Rango e Spazio Immagine (Velocità Realizzabili)}
+Il rango della matrice $\bm{J}_r(\bm{q}_1)$ indica il numero di direzioni di moto indipendenti che l'end-effector può generare nel piano. Trattandosi di una matrice $2 \times 3$, il rango massimo ammissibile è $\min(m, n) = \min(2, 3) = 2$. Osservando $\bm{J}_r(\bm{q}_1)$, si nota che le prime due colonne, sono linearmente indipendenti e la terza è uguale alla prima meno la seconda, quindi $\rho(\bm{J}_r(\bm{q}_1)) = 2$
 
-L'analisi algebrica di questa matrice fornisce un quadro completo della mobilità del manipolatore nella configurazione considerata.
+Poiché il rango coincide con la dimensione dello spazio dei compiti ($m=2$), la matrice ha \textit{rango pieno} e, per definizione, la configurazione $\bm{q}_1$ \textbf{non è singolare}.
 
-\subparagraph{Rango e Spazio Immagine (Direzioni di Moto Possibili)}
-Il rango della matrice \(\bm{J}_r(\bm{q}_1)\) indica quante direzioni di moto indipendenti l'end-effector può generare nel piano; trattandosi di una matrice $2 \times 3$, il valore massimo possibile del rango è $2$. Osservando $\bm{J}_r(\bm{q}_1)$, si nota subito che le prime due colonne, $\begin{bmatrix}-1 \\ 2\end{bmatrix}$ e $\begin{bmatrix}-1 \\ 1\end{bmatrix}$, non sono proporzionali e sono quindi linearmente indipendenti. Ciò è sufficiente per concludere che il rango raggiunge il massimo possibile: $\rho(\bm{J}_r(\bm{q}_1)) = 2$.
-
-Poiché il rango coincide con la dimensione dello spazio dei compiti ($m=2$), la matrice ha \textit{rango pieno} e, per definizione, la configurazione $\bm{q}_1$ \textbf{non è singolare}. Lo spazio immagine $R(\bm{J}_r(\bm{q}_1))$, ovvero l'insieme di tutte le velocità realizzabili dall'end-effector, è generato dalle colonne della matrice; disponendo di due colonne linearmente indipendenti in uno spazio bidimensionale, esse generano l'intero piano:
+Lo spazio immagine $\mathcal{R}(\bm{J}_r(\bm{q}_1))$, che rappresenta l'insieme di tutte le velocità realizzabili dall'end-effector è generato dalle colonne linearmente indipendenti dello Jacobiano. Disponendo di due colonne linearmente indipendenti in uno spazio bidimensionale, esse costituiscono una base dell'intero piano:
 \[
-    R(\bm{J}_r(\bm{q}_1)) = \mathrm{span}\left\{
+    \mathcal{R}(\bm{J}_r(\bm{q}_1)) =
+    \mathrm{span}\left\{
     \begin{bmatrix} -1 \\ 2 \end{bmatrix},
-    \begin{bmatrix} -1 \\ 1 \end{bmatrix},
-    \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+    \begin{bmatrix} -1 \\ 1 \end{bmatrix}
     \right\} = \mathbb{R}^{2}
 \]
-In questa configurazione il robot gode pertanto della massima mobilità: per qualunque direzione di movimento si desideri imprimere all'end-effector nel piano, esiste sempre una combinazione di velocità dei giunti in grado di produrla.
+In questa configurazione il robot gode pertanto di \textit{piena mobilità}. Poichè $\dim(\mathcal{N}(\bm{J}_r^T(\bm{q}_1))) = m - \rho = 0$ non ci sono direzioni di moto precluse
 
 \subparagraph{Nucleo e Automovimenti (Moti Interni)}
-Poiché il robot è ridondante ($n=3 > m=2$), oltre alla mobilità esterna appena verificata è possibile muovere i giunti mantenendo fermo l'end-effector. Il \textbf{nucleo} (o spazio nullo) dello Jacobiano, $N(\bm{J}_r(\bm{q}_1))$, descrive esattamente questi movimenti e, per il teorema rango-nullità, ha dimensione $\dim(N(\bm{J}_r(\bm{q}_1))) = n - \rho = 3 - 2 = 1$.
-Esiste dunque un'unica ``direzione'' fondamentale nello spazio dei giunti che produce una velocità nulla dell'end-effector; questo sottospazio è generato dal vettore:
+Poiché il manipolatore è ridondante ($n=3 > m=2$), oltre alla mobilità nello spazio operativo è possibile movimentare i giunti mantenendo istantaneamente fermo l'end-effector. Tali configurazioni di velocità appartengono al \textbf{nucleo} (o spazio nullo) dello Jacobiano, $\mathcal{N}(\bm{J}_r(\bm{q}_1))$, la cui dimensione è data da $\dim(\mathcal{N}(\bm{J}_r(\bm{q}_1))) = n - \rho(\bm{J}_r(\bm{q}_1)) = 3 - 2 = 1$
+
+Per determinare una base di questo sottospazio si risolve il sistema lineare omogeneo $\bm{J}_r(\bm{q}_1)\dot{\bm{q}} = \bm{0}$:
 \[
-    N(\bm{J}_r(\bm{q}_1)) = \mathrm{span}\left\{ \begin{bmatrix} 1 \\ -1 \\ -1 \end{bmatrix} \right\}
+    \begin{cases}
+        -\dot{q}_1 - \dot{q}_2 = 0 \\
+        2\dot{q}_1 + \dot{q}_2 + \dot{q}_3 = 0
+    \end{cases}
+    \implies
+    \begin{cases}
+        \dot{q}_2 = -\dot{q}_1 \\
+        \dot{q}_3 = -\dot{q}_1
+    \end{cases}
 \]
-Tale vettore rappresenta un \textit{automovimento}: imponendo una velocità dei giunti proporzionale a esso, ad esempio $\dot{\bm{q}} = [k, -k, -k]^T$ per qualsiasi costante $k \neq 0$, i bracci del robot si riconfigurano internamente mentre la punta dell'end-effector rimane istantaneamente ferma. Questa proprietà costituisce la diretta manifestazione della ridondanza del manipolatore.
+Ponendo $\dot{q}_1 = k$ (con $k \in \mathbb{R}$), si ottiene l'unica direzione fondamentale nello spazio dei giunti che annulla la velocità dell'end-effector:
+\[
+    \mathcal{N}(\bm{J}_r(\bm{q}_1)) = \mathrm{span}\left\{ \begin{bmatrix} 1 \\ -1 \\ -1 \end{bmatrix} \right\}
+\]
+Tale sottospazio descrive gli \textit{automovimenti} del manipolatore: imponendo velocità ai giunti della forma $\dot{\bm{q}} = [k, -k, -k]^T$ (con $k \neq 0$), i link si riconfigurano internamente mentre l'end-effector rimane istantaneamente fermo. Questa proprietà costituisce la diretta manifestazione cinematica della ridondanza del sistema.
 
 \newpage
 
 \paragraph{Analisi di Caso 2: Robot Esteso (Singolarità di Bordo)}
-\mbox{}\\
-Consideriamo ora uno scenario opposto, corrispondente alla configurazione $\bm{q}_2 = [0, 0, 0]^T$: in questa posa il robot è completamente esteso lungo l'asse $x$, esattamente al limite del proprio spazio di lavoro.
+\mbox{}\\ % Forza l'inizio di una nuova linea
+Si considera ora lo scenario opposto, corrispondente alla configurazione $\bm{q}_2 = [0, 0, 0]^T$: in questa posa il manipolatore è completamente esteso lungo l'asse $x$, esattamente sul confine del proprio spazio di lavoro.
 
 \begin{minipage}[c]{0.33\textwidth}
     \centering
@@ -4604,7 +4615,7 @@ Consideriamo ora uno scenario opposto, corrispondente alla configurazione $\bm{q
 \end{minipage}
 \hfill
 \begin{minipage}[c]{0.65\textwidth}
-    Sostituendo questi angoli nella matrice $\bm{J}_r(\bm{q})$, si ottiene una struttura molto diversa dal caso precedente:
+    Sostituendo questi valori nella matrice $\bm{J}_r(\bm{q})$, si ottiene uno Jacobiano dalla struttura profondamente diversa rispetto al caso precedente:
     \[
         \bm{J}_r(\bm{q}_2) =
         \begin{bmatrix}
@@ -4612,25 +4623,42 @@ Consideriamo ora uno scenario opposto, corrispondente alla configurazione $\bm{q
             3 & 2 & 1
         \end{bmatrix}
     \]
+    L'analisi algebrica di questa matrice evidenzia immediatamente una drastica perdita di mobilità.
 \end{minipage}
 
-L'analisi algebrica di questa matrice rivela immediatamente una drastica perdita di mobilità.
+\subparagraph{Rango e Spazio Immagine (Velocità Realizzabili e Precluse)}
+La prima riga della matrice è identicamente nulla: ciò implica che la componente $\dot{x}$ della velocità dell'end-effector è sempre pari a zero, indipendentemente dalle velocità impresse ai giunti. Inoltre, tutte le colonne sono multipli del vettore $[0 \; 1]^{T}$ e risultano quindi linearmente dipendenti, per cui il rango scende a $\rho(\bm{J}_r(\bm{q}_2)) = 1$
 
-\subparagraph{Rango e Spazio Immagine}
-Si nota subito che la prima riga della matrice è identicamente nulla, il che implica che la componente $\dot{x}$ della velocità dell'end-effector sarà sempre uguale a zero, indipendentemente dalle velocità impresse ai giunti. Inoltre, tutte le colonne sono multipli del vettore $\begin{bmatrix}0 \\ 1\end{bmatrix}$ e risultano quindi linearmente dipendenti, per cui il rango scende a $\rho(\bm{J}_r(\bm{q}_2)) = 1$.
-
-Poiché il rango è strettamente minore della dimensione dello spazio dei compiti ($\rho < m$), la matrice è \textit{rango-carente} e la configurazione $\bm{q}_2$ \textbf{è singolare}. Lo spazio delle velocità possibili non copre più l'intero piano, ma degenera in una retta:
+Poiché il rango è strettamente minore della dimensione dello spazio dei compiti ($\rho < m$), la matrice è \textit{rango-carente} e la configurazione $\bm{q}_2$ \textbf{è singolare}. Lo spazio delle velocità realizzabili non copre più l'intero piano, ma degenera in un sottospazio unidimensionale (una retta):
 \[
-    R(\bm{J}_r(\bm{q}_2)) = \mathrm{span}\left\{ \begin{bmatrix} 0 \\ 1 \end{bmatrix} \right\}
+    \mathcal{R}(\bm{J}_r(\bm{q}_2)) = \mathrm{span}\left\{ \begin{bmatrix} 0 \\ 1 \end{bmatrix} \right\}
 \]
-Il robot ha dunque perso un grado di libertà operativo: in questa configurazione l'end-effector può muoversi istantaneamente soltanto lungo l'asse $y$ (direzione verticale), mentre diventa \textbf{impossibile} generare una velocità lungo la direzione radiale (l'asse $x$), che coincide proprio con la direzione di allineamento dei bracci. Poiché questo tipo di singolarità si verifica ai confini dello spazio di lavoro, è comunemente detto \textbf{singolarità di bordo}.
+Il manipolatore ha dunque perso un grado di libertà operativo: l'end-effector può muoversi istantaneamente soltanto lungo l'asse $y$ (direzione tangenziale), mentre risulta \textbf{impossibile} generare una velocità lungo la direzione radiale (l'asse $x$), che coincide con la retta di allineamento dei link. Formalmente, tale direzione preclusa costituisce lo spazio nullo dello Jacobiano trasposto, di dimensione $\dim(\mathcal{N}(\bm{J}_r^T(\bm{q}_2))) = m - \rho = 2 - 1 = 1$:
+\[
+    \mathcal{N}(\bm{J}_r^T(\bm{q}_2)) = \mathrm{span}\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix} \right\}
+\]
+Poiché questa configurazione si verifica al limite geometrico dello spazio di lavoro, essa prende il nome di \textbf{singolarità di bordo}.
 
-\subparagraph{Nucleo}
-In accordo con il teorema rango-nullità, a fronte della perdita di mobilità esterna aumenta la mobilità interna del robot, in quanto la dimensione dello spazio nullo cresce fino a $\dim(N(\bm{J}_r(\bm{q}_2))) = n - \rho = 3 - 1 = 2$. Esistono quindi ora due direzioni di automovimento linearmente indipendenti, cioè più modi per muovere i giunti mantenendo istantaneamente fermo l'end-effector.
+\subparagraph{Nucleo e Automovimenti}
+In accordo con il teorema rango-nullità, alla perdita di mobilità nello spazio operativo corrisponde un aumento della mobilità interna del manipolatore; la dimensione dello spazio nullo cresce infatti fino a:
+\[
+    \dim(\mathcal{N}(\bm{J}_r(\bm{q}_2))) = n - \rho(\bm{J}_r(\bm{q}_2)) = 3 - 1 = 2
+\]
+Risolvendo il sistema lineare omogeneo $\bm{J}_r(\bm{q}_2)\dot{\bm{q}} = \bm{0}$, si ottiene l'unica equazione scalare:
+\[
+    3\dot{q}_1 + 2\dot{q}_2 + \dot{q}_3 = 0 \implies \dot{q}_3 = -3\dot{q}_1 - 2\dot{q}_2
+\]
+Scegliendo $\dot{q}_1 = k_1$ e $\dot{q}_2 = k_2$ (con $k_1, k_2 \in \mathbb{R}$) come parametri liberi, una base del nucleo è data da:
+\[
+    \mathcal{N}(\bm{J}_r(\bm{q}_2)) = \mathrm{span}\left\{ \begin{bmatrix} 1 \\ 0 \\ -3 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ -2 \end{bmatrix} \right\}
+\]
+Esistono pertanto due direzioni di automovimento linearmente indipendenti, ovvero una famiglia bidimensionale di combinazioni di velocità ai giunti in grado di riconfigurare i link mantenendo istantaneamente fermo l'end-effector.
 
-\paragraph{Conclusioni dell'Analisi}
+\begin{comment}
+    \paragraph{Conclusioni dell'Analisi}
 \mbox{}\\ % Forza l'inizio di una nuova linea
-Il confronto tra queste due configurazioni evidenzia efficacemente il ruolo diagnostico dello Jacobiano. L'algebra matriciale consente infatti non solo di classificare una posa come ``singolare'' o ``non singolare'', ma anche di ottenere una comprensione geometrica e quantitativa della mobilità istantanea del manipolatore: lo \textbf{spazio immagine} definisce l'insieme delle velocità raggiungibili dall'end-effector nello spazio dei compiti, mentre il \textbf{nucleo} caratterizza la varietà dei moti interni (\textit{automovimenti}) che non influenzano il compito, mettendo in luce una proprietà intrinseca dei sistemi ridondanti.
+Il confronto tra le due configurazioni evidenzia il ruolo diagnostico dello Jacobiano nella cinematica differenziale. L'analisi dei suoi sottospazi fondamentali consente non solo di classificare una posa come singolare o non singolare, ma anche di quantificare la mobilità istantanea del manipolatore: lo \textbf{spazio immagine} $\mathcal{R}(\bm{J}_r)$ descrive le velocità realizzabili dall'end-effector (e il suo complemento ortogonale $\mathcal{N}(\bm{J}_r^T)$ le eventuali direzioni precluse), mentre il \textbf{nucleo} $\mathcal{N}(\bm{J}_r)$ caratterizza gli \textit{automovimenti}, ossia i moti interni che lasciano invariato il compito operativo e manifestano la ridondanza del sistema.
+\end{comment}
 
 \newpage
 \subsection{Cinematica Differenziale Inversa}
