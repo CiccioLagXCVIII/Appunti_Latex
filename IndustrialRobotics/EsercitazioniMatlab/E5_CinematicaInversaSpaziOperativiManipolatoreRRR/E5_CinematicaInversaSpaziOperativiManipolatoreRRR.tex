@@ -198,7 +198,7 @@ Py = l2*sin(q1 + q2) + l1*sin(q1) + l3*sin(q1 + q2 + q3_calc)
 
 \begin{par}
 \begin{flushleft}
- L'orientamento dell'end-effector $\phi$ è dato dalla somma degli angoli dei giunti
+ L'orientamento dell'end-effector $\phi$ è dato dalla somma degli angoli dei giunti.
 \end{flushleft}
 \end{par}
 
@@ -245,7 +245,7 @@ A differenza della cinematica diretta, che ammette sempre una soluzione unica, i
 
 \begin{par}
 \begin{flushleft}
-La posizione finale desiderata dell'end-effector $(P_x ,P_y )$ è una funzione complessa e accoppiata di tutti e tre gli angoli $(q_1 ,q_2 ,q_3 )$. Tentare di risolvere direttamente il sistema sarebbe estremamente difficile. L'informazione cruciale che permette di sbloccare il problema è l'\textbf{orientamento finale}, cioè $\phi =q_1 +q_2 +q_3$. La conoscenza della \textbf{posizione} dell'\textbf{end-effector} $(P_x,P_y)$, del suo \textbf{orientamento} $\phi$ e della \textbf{lunghezza} dell'ultimo \textbf{braccio} $l_3$, permette di calcolare \textit{univocamente} la posizione del giunto precedente (il "polso"), indicata con $(P_{wx} ,P_{wy} )$.
+La posizione finale desiderata dell'end-effector $(P_x ,P_y )$ è una funzione complessa e accoppiata di tutti e tre gli angoli $(q_1 ,q_2 ,q_3 )$. Tentare di risolvere direttamente il sistema sarebbe estremamente difficile. L'informazione cruciale che permette di sbloccare il problema è l'\textbf{orientamento finale}, cioè $\phi =q_1 +q_2 +q_3$. La conoscenza della \textbf{posizione} dell'\textbf{end-effector} $(P_x,P_y)$, del suo \textbf{orientamento} $\phi$ e della \textbf{lunghezza} dell'ultimo \textbf{braccio} $l_3$, permette di calcolare \textit{univocamente} la posizione del giunto precedente (il “polso”), indicata con $(P_{wx} ,P_{wy} )$.
 \end{flushleft}
 \end{par}
 
@@ -397,7 +397,7 @@ $\displaystyle \left(\begin{array}{c}
 
 \begin{par}
 \begin{flushleft}
-A questo punto, è fondamentale verificare la \textbf{raggiungibilità} del polso. La posizione $P_w$ deve trovarsi all'interno dello spazio di lavoro del "\textit{sotto-manipolatore}" RR formato dai primi due bracci. La sua distanza dall'origine, $\sqrt{P_{wx}^2 +P_{wy}^2 }$, deve essere compresa tra l'estensione minima e massima dei bracci $l_1$ e $l_2$:
+A questo punto, è fondamentale verificare la \textbf{raggiungibilità} del polso. La posizione $P_w$ deve trovarsi all'interno dello spazio di lavoro del “\textit{sotto-manipolatore}” RR formato dai primi due bracci. La sua distanza dall'origine, $\sqrt{P_{wx}^2 +P_{wy}^2 }$, deve essere compresa tra l'estensione minima e massima dei bracci $l_1$ e $l_2$:
 \end{flushleft}
 \end{par}
 
@@ -498,8 +498,8 @@ Queste due soluzioni corrispondono a due diverse configurazioni del braccio:
 
 \begin{itemize}
 \setlength{\itemsep}{-1ex}
-   \item{\begin{flushleft} \textbf{Gomito basso} (soluzione positiva): il gomito è sotto la linea che collega la base al polso $P_w$ \end{flushleft}}
-   \item{\begin{flushleft} \textbf{Gomito alto} (soluzione negativa): il gomito è sopra la linea che collega la base al polso $P_w$ \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Gomito basso} (soluzione positiva): il gomito è sotto la linea che collega la base al polso $P_w$. \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Gomito alto} (soluzione negativa): il gomito è sopra la linea che collega la base al polso $P_w$. \end{flushleft}}
 \end{itemize}
 
 \begin{par}
@@ -543,7 +543,7 @@ $\displaystyle \textrm{atan2}\left(2\,\sqrt{1-\frac{{{\left({P_{\textrm{wx}} }^2
 
 \begin{par}
 \begin{flushleft}
-Una volta noto $q_2$, si può risolvere per $q_1$. Il sistema di equazioni per la posizione del polso può essere riscritto come un sistema lineare nelle incognite $\cos (q_1 )$ e $\sin (q_1 )$
+Una volta noto $q_2$, si può risolvere per $q_1$. Il sistema di equazioni per la posizione del polso può essere riscritto come un sistema lineare nelle incognite $\cos (q_1 )$ e $\sin (q_1 )$.
 \end{flushleft}
 \end{par}
 
@@ -624,7 +624,7 @@ $\displaystyle P_{\textrm{wy}} =\sin \left(q_1 \right)\,{\left(l_1 +l_2 \,\cos \
 \newpage
 \begin{par}
 \begin{flushleft}
-Il sistema precedente può essere scritto in forma matriciale
+Il sistema precedente può essere scritto in forma matriciale:
 \end{flushleft}
 \end{par}
 
@@ -702,7 +702,7 @@ Una configurazione singolare rappresenta una condizione in cui il manipolatore p
 \end{par}
 
 \begin{itemize}
-   \item{\begin{flushleft} \textbf{Singolarità di confine ($\sin(q_2)=0$):} Si verifica quando i primi due bracci sono completamente estesi ($q_2 =0$) o completamente ripiegati ($q_2 =\pi$). In questa configurazione i due link sono allineati e le due configurazioni gomito alto/basso coincidono. Qualsiasi movimento dei giunti $q_1$ e $q_2$ può produrre uno spostamento del polso solo in direzione tangenziale, ma non in quella radiale. Il manipolatore perde la capacità di "allungarsi" o "accorciarsi". \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Singolarità di confine ($\sin(q_2)=0$):} Si verifica quando i primi due bracci sono completamente estesi ($q_2 =0$) o completamente ripiegati ($q_2 =\pi$). In questa configurazione i due link sono allineati e le due configurazioni gomito alto/basso coincidono. Qualsiasi movimento dei giunti $q_1$ e $q_2$ può produrre uno spostamento del polso solo in direzione tangenziale, ma non in quella radiale. Il manipolatore perde la capacità di “allungarsi” o “accorciarsi”. \end{flushleft}}
    \item{\begin{flushleft} \textbf{Singolarità interna ($l_1 = l_2$ e $q_2 = \pi$):} Si verifica quando $\det\bigl\lbrack A(q_2)\bigr\rbrack = P_{wx}^2 + P_{wy}^2 = l_1^2 + l_2^2 + 2l_1 l_2 \cos(q_2) = 0$, il che accade unicamente quando $l_1 = l_2$ e $q_2 = \pi$. In questa configurazione il polso coincide con l'origine $(0,0)$ e $q_1$ risulta indeterminato. \end{flushleft}}
 \end{itemize}
 \newpage
@@ -760,26 +760,26 @@ $\displaystyle \frac{P_{\textrm{wy}} \,l_1 -P_{\textrm{wx}} \,l_2 \,\sin \left(q
 
 \begin{par}
 \begin{flushleft}
-Ricordando che $P_{wx}^2 +P_{wy}^2 =l_1^2 +l_2^2 +2l_1 l_2 \cos (q_2 )$, andando a sostituire si avrà che
+Ricordando che $P_{wx}^2 +P_{wy}^2 =l_1^2 +l_2^2 +2l_1 l_2 \cos (q_2 )$, andando a sostituire si avrà che:
 \end{flushleft}
 \end{par}
 
 \begin{matlabcode}
 cosq1_final = subs(sol_cosq1, l1^2 + 2*cos(q2)*l1*l2 + l2^2, P_wx^2 + P_wy^2);
-fprintf('Valore Finale Di cos(q1):\n');
+fprintf('Valore finale di cos(q1):\n');
 disp(cosq1_final);
 sinq1_final = subs(sol_sinq1, l1^2 + 2*cos(q2)*l1*l2 + l2^2, P_wx^2 + P_wy^2);
-fprintf('Valore Finale Di sin(q1):\n');
+fprintf('Valore finale di sin(q1):\n');
 disp(sinq1_final);
 \end{matlabcode}
 \begin{matlaboutput}
-Valore Finale Di cos(q1):
+Valore finale di cos(q1):
 \end{matlaboutput}
 \begin{matlabsymbolicoutput}
 $$ \frac{P_{\textrm{wx}} \,l_1 +P_{\textrm{wy}} \,l_2 \,\sin \left(q_2 \right)+P_{\textrm{wx}} \,l_2 \,\cos \left(q_2 \right)}{{P_{\textrm{wx}} }^2 +{P_{\textrm{wy}} }^2 } $$
 \end{matlabsymbolicoutput}
 \begin{matlaboutput}
-Valore Finale Di sin(q1):
+Valore finale di sin(q1):
 \end{matlaboutput}
 \begin{matlabsymbolicoutput}
 $$ \frac{P_{\textrm{wy}} \,l_1 -P_{\textrm{wx}} \,l_2 \,\sin \left(q_2 \right)+P_{\textrm{wy}} \,l_2 \,\cos \left(q_2 \right)}{{P_{\textrm{wx}} }^2 +{P_{\textrm{wy}} }^2 } $$
@@ -868,7 +868,7 @@ Valore q3 gomito basso (+):
 $$ \begin{array}{l}
 \textrm{angle}\left(\cos \left(\sigma_1 \right)-\sin \left(\sigma_1 \right)\,\mathrm{i}\right)\\
 \mathrm{}\\
-\textrm{Dove}\\
+\textrm{Dove:}\\
 \mathrm{}\\
 \;\;\sigma_1 =-\phi +\textrm{atan2}\left(2\,\sigma_2 ,\frac{\sigma_3 }{l_1 \,l_2 }\right)+\textrm{atan2}\left(\frac{P_{\textrm{wy}} \,l_1 -P_{\textrm{wx}} \,l_2 \,\sigma_2 +\frac{P_{\textrm{wy}} \,\sigma_3 }{2\,l_1 }}{{P_{\textrm{wx}} }^2 +{P_{\textrm{wy}} }^2 },\frac{P_{\textrm{wx}} \,l_1 +P_{\textrm{wy}} \,l_2 \,\sigma_2 +\frac{P_{\textrm{wx}} \,\sigma_3 }{2\,l_1 }}{{P_{\textrm{wx}} }^2 +{P_{\textrm{wy}} }^2 }\right)\\
 \mathrm{}\\
@@ -884,7 +884,7 @@ Valore q3 gomito alto (-):
 $$ \begin{array}{l}
 \textrm{angle}\left(\cos \left(\sigma_1 \right)-\sin \left(\sigma_1 \right)\,\mathrm{i}\right)\\
 \mathrm{}\\
-\textrm{Dove}\\
+\textrm{Dove:}\\
 \mathrm{}\\
 \;\;\sigma_1 =-\phi +\textrm{atan2}\left(-2\,\sigma_2 ,\frac{\sigma_3 }{l_1 \,l_2 }\right)+\textrm{atan2}\left(\frac{P_{\textrm{wy}} \,l_1 +P_{\textrm{wx}} \,l_2 \,\sigma_2 +\frac{P_{\textrm{wy}} \,\sigma_3 }{2\,l_1 }}{{P_{\textrm{wx}} }^2 +{P_{\textrm{wy}} }^2 },\frac{P_{\textrm{wx}} \,l_1 -P_{\textrm{wy}} \,l_2 \,\sigma_2 +\frac{P_{\textrm{wx}} \,\sigma_3 }{2\,l_1 }}{{P_{\textrm{wx}} }^2 +{P_{\textrm{wy}} }^2 }\right)\\
 \mathrm{}\\
@@ -895,7 +895,13 @@ $$ \begin{array}{l}
 \end{matlabsymbolicoutput}
 \begin{par}
 \begin{flushleft}
-Se la posa desiderata $(P_x ,P_y ,\phi )$ è all'interno dello spazio di lavoro del manipolatore, il problema di cinematica inversa per un robot RRR planare \textbf{ammette} generalmente \textbf{due soluzioni distinte}. Queste due soluzioni corrispondono alle configurazioni di "\textit{gomito basso}" e "\textit{gomito alto}" e possono essere calcolate analiticamente seguendo la procedura di disaccoppiamento. La scelta tra le due soluzioni dipende da criteri aggiuntivi, come evitare ostacoli, minimizzare il movimento dei giunti o rimanere lontani dalle singolarità.
+\textit{Nota: il Symbolic Math Toolbox riscrive $\operatorname{atan2}(\sin(-\sigma_1), \cos(-\sigma_1))$ mediante la fase complessa $\operatorname{angle}(\cos\sigma_1 - i\sin\sigma_1)$, che normalizza $\phi - q_1 - q_2$ nell'intervallo $(-\pi, \pi]$.}
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+Se la posa desiderata $(P_x ,P_y ,\phi )$ è all'interno dello spazio di lavoro del manipolatore, il problema di cinematica inversa per un robot RRR planare \textbf{ammette} generalmente \textbf{due soluzioni distinte}. Queste due soluzioni corrispondono alle configurazioni di “\textit{gomito basso}” e “\textit{gomito alto}” e possono essere calcolate analiticamente seguendo la procedura di disaccoppiamento. La scelta tra le due soluzioni dipende da criteri aggiuntivi, come evitare ostacoli, minimizzare il movimento dei giunti o rimanere lontani dalle singolarità.
 \end{flushleft}
 \end{par}
 
@@ -942,7 +948,7 @@ Al contrario, se un punto si trova al di fuori di $WS_1$, il suo raggiungimento 
 \begin{par}
 \begin{flushleft}
 Si analizza il caso in cui la geometria del manipolatore non consente di raggiungere l'origine degli assi. Questa situazione si verifica quando il terzo braccio ($l_3$) è troppo corto per raggiungere l'origine dal punto più vicino a cui il polso (il giunto tra il secondo e il terzo braccio) può posizionarsi. Di conseguenza, lo spazio di lavoro presenterà un'area vuota al suo centro.\\
-Lo \textit{\textbf{spazio operativo primario}} è definito dalla regione compresa tra due circonferenze concentriche. Il raggio massimo di questa regione, $R_{max}$, corrisponde alla massima estensione del manipolatore, ottenuta quando tutti e tre i bracci sono allineati e puntano verso l'esterno. Nel caso in cui $l_3 < |l_1 - l_2|$, la distanza minima $R_{\min}$ si ha invece quando il polso si trova alla sua minima distanza dall'origine ($|l_1 -l_2 |$) e il terzo braccio è orientato in direzione opposta, verso l'origine.
+Lo \textit{\textbf{spazio operativo primario}} è definito dalla regione compresa tra due circonferenze concentriche. Il raggio massimo di questa regione, $R_{\max}$, corrisponde alla massima estensione del manipolatore, ottenuta quando tutti e tre i bracci sono allineati e puntano verso l'esterno. Nel caso in cui $l_3 < |l_1 - l_2|$, la distanza minima $R_{\min}$ si ha invece quando il polso si trova alla sua minima distanza dall'origine ($|l_1 -l_2 |$) e il terzo braccio è orientato in direzione opposta, verso l'origine.
 
 Analiticamente, un punto $P$ appartiene allo spazio di lavoro primario se la sua distanza
 dall'origine $\|p\|=\sqrt{x^2+y^2}$ soddisfa
@@ -991,7 +997,7 @@ ylabel('Asse Y [m]', 'FontWeight', 'bold');
 
 % Corona circolare WS1 e bordi limite
 h_ws1 = fill([x_ext, fliplr(x_in)], [y_ext, fliplr(y_in)], [0.92, 0.92, 0.92], 'EdgeColor', 'none', ...
-    'DisplayName', 'Spazio raggiungibile ($WS_1$)');
+    'DisplayName', 'Spazio Raggiungibile ($WS_1$)');
 h_lim = plot(x_ext, y_ext, '--', 'Color', col_link, 'LineWidth', 1.5, 'DisplayName', 'Limiti $WS_1$');
 plot(x_in, y_in, '--', 'Color', col_link, 'LineWidth', 1.5, 'HandleVisibility', 'off');
 
@@ -1013,7 +1019,7 @@ plot(pts_arm1(2:3,1), pts_arm1(2:3,2), 'o', 'MarkerSize', 6, 'MarkerFaceColor', 
 plot(p0(1), p0(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', [0.4, 0.4, 0.4], ...
     'MarkerEdgeColor', 'k', 'HandleVisibility', 'off');
 h_ee = plot(p3(1), p3(2), 'p', 'MarkerSize', 10, 'MarkerFaceColor', [0.95, 0.75, 0.10], ...
-    'MarkerEdgeColor', 'k', 'DisplayName', 'End-effector');
+    'MarkerEdgeColor', 'k', 'DisplayName', 'End-Effector');
 quiver(p3(1), p3(2), 1.8*cos(sum(q_ex1)), 1.8*sin(sum(q_ex1)), 0, 'Color', col_red, ...
     'LineWidth', 1.8, 'MaxHeadSize', 0.6, 'HandleVisibility', 'off');
 
@@ -1027,7 +1033,7 @@ text(R_max*cos(ang_out), R_max*sin(ang_out), sprintf('$R_{max} = %.0f$ m', R_max
     'FontSize', 9, 'FontWeight', 'bold', 'BackgroundColor', [1 1 1],  'EdgeColor', ...
     [0.8 0.8 0.8], 'Margin', 1);
 
-title('Spazio operativo primario ($WS_1$) del manipolatore RRR', 'Interpreter', 'latex', ...
+title('Spazio Operativo Primario ($WS_1$) del Manipolatore RRR', 'Interpreter', 'latex', ...
     'FontSize', 11, 'FontWeight', 'bold');
 legend([h_ws1, h_lim, h_arm, h_ee], 'Interpreter', 'latex', 'Location', 'bestoutside');
 lim = R_max * 1.15;
@@ -1068,8 +1074,8 @@ Nel caso specifico $l_1 =10,l_2 =4,l_3 =2$, dato che la condizione $l_3 \le l_2$
 
 \begin{itemize}
 \setlength{\itemsep}{-1ex}
-   \item{\begin{flushleft} Raggio minimo di $WS_2 :\;|10-4|+2=8$ \end{flushleft}}
-   \item{\begin{flushleft} Raggio massimo di $WS_2 :\;10+4-2=12$ \end{flushleft}}
+   \item{\begin{flushleft} Raggio minimo di $WS_2$: $|10-4|+2=8$ \end{flushleft}}
+   \item{\begin{flushleft} Raggio massimo di $WS_2$: $10+4-2=12$ \end{flushleft}}
 \end{itemize}
 
 \begin{par}
@@ -1112,9 +1118,9 @@ x_int_ws2 = R_min_ws2 * cos(theta);  y_int_ws2 = R_min_ws2 * sin(theta);
 
 % Corona WS1 (raggiungibile) e corona WS2 (destrezza)
 h_ws1 = fill([x_ext_ws1, fliplr(x_int_ws1)], [y_ext_ws1, fliplr(y_int_ws1)], [0.92, 0.92, 0.92], ...
-    'EdgeColor', 'none', 'DisplayName', 'Spazio raggiungibile ($WS_1$)');
+    'EdgeColor', 'none', 'DisplayName', 'Spazio Raggiungibile ($WS_1$)');
 h_ws2 = fill([x_ext_ws2, fliplr(x_int_ws2)], [y_ext_ws2, fliplr(y_int_ws2)], [0.80, 0.90, 0.98], ...
-    'EdgeColor', 'none', 'DisplayName', 'Spazio di destrezza ($WS_2$)');
+    'EdgeColor', 'none', 'DisplayName', 'Spazio di Destrezza ($WS_2$)');
 
 % Bordi limite tratteggiati
 h_lim_ws1 = plot(x_ext_ws1, y_ext_ws1, '--', 'Color', col_link, 'LineWidth', 1.5, ...
@@ -1142,7 +1148,7 @@ plot(pts_arm2(2:3,1), pts_arm2(2:3,2), 'o', 'MarkerSize', 6, 'MarkerFaceColor', 
 plot(p0(1), p0(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', [0.4, 0.4, 0.4], 'MarkerEdgeColor', 'k', ...
     'HandleVisibility', 'off');
 h_ee = plot(p3(1), p3(2), 'p', 'MarkerSize', 10, 'MarkerFaceColor', [0.95, 0.75, 0.10], ...
-    'MarkerEdgeColor', 'k', 'DisplayName', 'End-effector');
+    'MarkerEdgeColor', 'k', 'DisplayName', 'End-Effector');
 quiver(p3(1), p3(2), 1.8*cos(sum(q_ex2)), 1.8*sin(sum(q_ex2)), 0, 'Color', col_red, ...
     'LineWidth', 1.8, 'MaxHeadSize', 0.6, 'HandleVisibility', 'off');
 
@@ -1156,7 +1162,7 @@ text(R_max_ws2*cos(ang_ws2_out), R_max_ws2*sin(ang_ws2_out), ...
     'Interpreter', 'latex', 'FontSize', 9, 'FontWeight', 'bold','BackgroundColor', [1 1 1], ...
     'EdgeColor', [0.8 0.8 0.8], 'Margin', 1);
 
-title('Spazio operativo primario ($WS_1$) e secondario ($WS_2$)', 'Interpreter', 'latex', 'FontSize', 11, ...
+title('Spazio Operativo Primario ($WS_1$) e Secondario ($WS_2$)', 'Interpreter', 'latex', 'FontSize', 11, ...
     'FontWeight', 'bold');
 legend([h_ws1, h_ws2, h_lim_ws1, h_lim_ws2, h_arm, h_ee], 'Interpreter', 'latex', 'Location', 'bestoutside');
 lim = R_max * 1.15;

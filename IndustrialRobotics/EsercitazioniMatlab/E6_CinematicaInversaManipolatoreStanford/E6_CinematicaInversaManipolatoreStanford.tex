@@ -122,7 +122,7 @@ Il \textbf{disaccoppiamento} permette di separare il problema in parti più semp
 
 \begin{par}
 \begin{flushleft}
-Si definiscono tutte le variabili simboliche che includono le variabili di giunto $(q_1 ,\ldots,q_6 )$ e i parametri geometrici costanti del manipolatore, come le lunghezze dei link $d_2$ e $d_6$
+Si definiscono tutte le variabili simboliche che includono le variabili di giunto $(q_1 ,\ldots,q_6 )$ e i parametri geometrici costanti del manipolatore, come le lunghezze dei link $d_2$ e $d_6$.
 \end{flushleft}
 \end{par}
 
@@ -264,7 +264,7 @@ Si deve verificare che il vettore che collega il centro del polso all'end-effect
 
 \begin{par}
 \begin{flushleft}
-Poiché $^3 d_6$ non presenta termini costanti indipendenti dalle variabili di giunto, non sussiste alcuno spostamento strutturale fisso rispetto alla terna del polso; ne consegue che $d_0 =0$
+Poiché $^3 d_6$ non presenta termini costanti indipendenti dalle variabili di giunto, non sussiste alcuno spostamento strutturale fisso rispetto alla terna del polso; ne consegue che $d_0 =0$.
 \end{flushleft}
 \end{par}
 
@@ -274,7 +274,7 @@ Poiché $^3 d_6$ non presenta termini costanti indipendenti dalle variabili di g
 
 \begin{par}
 \begin{flushleft}
-Poiché $^3 R_6$ è una matrice di rotazione, si ha che ${\bigl({}^3 R_6 \bigr)}^{-1} ={\bigl({}^3 R_6 \bigr)}^T$
+Poiché $^3 R_6$ è una matrice di rotazione, si ha che ${\bigl({}^3 R_6 \bigr)}^{-1} ={\bigl({}^3 R_6 \bigr)}^T$.
 \end{flushleft}
 \end{par}
 
@@ -423,8 +423,8 @@ A questo punto si hanno due rappresentazioni della posizione del centro del pols
 
 \begin{itemize}
 
-   \item{\begin{flushleft} ${}^0\hat{d}_3$: che è un vettore noto in quanto calcolato tramite gli \textbf{input del problema} \end{flushleft}}
-   \item{\begin{flushleft} $^0 d_3$: che è il vettore di posizione calcolato dalla cinematica diretta e dipende da $q_1, q_2, q_3$ \end{flushleft}}
+   \item{\begin{flushleft} ${}^0\hat{d}_3$: che è un vettore noto in quanto calcolato tramite gli \textbf{input del problema}. \end{flushleft}}
+   \item{\begin{flushleft} $^0 d_3$: che è il vettore di posizione calcolato dalla cinematica diretta e dipende da $q_1, q_2, q_3$. \end{flushleft}}
 \end{itemize}
 
 \begin{par}
@@ -669,7 +669,7 @@ $\displaystyle \cos \left(q_1 \right)=\frac{d_2 \,\textrm{dy}+\textrm{dx}\,q_3 \
 
 \begin{par}
 \begin{flushleft}
-A questo punto, usando la funzione arcotangente a quattro quadranti si può calcolare il valore di $q_1$
+A questo punto, usando la funzione arcotangente a quattro quadranti si può calcolare il valore di $q_1$.
 \end{flushleft}
 \end{par}
 
@@ -702,7 +702,7 @@ Una volta determinati $q_1 ,q_2 ,q_3$, la matrice di rotazione $^0 R_3$ è nota,
 
 \begin{par}
 \begin{flushleft}
-Sapendo che le matrici di rotazione sono invertibili e l'inversa di una matrice di rotazione è uguale alla trasposta, si ha che la matrice "target" per ottenere l'orientamento desiderato è:
+Sapendo che le matrici di rotazione sono invertibili e l'inversa di una matrice di rotazione è uguale alla trasposta, si ha che la matrice “target” per ottenere l'orientamento desiderato è:
 \end{flushleft}
 \end{par}
 
@@ -786,7 +786,7 @@ c\left(q_4 \right)\,s\left(q_6 \right)+c\left(q_5 \right)\,c\left(q_6 \right)\,s
 
 \begin{par}
 \begin{flushleft}
-Con la formula $^3 R_6 ={\bigl({}^0 R_3 \bigr)}^T \;^0 R_6$ si può calcolare la matrice $^3 R_6$ nota (\texttt{R36\_K}) e poi confrontandola membro a membro con $^3 R_6$ incognita si ottiene un sistema con incognite ($q_4 ,q_5 ,q_6$)
+Con la formula $^3 R_6 ={\bigl({}^0 R_3 \bigr)}^T \;^0 R_6$ si può calcolare la matrice $^3 R_6$ nota (\texttt{R36\_K}) e poi confrontandola membro a membro con $^3 R_6$ incognita si ottiene un sistema con incognite ($q_4 ,q_5 ,q_6$).
 \end{flushleft}
 \end{par}
 \begin{matlabcode}
@@ -858,7 +858,7 @@ $\displaystyle \begin{pmatrix}
 
 \begin{par}
 \begin{flushleft}
-Si nota che il valore di $\cos (q_5 )$ è noto in quanto è l'elemento $(3,3)$ della matrice $^3 R_6$ e di conseguenza si può calcolare anche $\sin (q_5 )$ e quindi il valore dell'angolo di giunto
+Si nota che il valore di $\cos (q_5 )$ è noto in quanto è l'elemento $(3,3)$ della matrice $^3 R_6$ e di conseguenza si può calcolare anche $\sin (q_5 )$ e quindi il valore dell'angolo di giunto.
 \end{flushleft}
 \end{par}
 
@@ -893,13 +893,13 @@ $\displaystyle \textrm{atan2}\left(\sqrt{1-{A_{3,3} }^2 },A_{3,3} \right)$
 \newpage
 \begin{par}
 \begin{flushleft}
-\textbf{Assumendo} il caso non singolare, cioè $\boldsymbol{\sin(q_5) \neq 0}$
+\textbf{Assumendo} il caso non singolare, cioè $\boldsymbol{\sin(q_5) \neq 0}$:
 \end{flushleft}
 \end{par}
 
 \begin{itemize}
 
-   \item{\begin{flushleft} Si può definire un sistema con gli elementi $(1,3)$ e $(2,3)$ della matrice $^3 R_6$ per calcolare $q_4$ \end{flushleft}}
+   \item{\begin{flushleft} Si può definire un sistema con gli elementi $(1,3)$ e $(2,3)$ della matrice $^3 R_6$ per calcolare $q_4$. \end{flushleft}}
 \end{itemize}
 
 \begin{matlabcode}
@@ -949,9 +949,10 @@ Valore q4:
 $\displaystyle \textrm{atan2}\left(\frac{A_{2,3} }{\sin \left(q_5 \right)},\frac{A_{1,3} }{\sin \left(q_5 \right)}\right)$
 \end{matlabsymbolicoutput}
 
-\begin{flushleft}
-    Si può definire un sistema con gli elementi $(3,1)$ e $(3,2)$ della matrice $^3 R_6$ per calcolare $q_6$
-\end{flushleft}
+\begin{itemize}
+\setlength{\itemsep}{-1ex}
+   \item{\begin{flushleft} Si può definire un sistema con gli elementi $(3,1)$ e $(3,2)$ della matrice $^3 R_6$ per calcolare $q_6$. \end{flushleft}}
+\end{itemize}
 
 \begin{matlabcode}
 fprintf('Sistema da risolvere per trovare q6:');
@@ -1097,7 +1098,7 @@ Cioè due soluzioni convergono in un'unica soluzione $q_3 = 0$. In tale configur
 \end{par}
 
 \[
-    q_1 = \textrm{atan2}\bigl(-{{}^0\hat{d}_{3x}}_x, \;{}^0\hat{d}_{3y}\bigr)
+    q_1 = \textrm{atan2}\bigl(-{}^0\hat{d}_{3x}, \;{}^0\hat{d}_{3y}\bigr)
 \]
 
 \begin{matlabcode}
@@ -1491,7 +1492,7 @@ Errore orientamento ||R_hat - R_des||_F = 2.79e-16
 % Utilizzo della tabella DH numerica completa già calcolata per la verifica
 n = size(DH_Table_Num, 1);
 
-fig_name    = 'Verifica cinematica inversa - Manipolatore di Stanford';
+fig_name    = 'Verifica Cinematica Inversa - Manipolatore di Stanford';
 arrow_scale = 0.15;
 view_angles = [110, 10];
 labels      = {'Terna 0 (Base)', 'Terna 1', 'Terna 2', 'Terna 3', 'Terna 4', 'Terna 5', 'Terna 6 (EE)'};
@@ -1591,7 +1592,7 @@ zlim([min_xyz(3) - margin, max_xyz(3) + margin]);
 \begin{matlabcode}
 % 7. Legenda e titolo
 legend([h_axes(1), h_axes(2), h_axes(3), h_link, h_base, h_joints, h_ee, h_target], ...
-    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-effector', ...
+    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-Effector', ...
     'Target d_{06,des}'}, ...
     'Location', 'bestoutside');
 title(fig_name, 'FontSize', 12, 'FontWeight', 'bold');

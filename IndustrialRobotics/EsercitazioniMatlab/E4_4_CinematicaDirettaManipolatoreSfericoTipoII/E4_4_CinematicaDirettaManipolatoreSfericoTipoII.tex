@@ -308,10 +308,10 @@ Matrice di trasformazione totale numerica ^(0)T_(3):
 \matlabheading{Visualizzazione grafica manipolatore sferico Tipo II}
 
 \begin{matlabcode}
-fig_name    = 'Configurazione manipolatore sferico Tipo II';
+fig_name    = 'Configurazione Manipolatore Sferico Tipo II';
 arrow_scale = 0.18;
 view_angles = [165, 20];
-labels      = {'Terna 0 (base)', 'Terna 1', 'Terna 2', 'Terna 3 (EE)'};
+labels      = {'Terna 0 (Base)', 'Terna 1', 'Terna 2', 'Terna 3 (EE)'};
 
 figure('Name', fig_name, 'Color', 'w');
 hold on;
@@ -403,7 +403,7 @@ zlim([min_xyz(3) - margin, max_xyz(3) + margin]);
 
 % 7. Legenda e titolo
 legend([h_axes(1), h_axes(2), h_axes(3), h_link, h_base, h_joints, h_ee], ...
-    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (link)', 'Base', 'Giunti', 'End-effector'}, ...
+    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-Effector'}, ...
     'Location', 'bestoutside');
 title(fig_name, 'FontSize', 12, 'FontWeight', 'bold');
 hold off;

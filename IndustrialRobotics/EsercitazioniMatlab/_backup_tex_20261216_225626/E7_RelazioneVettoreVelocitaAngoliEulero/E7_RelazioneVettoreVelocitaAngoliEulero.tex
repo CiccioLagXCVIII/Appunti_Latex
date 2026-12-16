@@ -1,0 +1,688 @@
+%!TEX program = xelatex
+% ==============================================================================
+% AA CONFIGURAZIONE DI BASE ED ENGINE
+% ==============================================================================
+% BB CLASSE DEL DOCUMENTO
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% AA LINGUA, FONT E TIPOGRAFIA
+% ==============================================================================
+% BB GESTIONE FONT XELATEX
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+
+% BB LOCALIZZAZIONE LINGUISTICA
+\usepackage[italian]{babel}
+
+% BB TIPOGRAFIA E MICRO-ESTENSIONI
+\usepackage[protrusion=true]{microtype}
+\raggedbottom
+
+% ==============================================================================
+% AA LAYOUT DI PAGINA E SPAZIATURA PARAGRAFI
+% ==============================================================================
+% BB GEOMETRIA DEI MARGINI
+\usepackage[left=2.4cm, right=1.6cm, top=2cm, bottom=2cm]{geometry}
+
+% BB CONTROLLO SPAZIATURA TRA PARAGRAFI
+\usepackage[skip=3pt plus 1pt minus 1pt]{parskip}
+
+% ==============================================================================
+% AA MOTORE DEI COLORI E MACRO LOCALI
+% ==============================================================================
+% BB CARICAMENTO CORE XCOLOR IN SPAZIO GRAY PURO
+\usepackage[gray]{xcolor}
+
+% ==============================================================================
+% AA MATEMATICA E SIMBOLI SCIENTIFICI
+% ==============================================================================
+% BB PACCHETTI MATEMATICI UNICODE
+\usepackage{mathtools}
+\usepackage[warnings-off={mathtools-overbracket,mathtools-colon}]{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% BB METRICHE MATRICI E FORMULE DISPLAY
+\setlength{\arraycolsep}{10pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\allowdisplaybreaks
+
+% ==============================================================================
+% AA GRAFICA ED ELEMENTI FLOTTANTI
+% ==============================================================================
+% BB MOTORE DI INCLUSIONE GRAFICA E GESTIONE RIGIDA
+\usepackage{graphicx}
+\usepackage{float}
+
+% ==============================================================================
+% AA TITOLI E STRUTTURA DEL DOCUMENTO (MONOCROMATICI NERI)
+% ==============================================================================
+% BB PACCHETTO TITLESEC
+\usepackage{titlesec}
+
+% BB FORMATTAZIONE TIPOGRAFICA (TITOLI NERI)
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{name=\section,numberless}{\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{name=\subsection,numberless}{\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titleformat{name=\subsubsection,numberless}{\normalfont\normalsize\bfseries}{}{0pt}{}
+
+% BB SPAZIATURA VERTICALE DEI TITOLI
+\titlespacing*{\section}{0pt}{1.2ex plus 0.4ex minus 0.2ex}{0.6ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1ex plus 0.3ex minus 0.2ex}{0.5ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{0.8ex plus 0.2ex minus 0.1ex}{0.4ex plus 0.1ex}
+
+% ==============================================================================
+% AA INTEGRAZIONE AMBIENTE MATLAB
+% ==============================================================================
+% BB CARICAMENTO PACCHETTO MATLAB
+\usepackage{matlab}
+
+% BB ATTIVAZIONE SEGNALIBRI E INDICE MATLAB
+\matlabmultipletitles
+\matlabhastoc
+
+% ==============================================================================
+% AA IPERTESTO, SEGNALIBRI ED ELENCHI
+% ==============================================================================
+% BB CONFIGURAZIONE HYPERREF E METADATI PDF
+\hypersetup{
+    hidelinks,
+    pdfauthor={Francesco Lo Verde},
+    pdftitle={Relazione tra velocità angolare e angoli di Eulero RPY}
+}
+
+% BB SEGNALIBRI AVANZATI
+\usepackage{bookmark}
+
+% BB FORMATTAZIONE ELENCHI PUNTATI E NUMERATI
+\usepackage{enumitem}
+\setlist{itemsep=3.5pt plus 1pt minus 1pt, topsep=4pt plus 1pt minus 1pt, partopsep=0pt, parsep=1pt}
+
+\begin{document}
+
+\matlabtitle{Relazione tra velocità angolare e angoli di Eulero RPY}
+
+\begin{par}
+\begin{flushleft}
+L'orientamento di un corpo rigido viene spesso descritto tramite una sequenza di tre rotazioni elementari note come \textbf{angoli di Eulero}. La convenzione \textbf{Roll-Pitch-Yaw (RPY)} corrisponde a una sequenza di rotazioni \textit{ZYX} (equivalente a rotazioni Roll-Pitch-Yaw rispetto agli assi fissi \textit{X,Y,Z}).
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+La matrice di rotazione totale $\mathbf{R}$, che trasforma le coordinate dal sistema di riferimento solidale al corpo a quello fisso, descrive una sequenza di rotazioni definite rispetto agli assi fissi nell'ordine $X, Y, Z$ oppure, per la cinematica del corpo, una sequenza equivalente di rotazioni rispetto agli assi del sistema solidale (\textit{\textbf{intrinseche}}) nell'ordine $Z, Y', X''$.
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+L'obiettivo è determinare la matrice di trasformazione $\mathbf{M}(\phi ,\theta )$ che lega le derivate temporali degli angoli di Eulero ${\bigl\lbrack \dot{\phi} ,\dot{\theta} ,\dot{\psi} \bigr\rbrack }^T$ al vettore velocità angolare istantanea del corpo $\boldsymbol{\omega}={\bigl\lbrack \omega_x ,\omega_y ,\omega_z \bigr\rbrack }^T$, espresso nel sistema di riferimento fisso (della base). Dove:
+\end{flushleft}
+\end{par}
+
+\begin{itemize}
+   \item{\begin{flushleft} Il \textbf{vettore velocità angolare} $\omega$ è una \textit{grandezza} \textit{vettoriale} che descrive l'asse di rotazione istantaneo e il valore della velocità di rotazione del corpo rigido. Le sue componenti possono essere sommate vettorialmente. \end{flushleft}}
+   \item{\begin{flushleft} Il \textbf{vettore delle derivate degli angoli }di Eulero rappresenta la velocità di variazione dei parametri scelti per descrivere l'orientamento. Poiché ciascuna rotazione di Eulero avviene attorno a un asse che può essere differente dagli altri, le loro velocità \textit{\textbf{non}} possono essere sommate direttamente per ottenere $\omega$. \end{flushleft}}
+\end{itemize}
+
+\begin{par}
+\begin{flushleft}
+La relazione che si deve derivare simbolicamente ha la forma:
+\end{flushleft}
+\end{par}
+
+\[
+    \left(\begin{array}{c}
+    \omega_x \\
+    \omega_y \\
+    \omega_z
+    \end{array}\right)=\mathbf{M}(\phi ,\theta )\;\cdot \;\left(\begin{array}{c}
+    \dot{\phi} \\
+    \dot{\theta} \\
+    \dot{\psi}
+    \end{array}\right)
+\]
+
+\begin{par}
+\begin{flushleft}
+dove \textbf{M} è la matrice $3\times 3$ che dipende dalla configurazione angolare corrente del corpo. Analizzando il determinante di \textbf{M} si possono identificare le configurazioni singolari in cui questa rappresentazione perde di validità.
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+Si definiscono tutte le variabili simboliche che includono gli angoli di Eulero $(\phi ,\theta ,\psi )$ e le loro derivate $(\dot{\phi} ,\dot{\theta} ,\dot{\psi} )$
+\end{flushleft}
+\end{par}
+
+\begin{matlabcode}
+clc; clear; close all;
+
+% Definizioni angoli di Eulero
+syms psi theta phi real;
+
+% Definizioni derivate angoli di Eulero
+syms psi_dot theta_dot phi_dot real;
+\end{matlabcode}
+
+
+\vspace{1em}
+\begin{par}
+\begin{flushleft}
+La convenzione \textbf{RPY} (\textit{ZYX}) descrive una rotazione totale \textbf{R} equivalente a rotazioni Roll-Pitch-Yaw rispetto agli assi fissi ($X,Y,Z$). La matrice di rotazione totale $R_{RPY}$ è:
+\end{flushleft}
+\end{par}
+
+\[
+    R_{RPY} (\phi ,\theta ,\psi )=R_z (\phi )\cdot R_y (\theta )\cdot R_x (\psi )
+\]
+
+\newpage
+\begin{matlabcode}
+% Matrice rotazione attorno X (Roll)
+Rx = [1, 0,        0;
+      0, cos(psi), -sin(psi);
+      0, sin(psi), cos(psi)];
+
+% Matrice rotazione attorno Y (Pitch)
+Ry = [cos(theta),  0, sin(theta);
+      0,           1, 0;
+      -sin(theta), 0, cos(theta)];
+
+% Matrice rotazione attorno Z (Yaw)
+Rz = [cos(phi), -sin(phi), 0;
+      sin(phi), cos(phi),  0;
+      0,        0,         1];
+
+% Matrice rotazione finale
+% L'ordine è importante: la prima rotazione va più a destra
+R_RPY = Rz * Ry * Rx;
+R_RPY = simplify(R_RPY);
+
+fprintf('Matrice Rx (Roll):');
+disp(Rx);
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice Rx (Roll):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+1 & 0 & 0\\
+0 & \cos \left(\psi \right) & -\sin \left(\psi \right)\\
+0 & \sin \left(\psi \right) & \cos \left(\psi \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+fprintf('Matrice Ry (Pitch):');
+
+disp(Ry);
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice Ry (Pitch):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+\cos \left(\theta \right) & 0 & \sin \left(\theta \right)\\
+0 & 1 & 0\\
+-\sin \left(\theta \right) & 0 & \cos \left(\theta \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+fprintf('Matrice Rz (Yaw):');
+
+disp(Rz);
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice Rz (Yaw):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+\cos \left(\phi \right) & -\sin \left(\phi \right) & 0\\
+\sin \left(\phi \right) & \cos \left(\phi \right) & 0\\
+0 & 0 & 1
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+
+fprintf('Matrice di rotazione totale R_RPY (ZYX):');
+
+disp(R_RPY);
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice di rotazione totale R_RPY (ZYX):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+$\displaystyle \begin{pmatrix}
+    \cos \left(\phi \right)\,\cos \left(\theta \right) & \cos \left(\phi \right)\,\sin \left(\psi \right)\,\sin \left(\theta \right)-\cos \left(\psi \right)\,\sin \left(\phi \right) & \sin \left(\phi \right)\,\sin \left(\psi \right)+\cos \left(\phi \right)\,\cos \left(\psi \right)\,\sin \left(\theta \right)\\
+    \cos \left(\theta \right)\,\sin \left(\phi \right) & \cos \left(\phi \right)\,\cos \left(\psi \right)+\sin \left(\phi \right)\,\sin \left(\psi \right)\,\sin \left(\theta \right) & \cos \left(\psi \right)\,\sin \left(\phi \right)\,\sin \left(\theta \right)-\cos \left(\phi \right)\,\sin \left(\psi \right)\\
+    -\sin \left(\theta \right) & \cos \left(\theta \right)\,\sin \left(\psi \right) & \cos \left(\psi \right)\,\cos \left(\theta \right)
+\end{pmatrix}$%
+}
+\end{matlabsymbolicoutput}
+
+\newpage
+\begin{par}
+\begin{flushleft}
+Ricordando la regola della catena e che $\psi ,\theta ,\phi$ dipendono da $t$, si avrà che la derivata di una matrice di rotazione è:
+\end{flushleft}
+\end{par}
+
+\[
+    {\dot{R} }_x (\psi )=\frac{dR_x }{d\psi }\;\frac{d\psi }{dt}
+\]
+\begin{matlabcode}
+% Derivata Rx
+dRx_dpsi = diff(Rx, psi);
+Rx_dot = dRx_dpsi * psi_dot;
+
+% Derivata Ry
+dRy_dtheta = diff(Ry, theta);
+Ry_dot = dRy_dtheta * theta_dot;
+
+% Derivata Rz
+dRz_dphi = diff(Rz, phi);
+Rz_dot = dRz_dphi * phi_dot;
+
+fprintf('Derivata temporale di Rx (Rx_dot):');
+
+disp(Rx_dot);
+\end{matlabcode}
+\begin{matlaboutput}
+Derivata temporale di Rx (Rx_dot):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+0 & 0 & 0\\
+0 & -\dot{\psi} \,\sin \left(\psi \right) & -\dot{\psi} \,\cos \left(\psi \right)\\
+0 & \dot{\psi} \,\cos \left(\psi \right) & -\dot{\psi} \,\sin \left(\psi \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+fprintf('Derivata temporale di Ry (Ry_dot):');
+
+disp(Ry_dot);
+\end{matlabcode}
+\begin{matlaboutput}
+Derivata temporale di Ry (Ry_dot):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+-\dot{\theta} \,\sin \left(\theta \right) & 0 & \dot{\theta} \,\cos \left(\theta \right)\\
+0 & 0 & 0\\
+-\dot{\theta} \,\cos \left(\theta \right) & 0 & -\dot{\theta} \,\sin \left(\theta \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+fprintf('Derivata temporale di Rz (Rz_dot):');
+
+disp(Rz_dot);
+\end{matlabcode}
+\begin{matlaboutput}
+Derivata temporale di Rz (Rz_dot):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+-\dot{\phi} \,\sin \left(\phi \right) & -\dot{\phi} \,\cos \left(\phi \right) & 0\\
+\dot{\phi} \,\cos \left(\phi \right) & -\dot{\phi} \,\sin \left(\phi \right) & 0\\
+0 & 0 & 0
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+
+
+
+\vspace{1em}
+\begin{par}
+\begin{flushleft}
+Si nota che
+\end{flushleft}
+\end{par}
+
+\[
+\begin{aligned}
+    \dot{R}_x (\psi ) &= \dot{\psi} \;\frac{dR_x}{d\psi} (\psi )\\
+    \dot{R}_y (\theta ) &= \dot{\theta} \;\frac{dR_y}{d\theta} (\theta )\\
+    \dot{R}_z (\phi ) &= \dot{\phi} \;\frac{dR_z}{d\phi} (\phi )
+\end{aligned}
+\]
+
+\newpage
+\matlabheadingtwo{Derivazione della matrice di trasformazione cinematica RPY}
+
+\begin{par}
+\begin{flushleft}
+Ricordando la derivata del prodotto, la derivata di $R_{RPY}$ sarà:
+\end{flushleft}
+\end{par}
+\[
+    \dot{R}_{RPY} = \dot{R}_z(\phi) \cdot R_y(\theta) \cdot R_x(\psi) + R_z(\phi) \cdot \dot{R}_y(\theta) \cdot R_x(\psi) + R_z(\phi) \cdot R_y(\theta) \cdot \dot{R}_x(\psi)
+\]
+
+\begin{par}
+\begin{flushleft}
+Sostituendo si ottiene
+\end{flushleft}
+\end{par}
+
+\[
+    \dot{R}_{RPY} =\dot{\phi} \;\frac{dR_z}{d\phi} (\phi )\cdot R_y (\theta )\cdot R_x (\psi )+R_z (\phi )\cdot \dot{\theta} \;\frac{dR_y}{d\theta} (\theta )\cdot R_x (\psi )+R_z (\phi )\cdot R_y (\theta )\cdot \dot{\psi} \;\frac{dR_x}{d\psi} (\psi )
+\]
+\begin{par}
+\begin{flushleft}
+L'obiettivo è calcolare la \textbf{matrice di velocità angolare}
+\end{flushleft}
+\end{par}
+
+\[
+    \mathbf{S}(\boldsymbol{\omega}) = \dot{R}_{RPY} \, R_{RPY}^T
+\]
+
+\begin{par}
+\begin{flushleft}
+Ricordando che la trasposta di un prodotto di matrici è uguale al prodotto delle loro trasposte, \textbf{ma in ordine inverso}:
+\end{flushleft}
+\end{par}
+
+\[
+    R_{RPY}^T = R_X^T (\psi) \, R_Y^T (\theta) \, R_Z^T (\phi)
+\]
+
+\begin{matlabcode}
+% Calcolo trasposte
+Rx_Trasp = Rx.';
+Ry_Trasp = Ry.';
+Rz_Trasp = Rz.';
+
+% Calcolo prodotto trasposte
+R_RPY_Trasp = Rx_Trasp * Ry_Trasp * Rz_Trasp;
+fprintf('Trasposta di R_RPY (R_RPY_Trasp):');
+
+R_RPY_Trasp = simplify(R_RPY_Trasp);
+disp(R_RPY_Trasp);
+\end{matlabcode}
+\begin{matlaboutput}
+Trasposta di R_RPY (R_RPY_Trasp):
+\end{matlaboutput}
+
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \begin{pmatrix}
+c\left(\phi \right)\,c\left(\theta \right) & c\left(\theta \right)\,s\left(\phi \right) & -s\left(\theta \right)\\
+c\left(\phi \right)\,s\left(\psi \right)\,s\left(\theta \right)-c\left(\psi \right)\,s\left(\phi \right) & c\left(\phi \right)\,c\left(\psi \right)+s\left(\phi \right)\,s\left(\psi \right)\,s\left(\theta \right) & c\left(\theta \right)\,s\left(\psi \right)\\
+s\left(\phi \right)\,s\left(\psi \right)+c\left(\phi \right)\,c\left(\psi \right)\,s\left(\theta \right) & c\left(\psi \right)\,s\left(\phi \right)\,s\left(\theta \right)-c\left(\phi \right)\,s\left(\psi \right) & c\left(\psi \right)\,c\left(\theta \right)
+\end{pmatrix}$
+\end{matlabsymbolicoutput}
+
+\begin{matlabcode}
+% Derivata temporale di R_RPY tramite regola di Leibniz:
+R_RPY_dot = Rz_dot * Ry * Rx + Rz * Ry_dot * Rx + Rz * Ry * Rx_dot;
+\end{matlabcode}
+
+\begin{par}
+\begin{flushleft}
+Andando a moltiplicare ogni membro di $\dot{R}_{RPY}$ per $R_{RPY}^T$ e ricordando che $RR^T =R^T R=I$ si ottiene:
+\end{flushleft}
+\end{par}
+
+\[
+    \mathbf{S}(\boldsymbol{\omega}) = \dot{R}_{RPY} \, R_{RPY}^T =
+\]
+\[
+    =\dot{R_z } (\phi )R_z (\phi )^T +R_z (\phi ){\dot{R} }_y (\theta )R_y (\theta )^T R_z (\phi )^T +R_z (\phi )R_y (\theta ){\dot{R} }_x (\psi )R_x (\psi )^T R_y (\theta )^T R_z (\phi )^T
+\]
+
+\begin{par}
+\begin{flushleft}
+Ponendo:
+\end{flushleft}
+\end{par}
+\[
+\begin{aligned}
+    \textrm{Termine}\;1 &= \dot{R}_z(\phi) R_z(\phi)^T \\
+    \textrm{Termine}\;2 &= R_z(\phi) \dot{R}_y(\theta) R_y(\theta)^T R_z(\phi)^T \\
+    \textrm{Termine}\;3 &= R_z(\phi) R_y(\theta) \dot{R}_x(\psi) R_x(\psi)^T R_y(\theta)^T R_z(\phi)^T
+\end{aligned}
+\]
+\newpage
+\begin{matlabcode}
+Termine1 = Rz_dot * Rz_Trasp;
+Termine2 = Rz * Ry_dot * Ry_Trasp * Rz_Trasp;
+Termine3 = Rz * Ry * Rx_dot * Rx_Trasp * Ry_Trasp * Rz_Trasp;
+
+fprintf('Termine 1:');
+
+Termine1 = simplify(Termine1);
+disp(Termine1);
+\end{matlabcode}
+\begin{matlaboutput}
+Termine 1:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+0 & -\dot{\phi}  & 0\\
+\dot{\phi}  & 0 & 0\\
+0 & 0 & 0
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+
+fprintf('Termine 2:');
+\end{matlabcode}
+\begin{matlaboutput}
+Termine 2:
+\end{matlaboutput}
+\begin{matlabcode}
+Termine2 = simplify(Termine2);
+disp(Termine2);
+\end{matlabcode}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+0 & 0 & \dot{\theta} \,\cos \left(\phi \right)\\
+0 & 0 & \dot{\theta} \,\sin \left(\phi \right)\\
+-\dot{\theta} \,\cos \left(\phi \right) & -\dot{\theta} \,\sin \left(\phi \right) & 0
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+fprintf('Termine 3:');
+
+Termine3 = simplify(Termine3);
+disp(Termine3);
+\end{matlabcode}
+\begin{matlaboutput}
+Termine 3:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+0 & \dot{\psi} \,\sin \left(\theta \right) & \dot{\psi} \,\cos \left(\theta \right)\,\sin \left(\phi \right)\\
+-\dot{\psi} \,\sin \left(\theta \right) & 0 & -\dot{\psi} \,\cos \left(\phi \right)\,\cos \left(\theta \right)\\
+-\dot{\psi} \,\cos \left(\theta \right)\,\sin \left(\phi \right) & \dot{\psi} \,\cos \left(\phi \right)\,\cos \left(\theta \right) & 0
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+
+S_omega = Termine1 + Termine2 + Termine3;
+S_omega = simplify(S_omega);
+fprintf('Matrice velocità angolare totale S(omega):');
+
+disp(S_omega);
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice velocità angolare totale S(omega):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \begin{pmatrix}
+0 & \dot{\psi} \,s\left(\theta \right)-\dot{\phi}  & \dot{\theta} \,c\left(\phi \right)+\dot{\psi} \,c\left(\theta \right)\,s\left(\phi \right)\\
+\dot{\phi} -\dot{\psi} \,s\left(\theta \right) & 0 & \dot{\theta} \,s\left(\phi \right)-\dot{\psi} \,c\left(\phi \right)\,c\left(\theta \right)\\
+-\dot{\theta} \,c\left(\phi \right)-\dot{\psi} \,c\left(\theta \right)\,s\left(\phi \right) & \dot{\psi} \,c\left(\phi \right)\,c\left(\theta \right)-\dot{\theta} \,s\left(\phi \right) & 0
+\end{pmatrix}$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+% Verifica simbolica tramite R_RPY_dot * R_RPY_Trasp
+verifica_S = isAlways(simplify(R_RPY_dot * R_RPY_Trasp - S_omega) == 0);
+fprintf('Verifica simbolica (R_RPY_dot * R_RPY_Trasp - S_omega == 0):\n');
+disp(verifica_S);
+\end{matlabcode}
+\begin{matlaboutput}
+Verifica simbolica (R_RPY_dot * R_RPY_Trasp - S_omega == 0):
+     1     1     1
+     1     1     1
+     1     1     1
+\end{matlaboutput}
+\newpage
+
+\begin{par}
+\begin{flushleft}
+Si nota che $S(\omega)$ è la matrice antisimmetrica e quindi si possono estrarre le componenti di $\omega$ direttamente dalla matrice antisimmetrica simbolica, cioè:
+\end{flushleft}
+\end{par}
+
+\[
+\begin{aligned}
+    \omega_x &= S(\omega)_{3,2} \\
+    \omega_y &= S(\omega)_{1,3} \\
+    \omega_z &= S(\omega)_{2,1}
+\end{aligned}
+\]
+
+\begin{par}
+\begin{flushleft}
+Come si nota dal vettore $\omega$ appena calcolato, ogni sua componente è una combinazione lineare delle derivate degli angoli di Eulero $\bigl\lbrack \dot{\phi} ,\dot{\theta} ,\dot{\psi} \bigr\rbrack$. L'obiettivo è ricavare la matrice \textbf{M} che lega il \textit{vettore} \textit{velocità angolare }$\omega$ alle \textit{derivate degli angoli}, secondo la relazione:
+\end{flushleft}
+\end{par}
+
+\[
+    \omega = M(\phi ,\theta ) \left(\begin{array}{c}
+    \dot{\phi} \\
+    \dot{\theta} \\
+    \dot{\psi}
+    \end{array}\right)
+\]
+
+
+\vspace{1em}
+
+\matlabheadingtwo{Costruzione della matrice di trasformazione M}
+
+\begin{matlabcode}
+syms wx wy wz real;
+
+omega_vec = [S_omega(3,2); S_omega(1,3); S_omega(2,1)];
+omega_vec = simplify(omega_vec);
+fprintf('Vettore velocità angolare omega estratto da S(omega):');
+disp(omega_vec);
+\end{matlabcode}
+\begin{matlaboutput}
+Vettore velocità angolare omega estratto da S(omega):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{c}
+\dot{\psi} \,\cos \left(\phi \right)\,\cos \left(\theta \right)-\dot{\theta} \,\sin \left(\phi \right)\\
+\dot{\theta} \,\cos \left(\phi \right)+\dot{\psi} \,\cos \left(\theta \right)\,\sin \left(\phi \right)\\
+\dot{\phi} -\dot{\psi} \,\sin \left(\theta \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+
+vettVel = [wx; wy; wz];
+vettDer = [phi_dot; theta_dot; psi_dot];
+M = simplify(jacobian(omega_vec, vettDer));
+
+fprintf('Matrice M completa:\n');
+
+disp(M);
+\end{matlabcode}
+\begin{matlaboutput}
+Matrice M completa:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{ccc}
+0 & -\sin \left(\phi \right) & \cos \left(\phi \right)\,\cos \left(\theta \right)\\
+0 & \cos \left(\phi \right) & \cos \left(\theta \right)\,\sin \left(\phi \right)\\
+1 & 0 & -\sin \left(\theta \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+eqSystem = vettVel == M * vettDer;
+
+fprintf('Sistema da risolvere:');
+disp(eqSystem);
+\end{matlabcode}
+\begin{matlaboutput}
+Sistema da risolvere:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \left(\begin{array}{c}
+\textrm{wx}=\dot{\psi} \,\cos \left(\phi \right)\,\cos \left(\theta \right)-\dot{\theta} \,\sin \left(\phi \right)\\
+\textrm{wy}=\dot{\theta} \,\cos \left(\phi \right)+\dot{\psi} \,\cos \left(\theta \right)\,\sin \left(\phi \right)\\
+\textrm{wz}=\dot{\phi} -\dot{\psi} \,\sin \left(\theta \right)
+\end{array}\right)$
+\end{matlabsymbolicoutput}
+\newpage
+\begin{matlabcode}
+detM = simplify(det(M));
+fprintf('Determinante matrice M:');
+disp(detM);
+\end{matlabcode}
+\begin{matlaboutput}
+Determinante matrice M:
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle -\cos \left(\theta \right)$
+\end{matlabsymbolicoutput}
+\begin{matlabcode}
+[singTheta, ~, conds] = solve(detM == 0, theta, 'ReturnConditions', true);
+fprintf('Configurazioni singolari (det(M) = 0 -> theta =):\n');
+disp(singTheta);
+disp(conds);
+\end{matlabcode}
+\begin{matlaboutput}
+Configurazioni singolari (det(M) = 0 -> theta =):
+\end{matlaboutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle \frac{\pi }{2}+\pi \,k$
+\end{matlabsymbolicoutput}
+\begin{matlabsymbolicoutput}
+\hskip1em $\displaystyle k \in \mathbb{Z}$
+\end{matlabsymbolicoutput}
+
+\begin{par}
+\begin{flushleft}
+Questa matrice fornisce la relazione tra $\omega$ e gli angoli di Eulero. Se $\det \bigl(\;M(\phi ,\theta )\;\bigr)\not= 0$ allora a partire da $\omega$ è possibile conoscere le derivate degli angoli $\dot{\phi} ,\;\dot{\theta} ,\;\dot{\psi}$ ed essendo esse integrabili si possono ricavare $\phi ,\;\theta ,\;\psi$.
+\end{flushleft}
+\end{par}
+
+\vspace{1em}
+\matlabheadingtwo{Analisi e interpretazione delle singolarità di rappresentazione RPY}
+\begin{par}
+\begin{flushleft}
+Come calcolato, il determinante della matrice di trasformazione è $-\cos (\theta )$.
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+La relazione $\omega =M(\phi ,\theta )\;\;\left(\begin{array}{c}
+\dot{\phi} \\
+\dot{\theta} \\
+\dot{\psi}
+\end{array}\right)$ non può essere invertita quando la matrice M è \textit{\textbf{singolare}}, ovvero quando il suo determinante è nullo.
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+Questa condizione si verifica quando l'angolo di \textit{Pitch}, $\theta$ , è uguale a $\pm \frac{\pi }{2}$ radianti (ovvero $\pm 90^{\circ }$). Questa condizione è nota come \textbf{singolarità di rappresentazione (o gimbal lock)} e rappresenta un punto critico. Quando $\theta =\pm \frac{\pi }{2}$, due assi di rotazione (Roll attorno a $X$ e Yaw attorno a $Z$ nella sequenza RPY) si allineano, rendendo le rispettive rotazioni indistinguibili. La rappresentazione perde un grado di libertà.
+\end{flushleft}
+\end{par}
+
+\begin{par}
+\begin{flushleft}
+Di conseguenza, per una data velocità angolare $\omega$ non esiste una soluzione unica per le velocità degli angoli $\dot{\phi}$ e $\dot{\psi}$. Questo rende la rappresentazione RPY inadeguata e instabile in prossimità di queste configurazioni singolari.
+\end{flushleft}
+\end{par}
+
+\end{document}

@@ -110,7 +110,7 @@
 
 \begin{par}
 \begin{flushleft}
-L'analisi della mobilità istantanea di un manipolatore planare con tre giunti rotoidali (RRR) si basa sullo studio delle proprietà della matrice Jacobiana, $J(q)$, che lega le velocità dei giunti $\dot{q}$ alle velocità dell'end-effector $v$ tramite la relazione $v=J(q)\;\dot{q}$
+L'analisi della mobilità istantanea di un manipolatore planare con tre giunti rotoidali (RRR) si basa sullo studio delle proprietà della matrice Jacobiana, $J(q)$, che lega le velocità dei giunti $\dot{q}$ alle velocità dell'end-effector $v$ tramite la relazione $v=J(q)\;\dot{q}$.
 \end{flushleft}
 \end{par}
 
@@ -135,7 +135,7 @@ l1 = 1; l2 = 1; l3 = 1;
 
 \begin{par}
 \begin{flushleft}
-Il primo passo consiste nel definire matematicamente il robot e calcolare la posizione del suo end-effector utilizzando la convenzione di Denavit-Hartenberg (DH)
+Il primo passo consiste nel definire matematicamente il robot e calcolare la posizione del suo end-effector utilizzando la convenzione di Denavit-Hartenberg (DH).
 \end{flushleft}
 \end{par}
 
@@ -412,11 +412,11 @@ else
     fprintf('Base spazio velocità raggiungibili R(J_r):\n');
     disp(R_J1);
     % L'end-effector può muoversi libero nel piano (base 2D completa)
-
     % Direzioni di moto precluse (nucleo di J_r^T)
     fprintf('Non ci sono direzioni di moto precluse N(J_r^T)!');
 end
 \end{matlabcode}
+\newpage
 \begin{matlaboutput}
 Configurazione NON singolare (rango pieno)
 Base spazio velocità raggiungibili R(J_r):
@@ -520,12 +520,12 @@ plot(pts_arm(2:3,1), pts_arm(2:3,2), 'o', 'MarkerSize', 6, ...
 plot(p0(1), p0(2), 's', 'MarkerSize', 8, ...
     'MarkerFaceColor', [0.4, 0.4, 0.4], 'MarkerEdgeColor', 'k', 'HandleVisibility', 'off');
 h_ee = plot(p3(1), p3(2), 'p', 'MarkerSize', 10, ...
-    'MarkerFaceColor', [0.95, 0.75, 0.10], 'MarkerEdgeColor', 'k', 'DisplayName', 'End-effector');
+    'MarkerFaceColor', [0.95, 0.75, 0.10], 'MarkerEdgeColor', 'k', 'DisplayName', 'End-Effector');
 
 % Direzioni di mobilità R(J_r) (verdi)
 scale_v = 0.55;
 h_rj = quiver(p3(1), p3(2), R_J1(1,1)*scale_v, R_J1(2,1)*scale_v, 0, ...
-    'Color', col_green, 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', 'Base R(J_r) (ammessa)');
+    'Color', col_green, 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', 'Base R(J_r) (Ammessa)');
 if size(R_J1, 2) > 1
     quiver(p3(1), p3(2), R_J1(1,2)*scale_v, R_J1(2,2)*scale_v, 0, ...
         'Color', col_green, 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'HandleVisibility', 'off');
@@ -551,7 +551,7 @@ text(-0.38, 1.52, 'Rango(J_r) = 2: R(J_r) = R^2', ...
     'FontSize', 9, 'FontWeight', 'bold', ...
     'BackgroundColor', [1 1 1], 'EdgeColor', [0.8 0.8 0.8], 'Margin', 1);
 
-title(sprintf('Configurazione 1: q = [%.2f, %.2f, %.2f] rad (NON singolare)', q_vals), ...
+title(sprintf('Configurazione 1: q = [%.2f, %.2f, %.2f] rad (NON Singolare)', q_vals), ...
     'FontSize', 11, 'FontWeight', 'bold');
 legend([h_arm, h_ee, h_rj], 'Location', 'bestoutside');
 xlim([-0.5, 2.8]); ylim([-0.5, 1.8]);
@@ -732,21 +732,21 @@ pts_arm = [p0; p1; p2; p3];
 
 % Bracci e marker gerarchici
 h_arm = plot(pts_arm(:,1), pts_arm(:,2), '-', 'Color', col_link, 'LineWidth', 2.5, ...
-    'DisplayName', 'Manipolatore RRR (esteso)');
+    'DisplayName', 'Manipolatore RRR (Esteso)');
 plot(pts_arm(2:3,1), pts_arm(2:3,2), 'o', 'MarkerSize', 6, ...
     'MarkerFaceColor', 'k', 'MarkerEdgeColor', 'k', 'HandleVisibility', 'off');
 plot(p0(1), p0(2), 's', 'MarkerSize', 8, ...
     'MarkerFaceColor', [0.4, 0.4, 0.4], 'MarkerEdgeColor', 'k', 'HandleVisibility', 'off');
 h_ee = plot(p3(1), p3(2), 'p', 'MarkerSize', 10, ...
-    'MarkerFaceColor', [0.95, 0.75, 0.10], 'MarkerEdgeColor', 'k', 'DisplayName', 'End-effector');
+    'MarkerFaceColor', [0.95, 0.75, 0.10], 'MarkerEdgeColor', 'k', 'DisplayName', 'End-Effector');
 
 % Direzione ammessa R(J_r) (verde) e preclusa N(J_r^T) (rossa tratteggiata)
 scale_v = 0.55;
 h_rj = quiver(p3(1), p3(2), R_J2(1)*scale_v, R_J2(2)*scale_v, 0, ...
-    'Color', col_green, 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', 'Direzione ammessa R(J_r)');
+    'Color', col_green, 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', 'Direzione Ammessa R(J_r)');
 h_njt = quiver(p3(1), p3(2), N_J2_T(1)*scale_v, N_J2_T(2)*scale_v, 0, ...
     'Color', col_red, 'LineStyle', '--', 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', ...
-    'Direzione preclusa N(J_r^T)');
+    'Direzione Preclusa N(J_r^T)');
 
 % Etichette giunti con raggruppamento automatico coincidenze
 lbls = {'J_1 (Base)', 'J_2', 'J_3', 'EE'};
@@ -762,7 +762,7 @@ for idx = 1:4
         'BackgroundColor', [1 1 1], 'EdgeColor', [0.8 0.8 0.8], 'Margin', 1);
 end
 
-text(0.15, 0.72, 'Rango(J_r) = 1 (singolare)', ...
+text(0.15, 0.72, 'Rango(J_r) = 1 (Singolare)', ...
     'FontSize', 9, 'FontWeight', 'bold', ...
     'BackgroundColor', [1 1 1], 'EdgeColor', [0.8 0.8 0.8], 'Margin', 1);
 

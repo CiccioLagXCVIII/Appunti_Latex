@@ -263,7 +263,7 @@ s \left(\phi +\psi \right) & c\left(\phi +\psi \right) & 0\\
 
 \begin{par}
 \begin{flushleft}
-Come si può vedere dalla matrice, $\phi$ e $\psi$ compaiono sempre come $\phi + \psi$, confermando la perdita di un grado di libertà.
+Come si può vedere dalla matrice, $\phi$ e $\psi$ compaiono sempre come $\phi + \psi$, confermando la perdita di un grado di libertà della rappresentazione.
 \end{flushleft}
 \end{par}
 
@@ -342,7 +342,7 @@ Matrice di rotazione numerica R_ZXY:
 
 \begin{par}
 \begin{flushleft}
-La singolarità per la convenzione $ZXY$ si verifica quando $\cos(\theta )=0$, ovvero per $\theta =\pm \frac{\pi }{2}$. Questa configurazione è nota come "gimbal lock". In questo stato, i contributi degli angoli $\phi$ e $\psi$ non possono essere separati.
+La singolarità per la convenzione $ZXY$ si verifica quando $\cos(\theta )=0$, ovvero per $\theta =\pm \frac{\pi }{2}$. Questa configurazione è nota come “gimbal lock”. In questo stato, i contributi degli angoli $\phi$ e $\psi$ non possono essere separati.
 \end{flushleft}
 \end{par}
 
@@ -446,7 +446,7 @@ Matrice di rotazione numerica R_RPY:
 
 \begin{par}
 \begin{flushleft}
-La singolarità per questa convenzione RPY si verifica quando l'angolo di Pitch $\theta =\pm \frac{\pi }{2}$. In questa configurazione, l'asse di Roll (ruotato dal Pitch) si allinea con l'asse fisso di Yaw (asse Z), causando il "gimbal lock".
+La singolarità per questa convenzione RPY si verifica quando l'angolo di Pitch $\theta =\pm \frac{\pi }{2}$. In questa configurazione, l'asse di Roll (ruotato dal Pitch) si allinea con l'asse fisso di Yaw (asse Z), causando il “gimbal lock”.
 \end{flushleft}
 \end{par}
 
@@ -478,7 +478,7 @@ Matrice di rotazione R_RPY (con theta = pi/2):
 
 \begin{par}
 \begin{flushleft}
-La matrice risultante mostra che gli angoli $\phi$ (Yaw) e  $\psi$ (Roll) appaiono sempre nella forma $\phi -\psi$, confermando che non è possibile distinguerli e che si è perso un grado di libertà.
+La matrice risultante mostra che gli angoli $\phi$ (Yaw) e  $\psi$ (Roll) appaiono sempre nella forma $\phi -\psi$, confermando che non è possibile distinguerli e che la rappresentazione perde un grado di libertà.
 \end{flushleft}
 \end{par}
 
@@ -532,11 +532,11 @@ text(Y_Ruotato(1)*1.1, Y_Ruotato(2)*1.1, Y_Ruotato(3)*1.1, 'Y''', 'FontSize', 11
 text(Z_Ruotato(1)*1.1, Z_Ruotato(2)*1.1, Z_Ruotato(3)*1.1, 'Z''', 'FontSize', 11, 'Color', ...
     col_rot_Z, 'FontWeight', 'bold');
 
-title({'Rotazione ZXZ (Eulero classica)', sprintf('\\phi = %.1f°, \\theta = %.1f°, \\psi = %.1f°', ...
+title({'Rotazione ZXZ (Eulero Classica)', sprintf('\\phi = %.1f°, \\theta = %.1f°, \\psi = %.1f°', ...
     rad2deg(phiNum), rad2deg(thetaNum), rad2deg(psiNum))}, 'FontSize', 11, 'FontWeight', 'bold');
-legend([hX_0, hY_0, hZ_0, hX_r, hY_r, hZ_r], {'X_0 (fisso)', 'Y_0 (fisso)', 'Z_0 (fisso)', ...
-    'X'' (ruotato)', ...
-    'Y'' (ruotato)', 'Z'' (ruotato)'}, 'Location', 'bestoutside');
+legend([hX_0, hY_0, hZ_0, hX_r, hY_r, hZ_r], {'X_0 (Fisso)', 'Y_0 (Fisso)', 'Z_0 (Fisso)', ...
+    'X'' (Ruotato)', ...
+    'Y'' (Ruotato)', 'Z'' (Ruotato)'}, 'Location', 'bestoutside');
 hold off;
 \end{matlabcode}
 \begin{figure}[H]
@@ -586,8 +586,8 @@ text(Z_Ruotato(1)*1.1, Z_Ruotato(2)*1.1, Z_Ruotato(3)*1.1, 'Z''', 'FontSize', 11
 
 title({'Rotazione ZXY', sprintf('\\phi = %.1f°, \\theta = %.1f°, \\psi = %.1f°', ...
     rad2deg(phiNum), rad2deg(thetaNum), rad2deg(psiNum))}, 'FontSize', 11, 'FontWeight', 'bold');
-legend([hX_0, hY_0, hZ_0, hX_r, hY_r, hZ_r], {'X_0 (fisso)', 'Y_0 (fisso)', 'Z_0 (fisso)', ...
-    'X'' (ruotato)', 'Y'' (ruotato)', 'Z'' (ruotato)'}, 'Location', 'bestoutside');
+legend([hX_0, hY_0, hZ_0, hX_r, hY_r, hZ_r], {'X_0 (Fisso)', 'Y_0 (Fisso)', 'Z_0 (Fisso)', ...
+    'X'' (Ruotato)', 'Y'' (Ruotato)', 'Z'' (Ruotato)'}, 'Location', 'bestoutside');
 hold off;
 \end{matlabcode}
 \begin{center}
@@ -635,12 +635,12 @@ text(Y_Ruotato(1)*1.1, Y_Ruotato(2)*1.1, Y_Ruotato(3)*1.1, 'Y''', 'FontSize', 11
 text(Z_Ruotato(1)*1.1, Z_Ruotato(2)*1.1, Z_Ruotato(3)*1.1, 'Z''', 'FontSize', 11, 'Color', ...
     col_rot_Z, 'FontWeight', 'bold');
 
-title({'Rotazione RPY (assi fissi XYZ - Roll, Pitch, Yaw)', ...
+title({'Rotazione RPY (Assi Fissi XYZ - Roll, Pitch, Yaw)', ...
     sprintf('\\phi = %.1f°, \\theta = %.1f°, \\psi = %.1f°', rad2deg(phiNum), ...
         rad2deg(thetaNum), rad2deg(psiNum))}, ...
     'FontSize', 11, 'FontWeight', 'bold');
 legend([hX_0, hY_0, hZ_0, hX_r, hY_r, hZ_r], ...
-    {'X_0 (fisso)', 'Y_0 (fisso)', 'Z_0 (fisso)', 'X'' (ruotato)', 'Y'' (ruotato)', 'Z'' (ruotato)'}, ...
+    {'X_0 (Fisso)', 'Y_0 (Fisso)', 'Z_0 (Fisso)', 'X'' (Ruotato)', 'Y'' (Ruotato)', 'Z'' (Ruotato)'}, ...
     'Location', 'bestoutside');
 hold off;
 \end{matlabcode}

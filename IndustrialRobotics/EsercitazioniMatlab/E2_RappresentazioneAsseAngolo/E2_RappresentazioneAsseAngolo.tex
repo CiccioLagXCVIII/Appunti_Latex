@@ -504,8 +504,8 @@ text(rNum(1)*r_scale, rNum(2)*r_scale, rNum(3)*r_scale, '  Asse r', 'Color', [0.
 % Disegno del vettore iniziale v e ruotato vR
 h_v  = quiver3(0, 0, 0, v(1), v(2), v(3), 0, 'Color', 'k', 'LineWidth', 2.2);
 h_vR = quiver3(0, 0, 0, vR(1), vR(2), vR(3), 0, 'Color', [0.85 0.1 0.6], 'LineWidth', 2.2);
-text(v(1), v(2), v(3), '  v (iniziale)', 'FontSize', 10, 'FontWeight', 'bold', 'Color', 'k');
-text(vR(1), vR(2), vR(3), '  v_R (ruotato)', 'FontSize', 10, 'FontWeight', 'bold', 'Color', [0.85 0.1 0.6]);
+text(v(1), v(2), v(3), '  v (Iniziale)', 'FontSize', 10, 'FontWeight', 'bold', 'Color', 'k');
+text(vR(1), vR(2), vR(3), '  v_R (Ruotato)', 'FontSize', 10, 'FontWeight', 'bold', 'Color', [0.85 0.1 0.6]);
 
 % Arco 3D di rotazione spazzato tra 0 e theta
 th_samples = linspace(0, thetaNum, 60);
@@ -517,9 +517,9 @@ end
 h_arc = plot3(arc_pts(1,:), arc_pts(2,:), arc_pts(3,:), ':', 'Color', [0.85 0.1 0.6], 'LineWidth', 2.0);
 
 % Legenda e titolo
-legend([h_axis, h_v, h_vR, h_arc], {'Asse di rotazione r', 'Vettore iniziale v', 'Vettore ruotato v_R', ...
-        sprintf('Arco di rotazione \\theta = %.1f°', rad2deg(thetaNum))}, 'Location', 'bestoutside');
-title(sprintf('Rotazione asse-angolo: \\theta = %.1f° attorno a r = [%.2f, %.2f, %.2f]^T', ...
+legend([h_axis, h_v, h_vR, h_arc], {'Asse di Rotazione r', 'Vettore Iniziale v', 'Vettore Ruotato v_R', ...
+        sprintf('Arco Rotazione \\theta = %.1f°', rad2deg(thetaNum))}, 'Location', 'bestoutside');
+title(sprintf('Rotazione Asse-Angolo: \\theta = %.1f° attorno a r = [%.2f, %.2f, %.2f]^T', ...
     rad2deg(thetaNum), rNum(1), rNum(2), rNum(3)), 'FontSize', 11, 'FontWeight', 'bold');
 hold off;
 \end{matlabcode}

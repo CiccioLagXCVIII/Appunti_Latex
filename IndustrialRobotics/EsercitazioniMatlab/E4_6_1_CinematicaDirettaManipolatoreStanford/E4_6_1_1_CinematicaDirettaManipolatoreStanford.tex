@@ -385,7 +385,7 @@ Matrice rotazione R06 numerica:
 
 \matlabheadingtwo{\textbf{Visualizzazione grafica}}
 \begin{matlabcode}
-fig_name    = 'Configurazione manipolatore di Stanford';
+fig_name    = 'Configurazione Manipolatore di Stanford';
 arrow_scale = 0.15;
 view_angles = [110, 10];
 labels      = {'Terna 0 (Base)', 'Terna 1', 'Terna 2', 'Terna 3', 'Terna 4', 'Terna 5', 'Terna 6 (EE)'};
@@ -482,7 +482,7 @@ zlim([min_xyz(3) - margin, max_xyz(3) + margin]);
 \begin{matlabcode}
 % 7. Legenda e titolo
 legend([h_axes(1), h_axes(2), h_axes(3), h_link, h_base, h_joints, h_ee], ...
-    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (link)', 'Base', 'Giunti', 'End-effector'}, ...
+    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-Effector'}, ...
     'Location', 'bestoutside');
 title(fig_name, 'FontSize', 12, 'FontWeight', 'bold');
 hold off;

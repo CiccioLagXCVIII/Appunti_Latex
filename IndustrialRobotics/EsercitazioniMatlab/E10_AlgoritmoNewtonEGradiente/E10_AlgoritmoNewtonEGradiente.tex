@@ -845,14 +845,14 @@ for k = 1:size(puntiCritici, 1)
     err_c = norm(double(subs(e_q_sub, [q1, q2], [q1_c, q2_c])));
     if all(lam > 0)
         if err_c < 1e-5
-            tipo_str = 'Minimo globale';
+            tipo_str = 'Minimo Globale';
         else
-            tipo_str = 'Minimo locale';
+            tipo_str = 'Minimo Locale';
         end
     elseif all(lam < 0)
-        tipo_str = 'Massimo locale';
+        tipo_str = 'Massimo Locale';
     else
-        tipo_str = 'Punto di sella';
+        tipo_str = 'Punto di Sella';
     end
 
     % Bordi spazio di lavoro (tratteggio leggero)
@@ -884,7 +884,7 @@ for k = 1:size(puntiCritici, 1)
 \begin{matlabcode}
     if k == 1
         lgd1 = legend([h_arm, h_ee, h_tgt], ...
-            {'Manipolatore RR', 'End-effector', 'Target r = [1.3, 0.5] m'}, ...
+            {'Manipolatore RR', 'End-Effector', 'Target r = [1.3, 0.5] m'}, ...
             'Orientation', 'horizontal');
         lgd1.Layout.Tile = 'north';
     end
@@ -896,6 +896,8 @@ ylabel(t, 'Y [m]', 'FontSize', 10, 'FontWeight', 'bold');
 \begin{center}
 \includegraphics[width=1\linewidth]{E10_AlgoritmoNewtonEGradiente_fig1.png}
 \end{center}
+
+Di seguito si calcolano le coordinate cartesiane dei giunti e dell’end-effector per ciascuna delle sei configurazioni critiche:
 
 \begin{matlabcode}
 l_val = [1, 0.8];
@@ -982,7 +984,7 @@ cb.Label.FontWeight = 'bold';
 
 xlabel('q_1 [rad]', 'FontWeight', 'bold');
 ylabel('q_2 [rad]', 'FontWeight', 'bold');
-title('Funzione di costo V(q) e punti critici', 'FontSize', 11, 'FontWeight', 'bold');
+title('Funzione di Costo V(q) e Punti Critici', 'FontSize', 11, 'FontWeight', 'bold');
 \end{matlabcode}
 \newpage
 \begin{matlabcode}
@@ -1021,7 +1023,7 @@ h_sella = plot(NaN, NaN, 'd', 'MarkerSize', 9, 'MarkerFaceColor', col_blue, ...
     'MarkerEdgeColor', 'k', 'LineWidth', 1.2);
 
 legend([h_min_g, h_max_l, h_sella], ...
-    {'Minimo globale', 'Massimo locale', 'Punto di sella'}, ...
+    {'Minimo Globale', 'Massimo Locale', 'Punto di Sella'}, ...
     'Location', 'northoutside', 'Orientation', 'horizontal');
 hold off;
 \end{matlabcode}
@@ -1346,9 +1348,9 @@ xticks([1, 2, 5, 10, 25, 50, 100, 250, 500]);
 xticklabels({'1', '2', '5', '10', '25', '50', '100', '250', '500'});
 yticks(10.^(-8:2:0));
 xlabel('Iterazione $k$ (scala log)', 'Interpreter', 'latex', 'FontWeight', 'bold');
-ylabel('Norma errore $\|\mathbf{e}(k)\|\;[\mathrm{m}]$ (scala log)', 'Interpreter', 'latex', ...
+ylabel('Norma Errore $\|\mathbf{e}(k)\|\;[\mathrm{m}]$ (scala log)', 'Interpreter', 'latex', ...
         'FontWeight', 'bold');
-title('Decadimento errore Newton (log-log)', 'Interpreter', 'latex', 'FontSize', 10.5, 'FontWeight', 'bold');
+title('Decadimento Errore Newton (Log-Log)', 'Interpreter', 'latex', 'FontSize', 10.5, 'FontWeight', 'bold');
 hold off;
 
 % Legenda condivisa Newton in alto
@@ -1366,7 +1368,7 @@ lgd_n = legend(ax_n1, h_leg_n, ...
     {'$\mathbf{q}_{0,1} = [\pi/4,\, \pi/4]^T$', ...
      '$\mathbf{q}_{0,2} = [0,\, \pi/2]^T$ (al minimo)', ...
      '$\mathbf{q}_{0,3} = [-\pi/3,\, \pi/6]^T$', ...
-     'Minimo globale ($e = 0$)'}, ...
+     'Minimo Globale ($e = 0$)'}, ...
     'Interpreter', 'latex', 'Orientation', 'horizontal', 'NumColumns', 2, 'FontSize', 8.8);
 lgd_n.Layout.Tile = 'north';
 \end{matlabcode}
@@ -1429,7 +1431,7 @@ xticks([-2, -1, 0, 1, 2]);
 yticks([-2, -1, 0, 1, 2]);
 xlabel('$q_1\;[\mathrm{rad}]$', 'Interpreter', 'latex', 'FontWeight', 'bold');
 ylabel('$q_2\;[\mathrm{rad}]$', 'Interpreter', 'latex', 'FontWeight', 'bold');
-title('Traiettorie gradiente su $V(\mathbf{q})$ ($[-2.5, 2.5]^2$)', 'Interpreter', 'latex', ...
+title('Traiettorie Gradiente su $V(\mathbf{q})$ ($[-2.5, 2.5]^2$)', 'Interpreter', 'latex', ...
     'FontSize', 10.5, 'FontWeight', 'bold');
     hold off;
 % --- Gradiente 2: Decadimento Errore (Log-Log) ---
@@ -1459,9 +1461,9 @@ xticks([1, 2, 5, 10, 25, 50, 100, 250, 500]);
 xticklabels({'1', '2', '5', '10', '25', '50', '100', '250', '500'});
 yticks(10.^(-8:2:0));
 xlabel('Iterazione $k$ (scala log)', 'Interpreter', 'latex', 'FontWeight', 'bold');
-ylabel('Norma errore $\|\mathbf{e}(k)\|\;[\mathrm{m}]$ (scala log)', 'Interpreter', 'latex', ...
+ylabel('Norma Errore $\|\mathbf{e}(k)\|\;[\mathrm{m}]$ (scala log)', 'Interpreter', 'latex', ...
         'FontWeight', 'bold');
-title('Decadimento errore gradiente (log-log)', 'Interpreter', 'latex', 'FontSize', 10.5, ...
+title('Decadimento Errore Gradiente (Log-Log)', 'Interpreter', 'latex', 'FontSize', 10.5, ...
         'FontWeight', 'bold');
 hold off;
 
@@ -1479,7 +1481,7 @@ lgd_g = legend(ax_g1, h_leg_g, ...
     {'$\mathbf{q}_{0,1} = [\pi/4,\, \pi/4]^T$', ...
      '$\mathbf{q}_{0,2} = [0,\, \pi/2]^T$ (al minimo)', ...
      '$\mathbf{q}_{0,3} = [-\pi/3,\, \pi/6]^T$', ...
-     'Minimo globale ($e = 0$)'}, ...
+     'Minimo Globale ($e = 0$)'}, ...
     'Interpreter', 'latex', 'Orientation', 'horizontal', 'NumColumns', 2, 'FontSize', 8.8);
 lgd_g.Layout.Tile = 'north';
 \end{matlabcode}
@@ -1497,7 +1499,7 @@ Dai risultati delle simulazioni emergono due differenze principali tra i due met
 \end{par}
 
 \begin{itemize}
-   \item{\begin{flushleft} \textbf{Velocità di convergenza}: L'algoritmo di Newton converge molto più rapidamente (in circa $20\text{--}26$ iterazioni di aggiornamento) rispetto all'algoritmo del gradiente (che richiede circa $402\text{--}467$ iterazioni a parità di tolleranza $10^{-6}$). Da $\mathbf{q}_{0,2}=[0,\pi/2]^T$, essendo già sulla soluzione esatta, entrambi terminano immediatamente con $0$ iterazioni. \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Velocità di convergenza}: L'algoritmo di Newton converge molto più rapidamente (in $20\text{--}26$ iterazioni di aggiornamento) rispetto all'algoritmo del gradiente (che richiede $402\text{--}467$ iterazioni a parità di tolleranza $10^{-6}$). Da $\mathbf{q}_{0,2}=[0,\pi/2]^T$, essendo già sulla soluzione esatta, entrambi terminano immediatamente con $0$ iterazioni. \end{flushleft}}
    \item{\begin{flushleft} \textbf{Comportamento vicino alle singolarità e scelta del ramo}: Partendo da $\mathbf{q}_{0,3}=[-\pi/3,\pi/6]^T$, l'algoritmo di Newton transita in prossimità della singolarità $q_2=\pi$ (dove $J^{-1}$ amplifica il passo) e converge al ramo alternativo $[-4.7124,\; 4.7124]^T\;\mathrm{rad}$ (equivalente modulo $2\pi$ a $[\pi/2,\;-\pi/2]^T$). L'algoritmo del gradiente, invece, utilizzando $J^T$ non soffre di amplificazioni singolari e scende regolarmente verso il minimo più vicino $[0,\;\pi/2]^T$. \end{flushleft}}
 \end{itemize}
 

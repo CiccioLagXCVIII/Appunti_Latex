@@ -297,7 +297,7 @@ end
 
 % Calcolo e stampa matrice numerica complessiva
 T36_Num = double(subs(T36, symsList, value));
-fprintf('Matrice Di Trasformazione Omogenea ^(3)T_(6) Numerica:\n');
+fprintf('Matrice di trasformazione omogenea ^(3)T_(6) numerica:\n');
 disp(T36_Num);
 \end{matlabcode}
 \begin{matlaboutput}
@@ -316,7 +316,7 @@ Matrice ^(5)A_(6) numerica:
     0.8660    0.5000         0         0
          0         0    1.0000    0.5000
          0         0         0    1.0000
-Matrice Di Trasformazione Omogenea ^(3)T_(6) Numerica:
+Matrice di trasformazione omogenea ^(3)T_(6) numerica:
    -0.6124   -0.3536    0.7071    0.3536
     0.6124    0.3536    0.7071    0.3536
    -0.5000    0.8660         0         0
@@ -326,10 +326,10 @@ Matrice Di Trasformazione Omogenea ^(3)T_(6) Numerica:
 \matlabheadingtwo{Visualizzazione grafica polso sferico}
 
 \begin{matlabcode}
-fig_name    = 'Configurazione polso sferico';
+fig_name    = 'Configurazione Polso Sferico';
 arrow_scale = 0.12;
 view_angles = [145, 22];
-labels      = {'Terna 3 (base polso)', 'Terna 4', 'Terna 5', 'Terna 6 (EE)'};
+labels      = {'Terna 3 (Base Polso)', 'Terna 4', 'Terna 5', 'Terna 6 (EE)'};
 
 figure('Name', fig_name, 'Color', 'w');
 hold on;
@@ -424,7 +424,7 @@ zlim([min_xyz(3) - pad(3), max_xyz(3) + pad(3)]);
 
 % 7. Legenda e titolo
 legend([h_axes(1), h_axes(2), h_axes(3), h_link, h_base, h_joints, h_ee], ...
-    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (link)', 'Base', 'Giunti', 'End-effector'}, ...
+    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-Effector'}, ...
     'Location', 'bestoutside');
 title(fig_name, 'FontSize', 12, 'FontWeight', 'bold');
 hold off;

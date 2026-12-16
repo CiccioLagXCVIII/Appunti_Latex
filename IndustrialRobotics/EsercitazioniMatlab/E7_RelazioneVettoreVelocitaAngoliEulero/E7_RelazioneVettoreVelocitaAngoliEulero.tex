@@ -156,7 +156,7 @@ dove \textbf{M} è la matrice $3\times 3$ che dipende dalla configurazione angol
 
 \begin{par}
 \begin{flushleft}
-Si definiscono tutte le variabili simboliche che includono gli angoli di Eulero $(\phi ,\theta ,\psi )$ e le loro derivate $(\dot{\phi} ,\dot{\theta} ,\dot{\psi} )$
+Si definiscono tutte le variabili simboliche che includono gli angoli di Eulero $(\phi ,\theta ,\psi )$ e le loro derivate $(\dot{\phi} ,\dot{\theta} ,\dot{\psi} )$.
 \end{flushleft}
 \end{par}
 
@@ -365,7 +365,7 @@ Ricordando la derivata del prodotto, la derivata di $R_{RPY}$ sarà:
 
 \begin{par}
 \begin{flushleft}
-Sostituendo si ottiene
+Sostituendo si ottiene:
 \end{flushleft}
 \end{par}
 
@@ -550,7 +550,7 @@ Si nota che $S(\omega)$ è la matrice antisimmetrica e quindi si possono estrarr
 
 \begin{par}
 \begin{flushleft}
-Come si nota dal vettore $\omega$ appena calcolato, ogni sua componente è una combinazione lineare delle derivate degli angoli di Eulero $\bigl\lbrack \dot{\phi} ,\dot{\theta} ,\dot{\psi} \bigr\rbrack$. L'obiettivo è ricavare la matrice \textbf{M} che lega il \textit{vettore} \textit{velocità angolare }$\omega$ alle \textit{derivate degli angoli}, secondo la relazione:
+Come si nota dal vettore $\omega$ appena calcolato, ogni sua componente è una combinazione lineare delle derivate degli angoli di Eulero $\bigl\lbrack \dot{\phi} ,\dot{\theta} ,\dot{\psi} \bigr\rbrack^T$. L'obiettivo è ricavare la matrice \textbf{M} che lega il \textit{vettore} \textit{velocità angolare }$\omega$ alle \textit{derivate degli angoli}, secondo la relazione:
 \end{flushleft}
 \end{par}
 
@@ -651,7 +651,7 @@ Configurazioni singolari (det(M) = 0 -> theta =):
 
 \begin{par}
 \begin{flushleft}
-Questa matrice fornisce la relazione tra $\omega$ e gli angoli di Eulero. Se $\det \bigl(\;M(\phi ,\theta )\;\bigr)\not= 0$ allora a partire da $\omega$ è possibile conoscere le derivate degli angoli $\dot{\phi} ,\;\dot{\theta} ,\;\dot{\psi}$ ed essendo esse integrabili si possono ricavare $\phi ,\;\theta ,\;\psi$.
+Questa matrice fornisce la relazione tra $\omega$ e gli angoli di Eulero. Se $\det(M(\phi, \theta))\not= 0$ allora a partire da $\omega$ è possibile conoscere le derivate degli angoli $\dot{\phi} ,\;\dot{\theta} ,\;\dot{\psi}$ ed essendo esse integrabili si possono ricavare $\phi ,\;\theta ,\;\psi$.
 \end{flushleft}
 \end{par}
 
@@ -675,7 +675,7 @@ La relazione $\omega =M(\phi ,\theta )\;\;\left(\begin{array}{c}
 
 \begin{par}
 \begin{flushleft}
-Questa condizione si verifica quando l'angolo di \textit{Pitch}, $\theta$ , è uguale a $\pm \frac{\pi }{2}$ radianti (ovvero $\pm 90^{\circ }$). Questa condizione è nota come \textbf{singolarità di rappresentazione (o gimbal lock)} e rappresenta un punto critico. Quando $\theta =\pm \frac{\pi }{2}$, due assi di rotazione (Roll attorno a $X$ e Yaw attorno a $Z$ nella sequenza RPY) si allineano, rendendo le rispettive rotazioni indistinguibili. La rappresentazione perde un grado di libertà.
+Questa condizione si verifica quando l'angolo di \textit{Pitch}, $\theta$ , è uguale a $\pm \frac{\pi }{2}$ radianti (ovvero $\pm 90^{\circ }$). Questa condizione è nota come \textbf{singolarità di rappresentazione (o gimbal lock)} e rappresenta un punto critico. Quando $\theta =\pm \frac{\pi }{2}$, l'asse di Roll (ruotato dal Pitch) si allinea con l'asse fisso di Yaw (asse $Z$), rendendo le rispettive rotazioni indistinguibili. La rappresentazione perde un grado di libertà.
 \end{flushleft}
 \end{par}
 
