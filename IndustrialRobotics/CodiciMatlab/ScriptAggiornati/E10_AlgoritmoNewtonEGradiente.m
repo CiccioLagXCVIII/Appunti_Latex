@@ -103,7 +103,7 @@ syms k real;
 K = k * eye(2);
 
 e_dot_Target = - K * e_q;
-fprintf("Errore Desiderato (Target):");
+fprintf("Derivata Errore Desiderata (Target):\n");
 disp(e_dot_Target);
 % Risoluzione Per Velocità Giunto
 q_dot_eq = J_q \ (K * e_q);
@@ -124,7 +124,7 @@ disp(q_dot_eq);
 %[text] ### $\\dot{V} =-e^T J(q)\\;(\\alpha J(q)^T e)=-\\alpha (J(q)^T e)^T (J(q)^T e)=-\\alpha \\|J(q)^T e{\\|}^2 \\le 0$
 %[text] Discretizzando con passo $T$ e ponendo il *learning rate* $\\alpha' = T\\cdot \\alpha$, l'aggiornamento diventa $q_{k+1} = q_k + \\alpha' J^T(q_k)\\bigl\\lbrack r - f_r(q_k)\\bigr\\rbrack$. L'algoritmo si arresta quando $\\dot{V} =0$, il che accade quando si raggiunge un punto critico $\\nabla_q V=0$.
 % Definizione Guadagno Scalare Positivo
-syms alpha
+syms alpha positives
 
 % Velocità Dei Giunti
 q_dot_grad = alpha * J_q.' * e_q;
@@ -150,7 +150,7 @@ H_V_val = subs(H_V, [l1, l2, rx, ry], [l_val(1), l_val(2), r_val(1), r_val(2)]);
 %[text] $\\nabla_q V=-J(q)^T e(q)=0$
 %[text] La risoluzione di questo sistema di equazioni permette di individuare tutte le configurazioni del manipolatore che sono candidate a essere minimi, massimi o punti di sella per la funzione di errore.
 % Calcolo Punti Critici
-[q1Staz, q2Staz, param, conditions] = solve(gradV_val == [0;0], [q1, q2], "ReturnConditions",true, 'Real',true);
+[q1Staz, q2Staz, param, conditions] = solve(gradV_val == [0;0], [q1, q2], 'ReturnConditions', true, 'Real', true);
 
 fprintf('Valori q_1:');
 disp(q1Staz);
@@ -654,12 +654,11 @@ text(220, 2.2e-6, 'Tolleranza $10^{-6}$', 'Interpreter', 'latex', ...
 
 for i = 1:nrSol
     if i == 2
-        plot(1, 1e-8, 's', 'MarkerSize', 7.5, ...
-            'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', 'LineWidth', 1.2);
-        text(1.35, 1.3e-8, '$\mathbf{q}_{0,2}$ ($\mathrm{iter}=0,\;\|e\|=0$)', ...
-            'Interpreter', 'latex', 'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75);
+        text(1.0, 1.8e-8, '$\mathbf{q}_{0,2}$: convergenza immediata ($\mathrm{iter}=0,\;\|\mathbf{e}(0)\|=0$)', ...
+            'Interpreter', 'latex', 'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75, ...
+            'BackgroundColor', [1, 1, 1], 'EdgeColor', colors_q(i,:), 'Margin', 2);
     else
-        e_vec = max(all_err_newton{i}, 1e-8);
+        e_vec = max(all_err_newton{i}(2:end), 1e-8); % Iterazioni effettive k >= 1 (esclude k = 0)
         loglog(1:length(e_vec), e_vec, '-o', 'Color', colors_q(i,:), ...
             'LineWidth', 1.9, 'MarkerSize', 3.5, 'MarkerFaceColor', colors_q(i,:));
     end
@@ -758,12 +757,11 @@ text(3.2, 2.2e-6, 'Tolleranza $10^{-6}$', 'Interpreter', 'latex', ...
 
 for i = 1:nrSol
     if i == 2
-        plot(1, 1e-8, 's', 'MarkerSize', 7.5, ...
-            'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', 'LineWidth', 1.2);
-        text(1.35, 1.3e-8, '$\mathbf{q}_{0,2}$ ($\mathrm{iter}=0,\;\|e\|=0$)', ...
-            'Interpreter', 'latex', 'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75);
+        text(1.0, 1.8e-8, '$\mathbf{q}_{0,2}$: convergenza immediata ($\mathrm{iter}=0,\;\|\mathbf{e}(0)\|=0$)', ...
+            'Interpreter', 'latex', 'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75, ...
+            'BackgroundColor', [1, 1, 1], 'EdgeColor', colors_q(i,:), 'Margin', 2);
     else
-        e_vec = max(all_err_grad{i}, 1e-8);
+        e_vec = max(all_err_grad{i}(2:end), 1e-8); % Iterazioni effettive k >= 1 (esclude k = 0)
         loglog(1:length(e_vec), e_vec, '--', 'Color', colors_q(i,:), 'LineWidth', 2.2);
     end
 end
@@ -797,7 +795,7 @@ lgd_g.Layout.Tile = 'north';
 %[text] ### Considerazioni Sul Confronto Tra Newton E Gradiente
 %[text] Dai risultati delle simulazioni emergono due differenze principali tra i due metodi:
 %[text] - **Velocità di convergenza**: L'algoritmo di Newton converge molto più rapidamente (in circa $20\text{--}26$ iterazioni di aggiornamento) rispetto all'algoritmo del Gradiente (che richiede circa $402\text{--}467$ iterazioni a parità di tolleranza $10^{-6}$). Da $\\mathbf{q}_{0,2}=[0,\\pi/2]^T$, essendo già sulla soluzione esatta, entrambi terminano immediatamente con $0$ iterazioni.
-%[text] - **Comportamento vicino alle singolarità e scelta del ramo**: Partendo da $\\mathbf{q}_{0,3}=[-\\pi/3,\\pi/6]^T$, l'algoritmo di Newton transita in prossimità della singolarità $q_2=\\pi$ (dove $J^{-1}$ amplifica il passo) e converge al ramo alternativo $[-4.7124,\\; 4.7124]\\;\\mathrm{rad}$ (equivalente modulo $2\\pi$ a $[\\pi/2,\\;-\\pi/2]^T$). L'algoritmo del Gradiente, invece, utilizzando $J^T$ non soffre di amplificazioni singolari e scende regolarmente verso il minimo più vicino $[0,\\;\\pi/2]^T$. \
+%[text] - **Comportamento vicino alle singolarità e scelta del ramo**: Partendo da $\\mathbf{q}_{0,3}=[-\\pi/3,\\pi/6]^T$, l'algoritmo di Newton transita in prossimità della singolarità $q_2=\\pi$ (dove $J^{-1}$ amplifica il passo) e converge al ramo alternativo $[-4.7124,\\; 4.7124]^T\\;\\mathrm{rad}$ (equivalente modulo $2\\pi$ a $[\\pi/2,\\;-\\pi/2]^T$). L'algoritmo del Gradiente, invece, utilizzando $J^T$ non soffre di amplificazioni singolari e scende regolarmente verso il minimo più vicino $[0,\\;\\pi/2]^T$. \
 %[appendix]{"version":"1.0"}
 %---
 %[metadata:view]

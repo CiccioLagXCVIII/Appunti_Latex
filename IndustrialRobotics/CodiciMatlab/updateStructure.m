@@ -24,6 +24,7 @@ function updateStructure(filtroNomi)
         rootDir = fileparts(rootDir);
     end
 
+    industrialDir    = fileparts(rootDir);
     scriptDir        = fullfile(rootDir, 'ScriptAggiornati');
     notebookDir      = fullfile(rootDir, 'NotebookAggiornati');
     imgOutDir        = fullfile(rootDir, 'ImmaginiScriptAggiornate');
@@ -38,7 +39,7 @@ function updateStructure(filtroNomi)
 
     % Salvataggio stato corrente e chiusura preventiva editor/figure
     origDir = pwd;
-    cleanupObj = onCleanup(@() RipristinaStato(origDir)); %#ok<NASGU>
+    cleanupObj = onCleanup(@() RipristinaStato(origDir)); 
     addpath(scriptDir);
 
     allDocs = matlab.desktop.editor.getAll;
@@ -125,7 +126,7 @@ function updateStructure(filtroNomi)
             ScriviLog(logFile, '');
         end
         ScriviLog(logFile, baseName);
-
+        
         % --- Passo 1: Apertura (verifica esistenza e leggibilita del .m) ---
         try
             if ~isfile(srcM)
