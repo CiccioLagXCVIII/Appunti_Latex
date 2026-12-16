@@ -307,7 +307,7 @@ for k = 1:size(puntiCritici, 1)
 end
 xlabel(t, 'X [m]', 'FontSize', 10, 'FontWeight', 'bold');
 ylabel(t, 'Y [m]', 'FontSize', 10, 'FontWeight', 'bold');
-%[text] Per comprendere visivamente il comportamento degli algoritmi di ottimizzazione, è essenziale visualizzare la funzione di costo $V(q)$. Questo viene fatto generando una mappa di curve di livello 2D della funzione di costo nello spazio dei giunti $(q_1 ,q_2 )$. Su questo grafico, verranno sovrapposti i punti critici calcolati e classificati. Questo permette di vedere dove si trovano i minimi, i massimi e i punti di sella, che possono deviare o intrappolare gli algoritmi.
+
 l_val = [1, 0.8];
 for i = 1:size(puntiCritici, 1)
     q1Crit = puntiCritici(i,1);
@@ -333,6 +333,8 @@ for i = 1:size(puntiCritici, 1)
     fprintf('\t Posizione Giunto 2 (EE)   (x2, y2) = (%.4f, %.4f)\n', x2Crit, y2Crit);
 
 end
+%%
+%[text] Per comprendere visivamente il comportamento degli algoritmi di ottimizzazione, è essenziale visualizzare la funzione di costo $V(q)$. Questo viene fatto generando una mappa di curve di livello 2D della funzione di costo nello spazio dei giunti $(q_1 ,q_2 )$. Su questo grafico, verranno sovrapposti i punti critici calcolati e classificati. Questo permette di vedere dove si trovano i minimi, i massimi e i punti di sella, che possono deviare o intrappolare gli algoritmi.
 %%
 %[text] ## Mappa Di Livello Della Funzione Di Costo E Punti Critici
 col_red   = [0.85, 0.15, 0.15];
