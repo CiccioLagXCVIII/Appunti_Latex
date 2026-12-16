@@ -276,7 +276,8 @@ $\displaystyle \left(\begin{array}{ccc}
 }
 \end{matlabsymbolicoutput}
 \begin{matlabcode}[basicstyle=\ttfamily\scriptsize\color{black}, xrightmargin=-0.25cm]
-fprintf('Verifica coincidenza J_r == d r / d q: %d\n', isequal(simplify(J_r - J_r_analitico), sym(zeros(2, 3))));
+fprintf('Verifica coincidenza J_r == d r / d q: %d\n', ...
+    isequal(simplify(J_r - J_r_analitico), sym(zeros(2, 3))));
 \end{matlabcode}
 \begin{matlaboutput}
 Verifica coincidenza J_r == d r / d q: 1
@@ -744,7 +745,8 @@ scale_v = 0.55;
 h_rj = quiver(p3(1), p3(2), R_J2(1)*scale_v, R_J2(2)*scale_v, 0, ...
     'Color', col_green, 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', 'Direzione ammessa R(J_r)');
 h_njt = quiver(p3(1), p3(2), N_J2_T(1)*scale_v, N_J2_T(2)*scale_v, 0, ...
-    'Color', col_red, 'LineStyle', '--', 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', 'Direzione preclusa N(J_r^T)');
+    'Color', col_red, 'LineStyle', '--', 'LineWidth', 2.2, 'MaxHeadSize', 0.5, 'DisplayName', ...
+    'Direzione preclusa N(J_r^T)');
 
 % Etichette giunti con raggruppamento automatico coincidenze
 lbls = {'J_1 (Base)', 'J_2', 'J_3', 'EE'};

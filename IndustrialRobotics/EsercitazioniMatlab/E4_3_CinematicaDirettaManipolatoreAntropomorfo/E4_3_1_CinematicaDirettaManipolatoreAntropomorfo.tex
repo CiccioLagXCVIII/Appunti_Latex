@@ -222,7 +222,8 @@ Matrice di trasformazione omogenea ^(5)A_(6):
 \end{array}\right)$
 \end{matlabsymbolicoutput}
 \begin{matlabcode}
-T06 = A_matrices(:,:,1) * A_matrices(:,:,2) * A_matrices(:,:,3) * A_matrices(:,:,4) * A_matrices(:,:,5) * A_matrices(:,:,6);
+T06 = A_matrices(:,:,1) * A_matrices(:,:,2) * A_matrices(:,:,3) * A_matrices(:,:,4) * ...
+    A_matrices(:,:,5) * A_matrices(:,:,6);
 \end{matlabcode}
 
 \begin{par}
@@ -419,7 +420,8 @@ for i = 1:n
 end
 
 % 2. Disegno bracci
-h_link = plot3(positions(:,1), positions(:,2), positions(:,3), '-',  'Color', [0.25 0.25 0.25], 'LineWidth', 2.5);
+h_link = plot3(positions(:,1), positions(:,2), positions(:,3), '-',  'Color', ...
+    [0.25 0.25 0.25], 'LineWidth', 2.5);
 
 % 3. Evidenziazione giunti meccanici ed end-effector
 h_base = plot3(positions(1,1), positions(1,2), positions(1,3), 's', ...

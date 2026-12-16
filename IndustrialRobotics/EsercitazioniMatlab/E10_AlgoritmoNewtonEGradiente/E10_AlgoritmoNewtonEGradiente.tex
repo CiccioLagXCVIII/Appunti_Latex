@@ -569,7 +569,8 @@ La risoluzione di questo sistema di equazioni permette di individuare tutte le c
 
 \begin{matlabcode}
 % Calcolo punti critici
-[q1Staz, q2Staz, param, conditions] = solve(gradV_val == [0;0], [q1, q2], 'ReturnConditions', true, 'Real', true);
+[q1Staz, q2Staz, param, conditions] = solve(gradV_val == [0;0], [q1, q2], 'ReturnConditions', ...
+    true, 'Real', true);
 
 fprintf('Valori q_1:');
 disp(q1Staz);
@@ -1296,7 +1297,8 @@ for i = 1:nrSol
             'MarkerFaceColor', colors_q(i,:));
     end
     q0_i = q_initial_conditions(i, :);
-    plot(q0_i(1), q0_i(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', ...
+    plot(q0_i(1), q0_i(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', colors_q(i,:), ...
+        'MarkerEdgeColor', 'k', ...
         'LineWidth', 1.3);
     text(q0_i(1) + off_n(i,1), q0_i(2) + off_n(i,2), sprintf('$\\mathbf{q}_{0,%d}$', i), ...
          'Interpreter', 'latex', 'FontSize', 9, 'FontWeight', 'bold', ...
@@ -1312,7 +1314,8 @@ yticklabels({'$-\pi$', '$-\pi/2$', '$0$', '$\pi/2$', '$\pi$', '$3\pi/2$'});
 set(gca, 'TickLabelInterpreter', 'latex');
 xlabel('$q_1\;[\mathrm{rad}]$', 'Interpreter', 'latex', 'FontWeight', 'bold');
 ylabel('$q_2\;[\mathrm{rad}]$', 'Interpreter', 'latex', 'FontWeight', 'bold');
-title('Traiettorie Newton su $V(\mathbf{q})$', 'Interpreter', 'latex', 'FontSize', 10.5, 'FontWeight', 'bold');
+title('Traiettorie Newton su $V(\mathbf{q})$', 'Interpreter', 'latex', 'FontSize', 10.5, ...
+    'FontWeight', 'bold');
 hold off;
 \end{matlabcode}
 \newpage
@@ -1412,7 +1415,8 @@ for i = 1:nrSol
         plot(q_tr(1,:), q_tr(2,:), '--', 'Color', colors_q(i,:), 'LineWidth', 2.2);
     end
     q0_i = q_initial_conditions(i, :);
-    plot(q0_i(1), q0_i(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', ...
+    plot(q0_i(1), q0_i(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', colors_q(i,:), ...
+        'MarkerEdgeColor', 'k', ...
          'LineWidth', 1.3);
     text(q0_i(1) + off_g(i,1), q0_i(2) + off_g(i,2), sprintf('$\\mathbf{q}_{0,%d}$', i), ...
          'Interpreter', 'latex', 'FontSize', 9, 'FontWeight', 'bold', ...

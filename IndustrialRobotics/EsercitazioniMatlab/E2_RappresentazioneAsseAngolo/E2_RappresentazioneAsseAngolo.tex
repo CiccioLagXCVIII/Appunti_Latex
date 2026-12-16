@@ -519,7 +519,8 @@ h_arc = plot3(arc_pts(1,:), arc_pts(2,:), arc_pts(3,:), ':', 'Color', [0.85 0.1 
 % Legenda e titolo
 legend([h_axis, h_v, h_vR, h_arc], {'Asse di rotazione r', 'Vettore iniziale v', 'Vettore ruotato v_R', ...
         sprintf('Arco di rotazione \\theta = %.1f°', rad2deg(thetaNum))}, 'Location', 'bestoutside');
-title(sprintf('Rotazione asse-angolo: \\theta = %.1f° attorno a r = [%.2f, %.2f, %.2f]^T', rad2deg(thetaNum), rNum(1), rNum(2), rNum(3)), 'FontSize', 11, 'FontWeight', 'bold');
+title(sprintf('Rotazione asse-angolo: \\theta = %.1f° attorno a r = [%.2f, %.2f, %.2f]^T', ...
+    rad2deg(thetaNum), rNum(1), rNum(2), rNum(3)), 'FontSize', 11, 'FontWeight', 'bold');
 hold off;
 \end{matlabcode}
 \begin{figure}[H]

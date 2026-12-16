@@ -259,7 +259,7 @@ Si deve verificare che il vettore che collega il centro del polso all'end-effect
 \end{par}
 
 \[
-    \exists \;d_0 ,\,d_1 \in {\mathbb{R}}^3 \;\mid \;^3 d_6 =^3 R_6 d_1 +d_0
+    \exists \;d_0 ,\,d_1 \in {\mathbb{R}}^3 \;\mid \;^3 d_6 = {}^3 R_6 d_1 +d_0
 \]
 
 \begin{par}
@@ -269,12 +269,12 @@ Poiché $^3 d_6$ non presenta termini costanti indipendenti dalle variabili di g
 \end{par}
 
 \[
-    ^3 d_6 = {}^{3}R_{6} \; d_{1} \qquad \longrightarrow \qquad d_{1} = \bigl({}^{3}R_{6}\bigr)^{T} \, ^3 d_6
+    ^3 d_6 = {}^{3}R_{6} \; d_{1} \qquad \longrightarrow \qquad d_{1} = \bigl({}^{3}R_{6}\bigr)^{T} \, {}^3 d_6
 \]
 
 \begin{par}
 \begin{flushleft}
-Poiché $^3 R_6$ è una matrice di rotazione, si ha che ${\bigl(^3 R_6 \bigr)}^{-1} ={\bigl(^3 R_6 \bigr)}^T$
+Poiché $^3 R_6$ è una matrice di rotazione, si ha che ${\bigl({}^3 R_6 \bigr)}^{-1} ={\bigl({}^3 R_6 \bigr)}^T$
 \end{flushleft}
 \end{par}
 
@@ -311,12 +311,12 @@ Sapendo che la posizione desiderata dell'end-effector è $^0 d_6$, si può scriv
 \end{par}
 
 \[
-    ^0 d_6 =^0 d_3 +^0 R_3 \;^3 d_6 =^0 d_3 +^0 R_3 \bigl(^3 R_6 \;d_1 \bigr)=^0 d_3 +^0 R_6 \;d_1
+    ^0 d_6 = {}^0 d_3 + {}^0 R_3 \;^3 d_6 = {}^0 d_3 + {}^0 R_3 \bigl({}^3 R_6 \;d_1 \bigr)= {}^0 d_3 + {}^0 R_6 \;d_1
 \]
 
 \begin{par}
 \begin{flushleft}
-Cioè, il vettore che va dalla \textbf{base all'end-effector} è uguale al vettore che va dalla \textbf{base al polso} più il vettore che va dal \textbf{polso all'end-effector.} Quindi, dalla precedente si può dire che la posizione del centro del polso $^0 d_3$ può essere calcolata come $^0 d_3 =^0 d_6 -^0 R_6 \;d_1$, dove $^0 d_6$ è il vettore obiettivo, cioè la posizione finale che deve avere l'end-effector.
+Cioè, il vettore che va dalla \textbf{base all'end-effector} è uguale al vettore che va dalla \textbf{base al polso} più il vettore che va dal \textbf{polso all'end-effector.} Quindi, dalla precedente si può dire che la posizione del centro del polso $^0 d_3$ può essere calcolata come $^0 d_3 = {}^0 d_6 - {}^0 R_6 \;d_1$, dove $^0 d_6$ è il vettore obiettivo, cioè la posizione finale che deve avere l'end-effector.
 \end{flushleft}
 \end{par}
 
@@ -378,17 +378,17 @@ q_3 \,\cos \left(q_2 \right)
 
 \begin{par}
 \begin{flushleft}
-Si indica con $\hat{^0 d_3 }$ il vettore che rappresenta la posizione desiderata del centro del polso rispetto al sistema di riferimento di base. Questo si può calcolare come:
+Si indica con ${}^0\hat{d}_3$ il vettore che rappresenta la posizione desiderata del centro del polso rispetto al sistema di riferimento di base. Questo si può calcolare come:
 \end{flushleft}
 \end{par}
 
 \[
-    \hat{^0 d_3 } =^0 d_6 -^0 R_6 \cdot d_1
+    {}^0\hat{d}_3 = {}^0 d_6 - {}^0 R_6 \cdot d_1
 \]
 
 \begin{par}
 \begin{flushleft}
-Questo vettore $\hat{^0 d_3 }$ è considerato \textbf{noto}, in quanto $^0 d_6$ (la posizione finale) e $^0 R_6$ (l'orientamento finale) sono \textbf{gli input del problema} di cinematica inversa.
+Questo vettore ${}^0\hat{d}_3$ è considerato \textbf{noto}, in quanto $^0 d_6$ (la posizione finale) e $^0 R_6$ (l'orientamento finale) sono \textbf{gli input del problema} di cinematica inversa.
 \end{flushleft}
 \end{par}
 
@@ -423,13 +423,13 @@ A questo punto si hanno due rappresentazioni della posizione del centro del pols
 
 \begin{itemize}
 
-   \item{\begin{flushleft} $\hat{^0 d_3 }$: che è un vettore noto in quanto calcolato tramite gli \textbf{input del problema} \end{flushleft}}
+   \item{\begin{flushleft} ${}^0\hat{d}_3$: che è un vettore noto in quanto calcolato tramite gli \textbf{input del problema} \end{flushleft}}
    \item{\begin{flushleft} $^0 d_3$: che è il vettore di posizione calcolato dalla cinematica diretta e dipende da $q_1, q_2, q_3$ \end{flushleft}}
 \end{itemize}
 
 \begin{par}
 \begin{flushleft}
-L'end-effector deve poter raggiungere la posa, quindi una condizione necessaria è che la lunghezza (o norma) del vettore target $\hat{^0 d_3 }$ sia uguale alla lunghezza del vettore $^0 d_3$. Quindi, uguagliando le loro norme al quadrato, si ottiene:
+L'end-effector deve poter raggiungere la posa, quindi una condizione necessaria è che la lunghezza (o norma) del vettore target ${}^0\hat{d}_3$ sia uguale alla lunghezza del vettore $^0 d_3$. Quindi, uguagliando le loro norme al quadrato, si ottiene:
 \end{flushleft}
 \end{par}
 
@@ -453,7 +453,7 @@ $\displaystyle {{\left(\textrm{dx}-R_{1,3} \,d_6 \right)}}^2 +{{\left(\textrm{dy
 
 \begin{par}
 \begin{flushleft}
-Come detto prima $\hat{^0 d_3 }$ è un vettore noto, quindi la sua norma al quadrato sarà un valore numerico. Poiché si stanno eseguendo i calcoli in maniera simbolica, per evitare risultati simbolici troppo lunghi e complessi si indica questo valore con \texttt{d03HatNormSq}.
+Come detto prima ${}^0\hat{d}_3$ è un vettore noto, quindi la sua norma al quadrato sarà un valore numerico. Poiché si stanno eseguendo i calcoli in maniera simbolica, per evitare risultati simbolici troppo lunghi e complessi si indica questo valore con \texttt{d03HatNormSq}.
 \end{flushleft}
 \end{par}
 
@@ -530,7 +530,7 @@ Queste due soluzioni corrispondono alle due possibili configurazioni di estensio
 
 \begin{par}
 \begin{flushleft}
-Uguagliando $\hat{^0 d_3 }$ (\textbf{vettore posizione target polso}) e $^0 d_3$ (\textbf{vettore posizione polso cinematica diretta}) si ottiene il sistema:
+Uguagliando ${}^0\hat{d}_3$ (\textbf{vettore posizione target polso}) e $^0 d_3$ (\textbf{vettore posizione polso cinematica diretta}) si ottiene il sistema:
 \end{flushleft}
 \end{par}
 
@@ -697,7 +697,7 @@ Una volta determinati $q_1 ,q_2 ,q_3$, la matrice di rotazione $^0 R_3$ è nota,
 \end{par}
 
 \[
-    ^0 R_6 =^0 R_3 \cdot ^3 R_6
+    ^0 R_6 = {}^0 R_3 \cdot {}^3 R_6
 \]
 
 \begin{par}
@@ -707,7 +707,7 @@ Sapendo che le matrici di rotazione sono invertibili e l'inversa di una matrice 
 \end{par}
 
 \[
-    ^3 R_6 ={\bigl(^0 R_3 \bigr)}^{-1} \;^0 R_6 ={\bigl(^0 R_3 \bigr)}^T \;^0 R_6
+    ^3 R_6 ={\bigl({}^0 R_3 \bigr)}^{-1} \;^0 R_6 ={\bigl({}^0 R_3 \bigr)}^T \;^0 R_6
 \]
 \begin{par}
 \begin{flushleft}
@@ -717,7 +717,7 @@ Dove:
 \begin{itemize}
 
    \item{\begin{flushleft} $^0 R_6$: rappresenta la matrice di rotazione desiderata per l'end-effector, che è un dato di input del problema di cinematica inversa. \end{flushleft}}
-   \item{\begin{flushleft} ${\bigl(^0 R_3 \bigr)}^T$: dipende da $q_1 ,q_2 ,q_3$ che sono appena stati calcolati. Sostituendo i loro valori numerici nella matrice di rotazione della struttura portante (estratta dalla matrice $^0 T_3$), si ottiene una matrice numerica conosciuta. \end{flushleft}}
+   \item{\begin{flushleft} ${\bigl({}^0 R_3 \bigr)}^T$: dipende da $q_1 ,q_2 ,q_3$ che sono appena stati calcolati. Sostituendo i loro valori numerici nella matrice di rotazione della struttura portante (estratta dalla matrice $^0 T_3$), si ottiene una matrice numerica conosciuta. \end{flushleft}}
    \item{\begin{flushleft} $^3 R_6$: dipende dagli angoli $q_4 ,q_5 ,q_6$  che si devono trovare. \end{flushleft}}
 \end{itemize}
 \newpage
@@ -786,7 +786,7 @@ c\left(q_4 \right)\,s\left(q_6 \right)+c\left(q_5 \right)\,c\left(q_6 \right)\,s
 
 \begin{par}
 \begin{flushleft}
-Con la formula $^3 R_6 ={\bigl(^0 R_3 \bigr)}^T \;^0 R_6$ si può calcolare la matrice $^3 R_6$ nota (\texttt{R36\_K}) e poi confrontandola membro a membro con $^3 R_6$ incognita si ottiene un sistema con incognite ($q_4 ,q_5 ,q_6$)
+Con la formula $^3 R_6 ={\bigl({}^0 R_3 \bigr)}^T \;^0 R_6$ si può calcolare la matrice $^3 R_6$ nota (\texttt{R36\_K}) e poi confrontandola membro a membro con $^3 R_6$ incognita si ottiene un sistema con incognite ($q_4 ,q_5 ,q_6$)
 \end{flushleft}
 \end{par}
 \begin{matlabcode}
@@ -1027,12 +1027,12 @@ Si verifica quando l'argomento della radice quadrata usata per calcolare $q_3$ d
 \end{par}
 
 \[
-    \|\hat{^0 d_3 } {\|}^2 -d_2^2 =0
+    \|{}^0\hat{d}_3 {\|}^2 -d_2^2 =0
 \]
 
 \begin{par}
 \begin{flushleft}
-Dove $\|\hat{^0 d_3 } {\|}^2$ è noto, poiché $\hat{^0 d_3 } =^0 d_6 -^0 R_6 \cdot d_1$, i valori $^0 d_6$ e $^0 R_6$ sono gli input del problema, $d_1 =[0,0,d_6 ]^T$ è il vettore costante di offset dal polso all'end-effector, mentre $d_2$ e $d_6$ sono i parametri fisici del sistema.
+Dove $\|{}^0\hat{d}_3 {\|}^2$ è noto, poiché ${}^0\hat{d}_3 = {}^0 d_6 - {}^0 R_6 \cdot d_1$, i valori $^0 d_6$ e $^0 R_6$ sono gli input del problema, $d_1 =[0,0,d_6 ]^T$ è il vettore costante di offset dal polso all'end-effector, mentre $d_2$ e $d_6$ sono i parametri fisici del sistema.
 \end{flushleft}
 \end{par}
 
@@ -1092,12 +1092,12 @@ $\displaystyle \left(\begin{array}{c}
 
 \begin{par}
 \begin{flushleft}
-Cioè due soluzioni convergono in un'unica soluzione $q_3 =0$. In tale configurazione ${\hat{^0 d_3 } }_z =0$ e l'angolo $q_2$ risulta arbitrario (infinite soluzioni), mentre $q_1$ si determina come:
+Cioè due soluzioni convergono in un'unica soluzione $q_3 = 0$. In tale configurazione ${}^0\hat{d}_{3z} = 0$ e l'angolo $q_2$ risulta arbitrario (infinite soluzioni), mentre $q_1$ si determina come:
 \end{flushleft}
 \end{par}
 
 \[
-    q_1 = \textrm{atan2}\bigl(-{\hat{^{0}d_{3}}}_x, \;{\hat{^{0}d_{3}}}_y\bigr)
+    q_1 = \textrm{atan2}\bigl(-{{}^0\hat{d}_{3x}}_x, \;{}^0\hat{d}_{3y}\bigr)
 \]
 
 \begin{matlabcode}
@@ -1116,13 +1116,13 @@ $\displaystyle \textrm{atan2}\left(R_{1,3} \,d_6 -\textrm{dx},\textrm{dy}-R_{2,3
 
 \begin{par}
 \begin{flushleft}
-Questa configurazione di singolarità si verifica quando $s(q_2 )=0$, ovvero $q_2 =0$ oppure $q_2 =\pi$ ($\cos (q_2 )=\pm 1$), in cui il braccio prismatico risulta allineato con l'asse $z_0$. Grazie all'offset $d_2 \not= 0$, il centro del polso rimane a distanza $d_2$ dall'asse $z_0$ e vale l'uguaglianza stretta $d_2^2 = {}^0\hat{d}_{3x}^2 + {}^0\hat{d}_{3y}^2$ (superficie laterale del cilindro di raggio $d_2$).
+Questa configurazione di singolarità si verifica quando $s(q_2 )=0$, ovvero $q_2 =0$ oppure $q_2 =\pi$ ($\cos (q_2 )=\pm 1$), in cui il braccio prismatico risulta allineato con l'asse $z_0$. Grazie all'offset $d_2 \not= 0$, il centro del polso rimane a distanza $d_2$ dall'asse $z_0$ e vale l'uguaglianza stretta $d_2^2 = {}^0{\hat{d}}_{3x}^2 + {}^0{\hat{d}}_{3y}^2$ (superficie laterale del cilindro di raggio $d_2$).
 \end{flushleft}
 \end{par}
 
 \begin{par}
 \begin{flushleft}
-In questa configurazione si ottengono due soluzioni per $q_3 =\pm \sqrt{\|\hat{^0 d_3 } {\|}^2 -d_2^2 }$ e, per ciascuna di esse, un valore univoco di $q_1$ (complessivamente due soluzioni distinte).
+In questa configurazione si ottengono due soluzioni per $q_3 =\pm \sqrt{\|{}^0\hat{d}_3 {\|}^2 -d_2^2 }$ e, per ciascuna di esse, un valore univoco di $q_1$ (complessivamente due soluzioni distinte).
 \end{flushleft}
 \end{par}
 
@@ -1161,7 +1161,7 @@ Questa matrice è calcolata come:
 \end{par}
 
 \[
-    ^3 R_6 ={\bigl(^0 R_3 \bigr)}^{-1} \;^0 R_6 ={\bigl(^0 R_3 \bigr)}^T \;^0 R_6
+    ^3 R_6 ={\bigl({}^0 R_3 \bigr)}^{-1} \;^0 R_6 ={\bigl({}^0 R_3 \bigr)}^T \;^0 R_6
 \]
 
 \begin{par}
@@ -1173,7 +1173,7 @@ Dove:
 \begin{itemize}
 
    \item{\begin{flushleft} $^0 R_6$: è un dato di input del problema di cinematica inversa. \end{flushleft}}
-   \item{\begin{flushleft} ${\bigl(^0 R_3 \bigr)}^T$: dipende da $q_1 ,q_2 ,q_3$ che sono appena stati calcolati. \end{flushleft}}
+   \item{\begin{flushleft} ${\bigl({}^0 R_3 \bigr)}^T$: dipende da $q_1 ,q_2 ,q_3$ che sono appena stati calcolati. \end{flushleft}}
 \end{itemize}
 
 \begin{par}
@@ -1591,7 +1591,8 @@ zlim([min_xyz(3) - margin, max_xyz(3) + margin]);
 \begin{matlabcode}
 % 7. Legenda e titolo
 legend([h_axes(1), h_axes(2), h_axes(3), h_link, h_base, h_joints, h_ee, h_target], ...
-    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-effector', 'Target d_{06,des}'}, ...
+    {'Asse X', 'Asse Y', 'Asse Z', 'Bracci (Link)', 'Base', 'Giunti', 'End-effector', ...
+    'Target d_{06,des}'}, ...
     'Location', 'bestoutside');
 title(fig_name, 'FontSize', 12, 'FontWeight', 'bold');
 hold off;
