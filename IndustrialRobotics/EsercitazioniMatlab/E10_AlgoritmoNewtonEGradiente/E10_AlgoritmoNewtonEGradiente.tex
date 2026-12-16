@@ -191,7 +191,7 @@ r = [rx; ry];
 
 \begin{par}
 \begin{flushleft}
-Data la funzione di cinematica diretta $f_r (q)$, che mappa lo spazio dei giunti allo spazio operativo, si vuole trovare $q$ tale che $f_r (q)=r$. Per risolvere questo problema numericamente, si definisce un vettore di errore $e$ che quantifica la "distanza" tra la posa desiderata $r$ e quella attuale $f_r (q)$:
+Data la funzione di cinematica diretta $f_r (q)$, che mappa lo spazio dei giunti allo spazio operativo, si vuole trovare $q$ tale che $f_r (q)=r$. Per risolvere questo problema numericamente, si definisce un vettore di errore $e$ che quantifica la ``distanza'' tra la posa desiderata $r$ e quella attuale $f_r (q)$:
 \end{flushleft}
 \end{par}
 
@@ -282,9 +282,9 @@ I punti critici si trovano risolvendo l'equazione $\nabla_q V=0$. La loro classi
 \end{par}
 
 \begin{itemize}
-   \item{\begin{flushleft} \textbf{Minimo locale: }Hessiana definita positiva (autovalori tutti positivi) \end{flushleft}}
-   \item{\begin{flushleft} \textbf{Massimo locale: }Hessiana definita negativa (autovalori tutti negativi) \end{flushleft}}
-   \item{\begin{flushleft} \textbf{Punto di sella: }Hessiana indefinita (autovalori di segno discorde) \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Minimo locale:} Hessiana definita positiva (autovalori tutti positivi). \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Massimo locale:} Hessiana definita negativa (autovalori tutti negativi). \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Punto di sella:} Hessiana indefinita (autovalori di segno discorde). \end{flushleft}}
 \end{itemize}
 
 \matlabheadingtwo{Formulazione teorica dell'algoritmo di Newton}
@@ -359,7 +359,7 @@ Per il manipolatore RR planare, questo caso non si applica poiché $n=m=2$.
 \newpage
 \begin{par}
 \begin{flushleft}
-\textbf{Caso quadrato e non singolare:} La Jacobiana è una matrice 2x2. Se non è singolare, la pseudoinversa coincide con l'inversa classica ($J^{\#} =J^{-1}$) e la formula è:
+\textbf{Caso quadrato e non singolare:} La Jacobiana è una matrice $2 \times 2$. Se non è singolare, la pseudoinversa coincide con l'inversa classica ($J^{\#} =J^{-1}$) e la formula è:
 \end{flushleft}
 \end{par}
 \[
@@ -388,8 +388,8 @@ disp(e_dot);
 \end{matlabcode}
 \begin{matlabsymbolicoutput}
 $\displaystyle \left(\begin{array}{c}
-q_{\dot{1} } \,{\left(l_2 \,\sin \left(q_1 +q_2 \right)+l_1 \,\sin \left(q_1 \right)\right)}+l_2 \,q_{\dot{2} } \,\sin \left(q_1 +q_2 \right)\\
--q_{\dot{1} } \,{\left(l_2 \,\cos \left(q_1 +q_2 \right)+l_1 \,\cos \left(q_1 \right)\right)}-l_2 \,q_{\dot{2} } \,\cos \left(q_1 +q_2 \right)
+\dot{q}_1 \,{\left(l_2 \,\sin \left(q_1 +q_2 \right)+l_1 \,\sin \left(q_1 \right)\right)}+l_2 \,\dot{q}_2 \,\sin \left(q_1 +q_2 \right)\\
+-\dot{q}_1 \,{\left(l_2 \,\cos \left(q_1 +q_2 \right)+l_1 \,\cos \left(q_1 \right)\right)}-l_2 \,\dot{q}_2 \,\cos \left(q_1 +q_2 \right)
 \end{array}\right)$
 \end{matlabsymbolicoutput}
 
@@ -400,7 +400,7 @@ syms k real;
 K = k * eye(2);
 
 e_dot_Target = - K * e_q;
-fprintf("Derivata dell'errore desiderata (target):\n");
+fprintf('Derivata dell''errore desiderata (target):\n');
 \end{matlabcode}
 \begin{matlaboutput}
 Derivata dell'errore desiderata (target):
@@ -418,10 +418,10 @@ k\,{\left(l_2 \,\sin \left(q_1 +q_2 \right)-\textrm{ry}+l_1 \,\sin \left(q_1 \ri
 % Risoluzione per velocità giunto
 q_dot_eq = J_q \ (K * e_q);
 q_dot_eq = simplify(q_dot_eq);
-fprintf("Equazione di q_dot (velocità giunti)");
+fprintf('Equazione di q_dot (velocità giunti):\n');
 \end{matlabcode}
 \begin{matlaboutput}
-Equazione di q_dot (velocità giunti)
+Equazione di q_dot (velocità giunti):
 \end{matlaboutput}
 \begin{matlabcode}
 disp(q_dot_eq);
@@ -500,7 +500,7 @@ Discretizzando con passo $T$ e ponendo il \textit{learning rate} $\alpha^{\prime
 
 \begin{matlabcode}
 % Definizione guadagno scalare positivo
-syms alpha
+syms alpha positive
 
 % Velocità dei giunti
 q_dot_grad = alpha * J_q.' * e_q;
@@ -569,7 +569,7 @@ La risoluzione di questo sistema di equazioni permette di individuare tutte le c
 
 \begin{matlabcode}
 % Calcolo punti critici
-[q1Staz, q2Staz, param, conditions] = solve(gradV_val == [0;0], [q1, q2], "ReturnConditions",true, 'Real',true);
+[q1Staz, q2Staz, param, conditions] = solve(gradV_val == [0;0], [q1, q2], 'ReturnConditions', true, 'Real', true);
 
 fprintf('Valori q_1:');
 disp(q1Staz);
@@ -619,13 +619,13 @@ $\displaystyle l\in \mathbb{Z}\wedge m\in \mathbb{Z}$
 
 \begin{par}
 \begin{flushleft}
-I vettori \texttt{q1Staz} e \texttt{q2Staz} contengono le espressioni generali per le soluzioni. I parametri \texttt{\textit{l}}\textit{ }e\textit{ }\texttt{\textit{m }}rappresentano multipli interi di rotazioni complete ($2\pi$) e le condizioni definiscono il dominio dei parametri. In sintesi:
+I vettori \texttt{q1Staz} e \texttt{q2Staz} contengono le espressioni generali per le soluzioni. I parametri $l$ e $m$ rappresentano multipli interi di rotazioni complete ($2\pi$) e le condizioni definiscono il dominio dei parametri. In sintesi:
 \end{flushleft}
 \end{par}
 
 \begin{par}
 \begin{flushleft}
-\textbf{Le soluzioni per }$(q_1 ,q_2 )$\textbf{ sono quelle descritte dalle formule in }\texttt{\textbf{q1Staz}}\textbf{ e }\texttt{\textbf{q2Staz}}\textbf{, a condizione che }\texttt{\textit{\textbf{l}}}\textit{\textbf{ }}\textbf{e}\textit{\textbf{ }}\texttt{\textit{\textbf{m}}}\textbf{ siano numeri interi.}
+\textbf{Le soluzioni per $(q_1, q_2)$ sono quelle descritte dalle formule in \texttt{q1Staz} e \texttt{q2Staz}, a condizione che $l$ e $m$ siano numeri interi.}
 \end{flushleft}
 \end{par}
 
@@ -637,7 +637,7 @@ Per quanto riguarda il manipolatore RR planare, questo risultato significa che c
 
 \begin{par}
 \begin{flushleft}
-Le soluzioni simboliche devono essere convertite in un insieme finito di punti numerici per poter procedere con l'analisi. Si effettua una ricerca sistematica assegnando ad \texttt{\textit{l }}e \texttt{\textit{m}}\texttt{ }un range di valori interi e, per ogni coppia $(l,m)$, si calcolano i valori numerici. Successivamente, vengono scartate le soluzioni che non sono nell'intervallo $[-\pi ,\pi ]$ ed eventuali duplicati.
+Le soluzioni simboliche devono essere convertite in un insieme finito di punti numerici per poter procedere con l'analisi. Si effettua una ricerca sistematica assegnando a $l$ e $m$ un intervallo di valori interi e, per ogni coppia $(l,m)$, si calcolano i valori numerici. Successivamente, vengono scartate le soluzioni che non sono nell'intervallo $[-\pi ,\pi ]$ ed eventuali duplicati.
 \end{flushleft}
 \end{par}
 
@@ -704,7 +704,7 @@ Matrice Hessiana H_V(q):
 \]
 
 \vspace{0.5em}
-\noindent\text{where}
+\noindent\text{Dove:}
 \vspace{-0.5em}
 
 \[
@@ -1298,9 +1298,10 @@ for i = 1:nrSol
     q0_i = q_initial_conditions(i, :);
     plot(q0_i(1), q0_i(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', ...
         'LineWidth', 1.3);
-    text(q0_i(1) + off_n(i,1), q0_i(2) + off_n(i,2), sprintf('$\\mathbf{q}_{0,%d}$', i), 'Interpreter', 'latex', ...
-         'FontSize', 9, 'FontWeight', 'bold', 'HorizontalAlignment', align_n{i}, ...
-         'BackgroundColor', [1, 1, 1], 'EdgeColor', colors_q(i,:), 'Margin', 1.2);
+    text(q0_i(1) + off_n(i,1), q0_i(2) + off_n(i,2), sprintf('$\\mathbf{q}_{0,%d}$', i), ...
+         'Interpreter', 'latex', 'FontSize', 9, 'FontWeight', 'bold', ...
+         'HorizontalAlignment', align_n{i}, 'BackgroundColor', [1, 1, 1], ...
+         'EdgeColor', colors_q(i,:), 'Margin', 1.2);
 end
 
 xlim(dx_n); ylim(dy_n);
@@ -1326,13 +1327,14 @@ text(220, 2.2e-6, 'Tolleranza $10^{-6}$', 'Interpreter', 'latex', 'FontSize', 8.
 
 for i = 1:nrSol
     if i == 2
-        plot(1, 1e-8, 's', 'MarkerSize', 7.5, 'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', 'LineWidth', 1.2);
-        text(1.35, 1.3e-8, '$\mathbf{q}_{0,2}$ ($\mathrm{iter}=0,\;\|e\|=0$)', 'Interpreter', 'latex', ...
-            'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75);
+        text(1.0, 1.8e-8, ...
+            '$\mathbf{q}_{0,2}$: convergenza immediata ($\mathrm{iter}=0,\;\|\mathbf{e}(0)\|=0$)', ...
+            'Interpreter', 'latex', 'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75, ...
+            'BackgroundColor', [1, 1, 1], 'EdgeColor', colors_q(i,:), 'Margin', 2);
     else
-        e_vec = max(all_err_newton{i}, 1e-8);
+        e_vec = max(all_err_newton{i}(2:end), 1e-8); % Iterazioni effettive k >= 1 (esclude k = 0)
         loglog(1:length(e_vec), e_vec, '-o', 'Color', colors_q(i,:), 'LineWidth', 1.9, ...
-                'MarkerSize', 3.5, 'MarkerFaceColor', colors_q(i,:));
+            'MarkerSize', 3.5, 'MarkerFaceColor', colors_q(i,:));
     end
 end
 
@@ -1412,9 +1414,10 @@ for i = 1:nrSol
     q0_i = q_initial_conditions(i, :);
     plot(q0_i(1), q0_i(2), 's', 'MarkerSize', 8, 'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', ...
          'LineWidth', 1.3);
-    text(q0_i(1) + off_g(i,1), q0_i(2) + off_g(i,2), sprintf('$\\mathbf{q}_{0,%d}$', i), 'Interpreter', 'latex', ...
-         'FontSize', 9, 'FontWeight', 'bold', 'HorizontalAlignment', align_g{i}, ...
-         'BackgroundColor', [1, 1, 1], 'EdgeColor', colors_q(i,:), 'Margin', 1.2);
+    text(q0_i(1) + off_g(i,1), q0_i(2) + off_g(i,2), sprintf('$\\mathbf{q}_{0,%d}$', i), ...
+         'Interpreter', 'latex', 'FontSize', 9, 'FontWeight', 'bold', ...
+         'HorizontalAlignment', align_g{i}, 'BackgroundColor', [1, 1, 1], ...
+         'EdgeColor', colors_q(i,:), 'Margin', 1.2);
 end
 
 xlim(dx_g); ylim(dy_g);
@@ -1422,8 +1425,9 @@ xticks([-2, -1, 0, 1, 2]);
 yticks([-2, -1, 0, 1, 2]);
 xlabel('$q_1\;[\mathrm{rad}]$', 'Interpreter', 'latex', 'FontWeight', 'bold');
 ylabel('$q_2\;[\mathrm{rad}]$', 'Interpreter', 'latex', 'FontWeight', 'bold');
-title('Traiettorie gradiente su $V(\mathbf{q})$ ($[-2.5, 2.5]^2$)', 'Interpreter', 'latex', 'FontSize', 10.5, 'FontWeight', 'bold');
-hold off;
+title('Traiettorie gradiente su $V(\mathbf{q})$ ($[-2.5, 2.5]^2$)', 'Interpreter', 'latex', ...
+    'FontSize', 10.5, 'FontWeight', 'bold');
+    hold off;
 % --- Gradiente 2: Decadimento Errore (Log-Log) ---
 nexttile;
 hold on; grid on; box on;
@@ -1436,12 +1440,12 @@ text(3.2, 2.2e-6, 'Tolleranza $10^{-6}$', 'Interpreter', 'latex', 'FontSize', 8.
 \begin{matlabcode}
 for i = 1:nrSol
     if i == 2
-        plot(1, 1e-8, 's', 'MarkerSize', 7.5, 'MarkerFaceColor', colors_q(i,:), 'MarkerEdgeColor', 'k', ...
-             'LineWidth', 1.2);
-        text(1.35, 1.3e-8, '$\mathbf{q}_{0,2}$ ($\mathrm{iter}=0,\;\|e\|=0$)', 'Interpreter', 'latex', 'FontSize', 8.5, ...
-             'Color', colors_q(i,:) * 0.75);
+        text(1.0, 1.8e-8, ...
+            '$\mathbf{q}_{0,2}$: convergenza immediata ($\mathrm{iter}=0,\;\|\mathbf{e}(0)\|=0$)', ...
+            'Interpreter', 'latex', 'FontSize', 8.5, 'Color', colors_q(i,:) * 0.75, ...
+            'BackgroundColor', [1, 1, 1], 'EdgeColor', colors_q(i,:), 'Margin', 2);
     else
-        e_vec = max(all_err_grad{i}, 1e-8);
+        e_vec = max(all_err_grad{i}(2:end), 1e-8); % Iterazioni effettive k >= 1 (esclude k = 0)
         loglog(1:length(e_vec), e_vec, '--', 'Color', colors_q(i,:), 'LineWidth', 2.2);
     end
 end
@@ -1490,7 +1494,7 @@ Dai risultati delle simulazioni emergono due differenze principali tra i due met
 
 \begin{itemize}
    \item{\begin{flushleft} \textbf{Velocità di convergenza}: L'algoritmo di Newton converge molto più rapidamente (in circa $20\text{--}26$ iterazioni di aggiornamento) rispetto all'algoritmo del gradiente (che richiede circa $402\text{--}467$ iterazioni a parità di tolleranza $10^{-6}$). Da $\mathbf{q}_{0,2}=[0,\pi/2]^T$, essendo già sulla soluzione esatta, entrambi terminano immediatamente con $0$ iterazioni. \end{flushleft}}
-   \item{\begin{flushleft} \textbf{Comportamento vicino alle singolarità e scelta del ramo}: Partendo da $\mathbf{q}_{0,3}=[-\pi/3,\pi/6]^T$, l'algoritmo di Newton transita in prossimità della singolarità $q_2=\pi$ (dove $J^{-1}$ amplifica il passo) e converge al ramo alternativo $[-4.7124,\; 4.7124]\;\mathrm{rad}$ (equivalente modulo $2\pi$ a $[\pi/2,\;-\pi/2]^T$). L'algoritmo del gradiente, invece, utilizzando $J^T$ non soffre di amplificazioni singolari e scende regolarmente verso il minimo più vicino $[0,\;\pi/2]^T$. \end{flushleft}}
+   \item{\begin{flushleft} \textbf{Comportamento vicino alle singolarità e scelta del ramo}: Partendo da $\mathbf{q}_{0,3}=[-\pi/3,\pi/6]^T$, l'algoritmo di Newton transita in prossimità della singolarità $q_2=\pi$ (dove $J^{-1}$ amplifica il passo) e converge al ramo alternativo $[-4.7124,\; 4.7124]^T\;\mathrm{rad}$ (equivalente modulo $2\pi$ a $[\pi/2,\;-\pi/2]^T$). L'algoritmo del gradiente, invece, utilizzando $J^T$ non soffre di amplificazioni singolari e scende regolarmente verso il minimo più vicino $[0,\;\pi/2]^T$. \end{flushleft}}
 \end{itemize}
 
 \end{document}

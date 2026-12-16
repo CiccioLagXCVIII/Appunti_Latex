@@ -124,7 +124,7 @@ disp(q_dot_eq);
 %[text] ### $\\dot{V} =-e^T J(q)\\;(\\alpha J(q)^T e)=-\\alpha (J(q)^T e)^T (J(q)^T e)=-\\alpha \\|J(q)^T e{\\|}^2 \\le 0$
 %[text] Discretizzando con passo $T$ e ponendo il *learning rate* $\\alpha' = T\\cdot \\alpha$, l'aggiornamento diventa $q_{k+1} = q_k + \\alpha' J^T(q_k)\\bigl\\lbrack r - f_r(q_k)\\bigr\\rbrack$. L'algoritmo si arresta quando $\\dot{V} =0$, il che accade quando si raggiunge un punto critico $\\nabla_q V=0$.
 % Definizione Guadagno Scalare Positivo
-syms alpha positives
+syms alpha positive
 
 % Velocità Dei Giunti
 q_dot_grad = alpha * J_q.' * e_q;
