@@ -9,25 +9,25 @@ Introduzione:
     ✔ Controllo del Movimento @done(14-12-2026)
 Cinematica:
   Posa di un Corpo Rigido:
-    ✔ Matrice Di Rotazione @done(14-12-26)
+    ✔ Matrice Di Rotazione @done(14-12-2026)
   Rappresentazioni Orientamento:
-    ✔ Rappresentazione Asse - Angolo @done(14-12-26)
-    ✔ Angoli Di Eulero @done(14-12-26)
-    ✔ Angoli RPY (Roll - Pitch - Yaw) @done(14-12-26)
+    ✔ Rappresentazione Asse - Angolo @done(16-12-2026)
+    ✔ Angoli Di Eulero @done(14-12-2026)
+    ✔ Angoli RPY (Roll - Pitch - Yaw) @done(14-12-2026)
   Trasformazioni Omogenee:
-    ✔ Matrice Trasformazione Omogenea @done(14-12-26)
+    ✔ Matrice Trasformazione Omogenea @done(14-12-2026)
   Cinematica Diretta:
     ✔ Spazio Dei Giunti E Spazio Operativo @done(14-12-2026)
-    ✔ Spazio di Lavoro (Workspace) @done(14-12-26)
-    ✔ Catena Aperta @done(14-12-26)
+    ✔ Spazio di Lavoro (Workspace) @done(14-12-2026)
+    ✔ Catena Aperta @done(14-12-2026)
     ✔ Convenzione di Denavit-Hartenberg @done(26-12-15)
   Cinematica Inversa:
-    ✔ Cinematica Manipolatore RR Planare @done(14-12-26)
-    ✔ Disaccoppiamento Polso - Struttura Portante @done(13-12-26)
-    ✔ Esempio: Disaccoppiamento Manipolatore Stanford @done(13-12-26)
+    ✔ Cinematica Manipolatore RR Planare @done(14-12-2026)
+    ✔ Disaccoppiamento Polso - Struttura Portante @done(13-12-2026)
+    ✔ Esempio: Disaccoppiamento Manipolatore Stanford @done(16-12-2026)
   Il Problema Cinematico Inverso:
-    ✔ Metodo Newton @done(14-12-26)
-    ✔ Metodo Graadiente @done(14-12-26)
+    ✔ Metodo Newton @done(14-12-2026)
+    ✔ Metodo Graadiente @done(14-12-2026)
 Cinematica Differenziale E Statica:
   Cinematica Differenziale:
     ✔ Derivazione Formale Tramite Sistemi Di Riferimento @done(15-12-2026)
@@ -48,8 +48,9 @@ Cinematica Differenziale E Statica:
     ✔ Relazione tra Singolarità e Jacobiano @done(16-12-2026)
     ✔ Spazio Dei Giunti E Spazio Dei Compiti @done(16-12-2026)
     ✔ Analisi Della Mobilità Robot RRR Planare @done(16-12-2026)
-    ☐ Cinematica Differenziale Inversa
-    ☐ Esempio: Comportamento In Singolarità Per Il Robot RR Planare
+    ✔ Cinematica Differenziale Inversa @done(16-12-2026)
+    ✔ Esempio: Comportamento In Singolarità Per Il Robot RR Planare @done(16-12-2026)
   Ellissoidi di Manipolabilità:
-    ☐ Ellissoide Di Manipolabilità In Velocità
-    ☐ Ellissoide Di Manipolabilità In Forza
+    ✔ Ellissoide Di Manipolabilità In Velocità @done(16-12-2026)
+    ✔ Ellissoide Di Manipolabilità In Forza @done(16-12-2026)
+    ✔ Compito Della Scrittura @done(16-12-2026)
