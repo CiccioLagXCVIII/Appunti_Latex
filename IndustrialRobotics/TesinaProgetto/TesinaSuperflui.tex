@@ -290,7 +290,7 @@ La catena cinematica del manipolatore è definita da:
     \begin{subfigure}[b]{0.9\textwidth}
         \centering
         % Se necessario, ripristina il percorso completo: Images/Tesina/rqtGraphNoGUI.png
-        \includegraphics[width=\textwidth]{rqtGraphNoGUI.png}
+        \includegraphics[width=0.89\textwidth]{rqtGraphNoGUI.png}
         \caption{Configurazione con controllo da terminale (\texttt{gui:=False}).}
         \label{fig:graph_controller}
     \end{subfigure}
@@ -344,7 +344,7 @@ Il file di lancio centralizza l'inizializzazione dell'intero workspace e impleme
 La logica algoritmica e di controllo del manipolatore è suddivisa in cinque script specializzati:
 
 \begin{itemize}
-    \item \textbf{\texttt{kinematicsUtils.py}:} Funge da libreria centrale di supporto. Gestisce il caricamento dei parametri fisici dal ROS Parameter Server, implementa le funzioni di saturazione (\textit{clamping}) dei giunti (\texttt{checkJointLimits}) in base alle specifiche di progetto, crea i messaggi di tipo \texttt{JointState} e calcola la vicinanza a singolarità strutturali (\texttt{checkSingularity}) restituendo il determinante Jacobiano associato.
+    \item \textbf{\texttt{kinematicsUtils.py}:} Funge da libreria centrale di supporto. Gestisce il caricamento dei parametri fisici dal ROS Parameter Server, implementa le funzioni di saturazione (\textit{clamping}) dei giunti (\texttt{checkJointLimits}) in base alle specifiche di progetto, crea i messaggi di tipo \texttt{JointState}, fornisce la conversione da traslazione e quaternione a matrice omogenea (\texttt{getTransformationMatrix}) e calcola la vicinanza a singolarità strutturali (\texttt{checkSingularity}) restituendo il determinante Jacobiano associato.
 
     \item \textbf{\texttt{directKinematics.py}:} Implementa l'algoritmo di calcolo della cinematica diretta. Utilizza una tabella di Denavit-Hartenberg basata sui parametri dimensionali del robot per calcolare le matrici omogenee di giunto e ricavare la posa tridimensionale complessiva dell'end-effector rispetto al frame globale \texttt{world}.
 
@@ -352,7 +352,7 @@ La logica algoritmica e di controllo del manipolatore è suddivisa in cinque scr
 
     \item \texttt{\textbf{jointController.py}} (Attivo con \texttt{gui:=False}): Costituisce l'interfaccia interattiva a riga di comando per l'utente. Permette di selezionare ciclicamente la modalità di inserimento (cinematica diretta per impostare i giunti, o cinematica inversa per digitare un target cartesiano), esegue i controlli preventivi del workspace tramite la libreria di utilità e aggiorna la visualizzazione in RViz pubblicando i nuovi valori sul topic \texttt{/joint\_states} ad una frequenza di $20$ Hz.
 
-    \item \texttt{\textbf{tfPrinter.py}} (Attivo con \texttt{gui:=True}): Implementa un TF Listener che interroga l'albero delle trasformazioni ad una frequenza costante di $1$ Hz. Estrae la traslazione e il quaternione di rotazione tra i frame \texttt{world} ed \texttt{endEffector}, li converte in una matrice omogenea di trasformazione $4 \times 4$ e la stampa formattata sul terminale.
+    \item \texttt{\textbf{tfPrinter.py}} (Attivo con \texttt{gui:=True}): Implementa un TF Listener che interroga l'albero delle trasformazioni ad una frequenza costante di $1$ Hz. Estrae la traslazione e il quaternione di rotazione tra i frame \texttt{world} ed \texttt{endEffector}, li converte in una matrice omogenea di trasformazione $4 \times 4$ tramite \texttt{kinematicsUtils.getTransformationMatrix()} e la stampa formattata sul terminale.
 \end{itemize}
 
 
@@ -375,6 +375,7 @@ La \textbf{convenzione di Denavit-Hartenberg (DH)} definisce un metodo sistemati
 
     \item \textbf{Giunto 3 e Link 3:} Rappresenta lo stelo prismatico scorrevole. Poiché la guida lineare non ruota rispetto al braccio precedente, l'angolo \(\theta_3\) è nullo. L'offset \(d_3\) è guidato dalla coordinata lineare \(q_3\). Quando il giunto si trova a riposo (\(q_3 = 0\)), l'asse si estende completamente verso il basso con un offset negativo pari alla somma della lunghezza dell'asta (\(l_3 = 0.35\) m) e di metà del box di guida (\(b/2 = 0.05\) m), ovvero \(d_3 = -0.40\) m. La torsione \(\alpha_3 = -\pi\) ruota il frame finale di \(180^\circ\) attorno all'asse \(X\) per orientare l'end-effector verso il piano di lavoro.
 \end{itemize}
+\newpage
 \section{Modello Nell'Ambiente ROS}
 \label{sec:implementazione_ros}
 
@@ -425,6 +426,8 @@ A differenza di una catena cinematica ancorata all'origine, in questo progetto s
     \item \textbf{Frame \texttt{endEffector}:} All'estremità inferiore dell'asta scorrevole \texttt{RF2} è applicato il frame operativo finale tramite il giunto fisso \texttt{giuntoEE}. Questo frame descrive la posa del centro dell'\textit{End Effector} e ne imposta l'orientamento di $180^\circ$ attorno all'asse $X$, in modo che la pinza sia rivolta verso il piano di lavoro.
 \end{enumerate}
 
+\noindent\textbf{Nota sulla nomenclatura dei frame (DH vs URDF):} Nella convenzione di Denavit-Hartenberg classica (adottata nelle derivazioni analitiche della Sezione~\ref{chap:cinematica_inversa}), il frame $\text{RF}_0$ è \textit{fisso} a monte del primo giunto e coincide con il link \texttt{base} traslato rigidamente di $+\text{baseHeight} = 0.05\text{ m}$ lungo $Z$, mentre il frame $\text{RF}_1$ ruota solidalmente con $q_1$. Nel modello URDF sopra riportato, invece, il link denominato \texttt{RF0} è definito come figlio di \texttt{giunto1} (ruotando quindi già con $q_1$), e analogamente \texttt{RF1} e \texttt{RF2} sono figli di \texttt{giunto2} e \texttt{giunto3}. Tale differenza è puramente nominale: considerando l'offset rigido $(2.0,\; 0,\; 0.05)\text{ m}$ tra \texttt{world} e l'origine del primo giunto, la trasformazione finale ${}^{\text{world}}T_{\text{EE}}$ coincide esattamente tra modello URDF e formulazione DH.
+
 \newpage
 % AA CAPITOLO 4
 \section{Cinematica Inversa Analitica}
@@ -432,7 +435,7 @@ A differenza di una catena cinematica ancorata all'origine, in questo progetto s
 \label{chap:cinematica_inversa}
 
 \subsubsection{Coordinate Del Target E Decomposizione Matriciale}
-Le coordinate target sono espresse originariamente rispetto al sistema di riferimento globale $\text{RF}_{\text{world}}$, e devono pertanto essere trasformate nel sistema di riferimento del primo giunto ($\text{RF}_0$). Rispetto a $\text{RF}_{\text{world}}$, l'origine del primo giunto $\text{RF}_0$ è posizionata a $+2.0\text{ m}$ lungo l'asse $X$ e sollevata di $+\text{baseHeight} = +0.05\text{ m}$ lungo l'asse $Z$. Di conseguenza, le coordinate del target espresse rispetto a $\text{RF}_0$ si ottengono sottraendo tali offset:
+Le coordinate target sono espresse originariamente rispetto al sistema di riferimento globale $\text{RF}_{\text{world}}$, e devono pertanto essere trasformate nel sistema di riferimento fisso del primo giunto secondo la convenzione DH ($\text{RF}_0$, coincidente con il link URDF \texttt{base} traslato di $+\text{baseHeight}$ lungo $Z$, a monte della rotazione $q_1$). Rispetto a $\text{RF}_{\text{world}}$, l'origine di $\text{RF}_0$ è posizionata a $+2.0\text{ m}$ lungo l'asse $X$ e sollevata di $+\text{baseHeight} = +0.05\text{ m}$ lungo l'asse $Z$. Di conseguenza, le coordinate del target espresse rispetto a $\text{RF}_0$ si ottengono sottraendo tali offset:
 \begin{align*}
 x &= x_{\text{Target}} - 2.0 \\
 y &= y_{\text{Target}} \\
@@ -844,7 +847,7 @@ Esplicitando le componenti:
         \cos(q_{2}) = \frac{1}{d_{3}^{2} + a_{2}^{2}} \biggl[a_{2} (\pm \sqrt{x^2+y^2}) + d_{3} (z - d_1)\biggr]
     }
 \]
-
+\newpage
 Essendo entrambi i membri noti, è possibile calcolare $q_{2}$ mediante l'arcotangente a quattro quadranti. Inoltre, poiché il coefficiente moltiplicativo $\frac{1}{d_{3}^{2} + a_{2}^{2}}$ è una quantità scalare strettamente positiva e la funzione arcotangente a quattro quadranti è invariante rispetto a fattori di scala positivi, è possibile eliminare il denominatore comune dagli argomenti. Si ottiene quindi:
 \[
     \fcolorbox{primaryNavy!40}{softBg}{$\displaystyle
@@ -859,18 +862,35 @@ Nel calcolo di $r = \sqrt{x^2 + y^2}$, le due determinazioni di segno ($+r$ e $-
     \[
         q_{2,\text{Front}} = \text{atan2}\biggl(d_{3} \cdot r - a_{2} (z - d_1), \; a_{2} \cdot r + d_{3} (z - d_1)\biggr)
     \]
-    \item \textbf{Configurazione All'Indietro ($q_{2,\text{Back}}$ con $-r$):} Si verifica quando il Giunto 1 orienta il Link 2 nella direzione opposta a quella del punto target. Per raggiungere ugualmente il punto alle proprie spalle, il Giunto 2 dovrebbe ruotare verso valori fortemente positivi (superando i $+90^\circ$ verso il basso) per agganciare il target da tergo:
+    \item \textbf{Configurazione All'Indietro ($q_{2,\text{Back}}$ con $-r$):} Si verifica quando il Giunto 1 orienta il Link 2 nella direzione opposta a quella del punto target. Per raggiungere ugualmente il punto alle proprie spalle, il Giunto 2 dovrebbe ruotare oltre l'angolo critico di singolarità di spalla per agganciare il target da tergo, assumendo valori sempre esterni ai limiti meccanici del giunto:
     \[
         q_{2,\text{Back}} = \text{atan2}\biggl(d_{3} (-r) - a_{2} (z - d_1), \; a_{2} (-r) + d_{3} (z - d_1)\biggr)
     \]
 \end{itemize}
 Poiché in questo manipolatore il giunto 2 è vincolato nell'intervallo operativo $[-\frac{\pi}{2}, \; \frac{\pi}{4}]$, l'unica configurazione fisicamente realizzabile per intercettare il target consiste nell'orientare il Link 2 frontalmente verso di esso ($q_{2,\text{Front}}$).
 
-Infatti, per qualsiasi punto appartenente al workspace con quota al di sotto della spalla ($z \le d_1$), l'argomento associato al seno della soluzione all'indietro:
+Per dimostrarlo rigorosamente sull'intero spazio di lavoro (sia al di sopra sia al di sotto della quota della spalla $z = d_1$), si introducano la distanza euclidea dalla spalla $R_d = \sqrt{a_2^2 + d_3^2} > 0$ e l'angolo critico di singolarità di spalla (ricavato in dettaglio nella Sezione~\ref{chap:singolarita}):
 \[
-Y_{\text{Back}} = -d_3 r - a_2(z - d_1)
+    q_{2,\text{sing}} = \arctan\!\left(-\frac{a_2}{d_3}\right) \in [53.97^\circ, \; 84.81^\circ]
 \]
-è strettamente positivo (essendo $-d_3 > 0$, $r > 0$, $a_2 > 0$ e $z - d_1 \le 0$). Di conseguenza l'angolo $q_{2,\text{Back}}$ assume valori strettamente positivi compresi nel secondo quadrante ($q_{2,\text{Back}} \in [90^\circ, 180^\circ]$), violando ampiamente il limite massimo superiore del giunto ($q_{2,\max} = \frac{\pi}{4} = +45^\circ$). La soluzione $q_{2,\text{Back}}$ non è pertanto fisicamente raggiungibile, ma viene conservata nel codice per rigore algebrico.
+Poiché $a_2 > 0$ e $d_3 < 0$, valgono le identità $\sin(q_{2,\text{sing}}) = \frac{a_2}{R_d}$ e $\cos(q_{2,\text{sing}}) = \frac{-d_3}{R_d}$, che consentono di riscrivere il sistema per $q_2$ nella forma trigonometrica compatta:
+\[
+    \begin{cases}
+        R_d \sin\bigl(q_{2,\text{sing}} - q_2\bigr) = \pm r \\
+        -R_d \cos\bigl(q_{2,\text{sing}} - q_2\bigr) = z - d_1
+    \end{cases}
+\]
+Passando dalla soluzione frontale ($+r$) a quella all'indietro ($-r$), il seno dell'angolo ausiliario $\phi = q_{2,\text{sing}} - q_2$ cambia segno mentre il coseno rimane invariato, ovvero $\phi_{\text{Back}} \equiv -\phi_{\text{Front}} \pmod{2\pi}$. Ne discende che $q_{2,\text{Front}}$ e $q_{2,\text{Back}}$ sono \textbf{sempre simmetrici} rispetto all'angolo singolare $q_{2,\text{sing}}$:
+\[
+    \boxed{
+        q_{2,\text{Back}} \equiv 2 q_{2,\text{sing}} - q_{2,\text{Front}} \pmod{2\pi}
+    }
+\]
+Al variare di $q_{2,\text{Front}} \in [-90^\circ, \; +45^\circ]$ e $q_{2,\text{sing}} \in [53.97^\circ, \; 84.81^\circ]$, la quantità $2 q_{2,\text{sing}} - q_{2,\text{Front}}$ spazia nell'intervallo $[62.95^\circ, \; 259.61^\circ]$. Riportando l'angolo nell'intervallo principale $(-180^\circ, \; +180^\circ]$ restituito da $\text{atan2}$, la soluzione all'indietro cade sempre in:
+\[
+    q_{2,\text{Back}} \in [62.95^\circ, \; 180^\circ] \cup (-180^\circ, \; -100.39^\circ]
+\]
+Tale insieme è completamente disgiunto dai limiti meccanici del giunto $[-90^\circ, \; +45^\circ]$. Si noti in particolare che avere $Y_{\text{Back}} = -d_3 r - a_2(z - d_1) > 0$ (condizione verificata per $z \le d_1$) garantisce che l'angolo appartenga a $(0^\circ, 180^\circ)$, ma non necessariamente al secondo quadrante $[90^\circ, 180^\circ]$, poiché il segno di $X_{\text{Back}} = -a_2 r + d_3(z - d_1)$ può essere positivo: ad esempio, per $q_{2,\text{Front}} = +45^\circ$ e $q_3 = 0$ ($d_3 = -0.40\text{ m}$, da cui $r \approx 0.1061\text{ m}$ e $z - d_1 \approx -0.6718\text{ m}$), si ottiene $Y_{\text{Back}} \approx +0.4119 > 0$ e $X_{\text{Back}} \approx +0.2104 > 0$, ossia $q_{2,\text{Back}} \approx +62.95^\circ$ (primo quadrante), valore che viola comunque il limite superiore $q_{2,\max} = +45^\circ$. La soluzione $q_{2,\text{Back}}$ non è pertanto mai fisicamente raggiungibile in alcun punto del workspace, ma viene conservata nel codice per rigore algebrico.
 
 \subsubsection{Calcolo Di $q_1$ (Giunto Di Base)}
 Avendo ricavato $q_{2}$, si procede alla determinazione di $q_{1}$ impiegando le prime due componenti cartesiane del vettore ${}^{0}d_{\text{EE}}$:
@@ -906,7 +926,7 @@ Nel caso singolare in cui $|\text{denom}| < 10^{-6}$ (singolarità di spalla con
 
 
 % AA CAPITOLO 2
-
+\newpage
 \subsection{Analisi Dello Spazio Di Lavoro E Ammissibilità}
 \label{chap:spazio_lavoro}
 
@@ -1004,7 +1024,7 @@ La variabile $q_{2}$ individua la rotazione della spalla attorno all'asse $Z_{1}
 \[
     q_2 \in \left[-\frac{\pi}{2}, \; \frac{\pi}{4}\right]\text{ rad} \quad\longrightarrow\quad q_{2} \in [-1.571, \; 0.785]\text{ rad} \quad ([-90^\circ, \; 45^\circ])
 \]
-Il limite inferiore $q_{2, \min} = -\frac{\pi}{2}$ ($-90^\circ$) corrisponde al braccio orientato verticalmente verso l'alto (parallelo alla colonna Link 1), eliminando ridondanze cinematiche poiché ogni punto nello spazio retrostante viene coperto ruotando la base azimutale $q_1$. Il limite superiore $q_{2, \max} = \frac{\pi}{4}$ ($+45^\circ$) arresta l'inclinazione del braccio verso il basso per prevenire urti e auto-collisioni con la colonna, escludendo contemporaneamente la soluzione all'indietro $q_{2,\text{Back}}$.
+Il limite inferiore $q_{2, \min} = -\frac{\pi}{2}$ ($-90^\circ$) corrisponde al braccio orientato verticalmente verso l'alto (parallelo alla colonna Link 1), eliminando ridondanze cinematiche poiché ogni punto nello spazio retrostante viene coperto ruotando la base azimutale $q_1$. Il limite superiore $q_{2, \max} = \frac{\pi}{4}$ ($+45^\circ$) arresta l'inclinazione del braccio verso il basso per prevenire urti e auto-collisioni con la colonna e, congiuntamente al limite inferiore $q_{2,\min} = -90^\circ$, esclude sull'intero spazio di lavoro la soluzione all'indietro $q_{2,\text{Back}} \in [62.95^\circ, 180^\circ] \cup (-180^\circ, -100.39^\circ]$.
 
 \subsubsection{Soluzioni Ammissibili Per $q_1$}
 La variabile $q_{1}$ definisce l'angolo di rotazione del giunto azimutale di base attorno all'asse verticale $Z_0$:
@@ -1139,15 +1159,17 @@ Il nodo esegue un loop periodico con una frequenza di aggiornamento pari a $1$ H
 dataTF = tf_buffer.lookup_transform(TARGET_FRAME, SOURCE_FRAME, rospy.Time(0), rospy.Duration(1.0))
 \end{lstlisting}
 Questa istruzione interroga il sistema TF2 per ricavare la posa del frame \texttt{endEffector} rispetto al frame di riferimento globale \texttt{world}. L'oggetto restituito racchiude i dati geometrici in forma di coordinate cartesiane del vettore di traslazione \((x, y, z)\) e di quaternione unitario di rotazione \((q_x, q_y, q_z, q_w)\).
+
+\newpage
 \subsection{Conversione In Matrice Omogenea 4x4}
 \label{subsec:conversione_matrice}
 
-Per abilitare il confronto analitico, la combinazione di traslazione e quaternione viene convertita in una singola matrice di trasformazione omogenea di dimensione $4 \times 4$. Nello script \texttt{tfPrinter.py} la conversione è effettuata chiamando la funzione \texttt{quaternion\_matrix()} del modulo \texttt{tf.transformations}:
+Per abilitare il confronto analitico, la combinazione di traslazione e quaternione viene convertita in una singola matrice di trasformazione omogenea di dimensione $4 \times 4$. Lo script \texttt{tfPrinter.py} delega questa operazione alla funzione \texttt{kinematicsUtils.getTransformationMatrix()}, definita nel modulo \texttt{kinematicsUtils.py}, la quale incapsula la chiamata a \texttt{quaternion\_matrix()} del modulo \texttt{tf.transformations}:
 \begin{enumerate}
     \item Il quaternione \(\mathbf{q}\) viene convertito in una matrice di rotazione ortonormale \(R \in \mathbb{R}^{3 \times 3}\).
-    \item La matrice omogenea complessiva $^{world}T_{endEffector}$ viene costruita associando la matrice di rotazione \(R\) e il vettore di traslazione \(\mathbf{p} = [p_x, p_y, p_z]^T\) secondo lo schema a blocchi standard:
+    \item La matrice omogenea complessiva $^{\text{world}}T_{\text{endEffector}}$ viene costruita associando la matrice di rotazione \(R\) e il vettore di traslazione \(\mathbf{p} = [p_x, p_y, p_z]^T\) secondo lo schema a blocchi standard:
     \[
-        ^{world}T_{endEffector} =
+        ^{\text{world}}T_{\text{endEffector}} =
         \begin{pmatrix}
             r_{11} & r_{12} & r_{13} & p_x \\
             r_{21} & r_{22} & r_{23} & p_y \\
@@ -1159,21 +1181,21 @@ Per abilitare il confronto analitico, la combinazione di traslazione e quaternio
 
 La matrice così assemblata descrive in modo univoco sia l'orientamento della pinza (colonne della matrice di rotazione, le quali rappresentano i versori locali degli assi dell'end-effector espressi in coordinate mondo) sia la posizione del TCP nello spazio cartesiano globale.
 
-\newpage
 \subsection{Analisi del Vettore di Posizione e d'Orientamento}
 
 Il confronto tra il calcolo analitico e l'output dello script rivela un allineamento rigoroso della posa:
 \begin{itemize}
-    \item \textbf{Coordinata $X$ ($2.55$ m):} È la somma esatta della traslazione iniziale della base sul terreno (\(worldBase = 2.0\) m) e dell'estensione radiale del braccio lungo l'asse orizzontale (\(a_2 = 0.55\) m).
+    \item \textbf{Coordinata $X$ ($2.55$ m):} È la somma esatta della traslazione iniziale della base sul terreno (\texttt{worldBase} $= 2.0$ m) e dell'estensione radiale del braccio lungo l'asse orizzontale (\(a_2 = 0.55\) m).
 
     \item \textbf{Coordinata $Y$ ($0.0$ m):} Essendo l'angolo di rotazione azimutale nullo (\(q_1 = 0\)), il robot giace interamente all'interno del piano cartesiano globale $X$-$Z$.
 
-    \item \textbf{Coordinata $Z$ ($0.35$ m):} È determinata dalla quota iniziale del giunto di spalla (\(baseHeight + d_1 = 0.05 + 0.70 = 0.75\) m) compensata dall'estensione verso il basso dell'asta prismatica alla configurazione di riposo (\(d_3 = -0.40\) m), producendo esattamente \(0.75 - 0.40 = 0.35\) metri.
+    \item \textbf{Coordinata $Z$ ($0.35$ m):} È determinata dalla quota iniziale del giunto di spalla (\texttt{baseHeight} $+ d_1 = 0.05 + 0.70 = 0.75$ m) compensata dall'estensione verso il basso dell'asta prismatica alla configurazione di riposo (\(d_3 = -0.40\) m), producendo esattamente \(0.75 - 0.40 = 0.35\) metri.
 
-    \item \textbf{Matrice di Rotazione:} La sottomatrice indica che l'asse $X$ locale dell'end-effector è concorde con l'asse $X$ globale, mentre gli assi $Y$ e $Z$ locali sono invertiti (opposti) rispetto ai relativi assi del sistema $world$. Questo orientamento corrisponde alla rotazione di $180^\circ$ (\(\pi\) rad) attorno all'asse $X$ introdotta dal giunto rigido \texttt{giuntoEE} per rivolgere le dita della pinza verso il basso.
+    \item \textbf{Matrice di Rotazione:} La sottomatrice indica che l'asse $X$ locale dell'end-effector è concorde con l'asse $X$ globale, mentre gli assi $Y$ e $Z$ locali sono invertiti (opposti) rispetto ai relativi assi del sistema \texttt{world}. Questo orientamento corrisponde alla rotazione di $180^\circ$ (\(\pi\) rad) attorno all'asse $X$ introdotta dal giunto rigido \texttt{giuntoEE} per rivolgere le dita della pinza verso il basso.
 \end{itemize}
 
 La perfetta corrispondenza tra la formulazione di Denavit-Hartenberg, lo sviluppo fisico in URDF e i valori letti in simulazione valida la correttezza geometrica e lo sviluppo software del manipolatore RRP.
+\newpage
 \section{Conclusioni}
 \label{chap:conclusioni}
 
@@ -1239,9 +1261,9 @@ roslaunch manipolatoreRRP manipolatoreRRP.launch
 
 All'avvio del sistema verranno inizializzate le seguenti componenti:
 \begin{itemize}
-    \item La finestra principale di \textbf{RViz}, che visualizza il modello 3D del manipolatore RRP ancorato all'origine globale fissa.
+    \item La finestra principale di \textbf{RViz}, che visualizza il modello 3D del manipolatore RRP ancorato al frame globale fisso \texttt{world} con un offset rigido di $2.0\text{ m}$ lungo l'asse $X$.
     \item Una finestra mobile intitolata \textbf{``Joint State Publisher''}, contenente tre slider per variare in tempo reale la posizione angolare dei giunti rotatori (\(q_1, q_2\)) e l'estensione lineare del giunto prismatico (\(q_3\)).
-    \item Il terminale di lancio avvierà in background lo script di analisi \texttt{tfPrinter.py}, che intercetterà le trasformazioni \texttt{TF2} stampando a cadenza periodica (1 Hz) la matrice omogenea \(^{world}T_{endEffector}\) e il relativo vettore di posizione.
+    \item Il terminale di lancio avvierà in background lo script di analisi \texttt{tfPrinter.py}, che intercetterà le trasformazioni \texttt{TF2} stampando a cadenza periodica (1 Hz) la matrice omogenea \(^{\text{world}}T_{\text{endEffector}}\) e il relativo vettore di posizione.
 \end{itemize}
 
 \subsection{Modalità 2: Controllo Interattivo da Terminale (CLI)}
@@ -1252,9 +1274,9 @@ roslaunch manipolatoreRRP manipolatoreRRP.launch gui:=False
 
 In questa configurazione, la finestra degli slider e lo script \texttt{tfPrinter.py} non verranno caricati. Al loro posto, all'interno del terminale, si avvierà il nodo interattivo \texttt{jointController.py}, il quale guiderà l'utente attraverso un menu a scelta multipla:
 \begin{enumerate}
-    \item \textbf{Cinematica Diretta (\texttt{diretta}):} Permette di inserire manualmente i valori desiderati per i giunti (\(q_1\) in radianti, \(q_2\) in radianti, \(q_3\) in metri). Il programma controlla che i valori inseriti siano validi e rientrino nei limiti consentiti, aggiorna la posa del manipolatore in RViz tramite interpolazione lineare a 20 Hz e stampa a schermo le coordinate cartesiane $(X, Y, Z)$, la matrice di trasformazione omogenea e il valore del determinante Jacobiano (con un messaggio che indica se la configurazione è sicura oppure vicina a una singolarità).
+    \item \textbf{Cinematica Diretta (\texttt{diretta}):} Permette di inserire manualmente i valori desiderati per i giunti (\(q_1\) in radianti, \(q_2\) in radianti, \(q_3\) in metri). Il programma controlla che i valori inseriti siano validi e rientrino nei limiti consentiti, aggiorna la posa del manipolatore in RViz tramite interpolazione esponenziale a 20 Hz (\textit{exponential smoothing}, ossia un filtro passa-basso discreto del primo ordine governato dalla legge \texttt{current += 0.15 * (target - current)}, con movimento più rapido all'inizio e rallentamento asintotico in prossimità del target) e stampa a schermo le coordinate cartesiane $(X, Y, Z)$, la matrice di trasformazione omogenea e il valore del determinante Jacobiano (con un messaggio che indica se la configurazione è sicura oppure vicina a una singolarità).
 
-    \item \textbf{Cinematica Inversa (\texttt{inversa}):} Consente di digitare le coordinate cartesiane target \((X, Y, Z)\) in metri per l'end-effector. Lo script verifica preventivamente se il punto si trova all'interno del workspace operativo ammissibile. In caso positivo, calcola la terna di valori di giunto associata, aggiorna la posa del modello in RViz tramite interpolazione a 20 Hz e stampa a schermo i valori angolari e lineari ricavati, la matrice di trasformazione omogenea e il determinante Jacobiano con il relativo stato di singolarità.
+    \item \textbf{Cinematica Inversa (\texttt{inversa}):} Consente di digitare le coordinate cartesiane target \((X, Y, Z)\) in metri per l'end-effector. Lo script verifica preventivamente se il punto si trova all'interno del workspace operativo ammissibile. In caso positivo, calcola la terna di valori di giunto associata, aggiorna la posa del modello in RViz tramite la medesima interpolazione esponenziale a 20 Hz e stampa a schermo i valori angolari e lineari ricavati, la matrice di trasformazione omogenea e il determinante Jacobiano con il relativo stato di singolarità.
 
     \item \textbf{Uscita (\texttt{esci}):} Interrompe in sicurezza l'esecuzione dei nodi ROS e chiude l'applicazione.
 \end{enumerate}

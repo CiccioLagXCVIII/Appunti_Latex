@@ -1625,10 +1625,12 @@ L'utilizzo di attuatori elettrici comporta specifici vantaggi e limiti operativi
     \item \textbf{Vantaggi:}
     \begin{itemize}
         \item L'energia elettrica è facilmente reperibile in qualsiasi contesto industriale e civile
-        \item Non richiedono centrali fluidiche, tubazioni in pressione o compressori dedicati
-        \item Esistono numerose varianti sul mercato
+        \item Non richiedono serbatoi, tubazioni in pressione o compressori dedicati
         \item Hanno rendimenti energetici superiori rispetto alle controparti pneumatiche e idrauliche
-        \item Garantiscono elevata affidabilità
+        \item Permettono un elevata risoluzione garantendo posizionamenti dell'ordine del millesimo di giro associato a tempi di risposta molto bassi
+        \item Offrono prestazioni elevate mantenendo contenute le masse a bordo dei link
+        \item Sono disponibili in numerose configurazione e in un ampio intervallo di potenze, dalle decine di Watt ($\text{W}$) fino a diversi Kilowatt ($\text{kW}$)
+        \item Offrono elevata Precisione, Accuratezza e Ripetibilità nel posizionamento, fondamentali in robotica.
     \end{itemize}
     \item \textbf{Svantaggi:}
     \begin{itemize}
@@ -1639,27 +1641,18 @@ L'utilizzo di attuatori elettrici comporta specifici vantaggi e limiti operativi
     \end{itemize}
 \end{itemize}
 
-La larga diffusione dei servomotori elettrici nella robotica deriva dal fatto che:
-
-\begin{itemize}
-    \item Permettono un elevata risoluzione garantendo posizionamenti dell'ordine del millesimo di giro associato a tempi di risposta molto bassi
-    \item Offrono prestazioni elevate mantenendo contenute le masse a bordo dei link
-    \item Sono disponibili in un ampio intervallo di potenze, dalle decine di Watt ($\text{W}$) fino a diversi Kilowatt ($\text{kW}$)
-    \item Offrono elevata Precisione, Accuratezza e Ripetibilità nel posizionamento, fondamentali in robotica.
-\end{itemize}
-
 Nel posizionamento dell'\textit{End-Effector} di un manipolatore, il risultato finale dipende dall'azione congiunta di tre sottosistemi:
 \[
 \text{Posizionamento} = \text{Sensori} + \text{Cinematica} + \text{Attuatori}
 \]
-\newpage
+
 Richiamando l'analogia del bersaglio per caratterizzare la qualità del posizionamento ripetuto nel tempo, si distinguono tre scenari fondamentali:
 \begin{itemize}
     \item \textbf{Bassa Accuratezza E Bassa Precisione:} I punti raggiunti risultano ampiamente dispersi e lontani dal riferimento desiderato
     \item \textbf{Bassa Accuratezza E Alta Precisione:} I posizionamenti sono molto concentrati tra loro, ma affetti da uno scostamento sistematico rispetto al bersaglio
     \item \textbf{Alta Accuratezza E Alta Precisione:} Tutti i posizionamenti convergono strettamente attorno al valore obiettivo. La capacità del sistema di mantenere tale coerenza al ripetersi delle operazioni lungo l'asse temporale definisce la \textbf{ripetibilità} del manipolatore.
 \end{itemize}
-
+\newpage
 In robotica, il termine \textbf{servomotore elettrico} non indica un semplice motore isolato, bensì un \textbf{sistema in anello chiuso} che integra l'attuatore, lo stadio di potenza (\textit{Driver Motore}) e i sensori di retroazione (encoder e sensore di corrente).
 
 \begin{figure}[htbp]
