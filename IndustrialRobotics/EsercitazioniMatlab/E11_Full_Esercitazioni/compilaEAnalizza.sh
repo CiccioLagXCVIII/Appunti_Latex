@@ -12,7 +12,7 @@ fi
 
 # Opzionale: pagine da forzare in B/N anche se contengono immagini JPEG RGB
 # Esempio: FORCE_BN_PAGES="65,66"  (lascia vuoto "" per rilevamento 100% automatico)
-FORCE_BN_PAGES="65,66"
+FORCE_BN_PAGES=""
 
 BUILD_LOG=$(mktemp)
 GS_LOG=$(mktemp)

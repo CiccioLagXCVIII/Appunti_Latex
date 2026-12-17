@@ -11,6 +11,7 @@
 % BB GESTIONE FONT XELATEX
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
 
 % BB LOCALIZZAZIONE LINGUISTICA
 \usepackage[italian]{babel}
@@ -129,10 +130,18 @@
 \usepackage{enumitem}
 \setlist{itemsep=3.5pt plus 1pt minus 1pt, topsep=4pt plus 1pt minus 1pt, partopsep=0pt, parsep=1pt}
 
+% BB PIÈ DI PAGINA CON NUMERO IN BASSO A DESTRA (coerente con Full_Esercitazioni)
+\usepackage{fancyhdr}
+\definecolor{bwDark}{gray}{0.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\small\sffamily\bfseries\color{bwDark}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
 \newsavebox{\rotpagebox}
 
 \begin{document}
-\thispagestyle{empty}
 \begin{lrbox}{\rotpagebox}
 \begin{minipage}[t][\textwidth][t]{\textheight}
 \vspace{0pt}
