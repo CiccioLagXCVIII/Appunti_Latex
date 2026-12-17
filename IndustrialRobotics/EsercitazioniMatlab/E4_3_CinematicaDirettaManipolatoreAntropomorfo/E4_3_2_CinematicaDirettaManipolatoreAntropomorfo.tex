@@ -119,7 +119,7 @@
 \hypersetup{
     hidelinks,
     pdfauthor={Francesco Lo Verde},
-    pdftitle={Appendice E3.3.A -- Matrice di trasformazione omogenea completa 0T6}
+    pdftitle={Appendice E4.3.A -- Matrice di trasformazione omogenea completa 0T6}
 }
 
 % BB SEGNALIBRI AVANZATI
@@ -150,29 +150,41 @@ Matrice di trasformazione omogenea totale ^(0)T_(6):
 
 \vspace{10pt}
 \begin{matlabsymbolicoutput}
+\small
 \renewcommand{\arraystretch}{1.85}
-\setlength{\arraycolsep}{8pt}
-\resizebox{\linewidth}{!}{$\displaystyle
+\setlength{\arraycolsep}{6pt}
+\[
 {}^{0}\mathbf{T}_{6}(\mathbf{q}) =
 \begin{pmatrix}
-\sin \left(q_6 \right)\,\sigma_5 +\cos \left(q_6 \right)\,\sigma_2  & \cos \left(q_6 \right)\,\sigma_5 -\sin \left(q_6 \right)\,\sigma_2  & -\sin \left(q_5 \right)\,\sigma_6 -\cos \left(q_5 \right)\,\sigma_7  & a_2 \,\cos \left(q_1 \right)\,\cos \left(q_2 \right)-d_4 \,\sin \left(q_2 +q_3 \right)\,\cos \left(q_1 \right)-d_6 \,\sin \left(q_2 +q_3 \right)\,\cos \left(q_1 \right)\,\cos \left(q_5 \right)+a_3 \,\cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\cos \left(q_3 \right)-a_3 \,\cos \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)-d_6 \,\sin \left(q_1 \right)\,\sin \left(q_4 \right)\,\sin \left(q_5 \right)+d_6 \,\cos \left(q_1 \right)\,\cos \left(q_4 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)\,\sin \left(q_5 \right)-d_6 \,\cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\cos \left(q_4 \right)\,\sin \left(q_5 \right)\\
--\sin \left(q_6 \right)\,\sigma_4 -\cos \left(q_6 \right)\,\sigma_3  & \sin \left(q_6 \right)\,\sigma_3 -\cos \left(q_6 \right)\,\sigma_4  & \sin \left(q_5 \right)\,\sigma_8 -\cos \left(q_5 \right)\,\sigma_9  & a_2 \,\cos \left(q_2 \right)\,\sin \left(q_1 \right)-d_4 \,\sin \left(q_2 +q_3 \right)\,\sin \left(q_1 \right)-d_6 \,\sin \left(q_2 +q_3 \right)\,\cos \left(q_5 \right)\,\sin \left(q_1 \right)+a_3 \,\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\sin \left(q_1 \right)+d_6 \,\cos \left(q_1 \right)\,\sin \left(q_4 \right)\,\sin \left(q_5 \right)-a_3 \,\sin \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)-d_6 \,\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\cos \left(q_4 \right)\,\sin \left(q_1 \right)\,\sin \left(q_5 \right)+d_6 \,\cos \left(q_4 \right)\,\sin \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)\,\sin \left(q_5 \right)\\
-\sin \left(q_2 +q_3 \right)\,\sin \left(q_4 \right)\,\sin \left(q_6 \right)-\cos \left(q_6 \right)\,\sigma_1  & \sin \left(q_6 \right)\,\sigma_1 +\sin \left(q_2 +q_3 \right)\,\cos \left(q_6 \right)\,\sin \left(q_4 \right) & \sin \left(q_2 +q_3 \right)\,\cos \left(q_4 \right)\,\sin \left(q_5 \right)-\cos \left(q_2 +q_3 \right)\,\cos \left(q_5 \right) & \frac{d_6 \,\sin \left(q_2 +q_3 \right)\,\sin \left(q_4 +q_5 \right)}{2}-a_3 \,\sin \left(q_2 +q_3 \right)-a_2 \,\sin \left(q_2 \right)-d_4 \,\cos \left(q_2 +q_3 \right)-d_6 \,\cos \left(q_2 +q_3 \right)\,\cos \left(q_5 \right)-\frac{d_6 \,\sin \left(q_4 -q_5 \right)\,\sin \left(q_2 +q_3 \right)}{2}\\
-0 & 0 & 0 & 1
+    c(q_1)\,c_{23}\,\sigone + s(q_1)\,\sigfour - c(q_1)\,s_{23}\,s(q_5)\,c(q_6) &
+    s(q_1)\,\sigthree - c(q_1)\,c_{23}\,\sigtwo + c(q_1)\,s_{23}\,s(q_5)\,s(q_6) &
+    \sigfive &
+    c(q_1)\,\bigl(a_2\,c(q_2) + a_3\,c_{23} - d_4\,s_{23}\bigr) + d_6\,\sigfive \\[6pt]
+
+    s(q_1)\,c_{23}\,\sigone - c(q_1)\,\sigfour - s(q_1)\,s_{23}\,s(q_5)\,c(q_6) &
+    -c(q_1)\,\sigthree - s(q_1)\,c_{23}\,\sigtwo + s(q_1)\,s_{23}\,s(q_5)\,s(q_6) &
+    \sigsix &
+    s(q_1)\,\bigl(a_2\,c(q_2) + a_3\,c_{23} - d_4\,s_{23}\bigr) + d_6\,\sigsix \\[6pt]
+
+    -s_{23}\,\sigone - c_{23}\,s(q_5)\,c(q_6) &
+    s_{23}\,\sigtwo + c_{23}\,s(q_5)\,s(q_6) &
+    \sigseven &
+    -a_2\,s(q_2) - a_3\,s_{23} - d_4\,c_{23} + d_6\,\sigseven \\[6pt]
+
+    0 & 0 & 0 & 1
 \end{pmatrix}
-$}
+\]
 \end{matlabsymbolicoutput}
 
 \vspace{12pt}
-
+\noindent\textbf{Dove le espressioni ausiliarie $\symbf{\sigma}_i$ e le abbreviazioni trigonometriche sono definite come:}
 \[
 \begin{aligned}
-\sigma_1 &= \cos \left(q_2 +q_3 \right)\,\sin \left(q_5 \right)+\sin \left(q_2 +q_3 \right)\,\cos \left(q_4 \right)\,\cos \left(q_5 \right) &\hspace{2.2cm} \sigma_6 &= \sin \left(q_1 \right)\,\sin \left(q_4 \right)+\cos \left(q_4 \right)\,\sigma_{10}\\
-\sigma_2 &= \cos \left(q_5 \right)\,\sigma_6 -\sin \left(q_5 \right)\,\sigma_7 &\hspace{2.2cm} \sigma_7 &= \cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\sin \left(q_3 \right)+\cos \left(q_1 \right)\,\cos \left(q_3 \right)\,\sin \left(q_2 \right) \\
-\sigma_3 &= \cos \left(q_5 \right)\,\sigma_8 +\sin \left(q_5 \right)\,\sigma_9 &\hspace{2.2cm} \sigma_8 &= \cos \left(q_1 \right)\,\sin \left(q_4 \right)+\cos \left(q_4 \right)\,\sigma_{11} \\
-\sigma_4 &= \cos \left(q_1 \right)\,\cos \left(q_4 \right)-\sin \left(q_4 \right)\,\sigma_{11} &\hspace{2.2cm} \sigma_9 &= \cos \left(q_2 \right)\,\sin \left(q_1 \right)\,\sin \left(q_3 \right)+\cos \left(q_3 \right)\,\sin \left(q_1 \right)\,\sin \left(q_2 \right) \\
-\sigma_5 &= \cos \left(q_4 \right)\,\sin \left(q_1 \right)-\sin \left(q_4 \right)\,\sigma_{10} &\hspace{2.2cm} \sigma_{10} &= \cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\cos \left(q_3 \right)-\cos \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right) \\
-\sigma_{11} &= \sin \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)-\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\sin \left(q_1 \right) &\hspace{2.2cm}
+\sigone   &= c(q_4)\,c(q_5)\,c(q_6) - s(q_4)\,s(q_6) &\hspace{2.0cm} \sigfive  &= -c(q_1)\,s_{23}\,c(q_5) - s(q_1)\,s(q_4)\,s(q_5) - c(q_1)\,c_{23}\,c(q_4)\,s(q_5) \\[6pt]
+\sigtwo   &= s(q_4)\,c(q_6) + c(q_4)\,c(q_5)\,s(q_6) &\hspace{2.0cm} \sigsix   &= -s(q_1)\,s_{23}\,c(q_5) + c(q_1)\,s(q_4)\,s(q_5) - s(q_1)\,c_{23}\,c(q_4)\,s(q_5) \\[6pt]
+\sigthree &= c(q_4)\,c(q_6) - s(q_4)\,c(q_5)\,s(q_6) &\hspace{2.0cm} \sigseven &= s_{23}\,c(q_4)\,s(q_5) - c_{23}\,c(q_5) \\[6pt]
+\sigfour  &= c(q_4)\,s(q_6) + s(q_4)\,c(q_5)\,c(q_6) &\hspace{2.0cm} \mathrlap{c(q_i) \triangleq \cos(q_i), \quad s(q_i) \triangleq \sin(q_i)}\phantom{\sigseven} & \\[6pt]
+& &\hspace{2.0cm} \mathrlap{c_{23} \triangleq \cos(q_2 + q_3), \quad s_{23} \triangleq \sin(q_2 + q_3)}\phantom{\sigseven} &
 \end{aligned}
 \]
 \end{minipage}

@@ -119,7 +119,7 @@
 \hypersetup{
     hidelinks,
     pdfauthor={Francesco Lo Verde},
-    pdftitle={Appendice E3.3.B -- Matrice di rotazione 0R6}
+    pdftitle={Appendice E4.3.B -- Matrice di rotazione 0R6}
 }
 
 % BB SEGNALIBRI AVANZATI
@@ -140,6 +140,7 @@
 
 \begin{matlabcode}
 R06 = simplify(R06, 'Steps', 50);
+
 fprintf('Matrice di rotazione ^(0)R_(6):\n');
 disp(R06);
 \end{matlabcode}
@@ -150,27 +151,35 @@ Matrice di rotazione ^(0)R_(6):
 \vspace{10pt}
 \begin{matlabsymbolicoutput}
 \renewcommand{\arraystretch}{1.85}
-\setlength{\arraycolsep}{8pt}
-\resizebox{\linewidth}{!}{$\displaystyle
+\setlength{\arraycolsep}{7pt}
+\[
 {}^{0}\mathbf{R}_{6}(\mathbf{q}) =
 \begin{pmatrix}
-\sin \left(q_6 \right)\,\sigma_5 +\cos \left(q_6 \right)\,\sigma_2  & \cos \left(q_6 \right)\,\sigma_5 -\sin \left(q_6 \right)\,\sigma_2  & -\sin \left(q_5 \right)\,\sigma_6 -\cos \left(q_5 \right)\,\sigma_7 \\
--\sin \left(q_6 \right)\,\sigma_4 -\cos \left(q_6 \right)\,\sigma_3  & \sin \left(q_6 \right)\,\sigma_3 -\cos \left(q_6 \right)\,\sigma_4  & \sin \left(q_5 \right)\,\sigma_8 -\cos \left(q_5 \right)\,\sigma_9 \\
-\sin \left(q_2 +q_3 \right)\,\sin \left(q_4 \right)\,\sin \left(q_6 \right)-\cos \left(q_6 \right)\,\sigma_1  & \sin \left(q_6 \right)\,\sigma_1 +\sin \left(q_2 +q_3 \right)\,\cos \left(q_6 \right)\,\sin \left(q_4 \right) & \sin \left(q_2 +q_3 \right)\,\cos \left(q_4 \right)\,\sin \left(q_5 \right)-\cos \left(q_2 +q_3 \right)\,\cos \left(q_5 \right)
+    s(q_6)\,\symbf{\sigma}_5 + c(q_6)\,\symbf{\sigma}_2 &
+    c(q_6)\,\symbf{\sigma}_5 - s(q_6)\,\symbf{\sigma}_2 &
+    -s(q_5)\,\symbf{\sigma}_6 - c(q_5)\,\symbf{\sigma}_7 \\[6pt]
+
+    -s(q_6)\,\symbf{\sigma}_4 - c(q_6)\,\symbf{\sigma}_3 &
+    s(q_6)\,\symbf{\sigma}_3 - c(q_6)\,\symbf{\sigma}_4 &
+    s(q_5)\,\symbf{\sigma}_8 - c(q_5)\,\symbf{\sigma}_9 \\[6pt]
+
+    s(q_2 + q_3)\,s(q_4)\,s(q_6) - c(q_6)\,\symbf{\sigma}_1 &
+    s(q_6)\,\symbf{\sigma}_1 + s(q_2 + q_3)\,c(q_6)\,s(q_4) &
+    s(q_2 + q_3)\,c(q_4)\,s(q_5) - c(q_2 + q_3)\,c(q_5)
 \end{pmatrix}
-$}
+\]
 \end{matlabsymbolicoutput}
 
 \vspace{12pt}
-
+\noindent\textbf{Dove le espressioni ausiliarie $\symbf{\sigma}_i$ e le abbreviazioni trigonometriche sono definite come:}
 \[
 \begin{aligned}
-\sigma_1 &= \cos \left(q_2 +q_3 \right)\,\sin \left(q_5 \right)+\sin \left(q_2 +q_3 \right)\,\cos \left(q_4 \right)\,\cos \left(q_5 \right) &\hspace{2.2cm} \sigma_7 &= \cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\sin \left(q_3 \right)+\cos \left(q_1 \right)\,\cos \left(q_3 \right)\,\sin \left(q_2 \right) \\
-\sigma_2 &= \cos \left(q_5 \right)\,\sigma_6 -\sin \left(q_5 \right)\,\sigma_7 &\hspace{2.2cm} \sigma_8 &= \cos \left(q_1 \right)\,\sin \left(q_4 \right)+\cos \left(q_4 \right)\,\sigma_{11} \\
-\sigma_3 &= \cos \left(q_5 \right)\,\sigma_8 +\sin \left(q_5 \right)\,\sigma_9 &\hspace{2.2cm} \sigma_9 &= \cos \left(q_2 \right)\,\sin \left(q_1 \right)\,\sin \left(q_3 \right)+\cos \left(q_3 \right)\,\sin \left(q_1 \right)\,\sin \left(q_2 \right) \\
-\sigma_4 &= \cos \left(q_1 \right)\,\cos \left(q_4 \right)-\sin \left(q_4 \right)\,\sigma_{11} &\hspace{2.2cm} \sigma_{10} &= \cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\cos \left(q_3 \right)-\cos \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right) \\
-\sigma_5 &= \cos \left(q_4 \right)\,\sin \left(q_1 \right)-\sin \left(q_4 \right)\,\sigma_{10} &\hspace{2.2cm} \sigma_{11} &= \sin \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)-\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\sin \left(q_1 \right) \\
-\sigma_6 &= \sin \left(q_1 \right)\,\sin \left(q_4 \right)+\cos \left(q_4 \right)\,\sigma_{10} &\hspace{2.2cm}
+\symbf{\sigma}_1 &= c(q_2 + q_3)\,s(q_5) + s(q_2 + q_3)\,c(q_4)\,c(q_5) &\hspace{2.2cm} \symbf{\sigma}_7    &= c(q_1)\,c(q_2)\,s(q_3) + c(q_1)\,c(q_3)\,s(q_2) \\[6pt]
+\symbf{\sigma}_2 &= c(q_5)\,\symbf{\sigma}_6 - s(q_5)\,\symbf{\sigma}_7 &\hspace{2.2cm} \symbf{\sigma}_8    &= c(q_1)\,s(q_4) + c(q_4)\,\symbf{\sigma}_{11} \\[6pt]
+\symbf{\sigma}_3 &= c(q_5)\,\symbf{\sigma}_8 + s(q_5)\,\symbf{\sigma}_9 &\hspace{2.2cm} \symbf{\sigma}_9    &= c(q_2)\,s(q_1)\,s(q_3) + c(q_3)\,s(q_1)\,s(q_2) \\[6pt]
+\symbf{\sigma}_4 &= c(q_1)\,c(q_4) - s(q_4)\,\symbf{\sigma}_{11}        &\hspace{2.2cm} \symbf{\sigma}_{10} &= c(q_1)\,c(q_2)\,c(q_3) - c(q_1)\,s(q_2)\,s(q_3) \\[6pt]
+\symbf{\sigma}_5 &= c(q_4)\,s(q_1) - s(q_4)\,\symbf{\sigma}_{10}        &\hspace{2.2cm} \symbf{\sigma}_{11} &= s(q_1)\,s(q_2)\,s(q_3) - c(q_2)\,c(q_3)\,s(q_1) \\[6pt]
+\symbf{\sigma}_6 &= s(q_1)\,s(q_4) + c(q_4)\,\symbf{\sigma}_{10}        &\hspace{2.2cm} \mathrlap{c(q_i) \triangleq \cos(q_i), \quad s(q_i) \triangleq \sin(q_i)}\phantom{\symbf{\sigma}_{11}} &
 \end{aligned}
 \]
 \end{minipage}

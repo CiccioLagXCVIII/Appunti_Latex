@@ -119,7 +119,7 @@
 \hypersetup{
     hidelinks,
     pdfauthor={Francesco Lo Verde},
-    pdftitle={Appendice E3.3.C -- Vettore di posizione 0p6}
+    pdftitle={Appendice E4.3.C -- Vettore di posizione 0p6}
 }
 
 % BB SEGNALIBRI AVANZATI
@@ -140,6 +140,7 @@
 
 \begin{matlabcode}
 p06 = simplify(p06, 'Steps', 50);
+
 fprintf('Vettore posizione ^(0)p_(6):\n');
 disp(p06);
 \end{matlabcode}
@@ -151,16 +152,25 @@ Vettore posizione ^(0)p_(6):
 \begin{matlabsymbolicoutput}
 \renewcommand{\arraystretch}{1.85}
 \setlength{\arraycolsep}{7pt}
-\resizebox{\linewidth}{!}{$\displaystyle
+\[
 {}^{0}\mathbf{p}_{6}(\mathbf{q}) =
 \begin{pmatrix}
-a_2 \,\cos \left(q_1 \right)\,\cos \left(q_2 \right)-d_4 \,\sin \left(q_2 +q_3 \right)\,\cos \left(q_1 \right)-d_6 \,\sin \left(q_2 +q_3 \right)\,\cos \left(q_1 \right)\,\cos \left(q_5 \right)+a_3 \,\cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\cos \left(q_3 \right)-a_3 \,\cos \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)-d_6 \,\sin \left(q_1 \right)\,\sin \left(q_4 \right)\,\sin \left(q_5 \right)+d_6 \,\cos \left(q_1 \right)\,\cos \left(q_4 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)\,\sin \left(q_5 \right)-d_6 \,\cos \left(q_1 \right)\,\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\cos \left(q_4 \right)\,\sin \left(q_5 \right)\\
-a_2 \,\cos \left(q_2 \right)\,\sin \left(q_1 \right)-d_4 \,\sin \left(q_2 +q_3 \right)\,\sin \left(q_1 \right)-d_6 \,\sin \left(q_2 +q_3 \right)\,\cos \left(q_5 \right)\,\sin \left(q_1 \right)+a_3 \,\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\sin \left(q_1 \right)+d_6 \,\cos \left(q_1 \right)\,\sin \left(q_4 \right)\,\sin \left(q_5 \right)-a_3 \,\sin \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)-d_6 \,\cos \left(q_2 \right)\,\cos \left(q_3 \right)\,\cos \left(q_4 \right)\,\sin \left(q_1 \right)\,\sin \left(q_5 \right)+d_6 \,\cos \left(q_4 \right)\,\sin \left(q_1 \right)\,\sin \left(q_2 \right)\,\sin \left(q_3 \right)\,\sin \left(q_5 \right)\\
-\frac{d_6 \,\sin \left(q_2 +q_3 \right)\,\sin \left(q_4 +q_5 \right)}{2}-a_3 \,\sin \left(q_2 +q_3 \right)-a_2 \,\sin \left(q_2 \right)-d_4 \,\cos \left(q_2 +q_3 \right)-d_6 \,\cos \left(q_2 +q_3 \right)\,\cos \left(q_5 \right)-\frac{d_6 \,\sin \left(q_4 -q_5 \right)\,\sin \left(q_2 +q_3 \right)}{2}
+    a_2\,c(q_1)\,c(q_2) + a_3\,\sigone - d_4\,c(q_1)\,s(q_2 + q_3) + d_6\,\sigthree \\[6pt]
+    a_2\,s(q_1)\,c(q_2) + a_3\,\sigtwo - d_4\,s(q_1)\,s(q_2 + q_3) + d_6\,\sigfour \\[6pt]
+    -a_2\,s(q_2) - a_3\,s(q_2 + q_3) - d_4\,c(q_2 + q_3) + d_6\,\sigfive
 \end{pmatrix}
-$}
+\]
 \end{matlabsymbolicoutput}
 
+\vspace{12pt}
+\noindent\textbf{Dove le espressioni ausiliarie $\symbf{\sigma}_i$ e le abbreviazioni trigonometriche sono definite come:}
+\[
+\begin{aligned}
+\sigone  &= c(q_1)\,c(q_2)\,c(q_3) - c(q_1)\,s(q_2)\,s(q_3) &\hspace{1.8cm} \sigthree &= -c(q_1)\,s(q_2 + q_3)\,c(q_5) - s(q_1)\,s(q_4)\,s(q_5) - c(q_4)\,s(q_5)\,\sigone \\[6pt]
+\sigtwo  &= s(q_1)\,c(q_2)\,c(q_3) - s(q_1)\,s(q_2)\,s(q_3) &\hspace{1.8cm} \sigfour  &= -s(q_1)\,s(q_2 + q_3)\,c(q_5) + c(q_1)\,s(q_4)\,s(q_5) - c(q_4)\,s(q_5)\,\sigtwo \\[6pt]
+\mathrlap{c(\cdot) \triangleq \cos(\cdot), \quad s(\cdot) \triangleq \sin(\cdot)}\phantom{\sigtwo} & &\hspace{1.8cm} \sigfive  &= \tfrac{1}{2}\,s(q_2 + q_3)\,\bigl(s(q_4 + q_5) - s(q_4 - q_5)\bigr) - c(q_2 + q_3)\,c(q_5)
+\end{aligned}
+\]
 \end{minipage}
 \end{lrbox}
 \noindent\rotatebox{90}{\usebox{\rotpagebox}}

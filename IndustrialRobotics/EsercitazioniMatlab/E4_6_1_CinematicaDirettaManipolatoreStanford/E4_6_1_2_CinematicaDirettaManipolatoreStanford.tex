@@ -119,7 +119,7 @@
 \hypersetup{
     hidelinks,
     pdfauthor={Francesco Lo Verde},
-    pdftitle={Appendice E3.6.1.A -- Matrice di trasformazione omogenea completa 0T6}
+    pdftitle={Appendice E4.6.1.A -- Matrice di trasformazione omogenea completa 0T6}
 }
 
 % BB SEGNALIBRI AVANZATI
@@ -151,29 +151,40 @@ Matrice di trasformazione omogenea ^(0)T_(6):
 \begin{matlabsymbolicoutput}
 \renewcommand{\arraystretch}{1.85}
 \setlength{\arraycolsep}{7pt}
-\resizebox{\linewidth}{!}{$\displaystyle
+\[
 {}^{0}\mathbf{T}_{6}(\mathbf{q}) =
 \begin{pmatrix}
--s\left(q_1 \right)\,\sigma_4 -c\left(q_1 \right)\,c\left(q_2 \right)\,\sigma_1 -c\left(q_1 \right)\,c\left(q_6 \right)\,s\left(q_2 \right)\,s\left(q_5 \right) & c\left(q_1 \right)\,s\left(q_2 \right)\,s\left(q_5 \right)\,s\left(q_6 \right)-c\left(q_1 \right)\,c\left(q_2 \right)\,\sigma_2 -s\left(q_1 \right)\,\sigma_3 & c\left(q_1 \right)\,c\left(q_5 \right)\,s\left(q_2 \right)-s\left(q_1 \right)\,s\left(q_4 \right)\,s\left(q_5 \right)+c\left(q_1 \right)\,c\left(q_2 \right)\,c\left(q_4 \right)\,s\left(q_5 \right) & q_3 \,c\left(q_1 \right)\,s\left(q_2 \right)-d_2 \,s\left(q_1 \right)+d_6 \,c\left(q_1 \right)\,c\left(q_5 \right)\,s\left(q_2 \right)-d_6 \,s\left(q_1 \right)\,s\left(q_4 \right)\,s\left(q_5 \right)+d_6 \,c\left(q_1 \right)\,c\left(q_2 \right)\,c\left(q_4 \right)\,s\left(q_5 \right)\\
-c\left(q_1 \right)\,\sigma_4 -c\left(q_2 \right)\,s\left(q_1 \right)\,\sigma_1 -c\left(q_6 \right)\,s\left(q_1 \right)\,s\left(q_2 \right)\,s\left(q_5 \right) & c\left(q_1 \right)\,\sigma_3 -c\left(q_2 \right)\,s\left(q_1 \right)\,\sigma_2 +s\left(q_1 \right)\,s\left(q_2 \right)\,s\left(q_5 \right)\,s\left(q_6 \right) & c\left(q_5 \right)\,s\left(q_1 \right)\,s\left(q_2 \right)+c\left(q_1 \right)\,s\left(q_4 \right)\,s\left(q_5 \right)+c\left(q_2 \right)\,c\left(q_4 \right)\,s\left(q_1 \right)\,s\left(q_5 \right) & d_2 \,c\left(q_1 \right)+q_3 \,s\left(q_1 \right)\,s\left(q_2 \right)+d_6 \,c\left(q_5 \right)\,s\left(q_1 \right)\,s\left(q_2 \right)+d_6 \,c\left(q_1 \right)\,s\left(q_4 \right)\,s\left(q_5 \right)+d_6 \,c\left(q_2 \right)\,c\left(q_4 \right)\,s\left(q_1 \right)\,s\left(q_5 \right)\\
-s\left(q_2 \right)\,\sigma_1 -c\left(q_2 \right)\,c\left(q_6 \right)\,s\left(q_5 \right) & s\left(q_2 \right)\,\sigma_2 +c\left(q_2 \right)\,s\left(q_5 \right)\,s\left(q_6 \right) & c\left(q_2 \right)\,c\left(q_5 \right)-c\left(q_4 \right)\,s\left(q_2 \right)\,s\left(q_5 \right) & q_3 \,c\left(q_2 \right)+d_6 \,c\left(q_2 \right)\,c\left(q_5 \right)-d_6 \,c\left(q_4 \right)\,s\left(q_2 \right)\,s\left(q_5 \right)\\
-0 & 0 & 0 & 1
+    -s(q_1)\,\sigfour - c(q_1)\,c(q_2)\,\sigone - c(q_1)\,s(q_2)\,s(q_5)\,c(q_6) &
+    c(q_1)\,s(q_2)\,s(q_5)\,s(q_6) - c(q_1)\,c(q_2)\,\sigtwo - s(q_1)\,\sigthree &
+    \sigfive &
+    q_3\,c(q_1)\,s(q_2) - d_2\,s(q_1) + d_6\,\sigfive \\[6pt]
+
+    c(q_1)\,\sigfour - s(q_1)\,c(q_2)\,\sigone - s(q_1)\,s(q_2)\,s(q_5)\,c(q_6) &
+    c(q_1)\,\sigthree - s(q_1)\,c(q_2)\,\sigtwo + s(q_1)\,s(q_2)\,s(q_5)\,s(q_6) &
+    \sigsix &
+    d_2\,c(q_1) + q_3\,s(q_1)\,s(q_2) + d_6\,\sigsix \\[6pt]
+
+    s(q_2)\,\sigone - c(q_2)\,s(q_5)\,c(q_6) &
+    s(q_2)\,\sigtwo + c(q_2)\,s(q_5)\,s(q_6) &
+    \sigseven &
+    q_3\,c(q_2) + d_6\,\sigseven \\[6pt]
+
+    0 & 0 & 0 & 1
 \end{pmatrix}
-$}
-
-\vspace{0.5em}
-\noindent Dove:
-\vspace{-0.5em}
-
-\[
-\begin{aligned}
-\sigma_1 &= s\left(q_4 \right)\,s\left(q_6 \right)-c\left(q_4 \right)\,c\left(q_5 \right)\,c\left(q_6 \right) &\hspace{2.2cm} \sigma_3 &= c\left(q_4 \right)\,c\left(q_6 \right)-c\left(q_5 \right)\,s\left(q_4 \right)\,s\left(q_6 \right) \\
-\sigma_2 &= c\left(q_6 \right)\,s\left(q_4 \right)+c\left(q_4 \right)\,c\left(q_5 \right)\,s\left(q_6 \right) &\hspace{2.2cm} \sigma_4 &= c\left(q_4 \right)\,s\left(q_6 \right)+c\left(q_5 \right)\,c\left(q_6 \right)\,s\left(q_4 \right)
-\end{aligned}
 \]
 \end{matlabsymbolicoutput}
-\end{minipage}
 
+\vspace{12pt}
+\noindent\textbf{Dove le espressioni ausiliarie $\symbf{\sigma}_i$ e le abbreviazioni trigonometriche sono definite come:}
+\[
+\begin{aligned}
+\sigone   &= s(q_4)\,s(q_6) - c(q_4)\,c(q_5)\,c(q_6) &\hspace{2.2cm} \sigfive  &= c(q_1)\,s(q_2)\,c(q_5) - s(q_1)\,s(q_4)\,s(q_5) + c(q_1)\,c(q_2)\,c(q_4)\,s(q_5) \\[6pt]
+\sigtwo   &= s(q_4)\,c(q_6) + c(q_4)\,c(q_5)\,s(q_6) &\hspace{2.2cm} \sigsix   &= s(q_1)\,s(q_2)\,c(q_5) + c(q_1)\,s(q_4)\,s(q_5) + s(q_1)\,c(q_2)\,c(q_4)\,s(q_5) \\[6pt]
+\sigthree &= c(q_4)\,c(q_6) - s(q_4)\,c(q_5)\,s(q_6) &\hspace{2.2cm} \sigseven &= c(q_2)\,c(q_5) - s(q_2)\,c(q_4)\,s(q_5) \\[6pt]
+\sigfour  &= c(q_4)\,s(q_6) + s(q_4)\,c(q_5)\,c(q_6) &\hspace{2.2cm} \mathrlap{c(q_i) \triangleq \cos(q_i), \quad s(q_i) \triangleq \sin(q_i)}\phantom{\sigseven} &
+\end{aligned}
+\]
+\end{minipage}
 \end{lrbox}
 \noindent\rotatebox{90}{\usebox{\rotpagebox}}
 \end{document}
