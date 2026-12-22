@@ -20,15 +20,6 @@ Raccolta di appunti universitari scritti in LaTeX, organizzati per materia in ca
 └── README.md
 ```
 
-### Riepilogo dei corsi
-
-| Cartella | File `.tex` presenti | Stato attuale |
-| --- | :---: | --- |
-| `DeepLearningAndRobotPerception/` | 14 | Moduli numerati da `01)` a `15)` (con `06)` assente) |
-| `InformationAndEstimationTheory/` | 0 | Cartella presente ma attualmente vuota |
-| `NonLinearAndRobustControl/` | 1 | Dispensa sulla vettorizzazione di equazioni matriciali lineari |
-| `VirtualNetworksAndCloudComputing/` | 7 | Moduli numerati da `1)` a `4)` (con sottomoduli `2.x` e `3.x`) |
-
 ### Dettaglio dei moduli per corso
 
 #### `DeepLearningAndRobotPerception`
@@ -52,13 +43,11 @@ Raccolta di appunti universitari scritti in LaTeX, organizzati per materia in ca
 
 #### `InformationAndEstimationTheory`
 
-Cartella predisposta nella root del repository ma attualmente priva di file `.tex`.
+Cartella Predisposta Per Contenere I File `.tex` Degli Appunti Del Corso
 
 #### `NonLinearAndRobustControl`
 
-| File | Argomenti principali (da titolo e sezioni `.tex`) |
-| --- | --- |
-| `2) Handout Vectorization.tex` | Risoluzione di uguaglianze matriciali lineari tramite vettorizzazione e teoria dei sistemi lineari |
+Cartella Predisposta Per Contenere I File `.tex` Degli Appunti Del Corso
 
 #### `VirtualNetworksAndCloudComputing`
 
