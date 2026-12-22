@@ -1,0 +1,106 @@
+# ==============================================================================
+# 1. OUTPUT LATEX COMPILATI E GRAFICI VETTORIALI
+# ==============================================================================
+*.pdf
+*.dvi
+*.xdv
+*-converted-to.*
+latex.out/
+
+# Eccezione: mantieni tracciati eventuali grafici PDF nelle cartelle immagini
+!**/Images/**/*.pdf
+!**/*_Images/**/*.pdf
+
+# ==============================================================================
+# 2. FILE AUSILIARI, LOG, BIBLIOGRAFIA E SYNCTEX (LATEX)
+# ==============================================================================
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+*.loa
+*.fmt
+*.fot
+*.pre
+
+# SyncTeX
+*.synctex*
+*.pdfsync
+
+# Bibliografia (BibTeX / BibLaTeX / Biber)
+*.bbl*
+*.bcf*
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Indici, glossari e Beamer
+*.idx
+*.ilg
+*.ind
+*.ist
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.thm
+*.nav
+*.snm
+*.vrb
+
+# ==============================================================================
+# 3. PACCHETTI LATEX SPECIALI (MINTED, TIKZ EXTERNALIZE)
+# ==============================================================================
+_minted*
+*.pyg
+*.dpth
+*.md5
+*.auxlock
+
+# ==============================================================================
+# 4. DIPENDENZE NODE.JS (PRETTIER LATEX)
+# ==============================================================================
+node_modules/
+package-lock.json
+
+# ==============================================================================
+# 5. SCRIPT DI SUPPORTO (PYTHON / MATLAB)
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*.asv
+
+# ==============================================================================
+# 6. EDITOR, AI AGENTS E FILE PERSONALI
+# ==============================================================================
+.vscode/
+.agents/
+promptRiscrizione.md
+promptReinforcement.md
+promptAppuntiVirtualNetworks.md
+
+# ==============================================================================
+# 7. BACKUP, TEMPORANEI, ARCHIVI E SISTEMA OPERATIVO
+# ==============================================================================
+*.bak*
+*.backup
+*.sav
+*.tmp
+*~
+*.swp
+.*.swp
+*.rar
+*.zip
+*.7z
+*.tar.gz
+.DS_Store
+Thumbs.db
+desktop.ini
