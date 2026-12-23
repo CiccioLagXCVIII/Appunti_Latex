@@ -233,6 +233,7 @@
 \maketitle
 
 \section{Architettura Di Rete E Modelli Di Riferimento}
+\label{sec:modelli_rete}
 
 La progettazione dei moderni sistemi telematici, delle infrastrutture \emph{cloud} e delle reti virtualizzate affonda le proprie radici teoriche nei modelli di rete a strati. L'astrazione a livelli permette di scomporre un problema complesso — la trasmissione affidabile ed efficiente di flussi informativi tra processi eterogenei eseguiti su nodi fisicamente distribuiti — in sotto-problemi indipendenti, standardizzati e cooperanti.
 
@@ -296,10 +297,10 @@ Fornisce i protocolli per l'interazione diretta con i servizi utente e i sistemi
 \end{itemize}
 
 \subsubsection{Livello Di Trasporto}
-Realizza la comunicazione logica di processo end-to-end avvalendosi di identificatori noti come porte:
+Realizza la comunicazione logica di processo end-to-end avvalendosi di identificatori noti come porte (trattazione completa e confronto nella Sezione~\ref{sec:trasporto_tcp_udp}):
 \begin{itemize}
-    \item \textbf{TCP} (\emph{Transmission Control Protocol}, RFC 793): protocollo orientato alla connessione (\emph{connection-oriented}) che garantisce consegna affidabile, ordinata e priva di duplicazioni dei flussi di byte, implementando controllo di flusso (\emph{sliding window}) e controllo della congestione.
-    \item \textbf{UDP} (\emph{User Datagram Protocol}, RFC 768): protocollo non orientato alla connessione (\emph{connectionless}), privo di meccanismi di riscontro (\emph{acknowledgement}), controllo di sequenza o ritrasmissione. Caratterizzato da bassissimo \emph{overhead} e latenze minime, delega interamente l'eventuale controllo di affidabilità alla logica applicativa.
+    \item \textbf{TCP} (\emph{Transmission Control Protocol}, RFC 793): protocollo orientato alla connessione (\emph{connection-oriented}) che garantisce consegna affidabile, ordinata e con controllo di flusso e congestione.
+    \item \textbf{UDP} (\emph{User Datagram Protocol}, RFC 768): protocollo non orientato alla connessione (\emph{connectionless}) a basso \emph{overhead}, privo di riscontri e ritrasmissioni native.
 \end{itemize}
 
 \subsubsection{Livello Di Rete}
@@ -399,9 +400,10 @@ Nelle topologie Ethernet primitive (\emph{Early Ethernet}), i nodi erano interco
 
 Tale configurazione presenta intrinseci limiti di scalabilità e prestazioni dovuti al fenomeno della contesa del canale. Qualora due o più stazioni tentino di trasmettere contemporaneamente sul mezzo condiviso, i relativi segnali si sovrappongono, corrompendo l'informazione: si verifica una collisione.
 
-L'evoluzione tecnologica ha introdotto lo switch (commutatore) a Livello 2. Lo switch implementa un'architettura di commutazione a pacchetto di tipo \emph{store-and-forward} (o \emph{cut-through}), analizzando l'indirizzo MAC di destinazione della trama per inoltrarla selettivamente sulla sola porta fisica a cui è collegato il nodo ricevente. Di conseguenza, ciascuna porta di uno switch costituisce un circuito di comunicazione indipendente che può operare in modalità bidirezionale simultanea (Full-Duplex), confinando ed eliminando del tutto le collisioni tra host dedicati.
+L'evoluzione tecnologica ha introdotto lo switch (commutatore) a Livello 2. Lo switch implementa un'architettura di commutazione a pacchetto di tipo \emph{store-and-forward} (o \emph{cut-through}), analizzando l'indirizzo MAC di destinazione della trama per inoltrarla selettivamente sulla sola porta fisica a cui è collegato il nodo ricevente. Di conseguenza, lo switch isola il traffico di ciascuna porta su un circuito indipendente, ponendo le basi per l'eliminazione delle collisioni analizzata nella Sezione~\ref{subsec:domini_collisione}.
 
 \subsection{Domini Di Collisione E Il Meccanismo CSMA/CD}
+\label{subsec:domini_collisione}
 
 Per formalizzare rigorosamente l'impatto topologico delle tecnologie di commutazione, si definiscono due concetti cardine dell'ingegneria di rete:
 
@@ -424,6 +426,7 @@ Per coordinare l'accesso su tali mezzi condivisi, Ethernet adotta l'algoritmo CS
 Lo switch di rete segmenta fisicamente i domini di collisione: ogni interfaccia dello switch corrisponde a un dominio di collisione indipendente. Se a ogni porta è collegato un singolo host operativo in Full-Duplex, le collisioni vengono del tutto sradicate alla base.
 
 \subsection{Domini Di Broadcast E Indirizzi Di Diffusione}
+\label{subsec:domini_broadcast}
 
 Mentre lo switch isola i domini di collisione, esso si comporta diversamente nei confronti del traffico di diffusione.
 
@@ -498,10 +501,11 @@ Poiché le intestazioni della trama (6 byte D.MAC + 6 byte S.MAC + 2 byte Type) 
 Se il pacchetto IP generato dal livello di rete ha una dimensione inferiore a 46 byte, lo strato di collegamento provvede all'inserimento di bit di riempimento (\textbf{Padding}) per saturare la trama fino alla soglia dei 64 byte.
 
 \subsubsection{Motivazione Della Lunghezza Massima (1518 Byte) E MTU}
+\label{subsec:mtu_max_frame}
 All'estremo opposto, la dimensione massima di 1518 byte — corrispondente a una MTU (\emph{Maximum Transmission Unit}) a livello IP di 1500 byte — rappresenta un compromesso ingegneristico tra:
 \begin{itemize}
     \item Efficienza trasmissiva: un pacchetto di grandi dimensioni riduce l'incidenza percentuale dell'\emph{overhead} dovuto alle intestazioni;
-    \item Equità e latenza: su un mezzo condiviso a commutazione di pacchetto, trame eccessivamente lunghe monopolizzerebbero il canale monopolizzando i buffer di commutazione e introducendo un degrado inaccettabile (\emph{jitter} e ritardo di accodamento) per il traffico interattivo e sensibile alla latenza;
+    \item Equità e latenza: su un mezzo condiviso a commutazione di pacchetto, trame eccessivamente lunghe monopolizzerebbero il canale e saturerebbero i buffer di commutazione, introducendo un degrado inaccettabile (\emph{jitter} e ritardo di accodamento) per il traffico interattivo e sensibile alla latenza;
     \item Probabilità di errore: all'aumentare della lunghezza di un pacchetto, aumenta la probabilità che un singolo bit corrotto richieda la ritrasmissione dell'intero blocco.
 \end{itemize}
 
@@ -539,7 +543,7 @@ La destinazione operativa di una trama Ethernet è determinata dal valore assunt
 
     % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_1"] Flusso di trasmissione di una trama Broadcast verso l'indirizzo all-ones con ricezione obbligatoria da parte di tutti i nodi — Slide 21 / Pagina 21 del PDF
 
-    \item \textbf{Indirizzo MAC Broadcast}: Indirizzo speciale composto da 48 bit tutti posti a uno, la cui notazione esadecimale è \texttt{FF-FF-FF-FF-FF-FF}. È inteso per recapitare il pacchetto indistintamente a tutti i terminali attivi sul segmento di rete. Può essere utilizzato solo come indirizzo di destinazione.
+    \item \textbf{Indirizzo MAC Broadcast}: Già introdotto nella Sezione~\ref{subsec:domini_broadcast} (\texttt{FF-FF-FF-FF-FF-FF}, tutti i $48\text{ bit}$ posti a uno), è destinato a tutti i terminali attivi sul segmento locale e può essere utilizzato esclusivamente come indirizzo di destinazione.
 
     % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_1"] Flusso di trasmissione di una trama Multicast diretta a un gruppo specifico di nodi in ascolto — Slide 22 / Pagina 22 del PDF
 
@@ -599,6 +603,7 @@ Per evitare la saturazione della tabella e garantire l'adattamento ai cambiament
 \newpage
 
 \section{Il Livello Di Rete Ed Il Protocollo IPv4}
+\label{sec:ipv4}
 
 Mentre il livello di collegamento garantisce la consegna delle trame entro i confini dello stesso segmento locale, il Livello Di Rete presiede all'interconnessione globale eterogenea, astraendo le peculiarità trasmissive sottostanti mediante un'infrastruttura di indirizzamento universale.
 
@@ -615,6 +620,7 @@ Le responsabilità primarie dello strato di rete includono:
 \end{itemize}
 
 \subsection{Formato Dell'Intestazione IPv4}
+\label{subsec:ipv4_header}
 
 Il protocollo base della rete Internet è IPv4 (\emph{Internet Protocol Version 4}). Un pacchetto IPv4 è strutturato in una sezione di intestazione (\emph{header}) e una sezione dati (\emph{payload}). L'intestazione ha una dimensione minima prefissata di 20 byte, estensibile fino a un massimo di 60 byte mediante campi opzionali.
 
@@ -660,124 +666,54 @@ L'intestazione si sviluppa su parole da 32 bit e comprende i campi analiticament
     \item \textbf{Padding} (variabile): sequenza di bit posti a zero inseriti in coda alle opzioni al solo scopo di allineare la lunghezza totale dell'header su un multiplo intero di 32 bit (4 byte).
 \end{itemize}
 
-\newpage
-
-\section{Quadro Comparativo Dei Protocolli Di Trasporto}
-
-A completamento dell'infrastruttura di comunicazione, il Livello Di Trasporto si incarica di colmare il divario funzionale intercorrente tra il servizio di inoltro a pacchetto non garantito fornito da IP a livello di rete e le eterogenee necessità di affidabilità richieste dalle applicazioni distribuite.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_1"] Rappresentazione concettuale del livello di trasporto orientato alle porte e connessioni end-to-end — Slide 8 / Pagina 8 del PDF
-
-\subsection{Confronto Architetturale: TCP Versus UDP}
-
-I due protocolli fondamentali dello strato di trasporto riflettono filosofie progettuali radicalmente disaccoppiate:
-
-\begin{itemize}
-    \item \textbf{TCP (\emph{Transmission Control Protocol})}: Standardizzato nella RFC 793, è un protocollo rigorosamente orientato alla connessione (\emph{connection-oriented}). Prima che qualunque scambio di dati abbia luogo, i due endpoint stabiliscono un canale logico bidirezionale mediante la sequenza a tre vie nota come Three-Way Handshake (\texttt{SYN} $\to$ \texttt{SYN-ACK} $\to$ \texttt{ACK}). TCP garantisce:
-    \begin{itemize}[noitemsep]
-        \item Trasferimento ordinato e integro dei dati mediante numeri di sequenza progressivi e riscontri (\emph{acknowledgements});
-        \item Rilevazione e ritrasmissione automatica dei segmenti perduti o corrotti;
-        \item Controllo di flusso basato su finestra scorrevole (\emph{sliding window}) per non saturare il ricevitore;
-        \item Controllo di congestione dinamico per non sovraccaricare i router di transito.
-    \end{itemize}
-    Tali proprietà introducono un costo in termini di latenza addizionale e un \emph{overhead} d'intestazione minimo di 20 byte per ciascun segmento.
-
-    \item \textbf{UDP (\emph{User Datagram Protocol})}: Standardizzato nella RFC 768, è un protocollo non orientato alla connessione (\emph{connectionless}). Non richiede alcuna fase preliminare di inizializzazione della sessione e non mantiene traccia dello stato interno. I pacchetti (datagrammi) vengono inviati in modo indipendente:
-    \begin{itemize}[noitemsep]
-        \item Nessuna garanzia di consegna né di preservazione dell'ordine temporale;
-        \item Nessun meccanismo integrato di controllo di flusso o congestione;
-        \item Intestazione estremamente compatta di soli 8 byte.
-    \end{itemize}
-    UDP costituisce la scelta preferenziale per servizi interattivi in tempo reale (streaming audio/video, videoconferenza, gaming online, telefonia VoIP) in cui la tempestività prevale sulla ritrasmissione tardiva del dato, o per protocolli transazionali rapidi (DNS, SNMP, DHCP, TFTP).
-\end{itemize}
-
-La tabella~\ref{tab:tcp_udp_comparison} formalizza il confronto sinottico tra le due filosofie trasmissive.
-
-\begin{table}[H]
-    \centering
-    \caption{Confronto esaustivo tra le caratteristiche operative dei protocolli TCP e UDP.}
-    \label{tab:tcp_udp_comparison}
-    \begin{tabularx}{\textwidth}{l X X}
-        \toprule
-        \textbf{Caratteristica} & \textbf{TCP (RFC 793)} & \textbf{UDP (RFC 768)} \\
-        \midrule
-        Orientamento alla connessione & Sì (richiede Three-Way Handshake) & No (emissione immediata senza negoziazione) \\
-        Affidabilità di consegna & Garantita (ritrasmissioni con timeout) & \emph{Best-effort} (nessuna ritrasmissione nativa) \\
-        Ordinamento dei dati & Garantito tramite numeri di sequenza & Non garantito (possibile ricezione disordinata) \\
-        Controllo di flusso & Presente (finestra dinamica del ricevitore) & Assente \\
-        Controllo di congestione & Presente (algoritmi \emph{Slow Start}, \emph{AIMD}) & Assente \\
-        Dimensione intestazione & Minimo 20 byte (fino a 60 byte con opzioni) & Fisso a 8 byte \\
-        Comunicazione supportata & Esclusivamente punto-a-punto (Unicast) & Unicast, Broadcast e Multicast \\
-        Applicazioni tipiche & HTTP, HTTPS, FTP, SSH, SMTP & DNS, DHCP, TFTP, RTP/RTCP, VoIP \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-L'assimilazione puntuale di questi concetti fondativi — incapsulamento, discriminazione dei formati Ethernet, demultiplazione a livelli mediante porte e campi protocollo, topologia a commutazione L2 e instradamento L3 — costituisce il prerequisito indispensabile per comprendere le architetture evolute di virtualizzazione di rete, l'incapsulamento \emph{overlay} (quale VxLAN) e i meccanismi di disaccoppiamento tra piano dati e piano di controllo tipici del paradigma \emph{Software-Defined Networking} (SDN).
-
-% AA ---------------------------------------
-
-\section{Architettura Dell'Intestazione IPv4 E Meccanismi Di Trasporto}
-
-\subsection{Richiamo Fondamentale: Il Livello Di Rete Nel Modello A Strati}
-Nel modello architetturale di riferimento TCP/IP, il livello di rete (\emph{Network Layer} o \emph{Internet Layer}) ha il compito primario di fornire un servizio di consegna dei dati \emph{best-effort}, non orientato alla connessione e non affidabile, tra host terminali potenzialmente situati su reti geograficamente eterogenee e topologicamente distanti. L'unità informativa fondamentale scambiata a questo strato è il datagramma IP (o pacchetto IP).
-
-A differenza del livello di collegamento (\emph{Data Link Layer}), che gestisce la trasmissione di trame (frame) all'interno di un singolo segmento fisico o logico condiviso (dominio di collisione o di broadcast L2), il livello di rete si occupa dell'instradamento (\emph{routing}) multi-hop. Per consentire ai commutatori di livello 3 (router) di analizzare, frammentare, instradare e recapitare correttamente il traffico, il protocollo IPv4 antepone al carico utile (\emph{payload}, tipicamente fornito dai protocolli di livello di trasporto quali TCP o UDP) un'intestazione strutturata (\emph{IP header}), i cui campi governano la semantica della trasmissione.
 
 \subsection{Frammentazione Del Datagramma IP (\emph{Packet Fragmentation})}
-Uno dei compiti critici svolti dal livello di rete risiede nella gestione delle disomogeneità fisiche dei mezzi trasmissivi attraversati dal pacchetto lungo il percorso da sorgente a destinazione. Ogni tecnologia di livello di collegamento stabilisce un limite superiore alla dimensione massima della trama dati che può essere fisicamente trasportata; tale parametro prende il nome di Maximum Transmission Unit (MTU). Ad esempio, la tecnologia Ethernet standard impone un vincolo di MTU pari a \SI{1500}{\byte}.
+\label{subsec:frammentazione_ip}
+Uno dei compiti critici svolti dal livello di rete risiede nella gestione delle disomogeneità fisiche dei mezzi trasmissivi attraversati dal pacchetto lungo il percorso da sorgente a destinazione. Come introdotto nella Sezione~\ref{subsec:mtu_max_frame}, ogni tecnologia di livello di collegamento fissa un limite superiore alla dimensione massima della trama trasportabile, la \emph{Maximum Transmission Unit} (MTU; pari a \SI{1500}{\byte} su Ethernet standard).
 
-Quando la dimensione complessiva di un pacchetto IP (comprendente intestazione e carico utile) supera l'MTU del collegamento di rete successivo lungo il cammino di instradamento, il router non è in grado di inoltrarlo come blocco unitario. In assenza di meccanismi alternativi, il pacchetto verrebbe scartato. Per evitare tale perdita, il protocollo IPv4 integra nativamente la funzione di frammentazione: il datagramma originale viene suddiviso in due o più frammenti autonomi di dimensioni inferiori o uguali all'MTU della tratta da impegnare, ciascuno dotato di una propria intestazione IP opportunamente configurata per consentirne il futuro riassemblaggio.
+Quando la dimensione complessiva di un pacchetto IP (intestazione più carico utile) supera l'MTU del collegamento successivo, il router non è in grado di inoltrarlo come blocco unitario: per evitare lo scarto, il protocollo IPv4 suddivide il datagramma originale in due o più frammenti autonomi di dimensione inferiore o uguale all'MTU della tratta da impegnare, ciascuno dotato di una propria intestazione IP opportunamente configurata.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Schema del pacchetto IP con focus sui campi di frammentazione (Identification, Flags, Fragment Offset) e diagramma di Host A che frammenta un pacchetto verso Host B — Slide 1 / Pagina 1 del PDF
 
-La ricostruzione del datagramma originario non avviene solitamente nodo per nodo (il che imporrebbe un pesante overhead elaborativo e di memorizzazione sui router di transito), bensì esclusivamente presso l'host di destinazione finale (\emph{end-to-end reassembly}). Per governare in modo deterministico questo meccanismo, l'intestazione IPv4 impiega tre campi dedicati:
+La ricostruzione del datagramma originario non avviene solitamente nodo per nodo (il che imporrebbe un pesante \emph{overhead} elaborativo e di memorizzazione sui router di transito), bensì esclusivamente presso l'host di destinazione finale (\emph{end-to-end reassembly}). Per governare in modo deterministico questo meccanismo si utilizzano i campi \textbf{Identification}, \textbf{Flags} e \textbf{Fragment Offset} definiti nella Sezione~\ref{subsec:ipv4_header}:
 \begin{enumerate}
-    \item \textbf{Identification} (16 bit): questo campo contiene un valore numerico progressivo o pseudocasuale generato dall'host mittente per ogni pacchetto originario. Tutti i frammenti generati a partire dal medesimo pacchetto ereditano lo stesso valore di Identification. In fase di ricezione, la destinazione sfrutta questo identificativo, congiuntamente all'indirizzo IP sorgente, per discriminare e raggruppare i frammenti appartenenti alla medesima unità informativa.
-    \item \textbf{Flags} (3 bit): campo di controllo formato da tre flag logici:
-    \begin{itemize}
-        \item \emph{Reserved bit} (Bit 0): bit riservato per sviluppi futuri, vincolato per specifica allo zero logico ($0$).
-        \item \emph{Don't Fragment} (DF, Bit 1): flag che controlla l'autorizzazione alla frammentazione. Se impostato a $1$, indica esplicitamente che il pacchetto non deve essere frammentato da alcun router di transito; se tale pacchetto incontra un link con MTU inferiore alla propria dimensione, il router è costretto a scartarlo e a notificare l'errore al mittente mediante un apposito messaggio ICMP. Se impostato a $0$, la frammentazione è formalmente autorizzata.
-        \item \emph{More Fragment} (MF, Bit 2): flag indicatore di continuazione. Il valore $1$ segnala che il frammento corrente non è l'ultimo del flusso, indicando alla destinazione che deve attendere ulteriori segmenti; il valore $0$ contraddistingue in modo univoco l'ultimo frammento della catena (o un pacchetto non frammentato).
-    \end{itemize}
-    \item \textbf{Fragment Offset} (13 bit da standard RFC 791, talvolta schematizzato didatticamente come campo a 12/13 bit a seconda del tracciamento): definisce la posizione relativa (\emph{offset}) del frammento di dati corrente all'interno del payload del pacchetto originale non frammentato. Per massimizzare l'intervallo rappresentabile con un numero ridotto di bit, l'offset non misura i singoli byte, ma opera in blocchi elementari di 8 byte (64 bit). Pertanto, il valore numerico inserito nell'header deve essere moltiplicato per 8 per risalire alla reale posizione in byte:
+    \item \textbf{Identification}: il valore numerico progressivo o pseudocasuale generato dal mittente viene ereditato da tutti i frammenti dello stesso pacchetto originario; la destinazione lo combina con l'indirizzo IP sorgente per discriminare e raggruppare i frammenti appartenenti alla medesima unità informativa.
+    \item \textbf{Flags}: il bit \emph{Don't Fragment} (DF) controlla l'autorizzazione alla frammentazione: posto a $1$ obbliga i router a scartare il pacchetto se eccede l'MTU della tratta (inviando una notifica ICMP al mittente), mentre posto a $0$ autorizza formalmente la suddivisione. Il bit \emph{More Fragments} (MF) segnala la continuazione ($1$ per i frammenti intermedi, $0$ per l'ultimo frammento della catena o per un pacchetto non frammentato); il bit riservato resta fissato a $0$.
+    \item \textbf{Fragment Offset}: per ricavare la reale posizione in byte del payload trasportato dal frammento rispetto al datagramma originario, il valore inserito nell'header (espresso in blocchi elementari da 8 byte) va moltiplicato per 8:
     \[
     \text{Posizione del byte iniziale} = \text{Fragment Offset} \times 8
     \]
-    La combinazione coordinata del campo \emph{Fragment Offset} e del bit \emph{More Fragment} permette al ricevitore di ricomporre il payload originario collocando ogni porzione di dati nella corretta sequenza ordinata, rilevando tempestivamente eventuali buchi dovuti a perdite di frammenti.
+    La combinazione coordinata di \emph{Fragment Offset} e \emph{More Fragments} consente al ricevitore di ricomporre il payload nell'ordine corretto e di rilevare tempestivamente eventuali buchi dovuti a frammenti perduti.
 \end{enumerate}
 
 \subsection{Il Meccanismo Di Time To Live (TTL)}
-In un'infrastruttura di rete a commutazione di pacchetto, anomalie transitorie di convergenza nei protocolli di routing (ad esempio durante l'esecuzione dell'algoritmo di Bellman-Ford in protocolli \emph{distance-vector} o per errori umani nella definizione di rotte statiche) possono dar luogo a anelli di instradamento (\emph{routing loops}). In una situazione di loop, due o più router instradano ciclicamente lo stesso pacchetto l'uno verso l'altro. Senza un vincolo esplicito sulla vita del pacchetto, esso continuerebbe a orbitare indefinitamente, consumando banda trasmissiva e risorse computazionali fino a saturare i canali di trasmissione e causare congestione e collasso del servizio.
+\label{subsec:meccanismo_ttl}
+In un'infrastruttura a commutazione di pacchetto, anomalie transitorie di convergenza nei protocolli di routing (ad esempio durante l'esecuzione dell'algoritmo di Bellman-Ford nei protocolli \emph{distance-vector}) o errori umani nella definizione di rotte statiche possono generare anelli di instradamento (\emph{routing loops}), in cui due o più router inoltrano ciclicamente lo stesso pacchetto l'uno verso l'altro. Senza un vincolo esplicito sulla vita del pacchetto, esso continuerebbe a circolare indefinitamente, saturando banda e risorse computazionali fino al collasso del servizio.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Decremento del valore TTL da 255 a 254 e 253 attraverso il passaggio tra router intermedi da Host A a Host B — Slide 2 / Pagina 2 del PDF
 
-Per scongiurare il fenomeno del blocco permanente, l'intestazione IPv4 implementa il campo Time to Live (TTL):
+Per prevenire questo blocco permanente interviene il campo \textbf{Time to Live (TTL)} descritto nella Sezione~\ref{subsec:ipv4_header}:
 \begin{itemize}
-    \item \textbf{Dimensione e funzione}: il campo ha una dimensione di 8 bit, consentendo di rappresentare un intero compreso nell'intervallo $[0, 255]$. Sebbene originariamente pensato per misurare il tempo di vita residuo in secondi, nell'ingegneria di rete moderna il TTL funge da contatore di transiti (\emph{hop counter}).
-    \item \textbf{Regola di decremento}: l'host sorgente inizializza il campo a un valore predefinito (tipicamente 64, 128 o 255 a seconda dello stack del sistema operativo). Ogni volta che un pacchetto attraversa un apparato di livello 3 (router), tale dispositivo elabora l'intestazione e decrementa il valore del TTL esattamente di 1:
+    \item \textbf{Ruolo operativo}: sebbene originariamente pensato come tempo di vita residuo in secondi, nell'ingegneria di rete moderna funge da contatore di transiti (\emph{hop counter}) nell'intervallo $[0, 255]$.
+    \item \textbf{Regola di decremento}: la sorgente inizializza il campo a un valore predefinito (tipicamente 64, 128 o 255 a seconda dello stack del sistema operativo). Ogni apparato di livello 3 attraversato decrementa il TTL esattamente di $1$:
     \[
     \text{TTL}_{\text{nuovo}} = \text{TTL}_{\text{precedente}} - 1
     \]
-    \item \textbf{Scarto del pacchetto}: non appena un router riceve un pacchetto e, applicando la riduzione, rileva che $\text{TTL} = 0$, il pacchetto viene scartato (\emph{dropped}) ed eliminato dai buffer di memoria.
-    \item \textbf{Segnalazione dell'evento}: contestualmente allo scarto per azzeramento del TTL, il router che ha eliminato il frame genera un messaggio diagnostico di errore ICMP (\emph{Time Exceeded}) e lo trasmette all'indirizzo IP della sorgente originaria ricavato dall'header del pacchetto terminato, a patto che la generazione di messaggi ICMP di errore non sia stata disabilitata per criteri di sicurezza o di \emph{rate limiting} sulle interfacce dell'apparato.
+    \item \textbf{Scarto e segnalazione}: quando un router rileva $\text{TTL} = 0$ dopo la riduzione, scarta il pacchetto dai buffer di memoria e genera un messaggio ICMP \emph{Time Exceeded} verso l'indirizzo IP sorgente ricavato dall'header, a condizione che la generazione di errori ICMP non sia stata disabilitata per criteri di sicurezza o di \emph{rate limiting} sulle interfacce dell'apparato.
 \end{itemize}
 
 \subsection{Demultiplazione Con Il Campo Protocol}
-L'architettura TCP/IP poggia sul principio della stratificazione e del multiplexing/demultiplexing dei flussi informativi. Un singolo host o interfaccia di rete gestisce contemporaneamente sessioni applicative concorrenti incapsulate in protocolli differenti di livello superiore. Il compito di indirizzare il payload estratto dal datagramma IP al corretto modulo software o processo dello strato superiore è demandato al campo Protocol.
+\label{subsec:demultiplazione_protocol}
+L'architettura TCP/IP poggia sul principio di multiplexing/demultiplexing tra flussi applicativi e protocolli differenti di livello superiore gestiti contemporaneamente dallo stesso host. Tale indirizzamento interno è affidato al campo \textbf{Protocol} dell'intestazione IPv4 (Sezione~\ref{subsec:ipv4_header}), un codice numerico univoco standardizzato dalla IANA (\emph{Internet Assigned Numbers Authority}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Demultiplazione del pacchetto IP verso lo strato superiore basata sui valori del campo Protocol (1 per ICMP, 6 per TCP, 17 per UDP) — Slide 3 / Pagina 3 del PDF
 
-Il campo \textbf{Protocol} (dimensione di 8 bit) contiene un codice numerico univoco standardizzato dalla IANA (\emph{Internet Assigned Numbers Authority}):
+In particolare, oltre al valore \texttt{2} per IGMP già richiamato, i codici più frequenti (espressi in formato esadecimale e decimale) sono:
 \begin{itemize}
-    \item Può identificare un protocollo ausiliario cooperante allo stesso livello di rete, come ad esempio l'ICMP (\emph{Internet Control Message Protocol}), associato al valore esadecimale \texttt{0x01} (valore decimale 1).
-    \item Può specificare un protocollo di trasporto di livello superiore:
-    \begin{itemize}
-        \item Transmission Control Protocol (TCP): identificato dal valore \texttt{0x06} (decimale 6).
-        \item User Datagram Protocol (UDP): identificato dal valore \texttt{0x11} (decimale 17).
-    \end{itemize}
+    \item Protocollo ausiliario allo stesso livello di rete: \textbf{ICMP} (\emph{Internet Control Message Protocol}), codice \texttt{0x01} (decimale 1).
+    \item Protocolli di trasporto di livello superiore: \textbf{TCP} (\emph{Transmission Control Protocol}), codice \texttt{0x06} (decimale 6), e \textbf{UDP} (\emph{User Datagram Protocol}), codice \texttt{0x11} (decimale 17).
 \end{itemize}
-All'arrivo del datagramma, lo strato IP della destinazione esamina questo campo e passa direttamente il blocco dati (\emph{User data}) al buffer di ricezione del driver di protocollo corrispondente.
+All'arrivo del datagramma, lo strato IP di destinazione esamina questo campo e consegna direttamente il blocco dati (\emph{User data}) al buffer di ricezione del driver di protocollo corrispondente.
 
 \newpage
 \section{Struttura Dell'Indirizzamento IPv4 E Metodologie Di Subnetting}
@@ -936,7 +872,7 @@ Una delle applicazioni più rilevanti del CIDR risiede nella Route Summarization
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Diagramma del CIDR e Route Summarization con allineamento binario di quattro reti per ricavare la rotta aggregata 192.168.8.0/21 — Slide 7 / Pagina 7 del PDF
 
-Consideriamo l'esempio mostrato nella documentazione di riferimento:
+Consideriamo il seguente esempio:
 \begin{align*}
 \text{Rete 1: } & \texttt{192.168.12.0/22} \\
 \text{Rete 2: } & \texttt{192.168.10.0/23} \\
@@ -983,7 +919,7 @@ I router posizionati lungo la rete pubblica Internet sono programmaticamente con
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Flusso di traduzione bidirezionale del NAT tra host privato 192.168.1.10, router con IP pubblico 122.1.2.1 e web server pubblico 200.1.2.3 — Slide 10 / Pagina 10 del PDF
 
-La dinamica base del NAT illustrata nelle slide procede attraverso le seguenti fasi sequenziali:
+La dinamica base del NAT procede attraverso le seguenti fasi sequenziali:
 \begin{enumerate}
     \item L'host interno (ad es. un PC con indirizzo \texttt{192.168.1.10}) emette un pacchetto diretto al web server pubblico \texttt{200.1.2.3}. Il pacchetto ha:
     \[
@@ -1037,7 +973,7 @@ Il NAPT (indicato storicamente anche come PAT o NAT Overload) costituisce l'evol
 
 Con il NAPT si ottiene una mappatura molti-a-uno o molti-a-pochi ($1:n$ o $m:n$): decine o centinaia di host interni possono condividere in contemporanea il medesimo indirizzo IP pubblico esterno. Il router distingue i singoli flussi associando a ciascun dispositivo interno una specifica porta di trasporto sorgente pubblica (\emph{translated port}).
 
-Esaminiamo la dinamica di funzionamento analitica mostrata nei dettagli esecutivi delle slide:
+Esaminiamo la dinamica di funzionamento analitica riportata di seguito:
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Esempio NAPT Fase 1: Host sorgente emette richiesta verso web server, il router seleziona porta libera e crea voce in tabella — Slide 14 / Pagina 14 del PDF
 
@@ -1196,7 +1132,7 @@ L'interazione si articola su principi rigorosi:
 \begin{enumerate}
     \item Il client generatore emette un datagramma IP contenente un messaggio ICMP Echo Request (Type 8, Code 0), popolando l'intestazione con un identificatore di processo (\emph{Identifier}) e un numero di sequenza progressivo (\emph{Sequence Number}). Contestualmente, memorizza il marcatore temporale d'invio (\emph{timestamp}).
     \item Il destinatario intercetta il messaggio, commuta il tipo in ICMP Echo Reply (Type 0, Code 0), ricopia immutati l'Identifier e il Sequence Number originari e reinvia il frame al mittente.
-    \item Il mittente rileva l'arrivo della risposta, confronta il Sequence Number con la richiesta emessa e, calcolando la differenza tra il timestamp corrente e quello di trasmissione, misura puntualmente l'RTT. L'esecuzione ciclica di più pacchetti consente di tracciare la percentuale di pacchetti persi (\emph{packet loss}) e i valori statistici minimo, medio e massimo di latenza (come evidenziato nel log di slide: 5 pacchetti trasmessi, 5 ricevuti, $0.00\%$ packet loss, RTT $\min/\text{avg}/\max = 30/40/70 \text{ ms}$).
+    \item Il mittente rileva l'arrivo della risposta, confronta il Sequence Number con la richiesta emessa e, calcolando la differenza tra il timestamp corrente e quello di trasmissione, misura puntualmente l'RTT. L'esecuzione ciclica di più pacchetti consente di tracciare la percentuale di pacchetti persi (\emph{packet loss}) e i valori statistici minimo, medio e massimo di latenza (ad esempio: 5 pacchetti trasmessi, 5 ricevuti, $0.00\%$ packet loss, RTT $\min/\text{avg}/\max = 30/40/70 \text{ ms}$).
 \end{enumerate}
 
 \subsubsection{Mappatura Topologica Multi-Hop: Tracert}
@@ -1225,22 +1161,13 @@ Il meccanismo sfrutta in modo ingegnoso la combinazione del campo TTL dell'intes
 
 \section{Livello Di Rete E Risoluzione Degli Indirizzi: Il Protocollo ARP}
 
-Nel contesto delle reti a commutazione di pacchetto basate sullo stack TCP/IP, la corretta comunicazione tra nodi richiede una cooperazione sinergica tra differenti livelli di astrazione. Prima di analizzare i meccanismi di interconnessione su larga scala e l'incapsulamento avanzato tipico delle reti virtualizzate (come i tunnel overlay VXLAN adoperati nel cloud computing), è fondamentale consolidare i principi di risoluzione degli indirizzi locali e di instradamento inter-sottorete.
-
-A livello di rete (Layer 3 del modello ISO/OSI), i nodi sono identificati da indirizzi logici, tipicamente espressi nel formato \textbf{IPv4} a $32\text{ bit}$. Tuttavia, la reale trasmissione delle trame a livello di collegamento dati (Layer 2) richiede l'impiego di indirizzi fisici hardware, noti come indirizzi \textbf{MAC} (\emph{Media Access Control}), lunghi $48\text{ bit}$. Poiché non sussiste alcun legame algebrico deterministico tra l'indirizzo logico IP assegnato a un'interfaccia e il suo indirizzo fisico MAC memorizzato sulla scheda di rete (\emph{Network Interface Card}, NIC), si rende indispensabile un meccanismo dinamico di mappatura.
-
-Tale funzione è assolta dall'\textbf{Address Resolution Protocol} (\textbf{ARP}), specificato originariamente nella RFC~826, che opera a cavallo tra il livello di collegamento e il livello di rete per consentire la corretta incapsulazione delle trame Ethernet.
+A livello di rete (Layer~3), gli host sono identificati da indirizzi logici \textbf{IPv4} a $32\text{ bit}$, mentre la trasmissione effettiva delle trame a livello di collegamento dati (Layer~2) richiede indirizzi fisici hardware \textbf{MAC} (\emph{Media Access Control}) a $48\text{ bit}$. Poiché non esiste alcun legame algebrico deterministico tra l'indirizzo logico IP assegnato a un'interfaccia e il suo indirizzo MAC memorizzato sulla scheda di rete (\emph{Network Interface Card}, NIC), è indispensabile un meccanismo dinamico di mappatura. Tale ruolo è svolto dall'\textbf{Address Resolution Protocol} (\textbf{ARP}, RFC~826), che opera tra Layer~2 e Layer~3 per consentire la corretta incapsulazione delle trame Ethernet.
 
 \begin{theorem}[Protocollo Di Risoluzione Degli Indirizzi (ARP)]
-L'\textbf{Address Resolution Protocol} (ARP) è un protocollo dello stack TCP/IP deputato a identificare dinamicamente l'indirizzo a livello di collegamento dati (\emph{MAC address}) associato a un determinato indirizzo logico di rete (\emph{IP address}) all'interno del medesimo dominio di broadcast (Layer 2).
+L'\textbf{Address Resolution Protocol} (ARP) è il protocollo dello stack TCP/IP deputato a identificare dinamicamente l'indirizzo a livello di collegamento dati (\emph{MAC address}) associato a un determinato indirizzo logico di rete (\emph{IP address}) all'interno del medesimo dominio di broadcast (Layer~2).
 \end{theorem}
 
-Nel panorama delle architetture IPv4, il protocollo ARP fornisce tre funzionalità essenziali:
-\begin{enumerate}[noitemsep]
-    \item \textbf{Risoluzione dinamica degli indirizzi}: determina il MAC address corrispondente a un indirizzo IP di destinazione noto.
-    \item \textbf{Gestione della cache ARP}: memorizza localmente e temporaneamente le corrispondenze risolte all'interno di una tabella denominata \emph{ARP table} o \emph{ARP cache}, evitando l'emissione ripetitiva di richieste broadcast per ogni singolo pacchetto da trasmettere.
-    \item \textbf{Rilevamento dei conflitti d'indirizzo}: attraverso il meccanismo di \emph{Gratuitous ARP}, un host può verificare la presenza di indirizzi IP duplicati all'interno del segmento di rete locale prima di attestarne l'assegnazione alla propria interfaccia.
-\end{enumerate}
+Oltre alla risoluzione vera e propria, nelle architetture IPv4 il protocollo ARP gestisce localmente e temporaneamente le corrispondenze apprese in una \emph{ARP table} (o \emph{ARP cache}), evitando l'emissione ripetitiva di richieste broadcast per ogni singolo pacchetto, e consente --- tramite \emph{Gratuitous ARP} --- di verificare la presenza di indirizzi IP duplicati sul segmento locale prima di attestarne l'assegnazione alla propria interfaccia.
 
 \subsection{Meccanismo Operativo: Richiesta Broadcast E Risposta Unicast}
 
@@ -1293,6 +1220,7 @@ Il processo di inoltro basato su rotta (\emph{route-based packet forwarding}) se
 \end{enumerate}
 
 \subsection{Anatomia Di Una Voce Di Routing}
+\label{subsec:anatomia_voce_routing}
 
 Affinché un router possa prendere una decisione di inoltro coerente, ogni voce (\emph{routing entry}) presente nella tabella di instradamento deve contenere un nucleo informativo fondamentale:
 
@@ -1349,7 +1277,7 @@ Le informazioni di instradamento possono pervenire alla tabella di un dispositiv
 
 \subsection{Interpretazione Della Tabella Di Routing Nel Piano Di Controllo}
 
-Nelle piattaforme di rete commerciali (come i sistemi operativi Huawei VRP visualizzati nelle slide), l'ispezione della tabella di instradamento avviene mediante comandi CLI dedicati:
+Nelle piattaforme di rete commerciali (come i sistemi operativi Huawei VRP), l'ispezione della tabella di instradamento avviene mediante comandi CLI dedicati:
 
 \begin{lstlisting}[language=bash, caption={Output del comando display ip routing-table.}]
 <Quidway> display ip routing-table
@@ -1370,7 +1298,7 @@ Routing Tables: Public
 
 Ciascun campo dell'output possiede una precisa semantica:
 \begin{itemize}
-    \item \textbf{Destination/Mask}: indirizzo di rete e relativa maschera. L'indirizzo di sottorete corrispondente viene calcolato mediante l'operazione di \emph{AND bit a bit} tra l'indirizzo IP considerato e la maschera:
+    \item \textbf{Destination/Mask}: oltre al significato già visto nella Sezione~\ref{subsec:anatomia_voce_routing}, il router ricava l'indirizzo di sottorete corrispondente mediante l'operazione di \emph{AND bit a bit} tra indirizzo IP e maschera:
     \[
         \text{Subnet} = \text{IP} \;\land\; \text{Mask}
     \]
@@ -1379,11 +1307,10 @@ Ciascun campo dell'output possiede una precisa semantica:
     \item \textbf{Pre (\emph{Preference})}: indica la distanza amministrativa o preferenza del protocollo. Qualora esistano percorsi concorrenti verso la stessa identica destinazione provenienti da protocolli differenti, il sistema installa nella tabella la rotta con il \textbf{valore di preferenza più basso} (la preferenza più alta corrisponde numericamente al valore minimo).
     \item \textbf{Cost (\emph{Metric})}: definisce il costo associato al cammino. Se due rotte verso la medesima destinazione presentano identico valore di preferenza, viene preferita quella a costo inferiore. Se anche i costi coincidono, è possibile attuare un bilanciamento di carico (\emph{Equal-Cost Multi-Path}, ECMP).
     \item \textbf{Flags}: attributi di inoltro del kernel di rete, ad esempio \texttt{D} indica che la rotta è stata scaricata con successo nella \textbf{FIB} (\emph{Forwarding Information Base}) a livello di piano dati hardware, mentre \texttt{R} indica una risoluzione iterativa (\emph{route relay}).
-    \item \textbf{NextHop}: l'indirizzo del nodo successivo lungo il percorso.
-    \item \textbf{Interface}: l'interfaccia locale di uscita attraverso la quale il traffico deve essere irradiato.
+    \item \textbf{NextHop} e \textbf{Interface}: mantengono il ruolo funzionale già introdotto nella Sezione~\ref{subsec:anatomia_voce_routing} (rispettivamente indirizzo del nodo successivo e interfaccia locale di uscita).
 \end{itemize}
 
-I valori di preferenza predefiniti variano a seconda del costruttore; i riferimenti standard tipici delle slide sono riassunti nella seguente tabella:
+I valori di preferenza predefiniti variano a seconda del costruttore; i valori predefiniti tipici dei sistemi Huawei VRP sono riassunti nella seguente tabella:
 
 \begin{table}[H]
 \centering
@@ -1522,6 +1449,7 @@ I protocolli basati sullo stato dei collegamenti (OSPF, IS-IS) articolano il pro
 \newpage
 
 \section{Livello Di Trasporto: I Protocolli TCP E UDP}
+\label{sec:trasporto_tcp_udp}
 
 Il livello di trasporto (Layer 4) instaura una comunicazione logica \emph{end-to-end} tra processi applicativi eseguiti su host remoti. Mentre il livello di rete garantisce unicamente la consegna \emph{host-to-host} su base \emph{best-effort}, il livello di trasporto introduce il concetto di \textbf{multiplexing} e \textbf{demultiplexing} attraverso l'adozione delle porte software.
 
@@ -1535,11 +1463,55 @@ Un punto terminale di comunicazione a livello 4 è identificato dalla coppia com
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_3"] Multiplexing tramite porte sorgente e destinazione tra Web browser e server HTTP/Telnet — Slide 21 / Pagina 21 del PDF
 
-A livello di trasporto emergono due protocolli cardine:
-\begin{itemize}[noitemsep]
-    \item \textbf{UDP} (\emph{User Datagram Protocol}): leggero, privo di connessione (\emph{connectionless}), non orientato alla conferma, privo di controllo di flusso o congestione.
-    \item \textbf{TCP} (\emph{Transmission Control Protocol}): orientato alla connessione (\emph{connection-oriented}), affidabile, con recupero delle perdite, controllo del flusso e regolazione della congestione.
+Il livello di trasporto colma il divario funzionale tra il servizio di inoltro a pacchetto non garantito offerto da IP e le eterogenee necessità di affidabilità delle applicazioni distribuite.
+
+% [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_1"] Rappresentazione concettuale del livello di trasporto orientato alle porte e connessioni end-to-end — Slide 8 / Pagina 8 del PDF
+
+\subsection{Confronto Architetturale: TCP Versus UDP}
+\label{subsec:tcp_vs_udp}
+
+I due protocolli fondamentali dello strato di trasporto riflettono filosofie progettuali radicalmente disaccoppiate:
+
+\begin{itemize}
+    \item \textbf{TCP (\emph{Transmission Control Protocol})}: Standardizzato nella RFC 793, è un protocollo rigorosamente orientato alla connessione (\emph{connection-oriented}). Prima che qualunque scambio di dati abbia luogo, i due endpoint stabiliscono un canale logico bidirezionale mediante la sequenza a tre vie nota come Three-Way Handshake (\texttt{SYN} $\to$ \texttt{SYN-ACK} $\to$ \texttt{ACK}). TCP garantisce:
+    \begin{itemize}[noitemsep]
+        \item Trasferimento ordinato e integro dei dati mediante numeri di sequenza progressivi e riscontri (\emph{acknowledgements});
+        \item Rilevazione e ritrasmissione automatica dei segmenti perduti o corrotti;
+        \item Controllo di flusso basato su finestra scorrevole (\emph{sliding window}) per non saturare il ricevitore;
+        \item Controllo di congestione dinamico per non sovraccaricare i router di transito.
+    \end{itemize}
+    Tali proprietà introducono un costo in termini di latenza addizionale e un \emph{overhead} d'intestazione minimo di 20 byte per ciascun segmento.
+
+    \item \textbf{UDP (\emph{User Datagram Protocol})}: Standardizzato nella RFC 768, è un protocollo non orientato alla connessione (\emph{connectionless}). Non richiede alcuna fase preliminare di inizializzazione della sessione e non mantiene traccia dello stato interno. I pacchetti (datagrammi) vengono inviati in modo indipendente:
+    \begin{itemize}[noitemsep]
+        \item Nessuna garanzia di consegna né di preservazione dell'ordine temporale;
+        \item Nessun meccanismo integrato di controllo di flusso o congestione;
+        \item Intestazione estremamente compatta di soli 8 byte.
+    \end{itemize}
+    UDP costituisce la scelta preferenziale per servizi interattivi in tempo reale (streaming audio/video, videoconferenza, gaming online, telefonia VoIP) in cui la tempestività prevale sulla ritrasmissione tardiva del dato, o per protocolli transazionali rapidi (DNS, SNMP, DHCP, TFTP).
 \end{itemize}
+
+La tabella~\ref{tab:tcp_udp_comparison} formalizza il confronto sinottico tra le due filosofie trasmissive.
+
+\begin{table}[H]
+    \centering
+    \caption{Confronto esaustivo tra le caratteristiche operative dei protocolli TCP e UDP.}
+    \label{tab:tcp_udp_comparison}
+    \begin{tabularx}{\textwidth}{l X X}
+        \toprule
+        \textbf{Caratteristica} & \textbf{TCP (RFC 793)} & \textbf{UDP (RFC 768)} \\
+        \midrule
+        Orientamento alla connessione & Sì (richiede Three-Way Handshake) & No (emissione immediata senza negoziazione) \\
+        Affidabilità di consegna & Garantita (ritrasmissioni con timeout) & \emph{Best-effort} (nessuna ritrasmissione nativa) \\
+        Ordinamento dei dati & Garantito tramite numeri di sequenza & Non garantito (possibile ricezione disordinata) \\
+        Controllo di flusso & Presente (finestra dinamica del ricevitore) & Assente \\
+        Controllo di congestione & Presente (algoritmi \emph{Slow Start}, \emph{AIMD}) & Assente \\
+        Dimensione intestazione & Minimo 20 byte (fino a 60 byte con opzioni) & Fisso a 8 byte \\
+        Comunicazione supportata & Esclusivamente punto-a-punto (Unicast) & Unicast, Broadcast e Multicast \\
+        Applicazioni tipiche & HTTP, HTTPS, FTP, SSH, SMTP & DNS, DHCP, TFTP, RTP/RTCP, VoIP \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 \subsection{Confronto Degli Header Di Livello 4}
 
@@ -1796,7 +1768,7 @@ La reazione del sistema alla perdita di pacchetti dipende dalla variante impleme
 
 \section{Fondamenti Di Sicurezza Nelle Reti E Nei Sistemi Distribuiti}
 
-Nel contesto dei sistemi distribuiti moderni e delle infrastrutture di calcolo su scala geografica, la sicurezza delle comunicazioni di rete rappresenta un requisito architetturale imprescindibile. Nei sistemi tradizionali, le interazioni avvenivano prevalentemente all'interno di ambienti controllati, dove la topologia di rete fisica offriva una naturale barriera protettiva; tuttavia, con la decentralizzazione dei carichi di lavoro e l'interconnessione globale su canali intrinsecamente insicuri (come la rete Internet), l'isolamento e la protezione dei flussi informativi devono essere garantiti tramite rigorosi costrutti algoritmici e logici.
+Nei sistemi distribuiti moderni e nelle infrastrutture \emph{cloud}, le comunicazioni transitano su canali pubblici intrinsecamente insicuri come Internet: venuta meno la protezione naturale offerta dai vecchi perimetri fisici (analizzata nella Sezione~\ref{sec:zero_trust}), l'isolamento e la protezione dei flussi informativi devono essere garantiti tramite rigorosi costrutti algoritmici e logici.
 
 \subsection{I Quattro Pilastri Della Sicurezza Di Rete}
 
@@ -1837,6 +1809,7 @@ L'avversario Trudy possiede facoltà operative che si dividono in due categorie 
 \end{itemize}
 
 \subsection{Linguaggio E Notazione Della Crittografia}
+\label{subsec:notazione_crittografia}
 
 Per formalizzare matematicamente i meccanismi di protezione contro un avversario sul canale, si definiscono gli operatori crittografici fondamentali.
 
@@ -1865,6 +1838,7 @@ A seconda della relazione algebrica esistente tra la chiave di cifratura $K_A$ e
 \newpage
 
 \section{Evoluzione Del Perimetro Di Sicurezza E Paradigma Zero-Trust}
+\label{sec:zero_trust}
 
 \subsection{Il Collasso Del Perimetro Tradizionale}
 
@@ -1915,6 +1889,7 @@ La realizzazione pratica del modello Zero-Trust poggia su sei pilastri architett
 \newpage
 
 \section{Il Modello Di Responsabilità Condivisa Nel Cloud Computing}
+\label{sec:responsabilita_condivisa}
 
 Nelle architetture tradizionali interamente basate su datacenter privati (\emph{on-premises}), l'organizzazione cliente detiene la responsabilità esclusiva (al 100\%) dell'intera catena tecnologica, dalla sicurezza fisica degli stabili e dell'alimentazione elettrica, fino alla cifratura dei dati applicativi e alla configurazione dei firewall logici.
 
@@ -1989,6 +1964,7 @@ Le tecniche di attacco comunemente sfruttate per provocare un data breach includ
 \end{itemize}
 
 \subsection{Attacchi All'Identità: Attacco A Dizionario E Forza Bruta}
+\label{subsec:attacco_dizionario}
 
 L'\textbf{attacco a dizionario} (\emph{dictionary attack}) è una forma specializzata di attacco a forza bruta (\emph{brute-force}) contro i meccanismi di autenticazione. L'attaccante tenta di violare un account provando in modo automatizzato una vasta sequenza di parole, frasi comuni o credenziali precedentemente compromesse e catalogate all'interno di elenchi predefiniti (\emph{wordlist} o dizionari). Ciascuna stringa candidata viene testata a fronte di un nome utente noto fino all'individuazione della corrispondenza corretta.
 
@@ -2043,6 +2019,7 @@ I dati in transito sono informazioni in movimento lungo una rete fisica o logica
 Tale meccanismo impedisce ad osservatori esterni sul canale di ispezionare il payload o manipolare le sessioni attive.
 
 \subsection{Funzioni Hash Crittografiche}
+\label{subsec:funzioni_hash}
 
 A differenza degli algoritmi di cifratura, una funzione di hash opera in modo completamente unidirezionale:
 \begin{equation}
@@ -2050,12 +2027,13 @@ h = H(m)
 \end{equation}
 dove $H$ accetta in ingresso una stringa $m$ di lunghezza arbitraria e produce in uscita un digest $h$ avente una lunghezza fissa determinata (es. 256 bit per SHA-256).
 
-Le caratteristiche formali di una funzione di hash sicura includono:
+Le caratteristiche formali di una funzione di hash crittografica sicura includono:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Determinismo}: a parità di messaggio $m$ in ingresso e a parità di algoritmo, viene generato invariabilmente il medesimo valore di hash $h$.
-    \item \textbf{Non Invertibilità (Unidirezionalità)}: dato $h$, deve essere computazionalmente impossibile ricavare il messaggio originario $m$.
+    \item \textbf{Compressione (\emph{Many-to-one}) ed Efficienza di calcolo}: la funzione proietta uno spazio di ingresso arbitrario su uscite di lunghezza fissa con un costo computazionale contenuto.
+    \item \textbf{Determinismo}: a parità di messaggio $m$ in ingresso e di algoritmo, viene generato invariabilmente il medesimo valore di hash $h$.
     \item \textbf{Assenza di Chiavi}: l'algoritmo non impiega chiavi crittografiche per il calcolo; il valore $h$ non viene mai ``decifrato''.
-    \item \textbf{Resistenza alle Collisioni}: deve risultare computazionalmente proibitivo individuare due messaggi distinti $m_1 \neq m_2$ tali per cui $H(m_1) = H(m_2)$.
+    \item \textbf{Resistenza alla preimmagine (Unidirezionalità / Non Invertibilità)}: dato un digest $h$, deve essere computazionalmente impossibile ricavare un messaggio originario $m$ tale che $H(m) = h$.
+    \item \textbf{Resistenza forte alle Collisioni}: deve risultare computazionalmente proibitivo individuare due messaggi distinti $m_1 \neq m_2$ tali per cui $H(m_1) = H(m_2)$.
 \end{itemize}
 
 \subsection{Memorizzazione Delle Password E Meccanismo Del Salting}
@@ -2063,7 +2041,7 @@ Le caratteristiche formali di una funzione di hash sicura includono:
 Le funzioni di hash trovano applicazione fondamentale nella gestione e persistenza delle credenziali di accesso. Un sistema non deve mai memorizzare le password degli utenti in chiaro: al momento della creazione o modifica, il sistema calcola l'hash della password e memorizza esclusivamente tale digest. Durante l'autenticazione, la password inserita dall'utente viene nuovamente processata dalla medesima funzione di hash; se il digest ottenuto coincide con quello registrato nel database, l'identità è confermata.
 
 \subsubsection{La Vulnerabilità Del Determinismo E Gli Attacchi A Dizionario}
-Poiché le funzioni di hash sono deterministiche e gli algoritmi sono noti a livello pubblico, un attaccante che acquisisca un dump del database delle password può calcolare preventivamente l'hash di miliardi di parole di dizionario (eventualmente precompilando tali corrispondenze in strutture note come \emph{Rainbow Tables}). Non appena l'hash di una parola comune corrisponde a un valore memorizzato, l'attaccante scopre immediatamente la password della vittima.
+Riprendendo il concetto di attacco a dizionario introdotto nella Sezione~\ref{subsec:attacco_dizionario}, qui lo scenario si aggrava \emph{offline}: poiché le funzioni di hash sono deterministiche e gli algoritmi sono pubblici, un attaccante che acquisisca un \emph{dump} del database delle password può calcolare preventivamente l'hash di miliardi di parole di dizionario (eventualmente precompilando tali corrispondenze in strutture note come \emph{Rainbow Tables}). Non appena l'hash di una parola comune corrisponde a un valore memorizzato, l'attaccante scopre immediatamente la password della vittima.
 
 \subsubsection{Mitigazione Tramite Salting (\emph{Salt})}
 Per neutralizzare gli attacchi a dizionario e le tabelle precalcolate, le architetture moderne introducono una stringa casuale a lunghezza fissa denominata \textbf{salt} prima del calcolo dell'hash.
@@ -2111,6 +2089,7 @@ viene convertito nel messaggio cifrato:
 Sebbene lo spazio delle chiavi sia pari a $26! \approx 4 \times 10^{26}$ (rendendo insostenibile un attacco a forza bruta cieco), questo schema è debolissimo a fronte di un'analisi delle frequenze statistiche dei caratteri nella lingua di destinazione.
 
 \subsection{Il Problema Fondamentale Dello Scambio Delle Chiavi}
+\label{subsec:scambio_chiavi}
 
 Il limite architetturale principale della crittografia simmetrica risiede nel \textbf{problema della distribuzione delle chiavi}: come possono due entità remote (Alice e Bob) accordarsi in modo sicuro sul valore numerico del segreto $K_S$, in particolare se non hanno mai avuto un incontro fisico preliminare o se operano attraverso un canale pubblico completamente esposto all'intercettazione di Trudy?
 
@@ -2150,7 +2129,7 @@ Per estendere la vita utile dei sistemi basati su DES senza riprogettare l'hardw
 \[
 c = E_{K_3}\bigl(D_{K_2}(E_{K_1}(m))\bigr)
 \]
-pur aumentando la sicurezza computazionale a 112 o 168 bit effettivi, il 3DES sconta un'intrinseca lentezza computazionale dovuta alla triplice esecuzione.
+sebbene la lunghezza nominale raggiunga 168 bit (con tre chiavi distinte da 56 bit, oppure 112 bit con due chiavi), a causa dell'attacco \emph{meet-in-the-middle} la sicurezza computazionale effettiva del 3DES è nell'ordine dei 112 bit; esso sconta inoltre un'intrinseca lentezza dovuta alla triplice esecuzione.
 
 \subsection{Advanced Encryption Standard (AES)}
 
@@ -2166,6 +2145,7 @@ Le proprietà fondamentali di AES sono:
 \newpage
 
 \section{Crittografia Asimmetrica E L'Algoritmo RSA}
+\label{sec:rsa}
 
 \subsection{Il Cambio Di Paradigma}
 
@@ -2185,19 +2165,16 @@ Nel modello asimmetrico:
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Diagramma del protocollo a chiave pubblica: cifratura del messaggio m con la chiave pubblica di Bob K_B^+ e decifratura con la chiave privata K_B^- — Slide 15 / Pagina 19
 
-Chiunque intenda inviare un messaggio riservato a Bob cifra il testo usando la chiave pubblica $K_B^+$. Solo ed esclusivamente Bob, in possesso della corrispondente chiave privata $K_B^-$, potrà decifrare il testo cifrato:
-\begin{equation}
-m = K_B^-\bigl(K_B^+(m)\bigr)
-\end{equation}
+Chiunque intenda inviare un messaggio riservato a Bob cifra il testo con la chiave pubblica $K_B^+$; solo ed esclusivamente Bob, in possesso della corrispondente chiave privata $K_B^-$, potrà recuperare il messaggio originario secondo la condizione generale della Sezione~\ref{subsec:notazione_crittografia}.
 
 \subsection{Requisiti Matematici Di Un Sistema A Chiave Pubblica}
 
 Affinché un sistema di crittografia asimmetrica sia valido e sicuro, devono sussistere contemporaneamente due requisiti:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Correttezza e Invertibilità}: devono esistere algoritmi efficienti per calcolare la coppia di funzioni $K_B^+(\cdot)$ e $K_B^-(\cdot)$ tali per cui l'inversione sia garantita su tutto lo spazio dei messaggi:
-    \[
+    \begin{equation}
     K_B^-\bigl(K_B^+(m)\bigr) = m
-    \]
+    \end{equation}
     \item \textbf{Sicurezza Unidirezionale (\emph{Trapdoor})}: conoscendo pubblicamente la chiave di cifratura $K_B^+$ e l'algoritmo di cifratura, deve essere \textbf{computazionalmente impossibile ricavare la chiave privata} $K_B^-$.
 \end{enumerate}
 
@@ -2274,6 +2251,7 @@ Ricevuto il testo cifrato $c$, il destinatario recupera il messaggio originario 
 \end{equation}
 
 \subsubsection{Validità Algebrica}
+\label{subsec:rsa_validita}
 La correttezza matematica del processo poggia sulla proprietà per cui:
 \[
 c^d \bmod n = \bigl(m^e \bmod n\bigr)^d \bmod n = m^{ed} \bmod n
@@ -2286,7 +2264,7 @@ garantendo così il perfetto ripristino del testo originale.
 
 \subsection{Esempio Numerico Dettagliato Passo-Passo}
 
-Di seguito viene illustrato il calcolo analitico completo dell'algoritmo RSA utilizzando i valori didattici proposti nelle slide:
+Di seguito viene illustrato il calcolo analitico completo dell'algoritmo RSA su un esempio numerico didattico:
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Esempio numerico RSA con p=5, q=7, e=5, d=29, cifratura del messaggio m=12 (00001100) in c=17 e successiva decifratura — Slide 20 / Pagina 24
 
@@ -2414,10 +2392,7 @@ Applicando prima la chiave privata sul messaggio $m$ e successivamente la chiave
 \begin{equation}
 K_B^+\bigl(K_B^-(m)\bigr) \equiv \bigl(m^d \bmod n\bigr)^e \bmod n \equiv \bigl(m^d\bigr)^e \equiv m^{d \cdot e} \pmod n
 \end{equation}
-Poiché il prodotto tra numeri interi gode della proprietà commutativa nello scalare dell'esponente ($d \cdot e = e \cdot d$), e ricordando che per costruzione della coppia di chiavi sussiste la congruenza $e \cdot d \equiv 1 \pmod{\phi(n)}$, applicando il Teorema di Eulero si ricava:
-\begin{equation}
-m^{d \cdot e} \equiv m^{e \cdot d} \equiv m^{k \cdot \phi(n) + 1} \equiv \bigl(m^{\phi(n)}\bigr)^k \cdot m \equiv (1)^k \cdot m \equiv m \pmod n
-\end{equation}
+Poiché il prodotto tra numeri interi gode della proprietà commutativa nell'esponente ($d \cdot e = e \cdot d$), l'espressione $m^{d \cdot e} \bmod n$ coincide esattamente con quella analizzata nella dimostrazione della Sezione~\ref{subsec:rsa_validita}: applicando il medesimo argomento basato su $e \cdot d \equiv 1 \pmod{\phi(n)}$ e sul Teorema di Eulero si riottiene $m^{e \cdot d} \equiv m \pmod n$.
 
 \subsection{Implicazione Architetturale: Dalla Cifratura Alla Firma}
 
@@ -2539,7 +2514,7 @@ Il protocollo \textbf{ap4.0} adotta uno schema \textbf{sfida-risposta} (\emph{ch
 Poiché il valore $R$ è unico per ogni sessione, un eventuale replay da parte di Trudy del messaggio $K_{A-B}(R)$ registrato in sessioni precedenti risulterà non valido, in quanto Bob avrà generato una sfida $R' \neq R$. Inoltre, poiché solo la vera Alice possiede la chiave segreta $K_{A-B}$, nessun altro soggetto può calcolare la risposta corretta.
 
 \subsubsection{Limiti Operativi Di ap4.0}
-Il limite intrinseco di ap4.0 risiede nella necessità di gestire \textbf{chiavi simmetriche condivise a priori} tra tutte le coppie di comunicanti. In una rete con $N$ entità eterogenee che devono potersi autenticare a vicenda, il numero totale di chiavi simmetriche da generare, scambiare e proteggere scala in modo quadratico:
+Richiamando il problema dello scambio delle chiavi evidenziato nella Sezione~\ref{subsec:scambio_chiavi}, il limite intrinseco di ap4.0 risiede nella necessità di gestire \textbf{chiavi simmetriche condivise a priori} tra tutte le coppie di comunicanti. In una rete con $N$ entità eterogenee che devono potersi autenticare a vicenda, il numero totale di chiavi simmetriche da generare, scambiare e proteggere scala in modo quadratico:
 \[
 \binom{N}{2} = \frac{N(N - 1)}{2} = \mathcal{O}(N^2)
 \]
@@ -2667,21 +2642,14 @@ Se l'uguaglianza è verificata, Alice ottiene tre conferme matematiche:
 
 La cifratura asimmetrica dell'intero corpo del messaggio descritta nel modello elementare presenta un collo di bottiglia prestazionale proibitivo. Gli algoritmi asimmetrici (come RSA) si basano su moltiplicazioni ed elevamenti a potenza tra numeri interi di grandi dimensioni (2048--4096 bit), risultando da tre a quattro ordini di grandezza più lenti rispetto ai cifrari simmetrici. Applicare RSA a documenti di grandi dimensioni (ad esempio file da centinaia di megabyte) provocherebbe un consumo inaccettabile di CPU e tempi di elaborazione incompatibili con le architetture real-time.
 
-La soluzione ingegneristica consiste nel disaccoppiare l'operazione di firma dal volume del messaggio, generando una \textbf{impronta digitale} (\emph{digital fingerprint}) o \textbf{digest} a dimensione fissa, computazionalmente leggero da produrre.
+La soluzione ingegneristica consiste nel disaccoppiare l'operazione di firma dal volume del messaggio applicando una funzione di hash crittografica $H$ (già formalizzata nella Sezione~\ref{subsec:funzioni_hash}) per ottenere una \textbf{impronta digitale} (\emph{digital fingerprint}) o \textbf{message digest} a dimensione fissa, computazionalmente leggero da produrre:
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Schema del Message Digest: elaborazione di un messaggio di grande dimensione m tramite funzione di hash H per produrre un digest a dimensione fissa H(m) — Slide 36 / Pagina 16
 
-Dato un messaggio $m$ di lunghezza arbitraria, si applica una funzione di hash crittografica $H$:
 \begin{equation}
 \text{Digest} = H(m)
 \end{equation}
-Le proprietà crittografiche imposte alla funzione $H$ sono:
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Compressione (\emph{Many-to-one})}: la funzione proietta uno spazio di ingresso infinito su uno spazio discreto di uscite a dimensione prefissata.
-    \item \textbf{Efficienza di calcolo}: dato $m$, il calcolo di $H(m)$ deve richiedere minime risorse di calcolo.
-    \item \textbf{Resistenza alla preimmagine (Unidirezionalità)}: dato un qualsiasi digest $x$, deve risultare computazionalmente impossibile individuare un messaggio $m$ tale per cui $H(m) = x$.
-    \item \textbf{Resistenza forte alle collisioni}: deve essere computazionalmente impossibile trovare due messaggi distinti $m_1 \neq m_2$ tali che $H(m_1) = H(m_2)$.
-\end{itemize}
+In questo contesto risultano determinanti proprio le proprietà di compressione (\emph{many-to-one}), efficienza di calcolo, resistenza alla preimmagine e resistenza forte alle collisioni già esaminate nella Sezione~\ref{subsec:funzioni_hash}.
 
 \subsection{Algoritmi Di Hash Noti}
 
@@ -2695,6 +2663,7 @@ Nel corso dell'evoluzione della sicurezza informatica sono stati standardizzati 
 \end{itemize}
 
 \subsection{Architettura Moderna Della Firma Digitale}
+\label{subsec:firma_moderna}
 
 Integrando le funzioni di hash con la crittografia asimmetrica, si realizza il paradigma moderno: \textbf{la firma digitale coincide con la cifratura del solo digest del messaggio}.
 
@@ -2738,6 +2707,7 @@ Se $h_{\text{locale}} = h_{\text{ricevuto}}$, l'intero protocollo ha successo: v
 \newpage
 
 \section{Infrastrutture A Chiave Pubblica (PKI) E Autorità Di Certificazione}
+\label{sec:pki}
 
 La trattazione dei protocolli di firma e autenticazione asimmetrica presuppone che il ricevente conosca con certezza assoluta la chiave pubblica legittima della controparte. Come dimostrato dall'attacco Man-In-The-Middle al protocollo ap5.0, in assenza di un meccanismo di associazione fidata tra un'identità e la sua chiave pubblica, l'intero edificio crittografico crolla.
 
@@ -2785,6 +2755,7 @@ La radice di fiducia (\emph{Root of Trust}) si sposta così sulla conoscenza pre
 \newpage
 
 \section{Ingegneria Dei Sistemi Di Posta Elettronica Sicura (Secure E-Mail)}
+\label{sec:secure_email}
 
 I protocolli applicativi per la posta elettronica (come SMTP) sono stati originariamente concepiti senza meccanismi di protezione nativi, trasmettendo i dati in chiaro su reti non fidate. L'applicazione dei principi crittografici a tale ambito deve tenere conto della natura asincrona della posta elettronica: mittente e destinatario non sono contemporaneamente attivi (\emph{online}) in una sessione sincrona a bassa latenza, impedendo meccanismi di negoziazione interattiva bidirezionale in tempo reale.
 
@@ -2834,22 +2805,11 @@ Nel secondo scenario, la confidenzialità non è richiesta (il contenuto del mes
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Architettura di Secure E-Mail per autenticazione e integrità: Alice genera il digest H(m), lo cifra con la propria chiave privata K_A^- e lo invia insieme a m in chiaro; Bob verifica decifrando con K_A^+ e confrontando con l'hash locale — Slide 43 / Pagina 23
 
-Il flusso operativo è basato sulla firma digitale ottimizzata del digest:
-\begin{enumerate}[leftmargin=*]
-    \item Alice applica la funzione di hash $H$ al messaggio $m$ ottenendo il digest:
-    \[
-    h = H(m)
-    \]
-    \item Cifra il digest con la propria chiave privata $K_A^-$, generando la firma crittografica:
-    \[
-    S = K_A^-\bigl(H(m)\bigr)
-    \]
-    \item Trasmette a Bob il messaggio originale in chiaro concatenato alla firma:
-    \[
-    \text{Alice} \longrightarrow \text{Bob}: \quad \Bigl(m, \, K_A^-\bigl(H(m)\bigr)\Bigr)
-    \]
-    \item Bob riceve il blocco e conduce la verifica duale: calcola $H(m)$ dal testo in chiaro ricevuto, decifra la firma mediante la chiave pubblica di Alice $K_A^+$ calcolando $K_A^+\bigl(K_A^-(H(m))\bigr) = H(m)$, e ne verifica la coincidenza.
-\end{enumerate}
+A tal fine si applica direttamente lo schema moderno di firma digitale sul digest illustrato nella Sezione~\ref{subsec:firma_moderna}, con Alice nel ruolo del firmatario: Alice calcola $h = H(m)$, firma il solo digest con la propria chiave privata $K_A^-$ e trasmette a Bob la coppia:
+\[
+\text{Alice} \longrightarrow \text{Bob}: \quad \Bigl(m, \, K_A^-\bigl(H(m)\bigr)\Bigr)
+\]
+Alla ricezione, Bob esegue la medesima verifica duale descritta nella Sezione~\ref{subsec:firma_moderna}: calcola $H(m)$ sul testo in chiaro ricevuto, decifra la firma mediante la chiave pubblica di Alice $K_A^+$ e confronta i due digest per attestare autenticità e integrità.
 
 \subsection{Scenario 3: Schema Ibrido Completo A Tre Chiavi}
 

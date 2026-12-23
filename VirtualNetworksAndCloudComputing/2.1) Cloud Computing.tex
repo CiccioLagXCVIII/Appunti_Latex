@@ -233,6 +233,7 @@
 \maketitle
 
 \section{Fondamenti Del Cloud Computing: Dalla Concretezza Fisica Al Modello Di Servizio}
+\label{sec:fondamenti_cloud}
 
 Nel contesto dell'ingegneria informatica moderna, il paradigma del \textbf{Cloud Computing} viene frequentemente descritto attraverso metafore astratte che rischiano di occultarne la reale natura infrastrutturale. Lungi dall'essere un'entità eterea o puramente concettuale, il cloud è uno spazio fisico rigidamente delimitato, caratterizzato da vincoli termici, requisiti energetici, estensioni geografiche e confini di sicurezza materiale.
 
@@ -276,6 +277,7 @@ Nonostante tali vantaggi, la migrazione al cloud non costituisce una soluzione u
 \end{itemize}
 
 \subsection{Profili Di Sicurezza: Vantaggi Difensivi E Criticità Di Governance}
+\label{subsec:governance_sicurezza_cloud}
 
 La sicurezza rappresenta il fattore più dibattuto nell'adozione del cloud. Da un lato, il cloud provider gode di economie di scala tali da giustificare investimenti ingenti nell'applicazione tempestiva di patch di sicurezza sui livelli bassi dello stack, nello sviluppo di procedure avanzate di hardening dei sistemi operativi e nella selezione rigorosa di personale sistemistico sottoposto a controlli sul background. Inoltre, i datacenter del cloud pubblico garantiscono standard elevatissimi di sicurezza perimetrale fisica: varchi con autenticazione biometrica, sorveglianza continuativa e rigidi protocolli di accesso alle sale macchine, difficilmente replicabili all'interno di un'azienda di medie dimensioni.
 
@@ -285,18 +287,19 @@ D'altro canto, la trasposizione di dati e carichi computazionali su piattaforme 
     \item \textbf{Cessione Del Controllo Diretto:} l'onboarding di software sul cloud comporta la delega del controllo operativo primario al fornitore del servizio. La responsabilità della corretta segregazione dei dati e dell'integrità dei meccanismi di cifratura non ricade più esclusivamente sul team di sicurezza interno.
     \item \textbf{Sovranità Del Dato e Giurisdizione Territoriale:} le multinazionali del cloud distribuiscono i dati su nodi mondiali. Qualora tali datacenter risiedano in giurisdizioni estere con quadri legislativi differenti o geopoliticamente ostili, possono sorgere conflitti di conformità legale. Un tema critico è determinare la responsabilità giuridica dell'azienda proprietaria del dato in caso di accesso indebito o perquisizione informatica autorizzata da governi esteri.
     \item \textbf{Diritto All'Oblio ed Effettiva Cancellazione:} in ottemperanza ai regolamenti sulla privacy (come il GDPR), un cittadino può richiedere la distruzione integrale e verificabile delle proprie informazioni personali. In ambienti distribuiti, dove i blocchi di storage vengono replicati e distribuiti tramite architetture di caching, copie shadow e snapshot asincrone, garantire e certificare tecnicamente che ogni traccia del record sia stata fisicamente rimossa rappresenta una sfida formidabile.
-    \item \textbf{Politiche Di Notifica Dei Data Breach:} le clausole contrattuali devono specificare rigorosamente entro quali finestre temporali il provider sia vincolato a notificare una violazione dei sistemi perimetrali (argomento dettagliato nella letteratura di settore da Winkler nel 2012). Parallelamente, si articola la responsabilità e la responsabilità civile dell'azienda cliente qualora essa identifichi una falla nei propri applicativi residenti sul cloud senza notificarla tempestivamente al provider.
+    \item \textbf{Politiche Di Notifica Dei Data Breach:} le clausole contrattuali devono specificare rigorosamente entro quali finestre temporali il provider sia vincolato a notificare una violazione dei sistemi perimetrali (argomento dettagliato nella letteratura di settore da Winkler nel 2012). Parallelamente, si articola la responsabilità civile dell'azienda cliente qualora essa identifichi una falla nei propri applicativi residenti sul cloud senza notificarla tempestivamente al provider.
 \end{itemize}
 
 \newpage
 
 \section{Tassonomia Dei Modelli Di Servizio E Matrice Di Responsabilità}
+\label{sec:modelli_servizio}
 
 Il panorama del Cloud Computing articola le proprie offerte lungo uno spettro continuo di astrazione e automazione. Ad un estremo dello spettro si collocano soluzioni che demandano all'utente la totale configurazione dell'ambiente operativo virtuale; all'estremo opposto, l'infrastruttura sottostante scompare del tutto dalla vista dello sviluppatore, gestita interamente in modalità autonoma da piattaforme automatizzate.
 
 \subsection{Lo Spettro Dei Servizi: IaaS, PaaS, SaaS E FaaS}
 
-I quattro modelli di servizio canonici si differenziano in base alla linea di demarcazione che separa le responsabilità dell'utente da quelle del cloud provider:
+I quattro modelli di servizio canonici si differenziano in base alla linea di demarcazione che separa le responsabilità dell'utente da quelle del cloud provider. Per la matrice di responsabilità comprensiva di dispositivi, identità e dei tre elementi sempre a carico del cliente si rimanda alla dispensa~1 (\emph{Modello di Responsabilità Condivisa}); la Figura~\ref{fig:shared_responsibility} evidenzia invece la ripartizione tecnica dello stack fino a runtime, middleware e virtualizzazione.
 
 \begin{figure}[H]
 \centering
@@ -443,7 +446,7 @@ A tale scopo, Microsoft ha codificato un modello di riferimento evolutivo in qua
 \addlinespace
 \textbf{Level 2} & \emph{Configurable} & Single-Tenant su base comune. Istanza separata per ogni cliente, ma il codice sorgente è unificato. Le differenziazioni funzionali avvengono solo tramite metadati di configurazione. & \emph{Scale-Up} per singola istanza dedicata. \\
 \addlinespace
-\textbf{Level 3} & \emph{Configurable, Multi-Tenant-Efficient} & Multi-Tenant nativo. Un'unica istanza applicativa condivisa serve simultaneamente molteplici clienti. La separazione dei dati è demandata a logiche logiche interne. & \emph{Scale-Up} hardware sul server centrale condiviso. \\
+\textbf{Level 3} & \emph{Configurable, Multi-Tenant-Efficient} & Multi-Tenant nativo. Un'unica istanza applicativa condivisa serve simultaneamente molteplici clienti. La separazione dei dati è demandata a logiche interne. & \emph{Scale-Up} hardware sul server centrale condiviso. \\
 \addlinespace
 \textbf{Level 4} & \emph{Scalable, Configurable, Multi-Tenant-Efficient} & Multi-Tenant multi-tier. Farm di istanze identiche eseguite su un cluster di macchine eterogenee, precedute da bilanciatori di carico (\emph{Tenant Load Balancer}). & \emph{Scale-Out} orizzontale elastico e dinamico. \\
 \bottomrule
@@ -564,46 +567,13 @@ L'implementazione concreta di ambienti cloud privati e comunitari ha trovato amp
 
 \newpage
 
-\section{Vulnerabilità E Continuità Operativa: L'Amplificazione Delle Minacce Nel Cloud}
-
-Le vulnerabilità informatiche che affliggono i sistemi distribuiti rappresentano minacce storiche della disciplina sistemistica (\emph{evergreen}). Tuttavia, il paradigma del Cloud Computing introduce un fattore di amplificazione delle conseguenze a causa dell'altissima densità di dati aggregati e della dipendenza strutturale degli utenti dai canali di comunicazione del provider.
-
-Le principali classi di minaccia amplificate dal contesto cloud comprendono:
-\begin{itemize}
-    \item \textbf{Inattività e Fuori Servizio (\emph{Downtimes}):} l'interruzione dei servizi di un grande fornitore paralizza simultaneamente migliaia di imprese clienti che non possiedono meccanismi locali di fallback.
-    \item \textbf{Phishing e Compromissione Credenziali (\emph{Password Cracking}):} nei sistemi multi-tenant, la violazione dell'account amministrativo o delle chiavi API di un'organizzazione espone l'intera infrastruttura virtuale del tenant (macchine, database, reti software-defined) a cancellazione o manipolazione malevola.
-    \item \textbf{Botnet e Vettori Di Diffusione Malware:} l'immensa capacità computazionale e la larghezza di banda offerta dai nodi IaaS compromessi possono essere sfruttate da attori malevoli come piattaforme ideali per l'esecuzione di attacchi Distributed Denial of Service (DDoS) globali.
-    \item \textbf{Perdita Irreversibile Dei Dati (\emph{Data Loss}):} sebbene la replica sia un pilastro del cloud, errori architetturali nei sistemi di memorizzazione o falle nei processi di snapshot possono tradursi nella distruzione definitiva di moli colossali di informazioni.
-\end{itemize}
-
-\subsection{Caso Di Studio: Il Disastro Microsoft/Danger Sidekick (2009)}
-
-Uno degli eventi storici più significativi nell'evoluzione della percezione del rischio nei servizi cloud è rappresentato dall'incidente occorso nell'autunno del 2009 ai danni dell'infrastruttura dei dispositivi mobili \textbf{T-Mobile Sidekick}, gestita da \textbf{Danger} (sussidiaria acquisita da Microsoft nel 2008).
-
-Il dispositivo basava la propria esperienza d'uso su un'architettura marcatamente cloud-centrica: i dati personali dell'utente (rubrica contatti, calendari, liste delle attività e gallerie fotografiche) non risiedevano in via primaria sulla memoria fisica del terminale, ma venivano costantemente sincronizzati e archiviati sui server centrali del provider.
-
-A seguito di un intervento di riconfigurazione e manutenzione dei database di produzione, accompagnato da un contestuale guasto hardware sistemico e dal fallimento imprevisto delle procedure di ripristino dai supporti di backup di emergenza (\emph{backup failure}), l'infrastruttura subì una corruzione irreparabile dei dati di archiviazione. La comunicazione ufficiale rilasciata agli utenti evidenziò in modo drammatico l'impatto della perdita di sovranità materiale sui propri dati:
-
-\begin{quote}
-\emph{«Regrettably, based on Microsoft/Danger's latest recovery assessment of their systems, we must now inform you that personal information stored on your device—such as contacts, calendar entries, to-do lists or photos—that is no longer on your Sidekick almost certainly has been lost as a result of a server failure at Microsoft/Danger.»}
-\end{quote}
-
-L'episodio mise in luce i seguenti insegnamenti ingegneristici per l'architettura dei sistemi cloud:
-\begin{enumerate}
-    \item \textbf{Il Rischio Del Single Point of Failure Operativo:} demandare l'integrità del patrimonio informativo a un singolo ecosistema logico senza un piano di disaster recovery indipendente espone l'utente al disastro sistemico in caso di errore procedurale del provider.
-    \item \textbf{La Fallacia Del Backup Non Testato:} la disponibilità teorica di meccanismi di replica non equivale a una garanzia di ripristino; i backup devono essere sottoposti a continui test empirici di consistenza e ripristinabilità (\emph{recovery testing}).
-    \item \textbf{Architetture Ibride e Caching Locale Resiliente:} la progettazione di sistemi client/cloud non deve mai privare il nodo periferico di una copia locale consistente dei dati operativi primari, garantendo la possibilità di operare anche a fronte dell'azzeramento o dell'inaccessibilità prolungata dei nodi centrali.
-\end{enumerate}
-
-% AA -------------------------------------------------------------------------------
-
 \section{Sicurezza Nella Virtualizzazione E Nel Cloud Computing}
 
-La transizione dai data center proprietari alle infrastrutture di calcolo virtualizzate e ai fornitori di servizi in cloud pubblico ha trasformato radicalmente il paradigma architetturale dei sistemi distribuiti. Se da un lato il consolidamento dell'hardware e la gestione dinamica delle risorse offrono flessibilità e abbattimento dei costi di investimento in conto capitale (\emph{Capital Expenditure}, CapEx), dall'altro introducono vettori d'attacco inediti e complessità sistemiche non presenti nelle infrastrutture tradizionali fisicamente segregate.
+Le vulnerabilità informatiche che affliggono i sistemi distribuiti rappresentano minacce storiche della disciplina sistemistica (\emph{evergreen}). Tuttavia, la transizione dai data center proprietari ai fornitori cloud introduce un duplice effetto: se da un lato il consolidamento dell'hardware abbatte i costi in conto capitale (\emph{Capital Expenditure}, CapEx), dall'altro l'altissima densità di dati aggregati, la dipendenza dai canali di comunicazione del provider e la condivisione dell'orchestratore amplificano le conseguenze dei guasti ed espongono l'infrastruttura a vettori d'attacco inediti.
 
 \subsection{Vulnerabilità, Incidenti E Rischi Reali Nel Cloud}
 
-La comprensione delle problematiche di sicurezza del cloud non può prescindere dall'analisi dei riscontri operativi sul campo. L'interdipendenza tra i componenti software di orchestrazione e le risorse condivise espone il modello operativo ad almeno quattro categorie critiche di eventi avversi: interruzioni di servizio non pianificate (\emph{downtime}), attacchi basati su ingegneria sociale (\emph{phishing}), abuso computazionale per attacchi crittografici e infiltrazione di software malevolo (\emph{malware} e \emph{botnet}).
+L'analisi dei riscontri operativi sul campo mette in evidenza cinque categorie critiche di eventi avversi: interruzioni di servizio non pianificate (\emph{downtime}), attacchi basati su ingegneria sociale (\emph{phishing}), abuso computazionale per attacchi crittografici, infiltrazione di software malevolo (\emph{malware} e \emph{botnet}) e perdita irreversibile dei dati (\emph{data loss}).
 
 \subsubsection{Interruzioni Di Servizio E Vulnerabilità Operative (Downtimes)}
 La concentrazione di migliaia di carichi di lavoro su un'infrastruttura condivisa rende i guasti infrastrutturali particolarmente devastanti. A differenza dei sistemi \emph{on-premises}, dove un guasto hardware circoscritto impatta una singola applicazione aziendale, un malfunzionamento a livello di \emph{control plane}, di connettività o di alimentazione elettrica in un data center cloud provoca effetti a cascata su scala multinazionale.
@@ -632,7 +602,7 @@ La disponibilità su richiesta (\emph{on-demand}) di risorse computazionali mass
 L'introduzione di istanze computazionali avanzate, dotate di processori grafici dedicati (\emph{Graphics Processing Units}, GPU) come le macchine \texttt{cg1.4xlarge} di Amazon EC2 (equipaggiate storicamente con schede NVIDIA Tesla), ha reso accessibile il calcolo parallelo massivo per pochi dollari all'ora. Un attaccante può istanziare temporaneamente decine di istanze GPU ed eseguire strumenti ottimizzati (come CUDA-Multiforce):
 \begin{itemize}
     \item \textbf{Violazione di protocolli wireless}: algoritmi basati su chiavi pre-condivise come il WPA-PSK possono essere attaccati analizzando centinaia di migliaia di combinazioni al secondo per un costo di frazioni di dollaro, invalidando la sicurezza perimetrale degli standard legacy.
-    \item \textbf{Inadeguatezza degli hash non rallentati}: funzioni di hash non progettate specificamente per resistere alla parallelizzazione massiva (come SHA-1 o MD5) cedono in poche decine di minuti a fronte di dizionari complessi. Questa realtà impone l'adozione stringente di funzioni di derivazione di chiave computazionalmente onerose e parametrizzabili nel tempo di calcolo e nell'uso di memoria, quali \textbf{bcrypt}, \textbf{scrypt} o \textbf{PBKDF2}.
+    \item \textbf{Inadeguatezza degli hash non rallentati}: funzioni di hash non progettate specificamente per resistere alla parallelizzazione massiva (come SHA-1 o MD5, richiamate nella dispensa~1, \emph{Funzioni hash e algoritmi di hash noti}) cedono in poche decine di minuti a fronte di dizionari complessi. Questa realtà impone l'adozione stringente di funzioni di derivazione di chiave computazionalmente onerose e parametrizzabili nel tempo di calcolo e nell'uso di memoria, quali \textbf{bcrypt}, \textbf{scrypt} o \textbf{PBKDF2}.
 \end{itemize}
 
 \subsubsection{Infiltrazione Di Infrastrutture: Botnet E Command And Control Nel Cloud}
@@ -646,6 +616,25 @@ L'analisi dei vettori d'infezione storici mostra due pattern fondamentali:
     \item \textbf{Ospitalità di server Command and Control (C\&C)}: varianti del famigerato trojan bancario \textbf{Zeus} hanno impiegato direttamente macchine virtuali su Amazon EC2 come nodi di ricezione dei dati esfiltrati e distribuzione di comandi via script PHP (\texttt{gate.php}). La reputazione positiva associata ai blocchi di indirizzi IP dei provider cloud rende estremamente difficile per i sistemi di Intrusion Detection perimetrali distinguere il traffico di una botnet da normali comunicazioni aziendali.
 \end{enumerate}
 
+\subsubsection{Perdita Irreversibile Dei Dati (Data Loss): Il Disastro Microsoft/Danger Sidekick (2009)}
+
+Uno degli eventi storici più significativi nell'evoluzione della percezione del rischio nei servizi cloud è rappresentato dall'incidente occorso nell'autunno del 2009 ai danni dell'infrastruttura dei dispositivi mobili \textbf{T-Mobile Sidekick}, gestita da \textbf{Danger} (sussidiaria acquisita da Microsoft nel 2008).
+
+Il dispositivo basava la propria esperienza d'uso su un'architettura marcatamente cloud-centrica: i dati personali dell'utente (rubrica contatti, calendari, liste delle attività e gallerie fotografiche) non risiedevano in via primaria sulla memoria fisica del terminale, ma venivano costantemente sincronizzati e archiviati sui server centrali del provider.
+
+A seguito di un intervento di riconfigurazione e manutenzione dei database di produzione, accompagnato da un contestuale guasto hardware sistemico e dal fallimento imprevisto delle procedure di ripristino dai supporti di backup di emergenza (\emph{backup failure}), l'infrastruttura subì una corruzione irreparabile dei dati di archiviazione. La comunicazione ufficiale rilasciata agli utenti evidenziò in modo drammatico l'impatto della perdita di sovranità materiale sui propri dati:
+
+\begin{quote}
+\emph{«Regrettably, based on Microsoft/Danger's latest recovery assessment of their systems, we must now inform you that personal information stored on your device—such as contacts, calendar entries, to-do lists or photos—that is no longer on your Sidekick almost certainly has been lost as a result of a server failure at Microsoft/Danger.»}
+\end{quote}
+
+L'episodio mise in luce i seguenti insegnamenti ingegneristici per l'architettura dei sistemi cloud:
+\begin{enumerate}
+    \item \textbf{Il Rischio Del Single Point of Failure Operativo:} demandare l'integrità del patrimonio informativo a un singolo ecosistema logico senza un piano di disaster recovery indipendente espone l'utente al disastro sistemico in caso di errore procedurale del provider.
+    \item \textbf{La Fallacia Del Backup Non Testato:} la disponibilità teorica di meccanismi di replica non equivale a una garanzia di ripristino; i backup devono essere sottoposti a continui test empirici di consistenza e ripristinabilità (\emph{recovery testing}).
+    \item \textbf{Architetture Ibride e Caching Locale Resiliente:} la progettazione di sistemi client/cloud non deve mai privare il nodo periferico di una copia locale consistente dei dati operativi primari, garantendo la possibilità di operare anche a fronte dell'azzeramento o dell'inaccessibilità prolungata dei nodi centrali.
+\end{enumerate}
+
 \subsection{Sicurezza Della Virtualizzazione: Proprietà, Hypervisor E Snapshot}
 
 La virtualizzazione rappresenta il fondamento abilitante dell'intero paradigma cloud. Essa consente l'esecuzione contemporanea e trasparente di molteplici sistemi operativi ospiti (\textbf{Guest OS}) su un'unica piattaforma hardware fisica sottostante, mediante l'interposizione di uno strato software o firmware denominato \textbf{Hypervisor} o \textbf{Virtual Machine Monitor} (VMM).
@@ -653,12 +642,8 @@ La virtualizzazione rappresenta il fondamento abilitante dell'intero paradigma c
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Architettura di virtualizzazione a strati: Hardware Layer, Host OS, Hypervisor, Host Applications e macchine virtuali isolate — Slide 27 / Pagina 6 del PDF
 
 \subsubsection{Isolamento E Il Compromesso Architetturale}
-Prima di valutare la robustezza della virtualizzazione, è opportuno rinfrescare brevemente la distinzione tra le principali architetture di esecuzione:
-\begin{itemize}
-    \item \textbf{Condivisione del sistema operativo (Sistemi Monolitici o Container)}: le applicazioni condividono il medesimo kernel del sistema operativo ospitante. L'isolamento logico è demandato a meccanismi propri del kernel (come \emph{namespaces} e \emph{control groups} in Linux). Qualsiasi violazione o \emph{kernel panic} compromette l'intero sistema.
-    \item \textbf{Macchine Virtuali (Hypervisor-based)}: ogni carico di lavoro opera all'interno di un'istanza virtuale completa, provvista di un proprio kernel indipendente e di dispositivi hardware emulati o paravirtualizzati.
-    \item \textbf{Bare-Metal segregato}: ogni applicazione risiede su un server fisico dedicato, disconnesso o fisicamente separato a livello di bus, memoria e canali I/O.
-\end{itemize}
+\label{subsec:isolamento_vm}
+Richiamando il confronto architetturale tra macchine virtuali e container sviluppato nella Sezione~\ref{subsec:vm_vs_docker} (con le primitive kernel \emph{namespaces} e \emph{cgroups} approfondite nelle Sezioni~\ref{subsec:namespaces} e~\ref{subsec:cgroups}), va osservato che nei sistemi a kernel condiviso qualsiasi violazione privilegiata o \emph{kernel panic} compromette l'intero host; le VM introducono un kernel guest dedicato gestito dall'hypervisor, mentre il modello \emph{bare-metal} segregato separa fisicamente bus, memoria e canali I/O su server distinti.
 
 Dal punto di vista della sicurezza, l'isolamento offerto da una macchina virtuale si colloca esattamente a metà strada:
 \begin{equation*}
@@ -682,7 +667,7 @@ Tuttavia, tale meccanismo introduce un paradosso critico di sicurezza che ribalt
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Diagramma temporale del ciclo Snapshot e State Restore: reintroduzione nel sistema di virus eliminati e annullamento del ciclo di patching — Slide 28 / Pagina 7 del PDF
 
-Il problema architetturale risiede nella natura non lineare del tempo nei sistemi virtualizzati. Si consideri la sequenza temporale schematizzata nelle lezioni:
+Il problema architetturale risiede nella natura non lineare del tempo nei sistemi virtualizzati. Si consideri la seguente sequenza temporale:
 \begin{enumerate}
     \item All'istante $t_0$, la macchina virtuale viene infettata da un artefatto malevolo (oppure presenta una vulnerabilità nel software di sistema). L'infezione resta silente.
     \item All'istante $t_1$, l'amministratore o l'utente salva lo stato della VM (creazione di uno Snapshot) per conservare uno stato applicativo coerente, ad esempio a seguito della modifica di un file di configurazione importante (File A).
@@ -722,14 +707,14 @@ Il passaggio a un'architettura completamente virtualizzata introduce un ventagli
 
 \begin{enumerate}
     \item \textbf{Imputabilità (\emph{Accountability})}: l'astrazione multilivello e l'alta frequenza di allocazione e deallocazione delle risorse rendono complessa l'attribuzione univoca delle azioni fraudolente o accidentali ai singoli soggetti giuridici o utenti applicativi.
-    \item \textbf{Assenza di perimetro fisico (\emph{No Security Perimeter})}: nei data center tradizionali, la sicurezza si fondava su un perimetro fisico ben definito (firewall di frontiera, DMZ, cablaggi strutturati isolati). Nel cloud, le macchine virtuali condividono interfacce di rete fisiche e gli indirizzi IP possono essere allocati dinamicamente da pool globali; il controllo d'accesso deve pertanto essere ripensato e applicato rigorosamente su base \textbf{host-by-host}.
+    \item \textbf{Assenza di perimetro fisico (\emph{No Security Perimeter})}: come già analizzato nella dispensa~1 (\emph{Evoluzione del perimetro e paradigma Zero-Trust}), i confini fisici tradizionali vengono meno. Nel cloud, le macchine virtuali condividono interfacce fisiche e gli indirizzi IP sono allocati dinamicamente da pool globali; il controllo d'accesso va quindi applicato rigorosamente su base \textbf{host-by-host}.
 
     % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Illustrazione concettuale dell'assenza di confini fisici tangibili nel paradigma Cloud Computing — Slide 31 / Pagina 10 del PDF
 
     \item \textbf{Superficie d'attacco estesa (\emph{Larger Attack Surface})}: oltre allo stack del sistema operativo guest e all'applicazione, la superficie di esposizione include ora l'intero strato dell'hypervisor, i driver di virtualizzazione e le API di orchestrazione esposte su rete pubblica per la gestione dell'infrastruttura.
-    \item \textbf{Nuovi canali laterali (\emph{New Side Channels})}: la co-locazione di tenant concorrenti sulla stessa piattaforma hardware rende possibili attacchi basati sull'analisi temporale delle cache, sul consumo di potenza energetica o sul jitter di trasmissione di pacchetti su bus condivisi.
+    \item \textbf{Nuovi canali laterali (\emph{New Side Channels})}: oltre agli attacchi temporali sulle cache richiamati nella Sezione~\ref{subsec:isolamento_vm}, la co-locazione di tenant sulla stessa piattaforma hardware espone ad analisi del consumo di potenza energetica e del \emph{jitter} di trasmissione sui bus condivisi.
     \item \textbf{Carenza di auditabilità (\emph{Lack of Auditability})}: l'impossibilità, per il cliente, di ispezionare fisicamente i dispositivi di memorizzazione o analizzare il traffico di rete grezzo a livello di switch fisici limita profondamente la trasparenza forense in caso di incidenti.
-    \item \textbf{Conformità normativa (\emph{Regulatory Compliance})}: legislazioni stringenti sulla protezione dei dati personali impongono vincoli rigidi sulla sovranità geografica dei dati e sull'accesso non autorizzato da parte di fornitori esteri.
+    \item \textbf{Conformità normativa (\emph{Regulatory Compliance})}: i vincoli di sovranità geografica e giurisdizione già discussi nella Sezione~\ref{subsec:governance_sicurezza_cloud} si acuiscono ulteriormente nelle piattaforme virtualizzate multi-tenant.
 \end{enumerate}
 
 \newpage
@@ -852,7 +837,7 @@ La composizione dinamica dei Security Group trova la sua applicazione classica n
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Diagramma architetturale di una Three-Tier Web Application protetta da regole concatenate di Security Group — Slide 24 / Pagina 24 del PDF
 
-La matrice di isolamento mostrata nelle lezioni si articola secondo le seguenti direttive di flusso:
+La matrice di isolamento si articola secondo le seguenti direttive di flusso:
 
 \begin{enumerate}
     \item \textbf{Livello Web (Web Servers Tier)}:
@@ -892,35 +877,27 @@ L'approccio iniziale di Azure poggiava sulla fornitura di un ambiente d'esecuzio
 L'ecosistema iniziale dell'offerta Microsoft si articolava in moduli infrastrutturali e servizi applicativi federati:
 
 \begin{itemize}
-    \item \textbf{Windows Azure (Cloud Services OS)}: rappresenta lo strato del sistema operativo cloud di base. Fornisce l'ambiente di hosting per i servizi, il file system distribuito, lo storage scalabile e il coordinamento dell'infrastruttura. Il coordinamento delle risorse è demandato storicamente al \textbf{Fabric Controller}, un controller software distribuito responsabile di monitorare lo stato di salute di tutti i server fisici, ridispiegare automaticamente i nodi applicativi in caso di guasto hardware e coordinare gli aggiornamenti di versione del software senza interruzione del servizio.
+    \item \textbf{Windows Azure (Cloud Services OS)}: rappresenta lo strato del sistema operativo cloud di base. Fornisce l'ambiente di hosting per i servizi, il file system distribuito, lo storage scalabile e il coordinamento dell'infrastruttura. Il coordinamento delle risorse è demandato storicamente al \textbf{Fabric Controller} (introdotto nella Sezione~\ref{sec:fondamenti_cloud}), che monitora lo stato dei server, ridispiega i nodi applicativi in caso di guasto e coordina gli aggiornamenti software senza interruzione del servizio.
     \item \textbf{Microsoft .NET Services}: una suite di servizi di alto livello per accelerare lo sviluppo distribuito, comprendente l'\emph{Access Control} (gestione dell'autenticazione basata su claim federati), strumenti di gestione dei flussi (\emph{Workflow}) e un componente fondamentale: il \textbf{Hosted Service Bus}. Il Service Bus consente la comunicazione fluida e sicura (\emph{loosely-coupled}) tra applicazioni in esecuzione \emph{on-premises} e servizi migrati nel cloud, superando agevolmente problematiche di NAT e configurazioni restrittive dei firewall perimetrali aziendali.
     \item \textbf{Microsoft SQL Services / SQL Data Services (SDS)}: l'estensione cloud del motore relazionale Microsoft SQL Server. Concepito originariamente per offrire database accessibili direttamente via internet tramite protocolli web e query REST/SOAP, si è poi strutturato come motore relazionale cloud in grado di memorizzare e analizzare dati strutturati, semi-strutturati e non strutturati, gestendo autonomamente sincronizzazione, backup e reporting.
     \item \textbf{Microsoft SharePoint Services \& CRM Online}: l'offerta di componenti applicativi aziendali fruibili come servizio, garantendo la federazione delle identità tra i server fisici locali del cliente e il cloud Microsoft lungo l'intero spettro \emph{server-service continuum}.
     \item \textbf{Live Services e Live Framework}: un'interfaccia basata su API per connettere dispositivi eterogenei e applicazioni consumer (come l'ecosistema federato Windows Live e Office Live), orchestrando la condivisione dello stato utente e la sincronizzazione di dati personali attraverso una rete di centinaia di milioni di profili.
 \end{itemize}
 
-Questa impostazione ha segnato la convergenza tra infrastruttura elastica di calcolo, orchestrazione dei componenti software e convergenza dei servizi per l'impresa e il consumatore finale, ponendo le basi per i moderni modelli architetturali del cloud ibrido.
+\subsubsection{Evoluzione Multipiattaforma E Modelli Di Storage}
+Nella sua evoluzione successiva verso un \emph{public cloud hyperscale} globale, Azure ha adottato l'impiego estensivo di hardware convenzionale (\emph{commodity hardware} x86-64), delegando resilienza, tolleranza ai guasti e bilanciamento del carico al livello software dell'ipervisore e del \emph{Fabric Controller} (Sezione~\ref{sec:fondamenti_cloud}). Sul piano applicativo, accanto al supporto nativo per .NET, C\# e Visual Basic, la piattaforma garantisce interoperabilità con codice nativo non gestito (\emph{unmanaged code}, come C e C++), runtime open-source (Java, PHP, Node.js, Python) e framework enterprise quali WCF e ASP.NET.
 
-% AA -------------------------------------------------------------------------------
-
-\section{Infrastrutture Cloud Enterprise Ed Open-Source: Panoramica Di Microsoft Azure Ed OpenStack}
-
-L'evoluzione dei paradigmi di computazione distribuita ha portato alla convergenza verso modelli di erogazione delle risorse basati su virtualizzazione massiva, orchestrazione automatizzata e astrazione dell'hardware fisico sottostante. In questo contesto, le organizzazioni si trovano a valutare soluzioni eterogenee che spaziano dai servizi di cloud pubblico proprietario a piattaforme di orchestrazione infrastrutturale open-source per cloud privato ed ibrido.
-
-\subsection{L'Architettura Di Microsoft Azure}
-
-Microsoft Azure rappresenta una delle principali piattaforme di \emph{public cloud hyperscale}. La sua architettura di base è concepita per operare su vasta scala all'interno di \emph{data center} proprietari distribuiti globalmente e gestiti direttamente da Microsoft. Il principio ingegneristico cardine di tali infrastrutture risiede nell'impiego estensivo di hardware convenzionale (\emph{commodity hardware}): anziché affidarsi a mainframe verticali ad altissimo costo, l'infrastruttura aggrega cluster sterminati di server commerciali standard x86-64, delegando la resilienza, la tolleranza ai guasti e il bilanciamento del carico al livello software dell'ipervisore e del sistema operativo di controllo distribuito (\emph{Fabric Controller}).
-
-Dal punto di vista dello sviluppo applicativo, Azure supera la tradizionale impronta incentrata esclusivamente sull'ecosistema Microsoft. Sebbene offra un supporto nativo ottimizzato per il framework .NET e linguaggi quali C\# e Visual Basic, la piattaforma garantisce interoperabilità completa verso ambienti a codice nativo non gestito (\emph{unmanaged code}, come C e C++) e runtime open-source largamente diffusi, tra cui Java, PHP, Node.js e Python, unitamente a framework di comunicazione enterprise quali Windows Communication Foundation (WCF) e ASP.NET.
-
-Un pilastro fondamentale dell'infrastruttura Azure è costituito dalla diversificazione delle opzioni di memorizzazione persistente, progettate per soddisfare requisiti contrastanti di consistenza, latenza e complessità del modello dati:
+Anche le opzioni di memorizzazione persistente e connettività si sono diversificate per coprire requisiti differenti di consistenza e latenza:
 \begin{itemize}[noitemsep]
-    \item Windows Azure Storage (Blob e strutture semplici): orientato al salvataggio non strutturato ad altissima scalabilità. Il servizio per oggetti binari di grandi dimensioni (BLOB -- \emph{Binary Large Objects}) è ottimizzato per ospitare flussi video, immagini ad alta risoluzione, backup e file di log. L'accesso avviene tramite primitive stateless conformi all'architettura REST (\emph{Representational State Transfer}) su protocollo HTTP/HTTPS, garantendo un disaccoppiamento netto tra il client consumatore e il sottosistema di storage.
-    \item SQL Azure Database: implementa il paradigma relazionale tradizionale transazionale, offrendo la piena compatibilità con il linguaggio SQL e le garanzie ACID (\emph{Atomicity, Consistency, Isolation, Durability}). Il servizio astrae completamente l'onere di configurazione del motore di base di dati, gestendo la replica geografica e l'alta disponibilità in modalità Platform as a Service (PaaS).
-    \item Connettività distribuita: la piattaforma integra componenti di rete e middleware dedicati (quali Service Bus e reti ibride) per abilitare la comunicazione sicura e performante tra applicazioni distribuite residenti sia all'interno del perimetro del cloud, sia \emph{on-premises} in centri di calcolo aziendali remoti.
+    \item \textbf{Windows Azure Storage (Blob e strutture semplici)}: orientato al salvataggio non strutturato ad altissima scalabilità. Il servizio BLOB (\emph{Binary Large Objects}) ospita video, immagini ad alta risoluzione, backup e log, con accesso \emph{stateless} tramite primitive REST su HTTP/HTTPS che disaccoppiano client e storage.
+    \item \textbf{SQL Azure Database}: offre il paradigma relazionale transazionale con piena compatibilità SQL e garanzie ACID (\emph{Atomicity, Consistency, Isolation, Durability}), astraendo in modalità PaaS la configurazione del motore, la replica geografica e l'alta disponibilità.
+    \item \textbf{Connettività distribuita}: integra middleware come Service Bus e reti ibride per collegare in sicurezza applicazioni nel cloud e sistemi \emph{on-premises}.
 \end{itemize}
 
-% La Piattaforma OpenStack Per L'Infrastruttura Come Servizio Spostata In 5) Non Affrontati A Lezione.tex
+Per quanto concerne le piattaforme open-source di cloud privato e ibrido, la trattazione architetturale completa di \textbf{OpenStack} è collocata nella dispensa~5 (\emph{OpenStack}).
+
+Questa impostazione ha segnato la convergenza tra infrastruttura elastica di calcolo, orchestrazione dei componenti software e servizi per l'impresa e il consumatore finale, ponendo le basi per i moderni modelli architetturali del cloud ibrido.
+
 
 \newpage
 
@@ -940,17 +917,9 @@ Nelle applicazioni cloud-native, il sistema viene sistematicamente decomposto in
 
 Questo disaccoppiamento consente la scalabilità orizzontale granulare: il sistema scala verso l'esterno (\emph{scale-out}) allocando dinamicamente nuove repliche e istanze dei soli microservizi che registrano un incremento temporaneo di carico, riducendole (\emph{scale-in}) quando la domanda decresce.
 
-\subsection{Modelli Di Servizio E Tassonomia Dello Storage}
+\subsection{Tassonomia Dello Storage (\emph{Polyglot Persistence})}
 
-L'ambiente cloud categorizza la potenza di calcolo secondo livelli crescenti di astrazione:
-\begin{itemize}[noitemsep]
-    \item Infrastructure as a Service (IaaS): il fornitore mette a disposizione risorse fisiche virtualizzate (macchine virtuali, interfacce di rete, spazio disco grezzo). L'utente ha il pieno controllo del sistema operativo, del runtime e delle configurazioni software.
-    \item Platform as a Service (PaaS): il livello del sistema operativo, delle patch di sicurezza e del framework di runtime è interamente gestito dalla piattaforma cloud. Lo sviluppatore vi distribuisce unicamente il codice sorgente o il contenitore applicativo.
-    \item Software as a Service (SaaS): l'intero stack applicativo è fornito come servizio pronto all'uso, accessibile via browser o client dedicato, liberando completamente l'utente da oneri infrastrutturali.
-    \item Function as a Service (FaaS / Serverless): il paradigma di massima astrazione computazionale. Il codice è incapsulato in singole funzioni atomiche e \emph{stateless}, la cui esecuzione è scatenata da specifici eventi esterni (invocazioni HTTP, modifiche sul database, messaggi in coda). L'allocazione della memoria e della CPU scala istantaneamente da zero al fabbisogno reale, fatturando la frazione esatta di millisecondi di elaborazione attiva.
-\end{itemize}
-
-In maniera speculare, la memorizzazione dei dati deve riflettere la natura eterogenea del dominio applicativo. Non esiste un singolo motore di memorizzazione universale; la scelta progettuale deve ponderare fattori quali il throughput, il modello relazionale, la latenza di lettura, la cardinalità e i vincoli di consistenza (\emph{Polyglot Persistence}):
+Richiamati i modelli di servizio computazionali (IaaS, PaaS, SaaS e FaaS) già analizzati nella Sezione~\ref{sec:modelli_servizio}, la memorizzazione dei dati deve riflettere la natura eterogenea del dominio applicativo. Non esiste un singolo motore di memorizzazione universale; la scelta progettuale deve ponderare fattori quali il throughput, il modello relazionale, la latenza di lettura, la cardinalità e i vincoli di consistenza (\emph{Polyglot Persistence}):
 \begin{itemize}[noitemsep]
     \item Basi di dati relazionali (RDBMS): basate su schemi rigidi e transazioni ACID, ideali per dati finanziari e transazionali complessi.
     \item Archivi Chiave-Valore (Key-Value Stores): strutture dati associative ad altissimo throughput e minima latenza, perfette per memorizzare sessioni e profili utente.
@@ -988,11 +957,11 @@ La persistenza e la manipolazione dei dati costituiscono la sfida più complessa
 
 \subsection{Le Sfide Nella Gestione Distribuita Del Dato}
 
-Nelle architetture moderne, i dati risiedono fisicamente dislocati su server multipli e in regioni geograficamente distanti per ragioni di vicinanza all'utente finale, conformità normativa, tolleranza ai disastri naturali e scalabilità. Tale frammentazione impone sfide severe:
+Rispetto ai sistemi monolitici basati su database relazionali centralizzati (RDBMS) --- dove integrità referenziale, transazioni ACID (\emph{Atomicity, Consistency, Isolation, Durability}) e operazioni CRUD (\emph{Create, Read, Update, Delete}) risultano consolidate --- nelle architetture cloud-native i dati sono dislocati su server multipli e regioni distanti per vicinanza all'utente, conformità normativa, resilienza ai disastri e scalabilità. Emerge così la necessità di gestire concorrenza massiva, latenza geografica e divergenza tra requisiti di memorizzazione e consultazione:
 \begin{itemize}[noitemsep]
     \item Mantenimento della consistenza: garantire che viste differenti del dato convergano al medesimo stato informativo a fronte di scritture concorrenti distribuite, gestendo i compromessi formulati dal teorema CAP (Consistenza, Disponibilità, Tolleranza alle partizioni).
     \item Sincronizzazione distribuita: propagare gli aggiornamenti attraverso canali di comunicazione soggetti a latenze variabili, ritrasmissioni e partizioni di rete.
-    \item Sicurezza e conformità (Triade CIA): i dati devono essere protetti mediante crittografia sia quando residenti nei supporti di memorizzazione (at rest), sia durante l'attraversamento delle reti fisiche e virtuali (in transit), regolamentando l'accesso tramite meccanismi di autenticazione e autorizzazione capillari al fine di garantire riservatezza (\emph{Confidentiality}), integrità (\emph{Integrity}) e disponibilità (\emph{Availability}).
+    \item Sicurezza e conformità (Triade CIA): proteggere i dati con crittografia sia \emph{at rest} sia \emph{in transit}, applicando autenticazione e autorizzazione per riservatezza, integrità e disponibilità (concetti formalizzati nella dispensa~1, \emph{Quattro pilastri della sicurezza} e \emph{Cifratura at rest e in transit}).
 \end{itemize}
 
 \subsection{Tassonomia Dei Pattern Di Data Management}
@@ -1104,6 +1073,7 @@ def get_user_data(user_id):
 \newpage
 
 \section{Il Pattern CQRS (Command And Query Responsibility Segregation)}
+\label{sec:cqrs}
 
 Nel panorama della progettazione software enterprise, il pattern CQRS (Command and Query Responsibility Segregation) segrega esplicitamente le operazioni di modifica da quelle di lettura, superando i vincoli architetturali tipici dei modelli dati unificati.
 
@@ -1173,7 +1143,7 @@ La dislocazione di database fisicamente separati per il ramo di lettura e di scr
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Dettaglio della separazione fisica dei dati con vista materializzata e sincronizzazione guidata dagli eventi — Slide 62 / Pagina 22 del PDF
 
-Poiché il database di scrittura e il message broker di coordinamento non possono essere inglobati in un'unica transazione distribuita atomica senza sacrificare drasticamente le prestazioni, l'architettura abbandona la consistenza forte a favore della consistenza eventuale (\emph{Eventual Consistency}): il ramo di lettura risulterà allineato con un lieve ritardo temporale rispetto al momento della scrittura. Per prevenire la corruzione dei dati a fronte di trasmissioni duplicate di messaggi di rete causate da fallimenti parziali, il sottosistema di ricezione degli eventi deve tassativamente implementare il principio di idempotenza (\emph{idempotent message processing}), garantendo che l'applicazione ripetuta del medesimo evento produca il medesimo stato finale.
+Poiché il database di scrittura e il message broker di coordinamento non possono essere inglobati in un'unica transazione distribuita atomica senza sacrificare drasticamente le prestazioni, l'architettura abbandona la consistenza forte a favore della consistenza eventuale (\emph{Eventual Consistency}): il ramo di lettura risulterà allineato con un lieve ritardo temporale rispetto al momento della scrittura. Per prevenire la corruzione dei dati a fronte di trasmissioni duplicate di messaggi di rete causate da fallimenti parziali, il sottosistema di ricezione degli eventi deve tassativamente implementare il principio di idempotenza (\emph{idempotent message processing}, formalizzato nel Teorema~\ref{thm:idempotenza}), garantendo che l'applicazione ripetuta del medesimo evento produca il medesimo stato finale.
 
 \subsection{Criteri Di Applicabilità E Controindicazioni}
 
@@ -1274,19 +1244,6 @@ result = query_service.handle(get_query)
 print(f"Risultato aggregato per la UI: {result}")
 \end{lstlisting}
 
-% AA -------------------------------------------------------------------------------
-
-\section{Pattern Architetturali Per La Gestione Dei Dati Nel Cloud}
-
-Nelle moderne architetture distribuite e orientate ai servizi cloud, la persistenza e l'accesso ai dati presentano vincoli e sfide prestazionali radicalmente differenti rispetto ai sistemi monolitici basati su database relazionali tradizionali (\emph{Relational Database Management System}, RDBMS). Mentre in un contesto centralizzato l'integrità referenziale, le transazioni conformi alle proprietà ACID (\emph{Atomicity, Consistency, Isolation, Durability}) e le operazioni dirette di creazione, lettura, aggiornamento e cancellazione (\emph{Create, Read, Update, Delete} -- CRUD) risultano consolidate, nel paradigma cloud-native emergono problematiche legate alla concorrenza massiva, alla scalabilità orizzontale, alla latenza geografica e alla divergenza tra i requisiti di memorizzazione e quelli di consultazione.
-
-Per risolvere tali criticità, l'ingegneria del software per il cloud adotta specifici \textbf{Cloud Design Pattern}, ovvero soluzioni architetturali formalizzate e riusabili volte a garantire scalabilità, resilienza, disaccoppiamento ed efficienza computazionale. I quattro pattern cardine esaminati in questa trattazione sono:
-\begin{enumerate}[noitemsep]
-    \item \textbf{Event Sourcing Pattern}: che ridefinisce il concetto di persistenza sostituendo il salvataggio dello stato attuale con il tracciamento cronologico e immutabile degli eventi di business;
-    \item \textbf{Index Table Pattern}: che sopperisce all'assenza di indici secondari nativi negli archivi distribuiti NoSQL mediante la costruzione di tabelle di indicizzazione dedicate;
-    \item \textbf{Materialized View Pattern}: che disaccoppia la memorizzazione dei dati dalla loro interrogazione, generando viste precalcolate e ottimizzate per specifiche query;
-    \item \textbf{Sharding Pattern}: che affronta i limiti fisici delle singole macchine frammentando orizzontalmente gli archivi di dati su più nodi indipendenti.
-\end{enumerate}
 
 \newpage
 
@@ -1390,7 +1347,7 @@ In caso di disdetta, si esegue la medesima catena: il Command Handler genera un 
 
 \subsection{Integrazione Tra Event Sourcing E CQRS}
 
-L'Event Sourcing trova la sua massima efficacia quando implementato congiuntamente al pattern \textbf{CQRS} (\emph{Command Query Responsibility Segregation}). La separazione concettuale prevede:
+L'Event Sourcing trova la sua massima efficacia quando implementato congiuntamente al pattern \textbf{CQRS} (Sezione~\ref{sec:cqrs}). La separazione concettuale prevede:
 \begin{itemize}
     \item \textbf{Lato Command (Write Model)}: riceve i comandi operativi, applica le regole del dominio aziendale e persiste i dati esclusivamente sotto forma di eventi atomici all'interno dell'Event Store.
     \item \textbf{Lato Query (Read Model)}: non esegue mai scansioni computazionalmente onerose sull'Event Store; un processo asincrono di fondo intercetta gli eventi emessi e aggiorna una \textbf{proiezione} denormalizzata su un database secondario (SQL piatto o archivio NoSQL). I client in lettura interrogano unicamente la proiezione precalcolata.
@@ -1528,7 +1485,7 @@ Nei sistemi informativi di livello enterprise, le modalità con cui i dati vengo
     \item Integrità referenziale e confini transazionali rigidi;
     \item Incapsulamento in aggregati documentali completi in ambito NoSQL.
 \end{itemize}
-Tuttavia, quando un modulo di rendicontazione o un cruscotto grafico richiede un estratto sintetico (ad esempio l'ammontare venduto aggregato per categoria merceologica), la struttura originaria costringe il motore a estrarre milioni di entità dettagliate, decodificarle in memoria ed eseguire computazionalmente costosi join e aggregazioni aggregate.
+Tuttavia, quando un modulo di rendicontazione o un cruscotto grafico richiede un estratto sintetico (ad esempio l'ammontare venduto aggregato per categoria merceologica), la struttura originaria costringe il motore a estrarre milioni di entità dettagliate, decodificarle in memoria ed eseguire computazionalmente costosi join e aggregazioni.
 
 \begin{theorem}
 Il \textbf{Materialized View Pattern} consiste nel generare in anticipo viste prepopolate e denormalizzate sui dati residenti in uno o più archivi eterogenei, formattandole nella struttura attesa dai consumatori finali per ottimizzare le prestazioni di estrazione.
@@ -1658,17 +1615,7 @@ La distribuzione delle entità negli shard mira a evitare la formazione di nodi 
     \item \textbf{Query non allineate alla Shard Key}: la strategia di sharding deve rispecchiare fedelmente il pattern delle interrogazioni dominanti. In sistemi multi-tenant, ad esempio, se lo shard key coincide con il \texttt{TenantID}, tutte le interrogazioni basate su tale identificatore raggiungeranno direttamente il singolo nodo di competenza. Viceversa, qualora sia necessario ricercare un tenant per nome o collocazione geografica, il sistema non è in grado di determinare a priori lo shard di destinazione e deve trasmettere la query in broadcast a tutti i nodi (\emph{scatter-gather query}), penalizzando il throughput globale. In tale contingenza, diviene imperativo combinare lo sharding con il pattern \textbf{Index Table} per ricostruire mappe di instradamento ausiliarie.
 \end{itemize}
 
-% AA -------------------------------------------------------------------------------------------------------------
-
-% ==============================================================================
-% SEZIONE: SHARDING PATTERN
-% ==============================================================================
-
-\section{Il Pattern Di Partizionamento Orizzontale: Sharding Pattern}
-
-Nelle architetture distribuite scalabili, la gestione di moli crescenti di dati (\emph{volume}) e di una frequenza elevata di transazioni di lettura e scrittura (\emph{throughput}) rappresenta uno dei colli di bottiglia computazionali più gravosi. Quando una singola istanza di base di dati o un singolo server fisico esaurisce le proprie capacità di scalabilità verticale (\emph{scale-up}), legata a limiti intrinseci di CPU, memoria RAM o I/O del sottosistema di archiviazione, la transizione verso la scalabilità orizzontale (\emph{scale-out}) diventa una necessità architetturale. Il pattern di Sharding (noto anche come partizionamento orizzontale) risponde a questa esigenza suddividendo un archivio logico monolitico in una moltitudine di partizioni indipendenti, denominate shard, ciascuna contenente un sottoinsieme disgiunto dell'intero insieme dei dati.
-
-Un principio strutturale fondamentale risiede nella distinzione tra l'unità logica di partizione e la topologia fisica sottostante: non deve necessariamente sussistere una corrispondenza uno-a-uno tra uno shard e la macchina host che lo ospita. Un singolo server fisico o una singola macchina virtuale può fungere da host per molteplici shard concorrenti. La determinazione della collocazione fisica o logica di ciascun record dipende univocamente dalla scelta della chiave di sharding (\emph{shard key}), un attributo (o una tupla di attributi) associato all'entità di business, in base al quale la logica di partizionamento assegna e localizza il dato.
+Un principio strutturale fondamentale risiede inoltre nella distinzione tra l'unità logica di partizione e la topologia fisica sottostante: non deve necessariamente sussistere una corrispondenza uno-a-uno tra uno shard e la macchina host che lo ospita, poiché un singolo server fisico o una singola VM può ospitare molteplici shard concorrenti.
 
 In ambito architetturale, si identificano tre macro-strategie per l'assegnazione e l'instradamento delle richieste verso gli shard: la strategia Lookup, la strategia Range e la strategia Hash.
 
@@ -1916,7 +1863,7 @@ L'adozione del pattern Valet Key comporta una parziale perdita di controllo imme
     Le API dello storage devono essere configurate per registrare analiticamente ogni transazione (tentativi di accesso, successi, fallimenti di autenticazione per token scaduto, volume di byte trasferiti). Tali log costituiscono la base per la fatturazione dell'uso effettivo della banda e per individuare anomalie o configurazioni errate nelle policy di accesso.
 
     \item \textbf{Canali di consegna sicuri e protezione in transito:}
-    La trasmissione della Valet Key tra application server e client deve avvenire tassativamente su canali cifrati mediante protocollo HTTPS/TLS. Parimenti, l'accesso diretto del client al data store deve essere forzato esclusivamente su sessioni TLS, scongiurando rischi di \emph{eavesdropping} e attacchi di tipo \emph{Man-in-the-Middle}.
+    La trasmissione della Valet Key tra application server e client deve avvenire tassativamente su canali cifrati mediante protocollo HTTPS/TLS. Parimenti, l'accesso diretto del client al data store deve essere forzato esclusivamente su sessioni TLS, scongiurando rischi di \emph{eavesdropping} e attacchi di tipo \emph{Man-in-the-Middle} (dispensa~1, \emph{Modello Alice/Bob/Trudy} e \emph{Attacco MITM}).
 \end{itemize}
 
 \newpage
@@ -2032,6 +1979,7 @@ L'adozione dell'Ambassador Pattern richiede un'attenta valutazione delle implica
     La delega delle politiche di re-inoltro automatico (\emph{retry}) all'ambassador è priva di rischi esclusivamente se le chiamate remote sottostanti sono idempotenti.
 
     \begin{theorem}[Idempotenza Operativa]
+\label{thm:idempotenza}
     Un'operazione $f$ si definisce \textbf{idempotente} se e solo se l'applicazione ripetuta dell'operazione produce il medesimo effetto sullo stato del sistema ottenuto tramite una singola invocazione:
     \[
         f(f(x)) = f(x) \quad \forall x \in \mathcal{S}
@@ -2047,7 +1995,7 @@ L'adozione dell'Ambassador Pattern richiede un'attenta valutazione delle implica
 % ------------------------------------------------------------------------------
 \subsection{Implementazione E Simulazione Di Un Ambassador In Python}
 
-Per chiarire il flusso di interazione runtime tra il client applicativo, l'ambassador locale e il servizio remoto inaffidabile, si riporta una simulazione didattica completa basata sui listati delle slide di lezione.
+Per chiarire il flusso di interazione runtime tra il client applicativo, l'ambassador locale e il servizio remoto inaffidabile, si riporta di seguito una simulazione didattica completa:
 
 Il componente remoto (\texttt{RemoteService}) simula un servizio esterno affetto da instabilità di rete, introducendo una probabilità di fallimento del $50\%$ tramite sollevamento di un'eccezione di timeout:
 
@@ -2114,31 +2062,27 @@ if __name__ == "__main__":
 \newpage
 
 % ==============================================================================
-% SEZIONE: GATEWAY AGGREGATION PATTERN
+% SEZIONE: PATTERN ARCHITETTURALI PER IL GATEWAY
 % ==============================================================================
 
-\section{Ottimizzazione Della Comunicazione Client-Backend: Gateway Aggregation Pattern}
+\section{Pattern Architetturali Per Il Gateway: Aggregation E Routing}
 
-La transizione verso un'architettura orientata ai microservizi comporta la scomposizione di un sistema monolitico in decine o centinaia di servizi granulari indipendenti. Sebbene tale approccio favorisca l'indipendenza dei team e il deploy continuo, esso introduce una grave inefficienza nella comunicazione verso i client esterni (quali applicazioni mobile, interfacce Single-Page Web - SPA o dispositivi IoT).
+Nelle architetture distribuite a microservizi, la scomposizione in decine o centinaia di servizi granulari favorisce l'autonomia dei team e il rilascio continuo, ma complica l'interazione con i client esterni (applicazioni mobili, \emph{Single-Page Application} web, dispositivi IoT o client di terze parti). L'introduzione di un componente intermedio specializzato, l'\textbf{API Gateway}, consente di governare il traffico in ingresso disaccoppiando l'infrastruttura di backend dalle interfacce utente. All'interno di questo perimetro si distinguono due pattern fondamentali: l'\textbf{Aggregation} e il \textbf{Routing}.
 
-% ------------------------------------------------------------------------------
-% Sottosezione: Chattiness e Concetto
-% ------------------------------------------------------------------------------
-\subsection{La Problematica Della Comunicazione Eccessiva (Chattiness)}
+\subsection{Gateway Aggregation Pattern}
+
+\subsubsection{La Problematica Della Comunicazione Eccessiva (Chattiness)}
 
 Per renderizzare un'unica schermata (ad esempio, la pagina di visualizzazione di un ordine in un e-commerce), il dispositivo client necessita contemporaneamente di informazioni provenienti da molteplici domini: il catalogo prodotti, il servizio prezzi e sconti, lo stato del profilo utente, il tracking delle spedizioni e le recensioni dei clienti.
 
 Qualora il client debba interrogare autonomamente ciascun microservizio, si manifesta il fenomeno della chattiness (comunicazione eccessivamente frammentata e frequente tra client e backend). Tale dinamica presenta gravi svantaggi:
 \begin{itemize}[noitemsep]
     \item \textbf{Penalizzazione da latenza di rete:} le reti mobili cellulari (4G/5G) o wireless geografiche sono caratterizzate da latenze intrinseche non trascurabili. L'esecuzione di $N$ round-trip sequenziali moltiplica il tempo complessivo di caricamento dell'interfaccia, degradando la \emph{User Experience};
-    \item \textbf{Consumo di risorse sul dispositivo client:} l'apertura simultanea di molteplici connessioni TCP e sessioni crittografiche TLS comporta un consumo elevato di batteria e banda sui dispositivi mobili;
+    \item \textbf{Consumo di risorse sul dispositivo client:} l'apertura simultanea di molteplici connessioni TCP e sessioni crittografiche TLS (dispensa~1, \emph{Ciclo di vita TCP} e \emph{Cifratura in transit}) comporta un consumo elevato di batteria e banda sui dispositivi mobili;
     \item \textbf{Esposizione della topologia interna:} i client esterni devono conoscere gli indirizzi, le porte e i contratti specifici di decine di servizi interni, rendendo complessa qualsiasi operazione di refactoring architetturale del backend.
 \end{itemize}
 
-% ------------------------------------------------------------------------------
-% Sottosezione: Risoluzione Architetturale
-% ------------------------------------------------------------------------------
-\subsection{Architettura Di Aggregazione Tramite API Gateway}
+\subsubsection{Architettura Di Aggregazione Tramite API Gateway}
 
 Il pattern Gateway Aggregation affronta questa problematica interponendo un'entità centrale (\textbf{API Gateway}) tra i client esterni e i microservizi di backend. Il gateway funge da punto unico di accesso: riceve una singola richiesta logica dal client, la scompone in chiamate concorrenti indirizzate ai rispettivi microservizi, attende le singole risposte, aggrega i dati e restituisce al client una risposta consolidata in un unico payload compatto.
 
@@ -2151,43 +2095,6 @@ La dinamica operativa, illustrata analiticamente dal diagramma architetturale, s
     \item \textbf{Raccolta delle risposte interne (Fase 3):} ciascun microservizio elabora la richiesta in modo del tutto autonomo e restituisce la propria risposta parziale al Gateway;
     \item \textbf{Composizione e risposta unificata (Fase 4):} il Gateway fonde i payload ricevuti in una struttura dati coerente (tipicamente un unico documento JSON) e lo invia al client, completando la transazione a fronte di una singola interazione su rete geografica.
 \end{enumerate}
-
-% ------------------------------------------------------------------------------
-% Sottosezione: Considerazioni Progettuali
-% ------------------------------------------------------------------------------
-\subsection{Considerazioni Progettuali Ed Esecuzione Resiliente}
-
-La centralizzazione del flusso di traffico all'interno del Gateway di aggregazione comporta precise responsabilità di progettazione architetturale:
-
-\begin{itemize}[noitemsep]
-    \item \textbf{Preservazione dell'autonomia e disaccoppiamento dei servizi:}
-    Il gateway non deve mai diventare un elemento di accoppiamento stretto tra i microservizi sottostanti. Ciascun servizio di backend deve continuare a funzionare in modo totalmente indipendente, senza dipendenze nascoste indotte dalle logiche di aggregazione del gateway.
-
-    \item \textbf{Prossimità topologica al backend:}
-    Per trarre effettivo beneficio dal pattern, il Gateway deve essere posizionato all'interno dello stesso cloud provider, regione o rete virtuale (VPC) in cui risiedono i microservizi, minimizzando la latenza delle chiamate interne di \emph{fan-out}.
-
-    \item \textbf{Mitigazione del Single Point of Failure (SPOF):}
-    Essendo il gateway l'unico punto di ingresso per il client, un suo disservizio comporterebbe l'indisponibilità dell'intera applicazione. È mandatorio implementare cluster di gateway ad alta disponibilità dislocati su molteplici zone di disponibilità (\emph{Availability Zones}), protetti da bilanciatori di carico elastici di livello 4 o 7.
-
-    \item \textbf{Prevenzione dei colli di bottiglia e dimensionamento elastico:}
-    L'aggregazione di molteplici risposte richiede allocazione di CPU per la serializzazione/deserializzazione JSON e memoria per il buffer temporaneo dei payload. Il gateway deve scalare orizzontalmente in modo automatico per sostenere picchi improvvisi di throughput.
-
-    \item \textbf{Resilienza e guasti a cascata (\emph{Cascading Failures}):}
-    Il gateway deve essere sottoposto a rigorosi stress-test per accertarsi che il rallentamento di un singolo servizio di backend non provochi l'esaurimento dei thread pool del gateway stesso, trascinando l'intero sistema in un blocco sistemico.
-
-    \item \textbf{Gestione dei timeout e risposte parziali (\emph{Partial Degradation}):}
-    Se uno dei servizi invocati (es. il modulo per le raccomandazioni commerciali) subisce un ritardo eccessivo o non risponde entro un intervallo prefissato, il gateway deve interrompere l'attesa tramite timeout e restituire al client un insieme parziale di dati. L'interfaccia client gestirà con grazia l'assenza del dato non critico, garantendo che le informazioni vitali (quali il riepilogo del pagamento o il carrello) vengano comunque visualizzate dall'utente senza ritardi.
-\end{itemize}
-
-% AA -----------------------------------------------------------------------------------------
-
-\section{Pattern Architetturali Per Il Gateway: Aggregation E Routing}
-
-Nelle architetture distribuite a microservizi, la superficie espositiva verso il mondo esterno rappresenta uno dei nodi critici per l'intero sistema. Se i client (applicazioni mobili, \emph{Single Page Application} o client di terze parti) dovessero interagire direttamente con i singoli microservizi interni, emergerebbero gravi problemi di accoppiamento, latenza di rete e vulnerabilità di sicurezza. L'introduzione di un componente intermedio specializzato, comunemente identificato come \textbf{API Gateway}, permette di governare il traffico in ingresso, disaccoppiando l'infrastruttura backend dalle interfacce utente. All'interno di questo perimetro si distinguono due pattern architetturali fondamentali: l'\textbf{Aggregation} e il \textbf{Routing}.
-
-\subsection{Gateway Aggregation Pattern: Principi E Anti-Pattern}
-
-Il pattern \textbf{Gateway Aggregation} risponde alla necessità di aggregare molteplici richieste individuali verso differenti microservizi di backend in una singola richiesta logica da parte del client. Nelle reti ad alta latenza o a banda variabile (come le reti radiomobili cellulari), il costo associato al \emph{round-trip time} (RTT) per stabilire connessioni multiple e scambiare messaggi sequenziali o paralleli degrada pesantemente l'esperienza utente (\emph{chattiness} della rete). Il gateway riceve una singola richiesta dal client, effettua il \emph{fan-out} invocando in parallelo i vari servizi backend coinvolti, attende le risposte, le ricompone e le restituisce in un unico payload unificato.
 
 \subsubsection{L'Anti-Pattern Del Gateway Con Accoppiamento Stretto}
 
@@ -2300,7 +2207,6 @@ L'adozione del Gateway Aggregation deve essere guidata da precisi requisiti infr
     \end{itemize}
 \end{itemize}
 
-
 \subsection{Gateway Routing Pattern}
 
 Se l'aggregazione si occupa di unire dati provenienti da sorgenti multiple in un'unica risposta composita, il pattern \textbf{Gateway Routing} funge da vero e proprio \textbf{vigile urbano} (\emph{traffic policeman}) dell'architettura applicativa. Invece di far comunicare direttamente il client con gli indirizzi IP e le porte fisiche dei singoli microservizi, il Gateway Routing espone un \textbf{singolo punto di ingresso pubblico} (\emph{single point of entry}), ispeziona le richieste in transito e le instrada verso il corretto endpoint backend.
@@ -2339,38 +2245,42 @@ Senza un layer di instradamento centralizzato, qualsiasi variazione nell'infrast
     % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Diagramma di instradamento Layer 7 verso versioni multiple concorrenti (Search Service V1 e V1.1) per Blue-Green deployment — Slide 8 / Pagina 118 del PDF
 \end{enumerate}
 
-\subsubsection{Problematiche, Rischi E Considerazioni Di Progettazione}
+\subsection{Considerazioni Trasversali Sull'API Gateway}
 
-L'introduzione del Gateway Routing comporta specifici vincoli architetturali che devono essere mitigati in fase di progetto:
+La centralizzazione del traffico in un API Gateway (sia in modalità \emph{Aggregation} sia in modalità \emph{Routing}) impone requisiti comuni di progettazione e resilienza:
 \begin{itemize}[noitemsep]
-    \item \textbf{Singolo punto di fallimento} (\emph{Single Point of Failure, SPOF}): centralizzare il traffico su un unico componente espone l'intero sistema a disservizi totali in caso di crash del gateway. È tassativo strutturarlo con meccanismi di clustering ad alta affidabilità e ridondanza attiva.
-    \item \textbf{Collo di bottiglia prestazionale} (\emph{Bottleneck}): dovendo ispezionare gli header Layer 7 di tutti i pacchetti in transito, il gateway può saturare CPU e memoria. Sono necessari test di carico approfonditi (\emph{stress testing}) per dimensionare l'autoscaling del gateway e scongiurare fallimenti a cascata.
-    \item \textbf{Granularità dell'instradamento}: l'instradamento a Livello 7 può essere regolato in funzione di indirizzi IP sorgente, porte, percorsi URL o header HTTP custom.
-    \item \textbf{Gateway Globale vs Regionale}: nelle architetture multi-regione si adotta una gerarchia di routing. Un gateway globale distribuisce le richieste tra le diverse regioni geografiche, mentre un gateway regionale (quale un \emph{Application Gateway}) implementa il bilanciamento fine all'interno del singolo data center (ad esempio tra cluster di macchine virtuali o pod Kubernetes).
-    \item \textbf{Isolamento di rete e perimetro di sicurezza}: il gateway funge da unico endpoint pubblicamente accessibile. I servizi backend a valle devono essere rigorosamente confinati all'interno di una rete virtuale privata (\emph{Private Virtual Network} o VPC), impedendone qualsiasi esposizione diretta a Internet.
+    \item \textbf{Preservazione dell'autonomia dei servizi:} il gateway non deve introdurre accoppiamento stretto tra i microservizi sottostanti; ciascun backend resta autonomo e ignaro delle logiche di aggregazione o instradamento.
+    \item \textbf{Prossimità topologica al backend:} per rendere efficace il \emph{fan-out}, il gateway deve risiedere nello stesso cloud provider, regione o rete virtuale (VPC) dei microservizi.
+    \item \textbf{Mitigazione del Single Point of Failure (SPOF):} essendo l'unico punto di ingresso per il client, è tassativo predisporre cluster ad alta disponibilità dislocati su molteplici zone di disponibilità (\emph{Availability Zones}), protetti da bilanciatori elastici L4 o L7.
+    \item \textbf{Prevenzione dei colli di bottiglia e dimensionamento elastico:} sia la serializzazione/deserializzazione JSON in aggregazione sia l'ispezione degli header Layer~7 in routing gravano su CPU e memoria; occorrono \emph{stress test} rigorosi e autoscaling orizzontale automatico.
+    \item \textbf{Resilienza, timeout e risposte parziali (\emph{Partial Degradation}):} occorre evitare che il rallentamento di un singolo backend saturi il thread pool del gateway causando guasti a cascata (\emph{cascading failures}). Mediante timeout espliciti, il gateway restituisce dati parziali quando un servizio non critico (es. raccomandazioni) ritarda, preservando la fruibilità delle informazioni vitali (es. carrello o pagamento).
+    \item \textbf{Granularità e gerarchia del routing (Globale vs Regionale):} l'instradamento L7 può basarsi su IP sorgente, porte, percorsi URL o header HTTP personalizzati; nelle architetture multi-regione un gateway globale distribuisce tra regioni, mentre un gateway regionale (es. \emph{Application Gateway}) bilancia internamente tra VM o pod Kubernetes.
+    \item \textbf{Isolamento di rete e perimetro di sicurezza:} il gateway rappresenta l'unico endpoint pubblicamente esposto; i servizi di backend a valle devono rimanere rigorosamente confinati entro una rete virtuale privata (VPC).
 \end{itemize}
 
 \newpage
 
 \section{Pattern Per L'Affidabilità: Queue-Based Load Leveling}
 
-Nei sistemi cloud, la disponibilità (\emph{availability}) e la resilienza sono minacciate dalla natura altamente variabile dei carichi di lavoro. La tabella seguente sintetizza i pattern di progettazione per l'affidabilità (\emph{Reliability}):
+Nei sistemi cloud, affidabilità (\emph{Reliability}) e alta disponibilità (\emph{High Availability}) sono minacciate sia dalla variabilità dei carichi sia da guasti parziali che possono propagarsi a cascata. La Tabella~\ref{tab:reliability_patterns} unifica il quadro sinottico dei pattern dedicati a entrambi gli ambiti:
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{lX}
+\begin{tabularx}{\textwidth}{l c X}
 \toprule
-\textbf{Pattern} & \textbf{Descrizione Sintetica} \\
+\textbf{Pattern} & \textbf{Ambito} & \textbf{Descrizione Sintetica} \\
 \midrule
-\textbf{Deployment Stamps} & Dispiega copie multiple e indipendenti dei componenti applicativi, inclusi i data store, per isolare guasti e scalare. \\
-\textbf{Geodes} & Distribuisce servizi backend su nodi geografici eterogenei, ognuno in grado di servire qualsiasi richiesta da qualunque regione. \\
-\textbf{Health Endpoint Monitoring} & Implementa controlli funzionali interni all'applicazione accessibili a intervalli regolari da tool esterni. \\
-\textbf{Queue-Based Load Leveling} & Inserisce una coda di messaggi come buffer tra un'attività e il servizio invocato per livellare picchi improvvisi di carico. \\
-\textbf{Throttling} & Controlla e limita il consumo di risorse per istanza, utente o intero servizio quando si superano le soglie di tolleranza. \\
+\textbf{Deployment Stamps} & Entrambi & Replica l'intero stack applicativo (incluso lo strato di memorizzazione) in unità multiple e indipendenti per isolare guasti e scalare. \\
+\textbf{Geodes} & Entrambi & Distribuisce nodi geografici eterogenei ma omogenei funzionalmente, ognuno capace di servire qualsiasi richiesta da qualunque regione. \\
+\textbf{Health Endpoint Monitoring} & Entrambi & Esegue verifiche funzionali interne esposte via endpoint dedicati e controllate periodicamente da tool esterni. \\
+\textbf{Queue-Based Load Leveling} & Affidabilità & Inserisce una coda di messaggi come buffer tra attività e servizio invocato per livellare picchi improvvisi di carico. \\
+\textbf{Throttling} & Affidabilità & Controlla e limita il consumo di risorse per istanza, utente o intero servizio al superamento delle soglie di tolleranza. \\
+\textbf{Bulkhead} & Alta Disp. & Isola componenti e risorse computazionali in compartimenti stagni per circoscrivere i guasti. \\
+\textbf{Circuit Breaker} & Alta Disp. & Interrompe temporaneamente le chiamate verso servizi affetti da guasti non transitori, evitando attese e sovraccarichi a cascata. \\
 \bottomrule
 \end{tabularx}
-\caption{Quadro sinottico dei Cloud Design Patterns dedicati all'Affidabilità.}
+\caption{Quadro sinottico unificato dei Cloud Design Patterns per Affidabilità e Alta Disponibilità.}
 \label{tab:reliability_patterns}
 \end{table}
 
@@ -2557,63 +2467,22 @@ spec:
 
 \begin{itemize}[noitemsep]
     \item \textbf{Scelta precoce di design}: introdurre il throttling in un'applicazione già esistente è estremamente oneroso. La gestione degli errori di rate limit deve essere prevista nativamente nei contratti API fin dalla fase di concezione.
-    \item \textbf{Semantica degli errori e trasparenza verso il client}: le risposte di throttling devono trasmettere chiaramente codici univoci (HTTP 429) corredati dall'header standard \texttt{Retry-After: <secondi>}, permettendo al client di programmare la riesecuzione della richiesta senza generare traffico parassita.
+    \item \textbf{Semantica degli errori e trasparenza verso il client}: le risposte di throttling devono trasmettere chiaramente codici univoci (HTTP 429) corredati dall'header standard \texttt{Retry-After: }$\langle\text{secondi}\rangle$, permettendo al client di programmare la riesecuzione della richiesta senza generare traffico parassita.
     \item \textbf{Reattività del sistema di telemetria}: la capacità di limitare il traffico e rimuovere il blocco una volta rientrato il picco richiede una pipeline di monitoraggio ad altissima frequenza.
 \end{itemize}
 
 \newpage
 
-\section{Pattern Per L'Alta Disponibilità: Bulkhead}
+\section{Pattern Per L'Alta Disponibilità: Connection Pooling, Bulkhead E Circuit Breaker}
 
-Un sistema software distribuito resiliente deve essere in grado di tollerare guasti parziali impedendo che l'indisponibilità di un singolo microservizio comprometta l'intero ecosistema applicativo. La tabella seguente illustra il quadro sinottico dei pattern orientati all'Alta Disponibilità (\emph{High Availability}):
+Per garantire l'alta disponibilità (\emph{High Availability}) impedendo che un singolo microservizio compromesso trascini l'intero ecosistema in un blocco sistemico, si affiancano ai pattern condivisi della Tabella~\ref{tab:reliability_patterns} il riuso controllato delle connessioni (\textbf{Connection Pooling}), l'isolamento compartimentato (\textbf{Bulkhead}) e l'interruzione rapida delle chiamate (\textbf{Circuit Breaker}).
 
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{lX}
-\toprule
-\textbf{Pattern} & \textbf{Descrizione Sintetica} \\
-\midrule
-\textbf{Deployment Stamps} & Replica dell'intero stack applicativo (incluso lo strato di memorizzazione) in unità indipendenti. \\
-\textbf{Geodes} & Nodi geografici distribuiti e perfettamente omogenei, ciascuno attivo e capace di soddisfare qualunque richiesta. \\
-\textbf{Health Endpoint Monitoring} & Verifica programmata e costante dello stato di salute dei componenti mediante endpoint dedicati. \\
-\textbf{Bulkhead} & Isolamento dei componenti e delle risorse computazionali in compartimenti stagni per circoscrivere i guasti. \\
-\textbf{Circuit Breaker} & Gestione delle anomalie transitorie interrompendo le chiamate verso servizi che richiedono tempo indeterminato per il ripristino. \\
-\bottomrule
-\end{tabularx}
-\caption{Quadro sinottico dei Cloud Design Patterns dedicati all'Alta Disponibilità.}
-\label{tab:ha_patterns}
-\end{table}
+\subsection{Principi Di Connection Pooling Nei Sistemi Distribuiti}
 
-\subsection{L'Analogia Navale E La Propagazione Del Guasto}
-
-Il pattern Bulkhead (in italiano: \emph{paratia stagna}) trae il proprio nome dall'ingegneria navale. Gli scafi delle navi moderne sono suddivisi internamente mediante paratie verticali a tenuta stagna. Se lo scafo subisce uno squarcio, l'acqua penetra all'interno di un unico compartimento: la paratia impedisce all'acqua di riversarsi nelle sezioni adiacenti, mantenendo la nave a galla ed evitandone il naufragio.
-
-Nei sistemi distribuiti, in assenza di isolamento, si assiste frequentemente al fenomeno del \textbf{guasto a cascata} (\emph{cascading failure}):
-\begin{itemize}[noitemsep]
-    \item Supponiamo che un client chiami due servizi, $S_1$ e $S_2$, condividendo un unico bacino di risorse (ad esempio lo stesso pool di thread o di connessioni TCP).
-    \item Se il servizio $S_1$ subisce un rallentamento o smette di rispondere, i thread dedicati a servirne le richieste rimangono bloccati in attesa dei timeout di rete.
-    \item A fronte di nuove richieste in ingresso verso $S_1$, l'intero pool di connessioni del client si esaurisce rapidamente.
-    \item A questo punto, il client non dispone più di connessioni libere neppure per invocare il servizio $S_2$, sebbene quest'ultimo sia perfettamente sano e operativo. Un'anomalia confinata a un singolo servizio secondario finisce per paralizzare l'intera applicazione.
-\end{itemize}
-
-Lo stesso problema si manifesta in ottica \emph{multi-consumer}: se un singolo utente o client invia una raffica spropositata di richieste a un servizio comune, può saturarne interamente i thread o i canali di ricezione, negando di fatto l'accesso a tutti gli altri consumatori (\emph{noisy neighbor problem}).
-
-\subsection{Meccanismi Di Isolamento E Partizionamento Delle Risorse}
-
-Il pattern Bulkhead implementa la compartimentazione stagna operando su due fronti:
+Il \textbf{Connection Pooling} mantiene un insieme (\emph{pool}) di connessioni TCP persistenti pre-allocate e condivise, pronte a essere assegnate alle operazioni richiedenti e restituite al termine dell'elaborazione, riducendo l'\emph{overhead} computazionale e di rete legato alla creazione e distruzione continua dei socket.
 
 \begin{enumerate}
-    \item \textbf{Partizionamento delle istanze di servizio}: raggruppare le istanze fisiche o i container in cluster separati in base al profilo di carico o alla criticità del consumatore. Un crash nel gruppo assegnato ai carichi batch a bassa priorità non tocca minimamente il gruppo di istanze dedicate alle transazioni bancarie critiche.
-    \item \textbf{Partizionamento delle risorse di comunicazione (Connection Pools dedicate)}: assegnare a ciascun servizio dipendente un pool di connessioni circoscritto e isolato. Se il servizio $S_1$ smette di rispondere, saturerà esclusivamente il proprio connection pool dedicato; il pool riservato alla comunicazione con $S_2$ rimarrà intonso, preservando intatta la funzionalità residua del sistema (\emph{graceful degradation}).
-\end{enumerate}
-
-\subsection{Approfondimento Tecnologico: Gestione E Ruolo Dei Connection Pool}
-
-Nelle architetture distribuite, stabilire una connessione di rete non è un'operazione neutra. Il diagramma concettuale del funzionamento di un pool di connessioni evidenzia la sequenza di gestione del ciclo di vita:
-
-\begin{enumerate}
-    \item \textbf{Connection Management (Overhead di creazione e distruzione)}: stabilire una connessione a livello di trasporto verso un database o un'API remota impone l'handshake a tre vie TCP (\emph{Three-Way Handshake}), la negoziazione crittografica dei certificati TLS/SSL e la successiva autenticazione di sessione. Creare e abbattere un socket per ogni singola richiesta applicativa comporterebbe un consumo proibitivo di CPU, un'elevata allocazione di descrittori di file (\emph{file descriptors}) a livello kernel e un'inutile latenza addizionale.
+    \item \textbf{Connection Management (Overhead di creazione e distruzione)}: stabilire una connessione a livello di trasporto verso un database o un'API remota impone l'handshake a tre vie TCP (\emph{Three-Way Handshake}), la negoziazione crittografica dei certificati TLS/SSL e la successiva autenticazione di sessione (si veda la dispensa~1 per \emph{Three-Way Handshake}, \emph{PKI} e \emph{cifratura in transit}). Creare e abbattere un socket per ogni singola richiesta applicativa comporterebbe un consumo proibitivo di CPU, un'elevata allocazione di descrittori di file (\emph{file descriptors}) a livello kernel e un'inutile latenza addizionale.
     \item \textbf{Pooling Delle Connessioni}: il client alloca e mantiene attiva una collezione di socket TCP persistenti pre-stabiliti (\emph{keep-alive}). Quando un'attività necessita di comunicare con un backend, richiede un socket al pool locale, lo impiega per la trasmissione e, al termine, lo restituisce immediatamente al pool.
     \item \textbf{Riutilizzo Ed Efficienza}: l'eliminazione dell'overhead di apertura e chiusura socket riduce l'RTT percepito e abbatte drasticamente il carico sui router intermedi e sui server di destinazione.
     \item \textbf{Limiti Di Concorrenza (\emph{Connection Limits})}: il pool stabilisce un tetto massimo di connessioni simultanee ammissibili verso una destinazione. Questa limitazione funge da duplice barriera:
@@ -2623,25 +2492,7 @@ Nelle architetture distribuite, stabilire una connessione di rete non è un'oper
     \end{itemize}
 \end{enumerate}
 
-Grazie a questo isolamento compartimentato, il sistema ottiene i tre benefici capitali del Bulkhead:
-\begin{itemize}[noitemsep]
-    \item Immunità ai guasti a catena: le anomalie rimangono confinate nel rispettivo perimetro.
-    \item Conservazione parziale dell'esperienza utente: l'applicazione continua a erogare le funzioni non compromesse.
-    \item Differenziazione della Quality of Service (QoS): possibilità di riservare pool con quote garantite a consumatori prioritari o paganti.
-\end{itemize}
-
-
-% AA --------------------------------------------------------------------------------------------
-
-\section{Gestione Avanzata Delle Connessioni E Pattern Di Resilienza}
-
-Nelle architetture distribuite e orientate ai microservizi, la comunicazione di rete rappresenta uno degli elementi più critici per determinare la scalabilità, le prestazioni e l'affidabilità complessiva dell'intero sistema. Quando una molteplicità di istanze client interagisce in modo concorrente con svariati servizi di \emph{backend}, la gestione efficiente del ciclo di vita delle connessioni a livello di trasporto diviene un requisito architetturale primario. L'apertura e la chiusura continua di socket di rete e sessioni di autenticazione comporta infatti un \emph{overhead} computazionale considerevole; per ovviare a tali inefficienze, si ricorre strutturalmente a meccanismi di riutilizzo controllato delle risorse.
-
-\subsection{Principi Di Connection Pooling Nei Sistemi Distribuiti}
-
-Il \textbf{Connection Pooling} è un pattern fondamentale che prevede il mantenimento di un insieme (\emph{pool}) di connessioni pre-allocate, persistenti e condivise, pronte a essere assegnate alle operazioni che ne fanno richiesta per poi essere restituite al termine dell'elaborazione. Questo approccio evita il costo sistematico del \emph{three-way handshake} del protocollo TCP, della negoziazione TLS/SSL e dell'autenticazione applicativa a ogni singola transazione.
-
-Nelle implementazioni avanzate di \emph{connection pooling}, oltre alla logica basilare di assegnazione e rilascio, entrano in gioco tre proprietà cardine:
+Nelle implementazioni industriali avanzate di \emph{connection pooling} entrano inoltre in gioco tre proprietà cardine:
 
 \begin{itemize}[noitemsep]
     \item \textbf{Connection Recycling (Riciclo delle Connessioni):} oltre a consentire il riutilizzo intensivo dei canali aperti, il gestore del pool implementa politiche di riciclo o rinfresco periodico delle connessioni. Questa operazione previene il degrado dei descrittori di socket legato a problemi di connessioni obsolete (\emph{stale connections}), chiusure silenti da parte dei firewall o dei \emph{load balancer} intermedi lungo il percorso di rete, nonché potenziali perdite di risorse di memoria (\emph{resource leaks}).
@@ -2649,13 +2500,11 @@ Nelle implementazioni avanzate di \emph{connection pooling}, oltre alla logica b
     \item \textbf{Fault Tolerance (Tolleranza ai Guasti):} per prevenire che l'applicazione tenti di utilizzare connessioni compromesse, i pool moderni integrano meccanismi attivi di verifica dello stato di salute (\emph{health checks} preliminari o \emph{test-on-borrow}), oltre a strategie di riconnessione automatica trasparente capaci di gestire disconnessioni transitorie o fluttuazioni di rete senza propagare l'errore al codice applicativo.
 \end{itemize}
 
-L'efficienza ottenuta mediante il pooling di connessione costituisce il fondamento per ottimizzare l'utilizzo delle risorse, innalzare il \emph{throughput} applicativo e garantire la stabilità di sistemi distribuiti eterogenei.
-
 \subsection{Pattern Di Isolamento Delle Risorse: Il Bulkhead Pattern}
 
-Nel dominio dell'ingegneria del software resiliente, il \textbf{Bulkhead Pattern} mutua il proprio nome dalle paratie stagne impiegate nell'ingegneria navale. Nei natanti, lo scafo è suddiviso internamente in compartimenti ermetici indipendenti affinché una falla in una singola sezione confini l'allagamento al comparto leso, impedendo l'affondamento dell'intera nave.
+Il \textbf{Bulkhead Pattern} (in italiano: \emph{paratia stagna}) trae il nome dall'ingegneria navale: gli scafi delle navi moderne sono suddivisi internamente in compartimenti ermetici indipendenti affinché uno squarcio confini l'allagamento alla sola sezione lesa, mantenendo la nave a galla.
 
-Trasposto nell'architettura dei sistemi cloud-native, il pattern impone la compartimentazione strutturale delle risorse computazionali (quali thread, connessioni di rete, memoria e CPU) allocate a specifici carichi di lavoro o servizi downstream. In questo modo, l'esaurimento delle risorse causato da un servizio degradato non si propaga a valanga (\emph{cascading failure}) all'intero ecosistema.
+Nei sistemi distribuiti cloud-native, la mancata compartimentazione provoca il \textbf{guasto a cascata} (\emph{cascading failure}): se un client invoca due servizi $S_1$ e $S_2$ condividendo un unico pool di thread o connessioni TCP, un rallentamento di $S_1$ esaurisce l'intero pool in attesa di timeout, impedendo di contattare anche $S_2$ benché sano. Analogamente, in contesti \emph{multi-consumer}, un singolo utente può saturare le risorse condivise negando il servizio agli altri (\emph{noisy neighbor problem}). Il Bulkhead confina thread, connessioni, memoria, CPU o istanze di servizio in compartimenti dedicati.
 
 \subsubsection{Isolamento Mediante Pool Di Connessioni E Thread Pool}
 
@@ -2721,6 +2570,13 @@ spec:
 \end{lstlisting}
 
 Nel manifest sopra riportato, il container operante all'interno del Pod \texttt{drone-management} viene confinato entro margini operativi precisi. Il costrutto \texttt{requests} specifica la dotazione minima garantita dallo scheduler del cluster ($64\,\text{MiB}$ di RAM e $250\,\text{m}$, ovvero $0{,}25$ di core CPU). Il costrutto \texttt{limits} fissa il tetto massimo invalicabile ($128\,\text{MiB}$ di memoria e $1$ core CPU intero). Qualora il container subisse un sovraccarico computazionale anomalo o un consumo incontrollato di memoria, il sottosistema del sistema operativo (\emph{cgroups}) e il demone \textbf{Kubelet} interverranno (ad esempio terminando il processo tramite l'\emph{Out-Of-Memory Killer} o limitando i cicli di clock con il \emph{CPU throttling}), impedendo la propagazione dell'esaurimento di risorse agli altri Pod co-allocati sul medesimo nodo worker.
+
+Nel complesso, questa compartimentazione garantisce tre benefici capitali:
+\begin{itemize}[noitemsep]
+    \item \textbf{Immunità ai guasti a catena:} le anomalie rimangono confinate nel rispettivo perimetro.
+    \item \textbf{Conservazione parziale dell'esperienza utente (\emph{graceful degradation}):} l'applicazione continua a erogare le funzioni non compromesse.
+    \item \textbf{Differenziazione della Quality of Service (QoS):} possibilità di riservare pool con quote garantite a consumatori prioritari o paganti.
+\end{itemize}
 
 \newpage
 
@@ -2861,6 +2717,7 @@ In luogo di un orchestratore, le richieste di prenotazione immesse dal client tr
 In tale architettura gioca un ruolo fondamentale il meccanismo della \textbf{Dead-Letter Queue (DLQ)}, detta anche coda dei messaggi non recapitabili o non elaborabili:
 
 \begin{theorem}[Dead-Letter Queue - DLQ]
+\label{thm:dlq}
 Una \textbf{Dead-Letter Queue} è una struttura di stoccaggio ausiliaria mantenuta dai gestori di messaggistica (\emph{queue manager}) in cui vengono instradati e confinati tutti i messaggi che non possono essere recapitati alla destinazione ordinaria (ad esempio per assenza della coda di destinazione, saturazione dello spazio disponibile o errori di conversione e corruzione del tracciato dati), oppure che non possono essere elaborati dal consumatore per il verificarsi reiterato di eccezioni fatali.
 \end{theorem}
 
@@ -2908,41 +2765,22 @@ La corretta implementazione del pattern Pub/Sub in ambienti mission-critical ric
     \end{itemize}
     \item \textbf{Sicurezza degli Accessi:} Le connessioni ai canali devono essere governate da stringenti criteri di autenticazione e autorizzazione (es. TLS mutuo, SAS token, RBAC) per scongiurare intercettazioni illecite (\emph{eavesdropping}) o iniezioni abusive di messaggi.
     \item \textbf{Unidirezionalità e Comunicazione Bidirezionale:} I canali Pub/Sub operano strutturalmente a senso unico (\emph{unidirectional}). Se un subscriber deve riscontrare l'elaborazione o inviare un esito di stato al publisher originale, l'interazione deve essere integrata con il \textbf{Request/Reply Pattern}, il quale alloca un canale dedicato aggiuntivo di risposta (\emph{reply channel}) tracciato tramite correlazione di ID.
-    \item \textbf{Ordinamento Dei Messaggi E Idempotenza:} Nelle reti distribuite su larga scala, \textbf{l'ordine di ricezione dei messaggi da parte delle istanze consumer non è garantito}, potendo differire dall'ordine temporale esatto di emissione. L'elaborazione applicativa deve pertanto essere rigorosamente progettata per essere \textbf{idempotente}:
+    \item \textbf{Ordinamento Dei Messaggi E Idempotenza:} Nelle reti distribuite su larga scala, \textbf{l'ordine di ricezione dei messaggi da parte delle istanze consumer non è garantito}, potendo differire dall'ordine temporale esatto di emissione. Come formalizzato nel Teorema~\ref{thm:idempotenza}, l'elaborazione applicativa deve quindi essere progettata in modo \textbf{idempotente} --- ad esempio scartando chiavi transazionali duplicate tramite cache distribuita o applicando aggiornamenti di stato condizionali --- così da preservare l'integrità dei dati a fronte di recapiti non sequenziali, consegne multiple (\emph{at-least-once delivery}) o ripetizioni forzate da \emph{retry} di rete.
 \end{itemize}
 
-\begin{theorem}[Idempotenza dell'Elaborazione]
-Un'operazione $f$ si definisce \textbf{idempotente} se l'effetto prodotto dall'applicazione ripetuta della medesima operazione su uno stato di sistema $x$ equivale a quello prodotto dalla sua prima e singola esecuzione:
-\[
-\boxed{f(f(x)) = f(x)}
-\]
-\end{theorem}
+\subsubsection{Priorità Dei Messaggi E Messaggi Veleniferi}
 
-L'introduzione dell'idempotenza (ad esempio scartando chiavi transazionali duplicate archiviate in cache distribuita o impostando aggiornamenti di stato condizionali) garantisce l'integrità e la coerenza logica dei dati a fronte di recapiti non sequenziali, consegne multiple (\emph{at-least-once delivery}) o ripetizioni forzate da meccanismi di retry di rete.
-
-% AA -----------------------------------------------------------------------------------------------------------
-
-\section{Approfondimenti Sui Modelli Di Messaggistica: Pub/Sub E Code Di Priorità}
-
-Nei sistemi distribuiti complessi e nelle architetture cloud-native a microservizi, il disaccoppiamento tra componenti mediante l'intermediazione di messaggi asincroni introduce sfide operative rilevanti. Se da un lato l'infrastruttura di trasmissione protegge i singoli servizi dal blocco sincronico e assorbe i picchi di carico, dall'altro impone la gestione rigorosa di anomalie quali messaggi malevoli, duplicazioni da guasti transitori, scadenze temporali e differenziazione dei livelli di servizio.
-
-\subsection{Problematiche Avanzate Nel Publisher-Subscriber Pattern}
-
-L'adozione del pattern \textbf{Publisher-Subscriber (Pub/Sub)} comporta una serie di criticità intrinseche legate alla natura distribuita dei canali di comunicazione, che gli sviluppatori e gli architetti del software devono affrontare mediante adeguate contromisure infrastrutturali e logiche.
-
-\subsubsection{Priorità Dei Messaggi E Messaggi Veliniferi}
-
-All'interno di un flusso uniforme di eventi, non tutte le informazioni possiedono la medesima urgenza o la stessa validità sintattica e semantica:
+All'interno di un flusso uniforme di eventi, non tutte le informazioni possiedono la medesima urgenza o validità sintattica e semantica:
 \begin{itemize}
-    \item \textbf{Message Priority (Priorità del Messaggio):} determinate soluzioni aziendali impongono che specifici messaggi vengano ricevuti ed elaborati prima di altri, alterando il canonico ordine di arrivo. In tali circostanze, l'infrastruttura Pub/Sub deve cooperare con il \textbf{Priority Queue Pattern}, il quale fornisce il substrato architetturale per garantire la consegna privilegiata delle comunicazioni ad alta rilevanza.
-    \item \textbf{Poison Messages (Messaggi Veliniferi o "Avvelenati"):} un messaggio strutturato in modo non conforme (\emph{malformed message}) oppure un'operazione che richieda l'accesso a risorse non disponibili può causare il fallimento sistematico o il crash dell'istanza di servizio consumatrice. Se il sistema rimettesse ciecamente il messaggio fallito in cima alla coda ordinaria, si innescherebbe un ciclo infinito di fallimento e riavvio (\emph{crash loop}). L'architettura deve impedire il reinserimento di tali payload tossici: i dettagli del messaggio devono essere catturati e archiviati separatamente per consentire l'ispezione analitica da parte degli amministratori. Piattaforme di livello enterprise, come \textbf{Azure Service Bus}, forniscono nativamente questa salvaguardia attraverso la funzionalità di \textbf{Dead-Letter Queue (DLQ)}.
+    \item \textbf{Message Priority (Priorità del Messaggio):} determinate soluzioni aziendali impongono che specifici messaggi vengano ricevuti ed elaborati prima di altri, alterando il canonico ordine di arrivo. In tali circostanze, l'infrastruttura Pub/Sub deve cooperare con il \textbf{Priority Queue Pattern} illustrato nel seguito.
+    \item \textbf{Poison Messages (Messaggi Veleniferi o ``Avvelenati''):} un messaggio malformato o che richiede risorse indisponibili può causare il crash ripetuto del consumatore in un ciclo infinito (\emph{crash loop}) se reinserito in testa alla coda ordinaria. Per evitarlo, questi payload tossici vengono isolati e archiviati separatamente tramite una \textbf{Dead-Letter Queue (DLQ)} (Teorema~\ref{thm:dlq}), funzionalità offerta nativamente da piattaforme enterprise come \textbf{Azure Service Bus}.
 \end{itemize}
 
 \subsubsection{Duplicazione, Scadenza E Schedulazione Temporale}
 
 La semantica di trasporto su canali inaffidabili impone precise strategie di gestione temporale e di deduplicazione:
 \begin{itemize}
-    \item \textbf{Repeated Messages (Messaggi Ripetuti):} in un ambiente cloud, lo stesso messaggio può essere pubblicato più volte. Ad esempio, il mittente potrebbe depositare con successo l'evento sul broker ma subire un crash o un'interruzione di rete un istante prima di registrarne l'avvenuto invio; al riavvio, una nuova istanza del mittente re-inoltrerà il medesimo messaggio. Per conseguire una semantica di consegna \emph{at-most-once} o prevenire elaborazioni multiple, l'infrastruttura di messaggistica deve implementare il rilevamento e la rimozione dei duplicati (\emph{de-duplication}) confrontando gli identificatori univoci dei messaggi (\emph{Message ID}). Qualora il broker sottostante non supporti nativamente il \emph{de-duping}, è vincolo assoluto che la logica di consumo applicativa sia rigorosamente \textbf{idempotente}.
+    \item \textbf{Repeated Messages (Messaggi Ripetuti):} un mittente può depositare un evento sul broker e subire un crash prima di registrarne l'invio, ripubblicandolo al riavvio. Per ottenere una semantica \emph{at-most-once} o prevenire elaborazioni multiple, il broker deve implementare la rimozione dei duplicati (\emph{de-duplication}) basata su \emph{Message ID}; in assenza di supporto nativo, resta imprescindibile rendere il consumo \textbf{idempotente} (Teorema~\ref{thm:idempotenza}).
     \item \textbf{Message Expiration (Scadenza dei Messaggi / Time-To-Live):} un'informazione ha spesso una validità temporale finita. Se un messaggio non viene elaborato entro una finestra temporale utile (a causa di code congestionate o rallentamenti a valle), perde di significato e la sua esecuzione risulterebbe dannosa o inutile. Il mittente specifica quindi un tempo di scadenza nei metadati del payload; l'entità ricevente (o il broker stesso) verifica tale campo scartando il messaggio qualora sia scaduto.
     \item \textbf{Message Scheduling (Schedulazione dei Messaggi):} talvolta un messaggio deve essere temporaneamente posto sotto vincolo di attesa (\emph{embargoed}), impedendone la lavorazione fino al raggiungimento di una specifica data e ora programmata. Il middleware trattiene il messaggio e lo rende visibile ai consumatori solo a partire dall'istante prestabilito.
 \end{itemize}
@@ -3378,6 +3216,7 @@ L'adozione di Docker ridefinisce in modo rigoroso la \textbf{separazione delle r
 
 
 \subsection{Confronto Architetturale Diretto: Macchine Virtuali vs Container}
+\label{subsec:vm_vs_docker}
 
 Il confronto strutturale tra macchine virtuali e container riflette due filosofie di astrazione profondamente distinte:
 
@@ -3423,6 +3262,7 @@ Docker non costituisce un ambiente di esecuzione a sé stante dotato di un propr
 
 
 \subsection{Namespaces E Partizionamento Delle Risorse}
+\label{subsec:namespaces}
 
 I \textbf{namespaces} rappresentano la tecnologia del kernel Linux concepita per partizionare e isolare le risorse di sistema in modo tale che gruppi distinti di processi visualizzino insiemi mutualmente esclusivi di risorse globali. A partire dalla versione di kernel 5.6, sono formalmente presenti 8 tipologie di namespaces. I principali per il funzionamento dei container sono:
 \begin{itemize}
@@ -3438,6 +3278,7 @@ I \textbf{namespaces} rappresentano la tecnologia del kernel Linux concepita per
 
 
 \subsection{Control Groups (Cgroups): Allocazione E Limiti Di Risorsa}
+\label{subsec:cgroups}
 
 Se i namespaces determinano \emph{cosa un processo può vedere}, i \textbf{Control Groups} (comunemente noti come \textbf{cgroups}) stabiliscono \emph{quante risorse un processo può consumare}. Introdotti dagli ingegneri di Google nel 2006 (originariamente con il nome di \emph{Process Containers}) e poi inglobati nel kernel Linux nel 2008, i cgroups forniscono quattro funzionalità critiche:
 \begin{enumerate}
@@ -3487,6 +3328,7 @@ Per agevolare l'integrazione con sistemi esterni, Docker distribuisce librerie d
 
 
 \subsection{Oggetti Docker: Immagini A Livelli (CoW), Container E Registri}
+\label{subsec:oggetti_docker}
 
 Il funzionamento dell'ecosistema poggia sulla manipolazione di oggetti software ben definiti:
 
@@ -3536,7 +3378,7 @@ I passaggi esecutivi interni che si susseguono comprendono:
         \item L'opzione \texttt{-t} (\texttt{--tty}) alloca una pseudo-terminale (TTY virtuale) associata al processo, formattando correttamente i caratteri di escape e il prompt dei comandi della shell all'interno della finestra del terminale dell'utente.
     \end{itemize}
     \item \textbf{Esecuzione del processo}: il daemon manda in esecuzione il binario specificato (nel nostro caso \texttt{/bin/bash}) come processo $\text{PID} = 1$ all'interno del nuovo PID namespace.
-    \item \textbf{Cessazione e arresto}: quando l'utente digita il comando \texttt{exit} all'interno della shell bash, il processo con $\text{PID} = 1$ termina regolarmente con codice di ritorno. Il daemon rileva la terminazione del processo principale e passa il container nello stato di arresto (\emph{Stopped}). È fondamentale sottolineare che \emph{il container non viene automaticamente rimosso}: il suo stato e i file modificati nel layer R/W restano salvati su disco e possono essere riavviati con \texttt{docker start} oppure eliminati definitivamente con \texttt{docker rm}.
+    \item \textbf{Cessazione e arresto}: quando l'utente digita il comando \texttt{exit} all'interno della shell bash, il processo con $\text{PID} = 1$ termina regolarmente con codice di ritorno. In virtù del principio di accoppiamento del ciclo di vita (Teorema~\ref{thm:ciclo_vita_container}), il daemon passa il container nello stato di arresto (\emph{Stopped}). È fondamentale sottolineare che \emph{il container non viene automaticamente rimosso}: il suo stato e i file modificati nel layer R/W restano salvati su disco e possono essere riavviati con \texttt{docker start} oppure eliminati definitivamente con \texttt{docker rm}.
 \end{enumerate}
 
 
@@ -3546,7 +3388,7 @@ La rapida adozione dei container ha reso la sicurezza della supply chain del sof
 \begin{itemize}
     \item \textbf{Docker Desktop}: suite software progettata per ambienti workstation (macOS e Windows) che incorpora al proprio interno un'istanza virtualizzata minimale di Linux utile a far girare il daemon \texttt{dockerd}, il client \texttt{docker}, \textbf{Docker Compose} per la gestione multi-container, un cluster locale \textbf{Kubernetes} a singolo nodo, la \textbf{Docker Dashboard} grafica e moduli per il salvataggio sicuro delle credenziali utente nel portachiavi di sistema (\texttt{docker-credential-helpers}).
     \item \textbf{Docker Hub}: costituisce il più vasto registro pubblico mondiale per container, ospitando sia immagini ufficiali certificate di fornitori terzi sia repository di progetti open source e cataloghi privati a pagamento.
-    \item \textbf{Docker Content Trust (DCT)}: modulo basato sullo standard The Update Framework (TUF) e sul componente Notary. DCT integra firme digitali crittografiche per consentire la verifica dell'autenticità e dell'integrità dei dati scambiati con i registri remoti. Quando DCT è attivo, il client impedisce l'esecuzione del comando \texttt{docker pull} o \texttt{docker run} qualora l'immagine remota non sia stata esplicitamente firmata con una chiave crittografica valida dal relativo autore certificato, proteggendo il sistema da attacchi di tipo man-in-the-middle, corruzione accidentale o iniezione di malware nei tag delle immagini.
+    \item \textbf{Docker Content Trust (DCT)}: modulo basato sullo standard The Update Framework (TUF) e sul componente Notary. DCT integra firme digitali crittografiche (trattate nella dispensa~1, \emph{Firme Digitali}) per consentire la verifica dell'autenticità e dell'integrità dei dati scambiati con i registri remoti. Quando DCT è attivo, il client impedisce l'esecuzione del comando \texttt{docker pull} o \texttt{docker run} qualora l'immagine remota non sia stata esplicitamente firmata con una chiave crittografica valida dal relativo autore certificato, proteggendo il sistema da attacchi di tipo \emph{man-in-the-middle} (dispensa~1, \emph{Attacco MITM}), corruzione accidentale o iniezione di malware nei tag delle immagini.
 \end{itemize}
 
 \newpage
@@ -3653,7 +3495,8 @@ Per comprendere a fondo la logica con cui vengono assemblate le immagini Docker,
 
 Al contrario, la tecnologia dei container Linux nasce per incapsulare un \textbf{singolo compito computazionale} (\emph{single unit task}) o un unico processo applicativo principale. Ne consegue una proprietà architetturale cardine:
 \begin{theorem}[\textbf{Accoppiamento del Ciclo di Vita}]
-Il ciclo di vita di un container coincide esattamente con la durata operativa del processo primario avente $\text{PID} = 1$ all'interno del proprio PID namespace. Nel momento esatto in cui tale processo termina la propria esecuzione (sia essa un'uscita con successo con codice di stato zero, un'eccezione non gestita o la ricezione di un segnale di terminazione standard come \texttt{SIGTERM} o \texttt{SIGKILL}), il container cessa immediatamente di esistere come entità attiva e passa nello stato di arresto (\emph{Exited}).
+\label{thm:ciclo_vita_container}
+Il ciclo di vita di un container coincide esattamente con la durata operativa del processo primario avente $\text{PID} = 1$ all'interno del proprio PID namespace (Sezione~\ref{subsec:namespaces}). Nel momento esatto in cui tale processo termina la propria esecuzione (sia essa un'uscita con successo con codice di stato zero, un'eccezione non gestita o la ricezione di un segnale di terminazione standard come \texttt{SIGTERM} o \texttt{SIGKILL}), il container cessa immediatamente di esistere come entità attiva e passa nello stato di arresto (\emph{Exited}).
 \end{theorem}
 
 Un container non è progettato per fungere da contenitore statico di un intero sistema operativo general-purpose, bensì come un involucro isolato e riproducibile per l'esecuzione deterministica di un applicativo. Lo strumento formale impiegato per dichiarare la composizione di tale ambiente è il \textbf{Dockerfile}.
@@ -3865,9 +3708,7 @@ Dal punto di vista architetturale e sistemistico, è opportuno chiarire che l'is
 
 \subsection{Limiti Del File System Di Scrittura Effimero (Copy-on-Write)}
 
-Come analizzato precedentemente, un container in esecuzione sovrappone ai livelli statici di sola lettura dell'immagine un sottile strato scrivibile (\textbf{Read-Write Container Layer}). La scrittura su tale strato è governata dal paradigma \textbf{Copy-on-Write (CoW)}: se un processo tenta di modificare un blocco preesistente appartenente a un layer inferiore, il file system intercetta l'operazione di I/O, clona il file originale e ne memorizza le variazioni esclusivamente nel layer superiore modificabile.
-
-Sebbene tale architettura garantisca l'isolamento e la rapida creazione di nuove istanze, essa introduce severe criticità ingegneristiche quando applicata a carichi con persistenza di stato (\emph{stateful workloads}):
+Come illustrato nella Sezione~\ref{subsec:oggetti_docker}, le modifiche eseguite da un container ricadono nel suo \textbf{Read-Write Container Layer} mediante meccanismo \textbf{Copy-on-Write (CoW)} su Overlay2. Sebbene tale architettura garantisca isolamento e rapida creazione delle istanze, essa introduce severe criticità ingegneristiche quando applicata a carichi con persistenza di stato (\emph{stateful workloads}):
 \begin{itemize}
     \item \textbf{Natura effimera}: nel momento in cui il container viene distrutto (mediante \texttt{docker rm}), l'intero layer scrivibile associato viene deallocato e rimosso dalla memoria secondaria, causando la perdita irreparabile di tutti i dati applicativi ivi contenuti.
     \item \textbf{Penalità di I/O}: la mediazione dell'algoritmo di Copy-on-Write e dei driver di unione (come Overlay2) comporta un sovraccarico non trascurabile in scrittura, riducendo le prestazioni delle basi di dati ad alta frequenza di transazione.
@@ -3978,7 +3819,7 @@ Docker mette a disposizione un catalogo nativo di driver di rete specializzati:
     \item \textbf{\texttt{overlay}}: consente di creare una rete virtuale cifrata a livello 2/3 sovrapposta (\emph{overlay network}) che estende il piano di connettività attraverso molteplici daemon Docker residenti su host fisici distinti. Costituisce la spina dorsale per la comunicazione scalabile tra servizi distribuiti in cluster \textbf{Docker Swarm}, eliminando la necessità di configurare instradamenti statici a livello di router di sistema operativo.
     \item \textbf{\texttt{macvlan}}: permette di assegnare a ciascun container un indirizzo fisico MAC univoco dedicato, facendolo apparire alle apparecchiature di rete (switch, router fisici) come un calcolatore fisico reale direttamente collegato alla LAN. Il driver instrada il traffico basandosi sulla commutazione di livello 2; rappresenta la scelta primaria per migrare applicazioni legacy o macchine virtuali vincolate alla presenza di un indirizzo IP appartenente alla medesima subnet aziendale non instradata.
     \item \textbf{\texttt{ipvlan}}: conferisce all'amministratore un controllo granulare sia sugli schemi di indirizzamento IPv4 che IPv6. Rispetto a macvlan, consente di operare sia a livello 2 (gestendo i tag 802.1Q delle VLAN di trunking) sia a livello 3 (IPvlan L3), demandando l'instradamento direttamente all'infrastruttura fisica sottostante (\emph{underlay network}) ed evitando i limiti imposti dal filtraggio di indirizzi MAC multipli sulle porte degli switch fisici.
-    \item \textbf{\texttt{none}}: disabilita completamente lo stack di rete per il container. All'interno del rispettivo network namespace viene inizializzata unicamente l'interfaccia di loopback (\texttt{lo}), escludendo qualsiasi scheda virtuale. Risulta idoneo per l'esecuzione di calcoli sensibili o batch di compressione batch completamente segregati.
+    \item \textbf{\texttt{none}}: disabilita completamente lo stack di rete per il container. All'interno del rispettivo network namespace viene inizializzata unicamente l'interfaccia di loopback (\texttt{lo}), escludendo qualsiasi scheda virtuale. Risulta idoneo per l'esecuzione di calcoli sensibili o batch di compressione completamente segregati.
     \item \textbf{Plugin di rete di terze parti}: interfacce esterne fornite da produttori o dalla community (es. Calico, Weave Net, Cisco ACI) per integrare l'ecosistema Docker all'interno di complesse architetture Software-Defined Networking (SDN).
 \end{itemize}
 
@@ -4006,7 +3847,7 @@ La dinamica esecutiva è regolata dai seguenti passaggi:
 \begin{enumerate}
     \item Il container riceve un indirizzo IP privato non instradabile all'esterno (es. \texttt{10.0.0.8}) assegnato all'interfaccia virtuale collegata al bridge interno.
     \item La macchina host espone una propria interfaccia fisica dotata di un indirizzo instradabile sulla LAN o su Internet (es. \texttt{172.14.3.55}).
-    \item L'engine Docker modifica automaticamente le tabelle di filtraggio del kernel dell'host (\textbf{\texttt{iptables}} in ambiente Linux) aggiungendo una regola di traslazione di indirizzo a destinazione (\textbf{Destination NAT}, DNAT) nella catena di routing:
+    \item L'engine Docker modifica automaticamente le tabelle di filtraggio del kernel dell'host (\textbf{\texttt{iptables}} in ambiente Linux) aggiungendo una regola di traslazione di indirizzo a destinazione (\textbf{Destination NAT}, DNAT; per il meccanismo generale di NAT e \emph{Port Forwarding} si rimanda alla dispensa~1) nella catena di routing:
 \begin{center}
     Pacchetto in arrivo: \texttt{172.14.3.55:8080} $\longrightarrow$ Riscrittura DNAT $\longrightarrow$ Inoltro a: \texttt{10.0.0.8:80}
 \end{center}
@@ -4366,22 +4207,6 @@ MATCH (n) DETACH DELETE n;
 \end{lstlisting}
 \end{itemize}
 
-% BB ---------------------------------------------------------------------------------------------------------------------------
-
-% Introduzione Ad OpenStack E Modello Architetturale Spostata In 5) Non Affrontati A Lezione.tex
-% Comunicazione Inter-Servizio E Message-Oriented Middleware (MOM) Spostata In 5) Non Affrontati A Lezione.tex
-% Tassonomia Dei Servizi Fondamentali E Ausiliari Spostata In 5) Non Affrontati A Lezione.tex
-% Architettura Di Riferimento Dei Nodi E Layout Di Rete Spostata In 5) Non Affrontati A Lezione.tex
-% Gestione Operativa Delle Istanze E Overcommit Delle Risorse Spostata In 5) Non Affrontati A Lezione.tex
-% Partizionamento E Gerarchia Di Isolamento Nel Cloud Spostata In 5) Non Affrontati A Lezione.tex
-% Il Servizio Di Identità: Keystone Spostata In 5) Non Affrontati A Lezione.tex
-% Architettura Di Keystone: Il Resource Service E La Struttura Gerarchica Spostata In 5) Non Affrontati A Lezione.tex
-% Identity Service, Componenti Architetturali E Service Catalog Spostata In 5) Non Affrontati A Lezione.tex
-% Assignment Service E Gestione Dei Privilegi Spostata In 5) Non Affrontati A Lezione.tex
-% L'Evoluzione Dei Meccanismi Di Autenticazione: Dalle Credenziali Ai Token Spostata In 5) Non Affrontati A Lezione.tex
-% Token UUID: Architettura Stateful E Limiti Di Scalabilità Spostata In 5) Non Affrontati A Lezione.tex
-% Token PKI E PKIZ: Firma Crittografica E Il Problema Del Payload Spostata In 5) Non Affrontati A Lezione.tex
-% Token Fernet: Risoluzione Del Trade-Off Tra Persistenza E Dimensione Spostata In 5) Non Affrontati A Lezione.tex
 
 
 \end{document}

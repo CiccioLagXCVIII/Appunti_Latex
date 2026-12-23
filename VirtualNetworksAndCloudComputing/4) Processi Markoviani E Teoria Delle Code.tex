@@ -197,7 +197,8 @@
 
 % BB Teoremi Ed Ambienti Ausiliari
 \usepackage{comment}
-\newtheorem{theorem}{Definizione}
+\newtheorem{definition}{Definizione}
+\newtheorem{theorem}{Teorema}
 
 % BB Liste Ed Elenchi Puntati
 \usepackage{enumitem}
@@ -233,7 +234,7 @@
 % AA Markov_Processes [1-33]     ------------------------------------------------------------
 % CAPITOLO: PROCESSI MARKOVIANI E TEORIA DELLE CODE NEI SISTEMI DISTRIBUITI
 
-\section{Introduzione e Motivazioni Ingegneristiche Nel Cloud Computing}
+\section{Introduzione e Motivazioni Ingegneristiche Nel Cloud Computing}\label{sec:intro_cloud}
 
 Nei moderni paradigmi di calcolo distribuito, virtualizzazione e architetture \emph{cloud-native}, l'allocazione efficiente delle risorse condivise rappresenta la sfida progettuale cardine. Che si tratti di istanze di calcolo in esecuzione su cluster Kubernetes, di funzioni \emph{Serverless} attivate all'estremo della rete (\emph{edge computing}), o di tabelle di flusso programmate nei commutatori tramite \emph{Software-Defined Networking} (SDN), il comportamento del sistema è intrinsecamente dinamico e soggetto a variabilità stocastica.
 
@@ -249,19 +250,19 @@ L'applicazione sistematica della teoria delle code garantisce quattro vantaggi o
     \item \textbf{Efficienza Economica}: abilita politiche di autoscaling predittivo volte a massimizzare l'utilizzazione dei servitori, riducendo le risorse dormienti e ottimizzando l'allocazione orizzontale e verticale.
 \end{enumerate}
 
-Nell'ingegneria dei sistemi, tali modelli analitici (spesso risolti in forma chiusa o numerica mediante ambienti computazionali avanzati quali \texttt{Mathematica} o \texttt{MATLAB}) non operano in modo isolato. Essi si integrano a valle con \textbf{strumenti di simulazione stocastica ad eventi discreti} (quali le librerie Python \texttt{SimPy} o suite come \texttt{AnyLogic}), indispensabili per validare scenari topologici eterogenei privi di trattabilità puramente analitica. Infine, il ciclo di vita ingegneristico si chiude con l'alimentazione e la calibrazione dei modelli attraverso piattaforme di telemetria e \textbf{osservabilità moderna} basate sullo standard \texttt{Prometheus} e cruscotti di visualizzazione \texttt{Grafana}, confrontando le distribuzioni teoriche ricavate a priori con le metriche raccolte sul campo.
+Nell'ingegneria dei sistemi, tali modelli analitici (spesso risolti in forma chiusa o numerica mediante ambienti computazionali avanzati quali \texttt{Mathematica} o \texttt{MATLAB}) non operano in modo isolato. Essi si integrano a valle con \textbf{strumenti di simulazione stocastica ad eventi discreti} (quali le librerie Python \texttt{SimPy} o suite come \texttt{AnyLogic}), indispensabili per validare scenari topologici eterogenei privi di trattabilità puramente analitica. Infine, il ciclo di vita ingegneristico si chiude con l'alimentazione e la calibrazione dei modelli attraverso piattaforme di telemetria e \textbf{osservabilità moderna} basate sullo standard \texttt{Prometheus} e cruscotti di visualizzazione \texttt{Grafana} (discussi dal punto di vista architetturale nella dispensa \emph{2.2) Cloud Computing}), confrontando le distribuzioni teoriche ricavate a priori con le metriche raccolte sul campo.
 
 \subsection{Casi Applicativi Reali Nelle Architetture Distribuite}
 
 Per cogliere l'impatto applicativo della teoria delle code, è opportuno esaminare alcuni problemi sistemistici concreti tipici dell'ingegneria delle reti e del cloud:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Offloading in Architetture Hybrid Cloud}: dimensionare la soglia di accodamento locale e la capacità computazionale del data center privato in modo tale che la probabilità di saturazione e conseguente reindirizzamento (\emph{cloud bursting} o \emph{offloading}) verso il provider pubblico rimanga rigorosamente inferiore a un valore limite prefissato $\epsilon$.
-    \item \textbf{Intermediazione di Messaggi (\emph{Broker}) nei Sistemi Distribuiti}: quantificare analiticamente l'impatto introdotto dall'inserimento di un message broker asincrono (ad esempio, cluster Kafka o RabbitMQ) sulla latenza media e sul novantanovesimo percentile del tempo di accesso a un servizio rispetto a un paradigma sincrono RPC/REST punto-a-punto.
-    \item \textbf{Dimensionamento dei Pool di Server Multi-Tenant}: determinare il numero minimo di macchine virtuali o container attivi all'interno di un \emph{tenant} per garantire che le richieste in arrivo siano servite immediatamente, senza accumulo in coda, con una probabilità pari ad almeno il $99.9\%$.
-    \item \textbf{Allocazione di Indirizzi IP nei Servizi DHCP e SDN}: dimensionare la dimensione del blocco CIDR di una subnet cloud in modo che, dato il tasso medio di allocazione e la durata media del \emph{lease}, la probabilità che un'istanza virtuale freshly-spawned fallisca l'assegnazione per esaurimento del pool sia inferiore a una soglia trascurabile.
-    \item \textbf{Tuning dell'Autoscaling in Kubernetes}: determinare con precisione i valori minimi e massimi di repliche (\texttt{minReplicas} e \texttt{maxReplicas}) nel manifest di un \textbf{Horizontal Pod Autoscaler} (HPA), legando il target di utilizzazione della CPU al tempo di risposta medio tollerabile dagli endpoint esposti dal cluster.
-    \item \textbf{Ottimizzazione dei Connection Pool tra Frontend e Backend}: calcolare la cardinalità minima delle connessioni persistenti TCP nel layer intermedio affinché la probabilità di saturazione del socket pool da parte delle sessioni concorrenti risulti rigidamente circoscritta.
-    \item \textbf{Sistemi Function-as-a-Service (FaaS) all'Edge}: stimare il tasso massimo sostenibile di invocazioni concorrenti di una funzione serverless affinché la somma del tempo di \emph{cold start}, del ritardo di accodamento e del tempo puro di esecuzione rispetti il vincolo temporale rigido dettato dall'applicazione robotica o industriale.
+    \item \textbf{Offloading in Architetture Hybrid Cloud}: dimensionare la soglia di accodamento locale e la capacità computazionale del data center privato in modo tale che la probabilità di saturazione e conseguente reindirizzamento (\emph{cloud bursting} o \emph{offloading}, introdotto nella dispensa \emph{2.1) Cloud Computing}) verso il provider pubblico rimanga rigorosamente inferiore a un valore limite prefissato $\epsilon$.
+    \item \textbf{Intermediazione di Messaggi (\emph{Broker}) nei Sistemi Distribuiti}: quantificare analiticamente l'impatto introdotto dall'inserimento di un message broker asincrono (ad esempio, cluster Kafka o RabbitMQ; pattern \emph{Queue-Based Load Leveling} e \emph{Publisher-Subscriber} nella dispensa \emph{2.1) Cloud Computing}, ingestion Kafka in \emph{2.2) Cloud Computing}) sulla latenza media e sul novantanovesimo percentile del tempo di accesso a un servizio rispetto a un paradigma sincrono RPC/REST punto-a-punto.
+    \item \textbf{Dimensionamento dei Pool di Server Multi-Tenant}: determinare il numero minimo di macchine virtuali o container attivi all'interno di un \emph{tenant} per garantire che le richieste in arrivo siano servite immediatamente, senza accumulo in coda, con una probabilità pari ad almeno il $99{,}9\%$.
+    \item \textbf{Allocazione di Indirizzi IP nei Servizi DHCP e SDN}: dimensionare il blocco CIDR di una subnet cloud (richiamando l'indirizzamento IPv4 e DHCP della dispensa \emph{1) Ripasso Networking IP E Sicurezza}) in modo che, dato il tasso medio di allocazione e la durata media del \emph{lease}, la probabilità che un'istanza virtuale appena avviata fallisca l'assegnazione per esaurimento del pool sia inferiore a una soglia trascurabile.
+    \item \textbf{Tuning dell'Autoscaling in Kubernetes}: determinare con precisione i valori minimi e massimi di repliche (\texttt{minReplicas} e \texttt{maxReplicas}) nel manifest di un \textbf{Horizontal Pod Autoscaler} (HPA, trattato operativamente nelle dispense \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti} e \emph{3.2) Kubernetes Journey}), legando il target di utilizzazione della CPU al tempo di risposta medio tollerabile dagli endpoint esposti dal cluster.
+    \item \textbf{Ottimizzazione dei Connection Pool tra Frontend e Backend}: calcolare la cardinalità minima delle connessioni persistenti TCP (cfr.\ il protocollo TCP in \emph{1) Ripasso Networking IP E Sicurezza} e il pattern \emph{Connection Pooling} in \emph{2.1) Cloud Computing}) nel layer intermedio affinché la probabilità di saturazione del socket pool da parte delle sessioni concorrenti risulti rigidamente circoscritta.
+    \item \textbf{Sistemi Function-as-a-Service (FaaS) all'Edge}: stimare il tasso massimo sostenibile di invocazioni concorrenti di una funzione serverless affinché la somma del tempo di \emph{cold start} (analizzato con OpenFaaS nella dispensa \emph{3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti}), del ritardo di accodamento e del tempo puro di esecuzione rispetti il vincolo temporale rigido dettato dall'applicazione robotica o industriale.
 \end{itemize}
 
 \subsection{Parametri e Metriche di Prestazione Fondamentali}
@@ -279,13 +280,13 @@ La valutazione quantitativa del comportamento di un sistema dinamico (concentrat
 
 % SEZIONE: MODELLO ASTRATTO DI SERVIZIO E TASSONOMIA DELLE CODE
 
-\section{Modello Astratto Del Sistema Di Servizio}
+\section{Modello Astratto Del Sistema Di Servizio}\label{sec:modello_astratto}
 
-Per condurre un'analisi rigorosa e indipendente dalle specificità implementative (siano esse socket di rete, thread di un sistema operativo o processi distribuite), è necessario astrarre il funzionamento dell'infrastruttura attraverso un \textbf{modello di servizio} universale, composto da sorgenti di richieste, uno o più elementi di accodamento (\emph{buffer}) e un insieme di servitori.
+Per condurre un'analisi rigorosa e indipendente dalle specificità implementative (siano esse socket di rete, thread di un sistema operativo o processi distribuiti), è necessario astrarre il funzionamento dell'infrastruttura attraverso un \textbf{modello di servizio} universale, composto da sorgenti di richieste, uno o più elementi di accodamento (\emph{buffer}) e un insieme di servitori.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Markov processes and Markovian queues.pdf"] Diagramma del modello di servizio: sorgenti di richieste, processo di arrivo, regole di gestione della coda di capacità L e processo di servizio con m servitori paralleli — Slide 6 / Pagina 6 del PDF
 
-Come schematizzato nella figura logica del sistema, l'architettura si articola nei seguenti blocchi funzionali:
+Dal punto di vista strutturale, l'architettura del modello di servizio si articola nei seguenti blocchi funzionali:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Insieme degli Utenti o Sorgenti di Richieste (\emph{Set of Customers})}: l'insieme delle entità esterne che generano le istanze di lavoro.
     \item \textbf{Processo di Arrivo (\emph{Arrival Process})}: la caratterizzazione stocastica con cui le richieste si presentano all'ingresso del sistema.
@@ -341,11 +342,12 @@ Un sistema di code è univocamente formalizzato dai seguenti elementi struttural
 
 Incrociando la cardinalità della popolazione generatrice $n$ e la capacità complessiva del sistema $C = m + L$, si ottiene la classificazione analitica riassunta nello schema seguente:
 \begin{align*}
-    n \le C \;\land\; L = 0 &\implies \textbf{Sistema Senza Ritardo e Senza Perdita} \; (\text{No Delay, No Losses}) \\
-    n \le C \;\land\; L > 0 &\implies \textbf{Sistema a Ritardo Senza Perdita} \; (\text{Delay System, No Losses}) \\
+    n \le m &\implies \textbf{Sistema Senza Ritardo e Senza Perdita} \; (\text{No Delay, No Losses}) \\
+    m < n \le C \;\land\; L > 0 &\implies \textbf{Sistema a Ritardo Senza Perdita} \; (\text{Delay System, No Losses}) \\
     n > C \;\land\; L = 0 &\implies \textbf{Sistema a Perdita Pura} \; (\text{Pure Loss System, No Waiting Time}) \\
     n > C \;\land\; L > 0 &\implies \textbf{Sistema Orientato Alla Perdita} \; (\text{Loss-Oriented System, With Waiting})
 \end{align*}
+(Osserviamo che se $n \le m$, ogni utente trova sempre almeno un servitore disponibile, sicché non si verificano né ritardi né perdite anche qualora sia presente un buffer $L > 0$.)
 
 \subsection{Cronologia Temporale Delle Richieste}
 
@@ -359,12 +361,12 @@ Gli istanti di arrivo $\tau_i$ costituiscono un insieme numerabile distribuito l
 \]
 con la convenzione $\tau_0 = 0$.
 
-Ciascuna richiesta $i$-esima introduce nel sistema una quantità intrinseca di lavoro da erogare, denotata con $L_i$. Se ciascuno degli $m$ servitori eroga lavoro a una velocità nominale costante $\gamma$ (espressa come quantità di lavoro completata per unità di tempo), il \textbf{tempo netto di servizio} $x_i$ necessario per espletare la richiesta $i$-esima risulta:
+Ciascuna richiesta $i$-esima introduce nel sistema una quantità intrinseca di lavoro da erogare, denotata con $L_i$ (da distinguere simbolicamente dalla capacità del buffer $L$). Se ciascuno degli $m$ servitori eroga lavoro a una velocità nominale costante $\gamma$ (espressa come quantità di lavoro completata per unità di tempo), il \textbf{tempo netto di servizio} $x_i$ necessario per espletare la richiesta $i$-esima risulta:
 \[
     \boxed{x_i = \frac{L_i}{\gamma}, \quad i = 1, 2, \dots}
 \]
 
-Il ciclo di vita completo del cliente o richiesta $C_i$ all'interno del sistema di elaborazione è tracciato mediante il diagramma cronologico dei tempi.
+Il ciclo di vita completo del cliente o richiesta $C_i$ all'interno del sistema di elaborazione è descritto mediante la seguente decomposizione cronologica dei tempi.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Markov processes and Markovian queues.pdf"] Cronogramma del tempo di sistema: istanti di arrivo tau_i, inizio del servizio, attesa in coda w_i, servizio x_i e tempo totale di sistema s_i — Slide 11 / Pagina 11 del PDF
 
@@ -405,7 +407,7 @@ dove:
     \]
 \end{itemize}
 
-\subsection{Notazione Sintetica Di Kendall}
+\subsection{Notazione Sintetica Di Kendall}\label{sec:kendall}
 
 Per classificare in forma compatta e non ambigua qualsiasi configurazione di accodamento, si ricorre alla notazione simbolica standard introdotta da David G. Kendall:
 \[
@@ -416,7 +418,7 @@ i cui campi corrispondono ordinatamente a:
     \item $\mathbf{A}$: Distribuzione di probabilità dei tempi di interarrivo ($A(t)$).
     \item $\mathbf{B}$: Distribuzione di probabilità dei tempi di servizio erogati dai servitori ($B(t)$).
     \item $\mathbf{m}$: Numero di servitori operanti in parallelo ($m \in \mathbb{N}^+$).
-    \item $\mathbf{L}$: Dimensione della capacità di memoria del buffer di accodamento (spesso intesa come capacità complessiva del sistema $C = m+L$; nei testi classici, qualora omessa, si intende implicitamente infinita, $L = \infty$).
+    \item $\mathbf{L}$: Dimensione della capacità del buffer di accodamento (in letteratura il quarto campo indica spesso la \emph{capacità complessiva} del sistema $C = m+L$, convenzione adottata anche nel seguito per i modelli $\mathrm{M/M/m/m}$ con $C=m$ e buffer nullo, e $\mathrm{M/M/1/}K$ con $C=K$ e buffer $K-1$; qualora omesso, si intende implicitamente infinito, $L = \infty$).
     \item $\mathbf{n}$: Cardinalità della popolazione generatrice delle richieste (se omessa, assunta infinita, $n = \infty$).
 \end{itemize}
 
@@ -433,9 +435,9 @@ I descrittori standard per i campi $\mathbf{A}$ e $\mathbf{B}$ assumono i seguen
 
 % SEZIONE: LEGGE DI LITTLE E FATTORE DI UTILIZZAZIONE
 
-\section{Legge Di Little e Stabilit\`a Dei Sistemi}
+\section{Legge Di Little e Stabilità Dei Sistemi}\label{sec:little}
 
-La \textbf{Legge di Little} costituisce un teorema pilastro dell'ingegneria del traffico. La sua rilevanza risiede nel fatto che essa stabilisce un legame deterministico e rigoroso tra quantità medie a regime senza imporre alcun vincolo sulla forma funzionale delle distribuzioni di arrivo $A(t)$, di servizio $B(t)$ o sul numero di servitori $m$.
+La \textbf{Legge di Little} (richiamata sul piano applicativo per il dimensionamento del pattern \emph{Queue-Based Load Leveling} in \emph{2.1) Cloud Computing} e nell'autoscaling in \emph{2.2) Cloud Computing}) costituisce un teorema pilastro dell'ingegneria del traffico. La sua rilevanza risiede nel fatto che essa stabilisce un legame deterministico e rigoroso tra quantità medie a regime senza imporre alcun vincolo sulla forma funzionale delle distribuzioni di arrivo $A(t)$, di servizio $B(t)$ o sul numero di servitori $m$.
 
 \subsection{Dimostrazione Rigorosa Del Teorema}
 
@@ -456,7 +458,7 @@ Consideriamo un orizzonte temporale $[0, t]$ e definiamo le seguenti quantità o
         \gamma(t) = \int_0^t N(\tau)\,d\tau = \int_0^t [\alpha(\tau) - \delta(\tau)]\,d\tau
     \]
 \end{itemize}
-Dal punto di vista fisico, ciascuna striscia orizzontale racchiusa tra il gradino di arrivo di un cliente e il relativo gradino di partenza rappresenta esattamente il tempo totale $s_i$ trascorso da quel cliente nell'infrastruttura. Di conseguenza, l'integrale $\gamma(t)$ rappresenta la \textbf{somma complessiva del tempo speso da tutti gli utenti nel sistema} nell'intervallo di osservazione $[0, t]$.
+Dal punto di vista fisico, ciascuna striscia orizzontale racchiusa tra il gradino di arrivo di un cliente e il relativo gradino di partenza rappresenta il tempo totale $s_i$ trascorso da quel cliente nell'infrastruttura (supponendo inizialmente sistema vuoto, $N(0)=0$). Per un orizzonte finito $t$, gli utenti ancora presenti nell'istante $t$ contribuiscono solo con la frazione già trascorsa del proprio tempo di permanenza (\emph{effetto di bordo}), sicché l'integrale $\gamma(t)$ rappresenta la \textbf{somma complessiva del tempo speso da tutti gli utenti nel sistema} entro $[0, t]$.
 
 Possiamo ora definire i valori medi campionari sull'orizzonte finito $[0, t]$:
 \begin{align}
@@ -472,7 +474,7 @@ Sostituendo direttamente le relazioni \eqref{eq:lambda_t} e \eqref{eq:Tt} nell'i
 \[
     N_t = T_t \cdot \lambda_t
 \]
-Assumendo che il sistema sia ergodico e operi in condizioni di stazionarietà, facciamo tendere l'intervallo temporale all'infinito ($t \to \infty$). Esistono allora finiti i limiti operativi:
+Assumendo che il sistema sia ergodico, operi in condizioni di stazionarietà e che gli effetti di bordo risultino trascurabili al limite (ovvero $T < \infty$, così che il contributo residuo degli utenti ancora presenti a tempo $t$ sia $o(t)$), facciamo tendere l'intervallo temporale all'infinito ($t \to \infty$). Esistono allora finiti i limiti operativi:
 \[
     \lambda = \lim_{t \to \infty} \lambda_t = \lim_{t \to \infty} \frac{\alpha(t)}{t}, \qquad T = \lim_{t \to \infty} T_t = \lim_{t \to \infty} \frac{\gamma(t)}{\alpha(t)}
 \]
@@ -499,7 +501,7 @@ Poiché il numero totale medio di clienti presenti è pari alla somma delle enti
     \boxed{\bar{N} = \lambda T = \lambda (W + \bar{x}) = \lambda W + \lambda \bar{x} = \bar{N}_q + \bar{N}_s}
 \]
 
-\subsection{Fattore Di Utilizzazione e Condizione Di Stabilit\`a}
+\subsection{Fattore Di Utilizzazione e Condizione Di Stabilità}\label{subsec:utilizzazione}
 
 Il \textbf{fattore di utilizzazione} $\rho$ misura il rapporto tra il tasso di lavoro in ingresso nel sistema e la capacità di elaborazione massima erogabile dalla batteria di servitori:
 \[
@@ -526,36 +528,37 @@ Sotto tale ipotesi, $\rho$ ammette un'interpretazione fisica precisa: esso rappr
 
 \subsubsection{Bilancio Asintotico Nei Sistemi Generali \texorpdfstring{$G/G/m$}{G/G/m}}
 
-Nel caso generale $G/G/m$, la relazione tra stabilità e probabilità di inattività può essere ricavata mediante un bilanciamento asintotico. Consideriamo un intervallo di tempo $\tau$ sufficientemente ampio ($\tau \to \infty$). Per la legge dei grandi numeri:
+Nel caso generale $G/G/m$ con $m$ servitori \emph{omogenei} operanti a tasso $\mu$, la relazione tra stabilità e probabilità di inattività di un singolo servitore può essere ricavata mediante un bilanciamento asintotico. Consideriamo un intervallo di tempo $\tau$ sufficientemente ampio ($\tau \to \infty$). Per la legge dei grandi numeri:
 \begin{itemize}[leftmargin=*]
-    \item Il numero totale di richieste giunte al sistema nell'intervallo converge deterministicamente con probabilità tendente ad 1 al valore:
+    \item Il numero totale di richieste giunte al sistema nell'intervallo converge con probabilità tendente a $1$ al valore:
     \[
         N_{\text{arr}}(\tau) \cong \lambda \tau
     \]
-    \item Se definiamo con $p_0$ la probabilità asintotica di trovare un generico servitore libero all'interno dell'intervallo, la durata complessiva in cui ciascun servitore risulta attivamente impegnato è data da $\tau(1 - p_0)$.
+    \item Se definiamo con $p_{\text{idle}}$ la probabilità asintotica di trovare un \emph{singolo servitore generico} libero all'interno dell'intervallo, la durata complessiva in cui ciascun servitore risulta attivamente impegnato è data da $\tau(1 - p_{\text{idle}})$.
     \item Di conseguenza, il numero totale di utenti effettivamente smaltiti dagli $m$ servitori paralleli operanti a tasso $\mu$ nel lasso temporale $\tau$ risulta:
     \[
-        N_{\text{serv}}(\tau) \cong m \cdot \tau (1 - p_0) \mu
+        N_{\text{serv}}(\tau) \cong m \cdot \tau (1 - p_{\text{idle}}) \mu
     \]
 \end{itemize}
 Affinché il sistema operi in equilibrio stazionario senza accumulare richieste all'infinito né svuotarsi permanentemente con servitori inerti, il numero di arrivi deve eguagliare il numero di compiti serviti ($N_{\text{arr}}(\tau) \cong N_{\text{serv}}(\tau)$):
 \[
-    \lambda \tau = m(\tau - \tau p_0)\mu
+    \lambda \tau = m(\tau - \tau p_{\text{idle}})\mu
 \]
 Semplificando la durata arbitraria $\tau$ da ambo i membri:
 \[
-    \lambda = m (1 - p_0) \mu \implies \frac{\lambda}{m \mu} = 1 - p_0
+    \lambda = m (1 - p_{\text{idle}}) \mu \implies \frac{\lambda}{m \mu} = 1 - p_{\text{idle}}
 \]
-Ricordando la definizione di $\rho = \frac{\lambda}{m\mu}$, deduciamo immediatamente il legame formale con la probabilità di servitore inattivo:
+Dalla definizione $\rho = \frac{\lambda}{m\mu}$ discende il legame formale con la probabilità di singolo servitore inattivo:
 \[
-    \boxed{\rho = 1 - p_0 \iff p_0 = 1 - \rho}
+    \boxed{\rho = 1 - p_{\text{idle}} \iff p_{\text{idle}} = 1 - \rho}
 \]
+\emph{Attenzione notazionale}: per $m = 1$, l'evento di singolo servitore libero coincide con il sistema completamente vuoto ($p_{\text{idle}} = P_0 = 1 - \rho$). Per $m > 1$, invece, $p_{\text{idle}} = 1 - \rho$ si riferisce al \emph{singolo} servitore generico e \textbf{non} coincide con la probabilità $P_0 = P[X = 0]$ che tutti gli $m$ servitori siano simultaneamente liberi (ad esempio, in una coda $\mathrm{M/M/2}$ con $\rho = 0{,}5$, si ha $p_{\text{idle}} = 0{,}5$ ma $P_0 = 1/3$).
 
 \newpage
 
 % SEZIONE: FONDAMENTI DEI PROCESSI MARKOVIANI A TEMPO CONTINUO
 
-\section{Il Concetto Di Stato e Le Catene Di Markov}
+\section{Il Concetto Di Stato e Le Catene Di Markov}\label{sec:ctmc_markov}
 
 La modellazione dinamica di una rete a code richiede la definizione rigorosa dello \textbf{stato del sistema}. Intuitivamente, la qualità del servizio e il ritardo percepito da un nuovo utente non privilegiato che fa il suo ingresso nell'infrastruttura dipendono in maniera determinante da quante entità già popolano il buffer o si trovano sotto elaborazione.
 
@@ -569,25 +572,26 @@ Definiamo il processo stocastico $X(t)$ come la variabile aleatoria che descrive
     \item \textbf{Discreti nelle realizzazioni}: lo spazio degli stati $\mathcal{S}$ è un insieme discreto, finito o al più numerabile, tipicamente coincidente con il numero di clienti presenti ($\mathcal{S} = \{0, 1, 2, \dots\}$).
 \end{itemize}
 
-Indichiamo la probabilità marginale che il sistema occupi il generico stato discreto $j$ al tempo $t$ con il simbolo:
+Indichiamo la probabilità marginale che il sistema occupi il generico stato discreto $j$ al tempo $t$ con il simbolo (nel seguito useremo anche $P_j(t)$ per il numero di clienti nei modelli di coda):
 \[
-    \Pi_j(t) = P[X(t) = j]
+    \pi_j(t) = P[X(t) = j]
 \]
 Valendo l'assioma di normalizzazione della misura di probabilità, per ogni istante $t$ deve sussistere:
 \[
-    \boxed{\sum_{j \in \mathcal{S}} \Pi_j(t) = 1, \quad \forall t \ge 0}
+    \boxed{\sum_{j \in \mathcal{S}} \pi_j(t) = 1, \quad \forall t \ge 0}
 \]
+\emph{Nota sui modelli decisionali}: l'estensione controllata delle catene di Markov mediante azioni e ricompense conduce ai \emph{Markov Decision Processes} (MDP), fondamento dell'autoscaling basato su \emph{Reinforcement Learning} (cfr.\ le dispense \emph{2.2) Cloud Computing} e \emph{5) Non Affrontati A Lezione}).
 
-\subsection{La Propriet\`a Di Markov e L'Assenza Di Memoria}
+\subsection{La Proprietà Di Markov e L'Assenza Di Memoria}\label{subsec:proprieta_markov}
 
 Un processo stocastico a stati discreti $X(t)$ è detto \textbf{Catena di Markov} se soddisfa la \textbf{proprietà markoviana} (o assenza di memoria nel passato remoto). In termini operativi: la probabilità di transizione verso un qualsiasi stato futuro dipende unicamente dallo stato occupato nell'istante presente, rendendo totalmente irrilevante la traiettoria o la sequenza di stati intermedi attraversati nel passato.
 
-\begin{theorem}[Proprietà di Markov a Tempo Continuo]
+\begin{definition}[Proprietà di Markov a Tempo Continuo]
 Sia data una sequenza temporale arbitraria strettamente crescente $t_1 < t_2 < \dots < t_n < t_{n+1}$. Il processo $X(t)$ è una catena di Markov a tempo continuo se e solo se vale la condizione di indipendenza condizionale:
 \[
     \boxed{P[X(t_{n+1}) = j \mid X(t_n) = i_n, X(t_{n-1}) = i_{n-1}, \dots, X(t_1) = i_1] = P[X(t_{n+1}) = j \mid X(t_n) = i_n]}
 \]
-\end{theorem}
+\end{definition}
 
 L'implicazione cardine di questa proprietà riguarda la distribuzione del \textbf{tempo di permanenza} (\emph{holding time}) in un determinato stato: conoscere da quanto tempo il sistema permane nello stato corrente non fornisce alcuna informazione probabilistica su quando avverrà la transizione verso il prossimo stato.
 
@@ -603,7 +607,7 @@ Nell'ambito dei processi a stati discreti:
     \]
 \end{itemize}
 
-\subsection{Equazioni Integrali Di Chapman-Kolmogorov}
+\subsection{Equazioni Di Chapman-Kolmogorov (Forma Discreta)}\label{subsec:ck_discreta}
 
 Definiamo la \textbf{probabilità di transizione di stato} dall'indice $i$ occupato all'istante $s$ all'indice $j$ all'istante $t \ge s$ come:
 \[
@@ -626,7 +630,7 @@ Sostituendo nuovamente, ricaviamo la celebre formulazione delle \textbf{equazion
 
 \subsection{Rappresentazione Matriciale Delle Transizioni}
 
-Definiamo la \textbf{matrice di transizione} $\bm{H}(s, t)$ come la matrice quadrata contenente le probabilità $p_{ij}(s, t)$ per ogni coppia di stati $(i, j)$:
+Indicizzando per generalità gli stati a partire da $1$ (nelle code partiremo invece da $0$), definiamo la \textbf{matrice di transizione} $\bm{H}(s, t)$ come la matrice quadrata contenente le probabilità $p_{ij}(s, t)$ per ogni coppia di stati $(i, j)$:
 \[
     \bm{H}(s, t) = \begin{bmatrix}
         p_{11}(s, t) & p_{12}(s, t) & \dots & p_{1k}(s, t) & \dots \\
@@ -646,7 +650,7 @@ dove $\bm{I}$ indica la matrice identità di dimensione appropriata.
 
 % SEZIONE: DINAMICA DIFFERENZIALE E MATRICE DEI TASSI (RATE MATRIX)
 
-\section{Dinamica Differenziale e Matrice Dei Tassi}
+\section{Dinamica Differenziale e Matrice Dei Tassi}\label{sec:rate_matrix}
 
 Per descrivere l'evoluzione continua nel tempo delle probabilità di transizione, analizziamo il comportamento asintotico di $\bm{H}(s, t)$ nell'intorno infinitesimo di un incremento temporale $\Delta t \to 0$.
 
@@ -690,9 +694,9 @@ Poiché per ogni riga $i$ e per ogni intervallo temporale la somma delle probabi
 \]
 Dividendo per $\Delta t$ e passando al limite per $\Delta t \to 0$, otteniamo il vincolo algebrico fondamentale della matrice dei tassi:
 \[
-    \boxed{\sum_{j} q_{ij}(t) = 0 \implies q_{ii}(t) = -\sum_{j \neq i} q_{ij}(t) < 0}
+    \boxed{\sum_{j} q_{ij}(t) = 0 \implies q_{ii}(t) = -\sum_{j \neq i} q_{ij}(t) \le 0}
 \]
-Ciascun elemento diagonale $q_{ii}(t)$ è rigidamente negativo ed è numericamente pari all'opposto della somma di tutti i coefficienti extra-diagonali situati sulla medesima riga. La matrice dei tassi si presenta dunque nella forma strutturata:
+Ciascun elemento diagonale $q_{ii}(t)$ è non positivo (strettamente negativo per gli stati non assorbenti; nullo se lo stato $i$ è assorbente) ed è numericamente pari all'opposto della somma di tutti i coefficienti extra-diagonali situati sulla medesima riga. La matrice dei tassi si presenta dunque nella forma strutturata:
 \[
     \bm{Q}(t) = \begin{bmatrix}
         -\sum_{j \neq 1} q_{1j}(t) & q_{12}(t) & \dots & q_{1N}(t) \\
@@ -710,11 +714,7 @@ Per cogliere il legame tra $q_{ij}$ e la dinamica temporale del sistema, conside
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Markov processes and Markovian queues.pdf"] Grafo di transizione elementare a due stati i e j con tasso q_ij e relazione temporale T_bar_ij — Slide 28 / Pagina 28 del PDF
 
-Dall'espansione al primo ordine di Taylor:
-\[
-    p_{ij}(t, t + \Delta t) \cong q_{ij}(t) \Delta t + o(\Delta t), \quad i \neq j
-\]
-La probabilità di compiere un salto dallo stato $i$ verso lo stato $j$ nell'intervallo $\Delta t$ è direttamente proporzionale al tasso $q_{ij}(t)$.
+Come formalizzato nello sviluppo asintotico della Sottosezione~\ref{subsec:asintotico_ck}, la probabilità di compiere un salto dallo stato $i$ verso uno stato distinto $j$ in un intervallo infinitesimo $[t, t+\Delta t]$ risulta proporzionale a $q_{ij}(t)\,\Delta t$.
 
 Esaminiamo ora la probabilità di permanenza nello stato $i$, denotata $p_{ii}(0, t)$, assumendo per semplicità un tasso costante $q_{ij}(t) = q_{ij}$ e l'assenza di altri canali di uscita concorrenti:
 \[
@@ -732,7 +732,7 @@ Il tempo medio trascorso nello stato prima che avvenga la transizione verso $j$ 
 \[
     \boxed{\bar{T}_{ij} = \frac{1}{q_{ij}}}
 \]
-Il tasso $q_{ij}$ rappresenta formalmente la \textbf{frequenza media di transizione} dallo stato $i$ allo stato $j$.
+Il tasso $q_{ij}$ rappresenta formalmente la \textbf{frequenza media di transizione} dallo stato $i$ allo stato $j$. In presenza di più canali di uscita concorrenti dallo stato $i$ (con tassi costanti), il tempo totale di permanenza nello stato $i$ segue una distribuzione $\mathrm{Exp}(\lvert q_{ii}\rvert)$ con media $1/\lvert q_{ii}\rvert = 1/\sum_{j\neq i} q_{ij}$, e al salto il processo sceglie la destinazione $j \neq i$ con probabilità $q_{ij}/\lvert q_{ii}\rvert$.
 
 \subsection{Formulazione Forward e Backward Di Chapman-Kolmogorov}
 
@@ -762,11 +762,15 @@ Esplicitando le singole componenti per ciascuna coppia di stati $(i, j)$:
     con condizione al contorno finale $p_{ij}(t, t) = \delta_{ij}$.
 \end{itemize}
 
-\subsection{Soluzione Formale Mediante Esponenziale Matriciale}
+\subsection{Soluzione Formale Nel Caso Non Omogeneo e Sviluppo Asintotico}\label{subsec:asintotico_ck}
 
-Nel caso generale di matrice dei tassi non stazionaria dipendente dal tempo $\bm{Q}(u)$, integrando formalmente l'equazione forward \eqref{eq:CK_mat_fwd} si ottiene la soluzione esponenziale matriciale:
+Nel caso omogeneo ($\bm{Q}(u) = \bm{Q}$ costante), l'equazione forward \eqref{eq:CK_mat_fwd} ammette soluzione chiusa mediante esponenziale di matrice $\bm{H}(s, t) = e^{\bm{Q}(t-s)}$ (sviluppata in dettaglio nella Sezione~\ref{sec:exp_matrice}). Nel caso generale non omogeneo dipendente dal tempo $\bm{Q}(u)$, l'espressione compatta
 \[
-    \boxed{\bm{H}(s, t) = \exp\left( \int_s^t \bm{Q}(u)\,du \right) = \bm{I} + \int_s^t \bm{Q}(u)\,du + \frac{1}{2!} \left(\int_s^t \bm{Q}(u)\,du\right)^2 + \dots}
+    \bm{H}(s, t) = \exp\!\left( \int_s^t \bm{Q}(u)\,du \right)
+\]
+è valida \emph{soltanto} qualora le matrici $\bm{Q}(t_1)$ e $\bm{Q}(t_2)$ commutino per ogni $t_1, t_2 \in [s, t]$; in generale, la soluzione dell'equazione forward \eqref{eq:CK_mat_fwd} richiede la serie di Peano--Baker (esponenziale ordinato nel tempo):
+\[
+    \bm{H}(s, t) = \bm{I} + \int_s^t \bm{Q}(u)\,du + \int_s^t \left(\int_s^{u_2} \bm{Q}(u_1)\,du_1\right)\bm{Q}(u_2)\,du_2 + \dots
 \]
 Per un intervallo elementare infinitesimo $[t, t + \Delta t]$, la probabilità di transizione dallo stato generico $i$ verso uno stato distinto $j$ e la probabilità totale di abbandonare lo stato $i$ ammettono la forma asintotica:
 \begin{align*}
@@ -778,7 +782,7 @@ dove la notazione di Landau $o(\Delta t)$ denota un infinitesimo di ordine super
     \lim_{\Delta t \to 0} \frac{o(\Delta t)}{\Delta t} = 0
 \]
 
-\subsection{Evoluzione Del Vettore Di Probabilit\`a Di Stato}
+\subsection{Evoluzione Del Vettore Di Probabilità Di Stato}\label{subsec:evoluzione_pi}
 
 Sia $\bm{\pi}^T(t) = [\pi_1(t), \pi_2(t), \dots, \pi_N(t)]$ il vettore riga che raccoglie le probabilità di occupazione dei vari stati all'istante $t$. Sfruttando il principio delle probabilità totali:
 \[
@@ -792,16 +796,16 @@ Poiché per l'identità precedente $\bm{\pi}^T(s)\bm{H}(s, t) = \bm{\pi}^T(t)$, 
 \[
     \boxed{\frac{d \bm{\pi}^T(t)}{dt} = \bm{\pi}^T(t) \bm{Q}(t)}
 \]
-Dualmente, differenziando rispetto alla variabile iniziale $s$, si ottiene l'equazione backward associata:
+In forma vettoriale colonna, trasponendo l'equazione forward si ottiene $\frac{d\bm{\pi}(t)}{dt} = \bm{Q}^T(t)\bm{\pi}(t)$. Diversamente, l'equazione backward \eqref{eq:CK_mat_bwd} non governa la distribuzione di stato $\bm{\pi}(s)$ (giacché le colonne di $\bm{Q}$ non hanno somma nulla), bensì un vettore colonna di probabilità o valori futuri $\bm{v}(s) = \bm{H}(s, t)\bm{v}(t)$ con $\bm{v}(t)$ fissato:
 \[
-    \boxed{\frac{d \bm{\pi}(s)}{ds} = \bm{Q}(s) \bm{\pi}(s)}
+    \boxed{\frac{d \bm{v}(s)}{ds} = -\bm{Q}(s) \bm{v}(s), \quad s \le t}
 \]
 
 \newpage
 
 % SEZIONE: CATENE DI MARKOV OMOGENEE E BILANCIO DI PROBABILITÀ
 
-\section{Catene Di Markov Omogenee Nel Tempo}
+\section{Catene Di Markov Omogenee Nel Tempo}\label{sec:ctmc_omogenee}
 
 Una catena di Markov a tempo continuo è detta \textbf{omogenea nel tempo} (\emph{time-homogeneous}) se le probabilità di transizione tra due stati qualsiasi non dipendono dall'istante iniziale assoluto $s$, ma dipendono unicamente dalla durata dell'intervallo temporale trascorso $\tau = t - s$:
 \[
@@ -827,7 +831,7 @@ Sviluppando il prodotto riga per colonna ed isolando il termine diagonale:
 \[
     \frac{d \pi_i(t)}{dt} = \pi_i(t) q_{ii} + \sum_{j \neq i} \pi_j(t) q_{ji}
 \]
-Ricordando la proprietà strutturale della riga $i$-esima, per cui $q_{ii} = -\sum_{j \neq i} q_{ij}$, sostituiamo ottenendo:
+Sostituendo la proprietà strutturale della riga $i$-esima ($q_{ii} = -\sum_{j \neq i} q_{ij}$), si ottiene:
 \[
     \boxed{\frac{d \pi_i(t)}{dt} = -\pi_i(t) \sum_{j \neq i} q_{ij} + \sum_{j \neq i} \pi_j(t) q_{ji}}
 \]
@@ -856,29 +860,34 @@ La variazione istantanea della probabilità di occupare lo stato $i$ coincide es
 
 \subsection{Convergenza Allo Stato Stazionario (\emph{Steady-State})}
 
-Quando una catena di Markov a tempo continuo è irriducibile (ossia tutti gli stati comunicano tra loro) e positiva ricorrente, per $t \to \infty$ il sistema raggiunge una condizione di equilibrio termodinamico o \textbf{stato stazionario}, in cui la distribuzione di probabilità si stabilizza e le derivate temporali si annullano identicamente:
+Quando una catena di Markov a tempo continuo è irriducibile e positivamente ricorrente (proprietà formalizzate nella Sezione~\ref{sec:ergodicita}), per $t \to \infty$ il sistema raggiunge una condizione di equilibrio statistico o \textbf{stato stazionario}, in cui la distribuzione di probabilità si stabilizza e le derivate temporali si annullano identicamente:
 \[
     \lim_{t \to \infty} \bm{\pi}(t) = \bm{\pi} \implies \frac{d \bm{\pi}^T(t)}{dt} = \bm{0}^T
 \]
-L'equazione differenziale dinamica decade nel celebre sistema di \textbf{equazioni di bilancio globale stazionario}:
-\[
-    \boxed{\bm{\pi}^T \bm{Q} = \bm{0}^T}
-\]
-che a livello di singolo nodo di stato $i$ impone il perfetto bilanciamento conservative:
+L'equazione differenziale dinamica si riduce al sistema algebrico di \textbf{equazioni di bilancio globale stazionario}, unito al vincolo di normalizzazione della probabilità totale:
+\begin{equation}
+    \begin{cases}
+        \displaystyle q_{jj}\pi_j + \sum_{k \neq j} q_{kj}\pi_k = 0, \quad \forall j \in \mathcal{S} \\[10pt]
+        \displaystyle \sum_{j \in \mathcal{S}} \pi_j = 1
+    \end{cases}
+    \iff
+    \begin{cases}
+        \bm{\pi}^T \bm{Q} = \bm{0}^T \\[6pt]
+        \displaystyle \sum_{j \in \mathcal{S}} \pi_j = 1
+    \end{cases}
+    \label{eq:steady_state}
+\end{equation}
+con $q_{ii} = -\sum_{j \neq i} q_{ij} \le 0$ (strettamente negativo per ogni stato non assorbente). A livello di singolo nodo di stato $i$, ciascuna equazione esprime il perfetto bilanciamento conservativo tra flusso uscente e flusso entrante:
 \[
     \boxed{\pi_i \sum_{j \neq i} q_{ij} = \sum_{j \neq i} \pi_j q_{ji}}
 \]
-Tale sistema algebrico omogeneo, unitamente al vincolo di conservazione della probabilità totale:
-\[
-    \sum_{i \in \mathcal{S}} \pi_i = 1
-\]
-fornisce la soluzione univoca della distribuzione stazionaria $\bm{\pi}$, costituendo la base fondante su cui si innestano tutti i modelli di code markoviane ($M/M/1$, $M/M/m$, $M/M/m/m$, ecc.) utilizzati per dimensionare le moderne architetture computazionali e di rete.
+Tale sistema fornisce la distribuzione stazionaria univoca $\bm{\pi}$ (purché la catena sia ergodica; un'applicazione esplicita è svolta nella Sezione~\ref{sec:esempio_3stati}) e costituisce la base fondante dei modelli di code markoviane ($\mathrm{M/M/1}$, $\mathrm{M/M/m}$, $\mathrm{M/M/m/m}$, ecc.).
 
 
 % AA Markov_Processes [34-66]    ------------------------------------------------------------
 % CAPITOLO: PROCESSI MARKOVIANI, SISTEMI DI NASCITA E MORTE E CODA M/M/1
 
-\section{Proprietà Strutturali Delle Catene Di Markov Ed Ergodicità}
+\section{Proprietà Strutturali Delle Catene Di Markov Ed Ergodicità}\label{sec:ergodicita}
 
 Nello studio dei sistemi computazionali e di rete distribuiti, l'analisi delle prestazioni a regime permanente presuppone che il modello stocastico sottostante converga verso un comportamento statistico asintotico stabile, privo di dipendenza dalle condizioni operative iniziali. Perché un processo di Markov adotti una distribuzione stazionaria ben definita e utilizzabile per il dimensionamento ingegneristico, la sua topologia di transizione deve soddisfare specifiche proprietà strutturali.
 
@@ -893,13 +902,13 @@ Consideriamo una catena di Markov $X(t)$ definita su uno spazio degli stati disc
     \]
     In termini architetturali, l'irriducibilità certifica l'assenza di sottoinsiemi di stati "isolati" o "trappola" (\emph{absorbing states}) che frammenterebbero il sistema in componenti disconnesse. Tutti gli stati del sistema possiedono dunque una probabilità strettamente positiva di essere visitati nel corso dell'evoluzione temporale.
 
-    \item \textbf{Aperiodicità} (proprietà rilevante per catene a tempo discreto): uno stato $i$ si dice \textbf{aperiodico} se il massimo comune divisore (\emph{Greatest Common Factor}, GCF) dell'insieme di tutti i possibili istanti temporali di ritorno nello stato $i$ è pari ad $1$:
+    \item \textbf{Aperiodicità} (proprietà rilevante per catene a tempo discreto): uno stato $i$ si dice \textbf{aperiodico} se il massimo comune divisore (\emph{Greatest Common Divisor}, GCD) dell'insieme di tutti i possibili istanti temporali di ritorno nello stato $i$ è pari ad $1$:
     \[
         \mathrm{MCD}\{n \ge 1 : p_{ii}^{(n)} > 0\} = 1
     \]
     Una catena priva di periodicità impedisce l'insorgenza di cicli deterministici rigidi nella dinamica di stato, scongiurando oscillazioni sincrone persistenti. Nelle catene a tempo continuo, la presenza di tempi di permanenza esponenziali continui garantisce intrinsecamente l'aperiodicità del processo.
 
-    \item \textbf{Ricorrenza Positiva} (proprietà cardine per catene a tempo continuo): una catena è \textbf{positivamente ricorrente} se il tempo medio di primo ritorno a ciascuno stato $i$, partendo da esso, è finito:
+    \item \textbf{Ricorrenza Positiva} (proprietà cardine per catene a tempo continuo): una catena è \textbf{positivamente ricorrente} se il tempo medio di primo ritorno a ciascuno stato $i$ (misurato \emph{dopo aver lasciato} lo stato $i$), partendo da esso, è finito:
     \[
         \mathbb{E}[T_{ii}] < \infty, \quad \forall i \in \mathcal{S}
     \]
@@ -915,9 +924,9 @@ Se una catena di Markov è ergodica, esiste un'unica distribuzione di probabilit
 \[
     \lim_{t \to \infty} p_{ij}(t) = \lim_{t \to \infty} P[X(t) = j \mid X(0) = i] = \pi_j = p_j, \quad \forall i, j \in \mathcal{S}
 \]
-Per una catena a tempo continuo caratterizzata da generatore infinitesimale $\bm{Q}$, la distribuzione stazionaria soddisfa il sistema algebrico omogeneo:
+Per una catena a tempo continuo caratterizzata da generatore infinitesimale $\bm{Q}$ (con $\bm{\pi}$ vettore colonna), la distribuzione stazionaria soddisfa il sistema algebrico \eqref{eq:steady_state}:
 \[
-    \boxed{\bm{\pi} \bm{Q} = \bm{0}^T, \quad \text{con } \sum_{j \in \mathcal{S}} \pi_j = 1}
+    \boxed{\bm{\pi}^T \bm{Q} = \bm{0}^T, \quad \text{con } \sum_{j \in \mathcal{S}} \pi_j = 1}
 \]
 \end{theorem}
 
@@ -927,19 +936,19 @@ Data una generica funzione di costo o prestazione dipendente dallo stato $f(X(t)
 \[
     \boxed{\lim_{\mathcal{T} \to \infty} \frac{1}{\mathcal{T}} \int_0^{\mathcal{T}} f(X(t))\,dt = \sum_{j \in \mathcal{S}} f(j) \pi_j = \mathbb{E}_{\bm{\pi}}[f(X)]}
 \]
-Ciò assicura che il comportamento statistico di tutte le possibili realizzazioni sia identico, consentendo di misurare sperimentalmente parametri di regime (ad esempio tramite \texttt{Prometheus}) mediante campionamenti temporali prolungati su una singola istanza in produzione.
+Ciò assicura che il comportamento statistico di tutte le possibili realizzazioni sia identico, consentendo di misurare sperimentalmente parametri di regime (ad esempio tramite \texttt{Prometheus}, cfr.\ \emph{2.2) Cloud Computing}) mediante campionamenti temporali prolungati su una singola istanza in produzione.
 
 \newpage
 
 % SEZIONE: RISOLUZIONE DELLE EQUAZIONI DI CHAPMAN-KOLMOGOROV OMOGENEE
 
-\section{Risoluzione Analitica Delle Equazioni Di Chapman-Kolmogorov}
+\section{Risoluzione Analitica Delle Equazioni Di Chapman-Kolmogorov}\label{sec:exp_matrice}
 
 L'evoluzione transitoria della distribuzione di probabilità di una catena di Markov omogenea è descritta dal sistema di equazioni differenziali lineari a coefficienti costanti:
 \begin{equation}
-    \frac{d\bm{\pi}(t)}{dt} = \bm{\pi}(t)\bm{A} \label{eq:matrix_ode}
+    \frac{d\bm{\pi}^T(t)}{dt} = \bm{\pi}^T(t)\bm{A} \label{eq:matrix_ode}
 \end{equation}
-dove, per generalità analitica, indichiamo con $\bm{A}$ la matrice generatrice quadrata (corrispondente alla matrice dei tassi $\bm{Q}$).
+dove, per generalità analitica, indichiamo con $\bm{A}$ una generica matrice quadrata costante (che nelle catene di Markov omogenee coincide con il generatore infinitesimale $\bm{Q}$) e con $\bm{\pi}^T(t)$ il vettore riga delle probabilità di stato.
 
 \subsection{Caso Monodimensionale Scalare}
 
@@ -951,7 +960,7 @@ La funzione esponenziale $e^{at}$ ammette lo sviluppo in serie di potenze di Tay
 \[
     e^{at} = \sum_{k=0}^{\infty} \frac{(at)^k}{k!} = 1 + at + \frac{1}{2!}(at)^2 + \dots + \frac{1}{k!}(at)^k + \dots
 \]
-Ricordando che $k! = k \cdot (k-1) \cdot \dots \cdot 2 \cdot 1$, verifichiamo la differenziabilità termine a termine rispetto al tempo:
+Verifichiamo la differenziabilità termine a termine rispetto al tempo:
 \begin{align*}
     \frac{d e^{at}}{dt} &= \frac{d}{dt} \left( 1 + at + \frac{1}{2!}a^2 t^2 + \dots + \frac{1}{k!}a^k t^k + \dots \right) \\
     &= 0 + a + \frac{2}{2!}a^2 t + \dots + \frac{k}{k!}a^k t^{k-1} + \dots \\
@@ -960,9 +969,9 @@ Ricordando che $k! = k \cdot (k-1) \cdot \dots \cdot 2 \cdot 1$, verifichiamo la
 
 \subsection{Caso Multidimensionale: L'Esponenziale Di Matrice}
 
-Estendendo il formalismo a uno spazio degli stati a $N$ dimensioni, la soluzione analitica dell'equazione differenziale matriciale \eqref{eq:matrix_ode} con condizione iniziale $\bm{\pi}(0) = \bm{\pi}_0$ assume la struttura compatta:
+Estendendo il formalismo a uno spazio degli stati a $N$ dimensioni, la soluzione analitica dell'equazione differenziale matriciale \eqref{eq:matrix_ode} con condizione iniziale $\bm{\pi}^T(0) = \bm{\pi}_0^T$ assume la struttura compatta:
 \[
-    \boxed{\bm{\pi}(t) = \bm{\pi}_0 e^{\bm{A}t}}
+    \boxed{\bm{\pi}^T(t) = \bm{\pi}_0^T e^{\bm{A}t}}
 \]
 dove l'\textbf{esponenziale di matrice} $e^{\bm{A}t}$ è definito rigorosamente come la serie matriciale convergente:
 \[
@@ -1009,7 +1018,7 @@ L'operatore esponenziale matriciale gode di specifiche proprietà algebriche:
     \]
     \item \textbf{Fattorizzazione di matrici distinte}: dati due operatori matriciali $\bm{A}$ e $\bm{B}$, la proprietà esponenziale classica:
     \[
-        \boxed{e^{\bm{A}t} e^{\bm{B}t} = e^{(\bm{A} + \bm{B})t} \quad \textbf{vale solo e soltanto se } \bm{A} \text{ e } \bm{B} \text{ commutano } (\bm{A}\bm{B} = \bm{B}\bm{A})}
+        \boxed{e^{\bm{A}t} e^{\bm{B}t} = e^{(\bm{A} + \bm{B})t} \quad \forall t \in \mathbb{R} \iff \bm{A} \text{ e } \bm{B} \text{ commutano } (\bm{A}\bm{B} = \bm{B}\bm{A})}
     \]
     In caso di mancata commutazione ($\bm{A}\bm{B} \neq \bm{B}\bm{A}$), il prodotto richiede la formula di Baker-Campbell-Hausdorff.
 \end{enumerate}
@@ -1018,21 +1027,21 @@ L'operatore esponenziale matriciale gode di specifiche proprietà algebriche:
 
 Il calcolo esplicito di $e^{\bm{A}t}$ mediante la sommatoria di Taylor può risultare proibitivo per matrici dense di grandi dimensioni. Un metodo analitico risolutivo si basa sull'impiego della \textbf{Trasformata di Laplace unilatera}.
 
-Denotando con $s$ la variabile complessa di Laplace, trasformiamo l'equazione differenziale $\frac{d\bm{\pi}(t)}{dt} = \bm{\pi}(t)\bm{A}$:
+Denotando con $s$ la variabile complessa di Laplace (convenzionalmente distinta dal tempo iniziale $s$ usato nella Sezione~\ref{sec:rate_matrix} e dal tempo di sistema), trasformiamo l'equazione differenziale $\frac{d\bm{\pi}^T(t)}{dt} = \bm{\pi}^T(t)\bm{A}$:
 \[
-    \mathcal{L}\left\{ \frac{d\bm{\pi}(t)}{dt} \right\} = s \bm{\pi}(s) - \bm{\pi}(0)
+    \mathcal{L}\left\{ \frac{d\bm{\pi}^T(t)}{dt} \right\} = s \bm{\pi}^T(s) - \bm{\pi}^T(0)
 \]
 Uguagliando al membro destro trasformato:
 \[
-    s \bm{\pi}(s) - \bm{\pi}_0 = \bm{\pi}(s)\bm{A} \implies \bm{\pi}(s) \left[ s\bm{I} - \bm{A} \right] = \bm{\pi}_0
+    s \bm{\pi}^T(s) - \bm{\pi}_0^T = \bm{\pi}^T(s)\bm{A} \implies \bm{\pi}^T(s) \left[ s\bm{I} - \bm{A} \right] = \bm{\pi}_0^T
 \]
-Posto che la matrice risovente $(s\bm{I} - \bm{A})$ risulti invertibile (ossia $s$ non appartenga allo spettro degli autovalori di $\bm{A}$), isoliamo il vettore delle trasformate:
+Posto che la matrice risolvente $(s\bm{I} - \bm{A})$ risulti invertibile (ossia $s$ non appartenga allo spettro degli autovalori di $\bm{A}$, e con $\operatorname{Re}(s)$ sufficientemente grande per la convergenza della trasformata), isoliamo il vettore delle trasformate:
 \[
-    \bm{\pi}(s) = \bm{\pi}_0 (s\bm{I} - \bm{A})^{-1}
+    \bm{\pi}^T(s) = \bm{\pi}_0^T (s\bm{I} - \bm{A})^{-1}
 \]
 Antitrasformando nel dominio del tempo reale, deduciamo il legame formale fondamentale:
 \[
-    \bm{\pi}(t) = \bm{\pi}_0 \mathcal{L}^{-1}\left\{ (s\bm{I} - \bm{A})^{-1} \right\} \implies \boxed{e^{\bm{A}t} = \mathcal{L}^{-1}\left\{ (s\bm{I} - \bm{A})^{-1} \right\}}
+    \bm{\pi}^T(t) = \bm{\pi}_0^T \mathcal{L}^{-1}\left\{ (s\bm{I} - \bm{A})^{-1} \right\} \implies \boxed{e^{\bm{A}t} = \mathcal{L}^{-1}\left\{ (s\bm{I} - \bm{A})^{-1} \right\}}
 \]
 
 Tale identità può essere dimostrata applicando direttamente la trasformata alla definizione in serie di potenze di $e^{\bm{A}t}$:
@@ -1040,7 +1049,7 @@ Tale identità può essere dimostrata applicando direttamente la trasformata all
     (s\bm{I} - \bm{A})^{-1} &= \mathcal{L}\left[ e^{\bm{A}t} \right] = \mathcal{L}\left[ \bm{I} + \bm{A}t + \frac{1}{2!}\bm{A}^2 t^2 + \dots + \frac{1}{k!}\bm{A}^k t^k + \dots \right] \\
     &= \frac{\bm{I}}{s} + \frac{\bm{A}}{s^2} + \frac{\bm{A}^2}{s^3} + \dots + \frac{\bm{A}^k}{s^{k+1}} + \dots = \sum_{k=0}^{\infty} \frac{\bm{A}^k}{s^{k+1}}
 \end{align*}
-che rappresenta l'espansione in serie di Neumann dell'inversa matriciale $(s\bm{I} - \bm{A})^{-1}$.
+che rappresenta l'espansione in serie di Neumann dell'inversa matriciale $(s\bm{I} - \bm{A})^{-1}$, convergente per $\lvert s \rvert > \rho_{\text{spec}}(\bm{A})$ (essendo $\rho_{\text{spec}}(\bm{A})$ il raggio spettrale di $\bm{A}$).
 
 \subsection{Esempio Analitico Guidato}
 
@@ -1048,7 +1057,7 @@ A titolo illustrativo, consideriamo il sistema dinamico lineare del secondo ordi
 \[
     \dot{\bm{x}}(t) = \bm{A} \bm{x}(t), \quad \text{con } \bm{A} = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}
 \]
-\emph{Nota metodologica}: la matrice $\bm{A}$ proposta presenta autovalori positivi e somme di riga non nulle, dunque non può rappresentare un generatore markoviano $\bm{Q}$ (i cui elementi diagonali devono essere negativi con somma di riga nulla), ma serve qui a chiarire il calcolo algebrico della matrice esponenziale.
+\emph{Nota metodologica}: la matrice $\bm{A}$ proposta presenta autovalori positivi e somme di riga non nulle, dunque non rappresenta un generatore markoviano $\bm{Q}$ (i cui elementi diagonali sono non positivi con somma di riga nulla), ma serve a illustrare il calcolo algebrico di $e^{\bm{A}t}$ (qui $\bm{A}$ è scritta in forma colonna $\dot{\bm{x}}=\bm{A}\bm{x}$; essendo diagonale e simmetrica, l'esponenziale matriciale è identico anche in forma riga).
 
 \subsubsection{Metodo 1: Calcolo Diretto Delle Potenze Successive}
 Calcoliamo le potenze di $\bm{A}$:
@@ -1082,29 +1091,11 @@ I due procedimenti conducono esattamente al medesimo risultato analitico.
 
 \newpage
 
-% SEZIONE: EQUILIBRIO STATISTICO NELLE CATENE OMOGENEE
+% SEZIONE: ESEMPIO DI EQUILIBRIO STATISTICO A TRE STATI
 
-\section{Condizione Di Equilibrio Statistico Nelle Catene Omogenee}
+\section{Esempio Di Equilibrio Statistico: Sistema a Tre Stati}\label{sec:esempio_3stati}
 
-Quando una catena di Markov a tempo continuo ergodica ha esaurito il transitorio iniziale, la distribuzione di probabilità temporale si stabilizza su una distribuzione limite stazionaria $\bm{\pi} = [\pi_0, \pi_1, \dots]$ indipendente dal tempo.
-
-Le probabilità di stato limite corrispondenti all'equilibrio statistico sono la soluzione del seguente sistema algebrico:
-\begin{equation}
-    \begin{cases}
-        \displaystyle q_{jj}\pi_j + \sum_{k \neq j} q_{kj}\pi_k = 0, \quad \forall j \in \mathcal{S} \\[10pt]
-        \displaystyle \sum_{j \in \mathcal{S}} \pi_j = 1
-    \end{cases}
-    \iff
-    \begin{cases}
-        \bm{\pi}\bm{Q} = \bm{0}^T \\[6pt]
-        \displaystyle \sum_{j \in \mathcal{S}} \pi_j = 1
-    \end{cases}
-\end{equation}
-con la proprietà strutturale del generatore infinitesimale $q_{ii} = -\sum_{j \neq i} q_{ij} < 0$.
-
-\subsection{Esempio Su Un Sistema a Tre Stati}
-
-Consideriamo una catena di Markov a tempo continuo definita sullo spazio $\mathcal{S} = \{0, 1, 2\}$, con grafo delle transizioni completamente connesso.
+Applichiamo il sistema di equilibrio globale stazionario \eqref{eq:steady_state} a una catena di Markov a tempo continuo definita sullo spazio finito $\mathcal{S} = \{0, 1, 2\}$, con grafo delle transizioni completamente connesso.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Markov processes and Markovian queues.pdf"] Grafo delle transizioni di una catena markoviana a 3 stati (0, 1, 2) con tassi q_01, q_02, q_10, q_12, q_20, q_21 — Slide 43 / Pagina 10 del PDF
 
@@ -1116,7 +1107,7 @@ La matrice dei tassi infinitesimi $\bm{Q}$ per tale sistema assume la forma espl
         q_{20} & q_{21} & -(q_{20} + q_{21})
     \end{bmatrix}
 \]
-Imponendo l'equilibrio $\bm{\pi}\bm{Q} = \bm{0}^T$ unitamente al vincolo di normalizzazione della probabilità, il sistema di equazioni lineari per le componenti $[\pi_0, \pi_1, \pi_2]$ risulta:
+Imponendo l'equilibrio $\bm{\pi}^T\bm{Q} = \bm{0}^T$ unitamente al vincolo di normalizzazione della probabilità, il sistema di equazioni lineari per le componenti $[\pi_0, \pi_1, \pi_2]$ risulta:
 \begin{equation}
     \begin{cases}
         -(q_{01} + q_{02})\pi_0 + q_{10}\pi_1 + q_{20}\pi_2 = 0 \\
@@ -1125,13 +1116,13 @@ Imponendo l'equilibrio $\bm{\pi}\bm{Q} = \bm{0}^T$ unitamente al vincolo di norm
         \pi_0 + \pi_1 + \pi_2 = 1
     \end{cases}
 \end{equation}
-Ciascuna delle prime tre equazioni esprime analiticamente il bilanciamento tra il flusso di probabilità totale uscente da un nodo (primo termine) e la somma dei flussi entranti dagli altri nodi adiacenti. Poiché la matrice $\bm{Q}$ ha rango non massimo ($\det(\bm{Q}) = 0$, avendo righe a somma nulla), una qualsiasi delle tre equazioni di flusso è linearmente dipendente dalle altre due e viene sostituita dal vincolo di normalizzazione per garantire l'unicità della soluzione.
+Ciascuna delle prime tre equazioni esprime analiticamente il bilanciamento tra il flusso di probabilità totale uscente da un nodo (primo termine) e la somma dei flussi entranti dagli altri nodi adiacenti. Poiché la matrice $\bm{Q}$ ha righe a somma nulla ($\det(\bm{Q}) = 0$), almeno una equazione di flusso è linearmente dipendente dalle altre e viene sostituita dal vincolo di normalizzazione; l'unicità della soluzione è garantita quando $\operatorname{rank}(\bm{Q}) = N - 1$ (condizione soddisfatta per catene finite irriducibili, qui con $N = 3$).
 
 \newpage
 
 % SEZIONE: PROCESSI DI NASCITA E MORTE (BIRTH AND DEATH)
 
-\section{Processi Di Nascita e Morte (\emph{Birth and Death})}
+\section{Processi Di Nascita e Morte (\emph{Birth and Death})}\label{sec:bd}
 
 I \textbf{processi di nascita e morte} rappresentano una sottoclasse speciale di catene di Markov a tempo continuo di fondamentale importanza applicativa, costituendo l'impalcatura matematica della quasi totalità dei sistemi di accodamento.
 
@@ -1182,7 +1173,7 @@ corredato dalle condizioni iniziali di occupazione $P_k(0)$.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Markov processes and Markovian queues.pdf"] Diagramma a catena di transizione per processo di nascita e morte con tassi lambda_k e mu_k, ed evidenziazione dei flussi sul nodo k — Slide 46 / Pagina 13 del PDF
 
-Tale formulazione può essere ricavata per ispezione visiva diretta conducendo un bilancio conservativo dei flussi di probabilità che investono il generico nodo $k$:
+In analogia al principio idraulico introdotto nella Sezione~\ref{sec:ctmc_omogenee}, la formulazione discende dal bilancio dei flussi sul generico nodo $k$ (con la convenzione $\lambda_{-1}P_{-1} = 0$ e $\mu_0 = 0$ per $k = 0$):
 \begin{align*}
     \text{Flusso entrante nello stato } k: \quad &\Phi_{\text{in}}(k) = \lambda_{k-1}P_{k-1}(t) + \mu_{k+1}P_{k+1}(t) \\
     \text{Flusso uscente dallo stato } k: \quad &\Phi_{\text{out}}(k) = (\lambda_k + \mu_k)P_k(t)
@@ -1196,7 +1187,7 @@ La derivata temporale della probabilità coincide rigorosamente con la differenz
 
 % SEZIONE: IL PROCESSO DI POISSON
 
-\section{Il Processo Di Poisson Come Modello Di Pura Nascita}
+\section{Il Processo Di Poisson Come Modello Di Pura Nascita}\label{sec:poisson}
 
 Il \textbf{processo di Poisson} costituisce il modello fondamentale per descrivere l'arrivo stocastico di eventi indipendenti e disaccoppiati in sistemi distribuiti e reti di telecomunicazione. Esso può essere formalmente inquadrato come un processo di nascita e morte degenere di \textbf{pura nascita} a tasso costante.
 
@@ -1246,7 +1237,7 @@ Procedendo iterativamente per induzione, per lo stato $k=2$:
 \[
     \frac{dP_2(t)}{dt} + \lambda P_2(t) = \lambda^2 t e^{-\lambda t} \implies \frac{d}{dt}\left[ P_2(t) e^{\lambda t} \right] = \lambda^2 t \implies P_2(t) e^{\lambda t} = \frac{(\lambda t)^2}{2}
 \]
-Otteniamo così la celebre \textbf{distribuzione di probabilità di Poisson} per il numero di arrivi $k$ registrati nell'intervallo $[0, t]$:
+In generale, assumendo per ipotesi induttiva $P_{k-1}(t) = \frac{(\lambda t)^{k-1}}{(k-1)!}e^{-\lambda t}$, la moltiplicazione per il fattore integrante $e^{\lambda t}$ produce $\frac{d}{dt}[P_k(t)e^{\lambda t}] = \lambda^k \frac{t^{k-1}}{(k-1)!}$; integrando con $P_k(0) = 0$ si ottiene la \textbf{distribuzione di probabilità di Poisson} per il numero di arrivi $k$ registrati nell'intervallo $[0, t]$:
 \[
     \boxed{P_k(t) = \frac{(\lambda t)^k}{k!} e^{-\lambda t}, \quad k \ge 0, \; t \ge 0}
 \]
@@ -1296,12 +1287,12 @@ I parametri caratteristici della distribuzione esponenziale dei tempi di interar
 \begin{align*}
     \mathbb{E}[\tilde{t}] &= \frac{1}{\lambda}, \qquad \mathbb{E}[\tilde{t}^2] = \frac{2}{\lambda^2}, \qquad \sigma_t^2 = \mathbb{E}[\tilde{t}^2] - (\mathbb{E}[\tilde{t}])^2 = \frac{1}{\lambda^2}
 \end{align*}
-La corrispondente trasformata di Laplace della densità di probabilità $a(t)$ è data da:
+La corrispondente trasformata di Laplace della densità di probabilità $a(t)$ è data da (valida per $\operatorname{Re}(s) > -\lambda$):
 \[
-    A(s) = \int_0^{\infty} \lambda e^{-\lambda t} e^{-st}\,dt = \lambda \int_0^{\infty} e^{-(s+\lambda)t}\,dt = \boxed{\frac{\lambda}{s+\lambda}}
+    A^*(s) = \int_0^{\infty} \lambda e^{-\lambda t} e^{-st}\,dt = \lambda \int_0^{\infty} e^{-(s+\lambda)t}\,dt = \boxed{\frac{\lambda}{s+\lambda}}
 \]
 
-\subsection{Dimostrazione Analitica Dell'Assenza Di Memoria (\emph{Memoryless})}
+\subsection{Dimostrazione Analitica Dell'Assenza Di Memoria (\emph{Memoryless})}\label{subsec:memoryless}
 
 Supponiamo di fissare l'istante di riferimento $t=0$ in corrispondenza di un arrivo. Se all'istante $t_0 > 0$ si constata che non è ancora sopraggiunto alcun nuovo evento, determiniamo la probabilità condizionata che l'interarrivo complessivo superi la soglia $t_0 + t$:
 
@@ -1342,7 +1333,7 @@ Se ora consideriamo $k$ variabili aleatorie indipendenti e \textbf{uniformemente
     \boxed{\parbox{0.88\linewidth}{\centering Dato l'evento di $k$ arrivi in $[0, t]$, le epoche di arrivo sono distribuite come statistiche d'ordine uniformi su $[0, t]$.}}
 \]
 
-\subsection{Accumulo Di Arrivi e Distribuzione Di Erlang-\texorpdfstring{$k$}{k}}
+\subsection{Accumulo Di Arrivi e Distribuzione Di Erlang-\texorpdfstring{$k$}{k}}\label{sec:erlang_k}
 
 Se consideriamo il tempo aleatorio $X$ necessario per accumulare sequenzialmente esattamente $k$ arrivi successivi da un processo di Poisson di tasso $\lambda$, tale variabile corrisponde alla somma di $k$ variabili esponenziali indipendenti e identicamente distribuite:
 \[
@@ -1350,7 +1341,7 @@ Se consideriamo il tempo aleatorio $X$ necessario per accumulare sequenzialmente
 \]
 Nel dominio trasformato di Laplace, la densità di probabilità della somma di variabili indipendenti corrisponde al prodotto delle rispettive trasformate:
 \[
-    \Pi(s) = \prod_{i=1}^k A(s) = \left( \frac{\lambda}{s + \lambda} \right)^k
+    F_X^*(s) = \prod_{i=1}^k A^*(s) = \left( \frac{\lambda}{s + \lambda} \right)^k
 \]
 Antitrasformando mediante i residui notevoli o applicando ripetutamente la convoluzione nel tempo, ricaviamo la \textbf{distribuzione di Erlang a $k$ fasi}:
 \[
@@ -1362,7 +1353,7 @@ Tale distribuzione modella stadi di computazione articolati in $k$ micro-fasi es
 
 % SEZIONE: MODELLO GENERALE DEI SISTEMI DI SERVIZIO E METRICHE
 
-\section{Modello Generale Dei Sistemi Di Servizio e Parametri Prestazionali}
+\section{Modello Generale Dei Sistemi Di Servizio e Parametri Prestazionali}\label{sec:metriche_generali}
 
 Un sistema di code generico operante a regime permanente è descritto dall'interazione tra sorgenti di carico, memorie di accodamento e servitori.
 
@@ -1401,7 +1392,7 @@ Applicando il teorema di Bayes:
 \[
     \Pi_p = \frac{P[\text{richiesta generata} \mid \text{sistema saturo}] \cdot P[\text{sistema saturo}]}{P[\text{richiesta generata}]} = S_p \cdot \frac{P[\text{o.s.r.} \mid \text{sistema saturo}]}{P[\text{o.s.r.}]}
 \]
-\textbf{Proprietà PASTA (\emph{Poisson Arrivals See Time Averages})}: se il processo di generazione delle richieste è di Poisson, il tasso di arrivo è rigorosamente indipendente dallo stato interno del sistema. Di conseguenza, la probabilità condizionata coincide con quella a priori:
+\textbf{Proprietà PASTA (\emph{Poisson Arrivals See Time Averages}, dimostrata nella Sezione~\ref{sec:pasta})}: se il processo di generazione delle richieste è di Poisson, il tasso di arrivo è rigorosamente indipendente dallo stato interno del sistema. Di conseguenza, la probabilità condizionata coincide con quella a priori:
 \[
     P[\text{o.s.r.} \mid \text{sistema saturo}] = P[\text{o.s.r.}] \implies \boxed{\Pi_p = S_p = P_{m+L}}
 \]
@@ -1419,16 +1410,17 @@ La \textbf{probabilità di ritardo} $\Pi_r$ rappresenta la probabilità che una 
 \[
     \Pi_r = P[\text{servitori tutti occupati} \mid \text{richiesta ammessa}] = S_r \cdot \frac{P[\text{a.s.r.} \mid \text{servitori occupati}]}{P[\text{a.s.r.}]}
 \]
-Nuovamente, per sorgenti di arrivo poissoniane e buffer non saturo, la selezione non è polarizzata, garantendo l'identità:
+Poiché una richiesta \emph{ammessa} non può arrivare a buffer pieno ($k = m + L$), per sistemi a capacità finita ($0 < L < \infty$) con arrivi di Poisson si ottiene, condizionando all'evento $\{k < m + L\}$:
 \[
-    \boxed{\Pi_r = S_r = P[k \ge m]}
+    \boxed{\Pi_r = \frac{\sum_{k=m}^{m+L-1} P_k}{1 - P_{m+L}} = \frac{S_r - P_{m+L}}{1 - P_{m+L}}}
 \]
+Nel caso a coda illimitata ($L = \infty$), non essendovi rifiuti ($P_{m+L} = 0$), l'identità si riduce a $\Pi_r = S_r = P[k \ge m]$ (cfr.\ Sezione~\ref{sec:pasta}).
 
 \newpage
 
 % SEZIONE: RISOLUZIONE DI EQUILIBRIO PER NASCITA E MORTE
 
-\section{Risoluzione Dello Stato Stazionario Nei Processi Di Nascita e Morte}
+\section{Risoluzione Dello Stato Stazionario Nei Processi Di Nascita e Morte}\label{sec:bilancio_dettagliato}
 
 Analizziamo ora il processo di nascita e morte in condizioni di equilibrio statistico per calcolare la distribuzione esatta di probabilità a regime $\{P_k\}_{k \ge 0}$.
 
@@ -1488,13 +1480,13 @@ Ricaviamo la formula chiusa per la probabilità che il sistema sia completamente
 \[
     \boxed{P_0 = \frac{1}{1 + \displaystyle\sum_{k=1}^{\infty} \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}}}}
 \]
-Una volta calcolato $P_0$, l'intera distribuzione $\{P_k\}$ è univocamente determinata.
+Una distribuzione stazionaria non banale (catena positivamente ricorrente, cfr.\ Sezione~\ref{sec:ergodicita}) esiste se e solo se converge la serie di normalizzazione $\sum_{k=1}^{\infty} \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} < \infty$ (con $\lambda_k > 0, \mu_{k+1} > 0$ per l'irriducibilità); per spazi degli stati finiti, la sommatoria è finita e converge sempre. Una volta calcolato $P_0$, l'intera distribuzione $\{P_k\}$ è univocamente determinata.
 
 \newpage
 
 % SEZIONE: LA CODA M/M/1
 
-\section{Analisi Rigorosa Della Coda \texorpdfstring{$M/M/1/\infty/\infty$}{M/M/1}}
+\section{Analisi Rigorosa Della Coda \texorpdfstring{$M/M/1/\infty/\infty$}{M/M/1}}\label{sec:mm1}
 
 La coda $M/M/1/\infty/\infty$ rappresenta l'archetipo fondamentale della teoria delle code.
 
@@ -1516,7 +1508,7 @@ Il processo stocastico $K(t)$ che traccia il numero di clienti nel sistema è un
 
 La traiettoria temporale di $k(t)$ è una funzione a gradini interi:
 \begin{itemize}
-    \item In corrispondenza di ciascun arrivo (marcato con crocetta $\times$ sulla linea di input), il numero di clienti subisce una discontinuita di salto unitario $+1$ (\emph{Birth}).
+    \item In corrispondenza di ciascun arrivo (marcato con crocetta $\times$ sulla linea di input), il numero di clienti subisce una discontinuità di salto unitario $+1$ (\emph{Birth}).
     \item In corrispondenza di ciascuna terminazione di servizio (marcata con cerchio $\circ$ sulla linea di output), il numero di clienti compie un salto negativo unitario $-1$ (\emph{Death}).
 \end{itemize}
 
@@ -1532,7 +1524,7 @@ Poiché il tasso di arrivo e la capacità di servizio non dipendono dal grado di
 
 \subsection{Derivazione Della Distribuzione Geometrica Di Stato}
 
-Sostituendo i tassi costanti nella soluzione generale per processi di nascita e morte ricavata nella sezione precedente:
+Sostituendo i tassi costanti nella soluzione generale per processi di nascita e morte ricavata nella Sezione~\ref{sec:bilancio_dettagliato}:
 \[
     P_k = P_0 \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} = P_0 \prod_{i=0}^{k-1} \frac{\lambda}{\mu} = P_0 \left( \frac{\lambda}{\mu} \right)^k
 \]
@@ -1558,45 +1550,24 @@ Sostituendo l'espressione di $P_0$, ricaviamo la \textbf{distribuzione stazionar
     \boxed{P_k = (1 - \rho)\rho^k, \quad k = 0, 1, 2, \dots}
 \]
 
-Questa formulazione evidenzia come la probabilità di occupazione decresca esponenzialmente all'aumentare del numero di richieste accodate $k$, con una pendenza determinata unicamente dal fattore di carico $\rho$, gettando le basi quantitative per stimare l'accumulo di ritardi e dimensionare le finestre di buffer negli stack di rete e nei nodi cloud.
+% [IMMAGINE DEL FILE DI SLIDE CON NOME "estrattoSlideLezione.pdf"] Grafico a linee e punti della distribuzione geometrica delle probabilità limite di stato p_k in funzione di k per rho=0.9 — Slide 67 / Pagina 1 del PDF
+
+La natura decrescente delle probabilità $P_k$ all'aumentare di $k$ evidenzia come configurazioni ad elevato affollamento risultino progressivamente meno probabili; ciononostante, all'approssimarsi di $\rho$ a $1$ (ad esempio per $\rho = 0{,}9$, dove $P_0 = 0{,}10$ e la coda decade molto lentamente con $P_k = 0{,}1 \cdot 0{,}9^k$), la dispersione probabilistica si estende ampiamente verso valori elevati di $k$, determinando code lunghe e congestione persistente. Tale formulazione getta le basi quantitative per stimare l'accumulo di ritardi e dimensionare le finestre di buffer negli stack di rete e nei nodi cloud.
 
 
 % AA Markov_Processes [67-99]    ------------------------------------------------------------
 
 % CAPITOLO: MODELLI DI CODE PER LE RETI E IL CLOUD COMPUTING
 
-\section{Modelli Di Coda M/M/1: Statistiche Stazionarie E Tempi Di Attesa}
+\section{Modelli Di Coda M/M/1: Statistiche Stazionarie E Tempi Di Attesa}\label{sec:mm1_statistiche}
 
-\subsection{Distribuzione Geometrica Dello Stato Nel Sistema M/M/1}
-
-Nei sistemi a coda a singolo servitore di tipo $\mathrm{M/M/1}$, gli intertempi di arrivo sono variabili aleatorie esponenziali indipendenti e identicamente distribuite con parametro $\lambda$ (frequenza media di arrivo), mentre i tempi di erogazione del servizio da parte dell'unico servitore sono distribuiti in modo esponenziale negativo con parametro $\mu$ (tasso medio di servizio). Lo spazio degli stati coincide con l'insieme dei numeri interi non negativi $\mathcal{S} = \{0, 1, 2, \dots\}$, dove lo stato generico $k$ descrive la presenza di $k$ utenti complessivi all'interno del sistema (uno in fase di servizio e $k-1$ in attesa nel buffer di accodamento).
-
-La condizione necessaria e sufficiente affinché il processo di nascita e morte sia ergodico e ammetta una distribuzione limite di probabilità stazionaria è che l'intensità di traffico offerto risulti strettamente inferiore all'unità:
-\[
-\rho = \frac{\lambda}{\mu} < 1
-\]
-Sotto tale ipotesi di stabilità, risolvendo il sistema di bilancio globale di flusso tra stati adiacenti:
-\[
-\lambda p_{k-1} = \mu p_k \quad \implies \quad p_k = \rho^k p_0, \quad \forall k \ge 1
-\]
-Applicando la condizione di normalizzazione della probabilità complessiva $\sum_{k=0}^{\infty} p_k = 1$, si ottiene l'espressione per la probabilità che il sistema sia vuoto:
-\[
-p_0 \sum_{k=0}^{\infty} \rho^k = \frac{p_0}{1-\rho} = 1 \quad \implies \quad p_0 = 1 - \rho
-\]
-Di conseguenza, la probabilità limite stazionaria $p_k$ di riscontrare esattamente $k$ utenti nel sistema assume la forma analitica di una \textbf{distribuzione geometrica} modificata con parametro $\rho$:
-\[
-\boxed{p_k = (1 - \rho)\rho^k, \quad k \ge 0}
-\]
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "estrattoSlideLezione.pdf"] Grafico a linee e punti della distribuzione geometrica delle probabilità limite di stato p_k in funzione di k per rho=0.9 — Slide 67 / Pagina 1 del PDF
-
-La natura decrescente delle probabilità $p_k$ all'aumentare di $k$ evidenzia come configurazioni ad elevato affollamento risultino progressivamente meno probabili; ciononostante, all'approssimarsi di $\rho$ a $1$ (ad esempio per $\rho = 0{,}9$, dove $p_0 = 0{,}10$ e la coda decade molto lentamente con $p_k = 0{,}1 \cdot 0{,}9^k$), la dispersione probabilistica si estende ampiamente verso valori elevati di $k$, determinando code lunghe e congestione persistente.
+A partire dalla distribuzione geometrica $P_k = (1 - \rho)\rho^k$ ricavata nella Sezione~\ref{sec:mm1} (sotto la condizione di stabilità $\rho = \lambda/\mu < 1$), deriviamo ora le principali statistiche stazionarie e le distribuzioni dei tempi di attesa e di sistema.
 
 \subsection{Numero Medio Di Utenti E Formula Di Little}
 
 Per determinare il numero medio di utenti presenti globalmente nel sistema all'equilibrio statistico, indicato con $\bar{k} = \mathbb{E}[K]$, si calcola il valore atteso della distribuzione di probabilità stazionaria:
 \[
-\mathbb{E}[K] = \bar{k} = \sum_{k=0}^{\infty} k \cdot p_k = \sum_{k=0}^{\infty} k (1 - \rho)\rho^k = (1 - \rho)\sum_{k=0}^{\infty} k \rho^k
+\mathbb{E}[K] = \bar{k} = \sum_{k=0}^{\infty} k \cdot P_k = \sum_{k=0}^{\infty} k (1 - \rho)\rho^k = (1 - \rho)\sum_{k=0}^{\infty} k \rho^k
 \]
 Per risolvere analiticamente la serie ponderata $\sum_{k=0}^{\infty} k \rho^k$, si sfrutta la tecnica della derivazione termine a termine rispetto al parametro $\rho$, isolando un fattore moltiplicativo $\rho$:
 \begin{align*}
@@ -1616,13 +1587,13 @@ Tale espressione racchiude il tempo medio totale trascorso da un utente nel sist
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "estrattoSlideLezione.pdf"] Grafico del tempo medio di permanenza nel sistema in funzione dell'intensità di traffico medio rho per mu=0.2, evidenziante l'asintoto per rho tendente a 1 — Slide 69 / Pagina 3 del PDF
 
-Dall'andamento del tempo medio di sistema $T$ in funzione dell'intensità di traffico $\rho = \frac{\lambda}{\mu}$ emerge un comportamento non lineare critico: per valori bassi di carico ($\rho \to 0$), il tempo medio coincide con il tempo medio di servizio puro $1/\mu$ (nel caso tracciato nelle slide con $\mu = 0{,}2$, $1/\mu = 5$ unità temporali). Tuttavia, quando l'intensità di traffico si approssima alla saturazione ($\rho \to 1$), il denominatore $(\mu - \lambda)$ tende a zero, provocando l'esplosione asintotica a infinito dei tempi di attesa e di accodamento.
+Dall'andamento del tempo medio di sistema $T$ in funzione dell'intensità di traffico $\rho = \frac{\lambda}{\mu}$ emerge un comportamento non lineare critico: per valori bassi di carico ($\rho \to 0$), il tempo medio coincide con il tempo medio di servizio puro $1/\mu$ (ad esempio, per $\mu = 0{,}2$, $1/\mu = 5$ unità temporali). Tuttavia, quando l'intensità di traffico si approssima alla saturazione ($\rho \to 1$), il denominatore $(\mu - \lambda)$ tende a zero, provocando l'esplosione asintotica a infinito dei tempi di attesa e di accodamento.
 
 \subsection{Metriche Prestazionali E Decomposizione Degli Stati}
 
 In condizioni di equilibrio statistico, la frequenza o intensità media di richieste erogate dal servitore, indicata con $A_s$, coincide perfettamente con l'intensità di richieste di servizio offerte al sistema $A_o$, normalizzata per la capacità del singolo servitore:
 \[
-A_s = A_o = \rho = 1 - p_0
+A_s = A_o = \rho = 1 - P_0
 \]
 Dato che il sistema $\mathrm{M/M/1}$ possiede una capacità di accodamento virtualmente infinita, nessuna richiesta viene respinta o persa per blocco fisico. Tuttavia, una richiesta entrante sperimenta un ritardo (ossia è costretta ad attendere in coda) ogni qualvolta trova il servitore occupato al momento del proprio arrivo. In virtù della proprietà PASTA (\emph{Poisson Arrivals See Time Averages}), la probabilità di trovare il servitore occupato coincide con la probabilità stazionaria che lo stato non sia zero:
 \[
@@ -1670,11 +1641,11 @@ Risulta verificata la perfetta linearità della media del numero totale di utent
 
 Consideriamo un utente che, all'atto dell'arrivo al sistema, rileva lo stato $k$. Ciò implica la presenza di $k$ utenti preesistenti: uno in erogazione al servitore e $k-1$ in attesa lungo la linea di accodamento. Sotto disciplina d'accesso di tipo FCFS (\emph{First-Come, First-Served}), l'utente entrante deve attendere il completamento della frazione residua del servizio in corso più il servizio completo degli altri $k-1$ utenti che lo precedono.
 
-Grazie alla proprietà di assenza di memoria (\emph{memoryless}) della distribuzione esponenziale negativa, la durata residua del servizio dell'utente già servito è ancora identicamente distribuita come una variabile esponenziale di parametro $\mu$. Pertanto, condizionatamente alla presenza di $k$ utenti, il tempo di attesa in coda $w$ equivale alla convoluzione di $k$ variabili aleatorie esponenziali indipendenti di tasso $\mu$ (distribuzione di Erlang a $k$ stadi). Ricordando che nel dominio della trasformata di Laplace la densità di probabilità di una variabile esponenziale è data da $\frac{\mu}{s+\mu}$, la trasformata della somma di $k$ variabili esponenziali indipendenti è:
+Per la proprietà \emph{memoryless} dell'esponenziale (Sottosezione~\ref{subsec:memoryless}), la durata residua del servizio dell'utente già servito è ancora distribuita come $\mathrm{Exp}(\mu)$. Pertanto, condizionatamente alla presenza di $k$ utenti, il tempo di attesa in coda $w$ equivale alla somma di $k$ variabili aleatorie esponenziali indipendenti di tasso $\mu$ (distribuzione di Erlang-$k$, Sezione~\ref{sec:erlang_k}; per $k=0$, $w=0$ con trasformata unitaria). Poiché la trasformata di Laplace della densità esponenziale è $\frac{\mu}{s+\mu}$, la trasformata della somma di $k$ variabili esponenziali indipendenti è:
 \[
 \mathcal{L}\{f_{w|k}(t)\}(s) = \left( \frac{\mu}{s + \mu} \right)^k
 \]
-Poiché l'arrivo trova il sistema nello stato $k$ con probabilità stazionaria $p_k = (1 - \rho)\rho^k$, la trasformata di Laplace della densità del tempo di attesa complessivo $W(s)$ si esprime mediante la serie:
+Poiché l'arrivo trova il sistema nello stato $k$ con probabilità stazionaria $P_k = (1 - \rho)\rho^k$, la trasformata di Laplace della densità del tempo di attesa complessivo $W(s)$ si esprime mediante la serie:
 \[
 W(s) = \sum_{k=0}^{\infty} \left( \frac{\mu}{s + \mu} \right)^k \rho^k (1 - \rho) = (1 - \rho) \sum_{k=0}^{\infty} \left( \frac{\rho \mu}{s + \mu} \right)^k
 \]
@@ -1708,18 +1679,19 @@ si ricava:
 \[
 e^{\mu(1 - \rho)w_r} = \frac{100\rho}{100 - r} \implies \mu(1 - \rho)w_r = \ln\left( \frac{100\rho}{100 - r} \right)
 \]
-Poiché $\frac{W}{\rho} = \frac{1}{\mu(1 - \rho)}$, si isola direttamente:
+Poiché $\frac{W}{\rho} = \frac{1}{\mu(1 - \rho)}$, per $\frac{r}{100} > 1 - \rho$ (con $\rho > 0$) si isola direttamente:
 \[
 \boxed{w_r = \frac{W}{\rho} \ln\left( \frac{100\rho}{100 - r} \right)}
 \]
+mentre per $\frac{r}{100} \le 1 - \rho$ (o $\rho = 0$) si ha $w_r = 0$, poiché la massa di probabilità concentrata in $t = 0$ (utenti che trovano il server libero) vale $1 - \rho$.
 
 \subsection{Distribuzione Del Tempo Speso Nel Sistema}
 
 Il tempo totale di permanenza nel sistema da parte di un utente, denotato con $s$, corrisponde al tempo di attesa in coda sommato al tempo di servizio dell'utente stesso. In un regime FCFS, l'utente appena giunto che trovi $k$ entità davanti a sé dovrà attendere il completamento di $k+1$ variabili esponenziali indipendenti di parametro $\mu$ (le $k$ precedenti più la propria).
 
-Nel dominio di Laplace, la trasformata della distribuzione del tempo totale $S(s)$ risulta dunque:
+Nel dominio di Laplace (indicando con $s$ la variabile complessa, da non confondere con il tempo di sistema), la trasformata $S^*(s)$ risulta dunque:
 \begin{align*}
-S(s) &= \sum_{k=0}^{\infty} \left( \frac{\mu}{s + \mu} \right)^{k+1} \rho^k (1 - \rho) = \frac{\mu}{s + \mu}(1 - \rho) \sum_{k=0}^{\infty} \left( \frac{\rho \mu}{s + \mu} \right)^k \\
+S^*(s) &= \sum_{k=0}^{\infty} \left( \frac{\mu}{s + \mu} \right)^{k+1} \rho^k (1 - \rho) = \frac{\mu}{s + \mu}(1 - \rho) \sum_{k=0}^{\infty} \left( \frac{\rho \mu}{s + \mu} \right)^k \\
 &= \frac{\mu(1 - \rho)}{s + \mu} \left( \frac{1}{1 - \frac{\rho \mu}{s + \mu}} \right) = \frac{\mu(1 - \rho)}{s + \mu} \left( \frac{s + \mu}{s + \mu(1 - \rho)} \right) = \frac{\mu(1 - \rho)}{s + \mu(1 - \rho)}
 \end{align*}
 Antitrasformando secondo Laplace, si riconosce la densità di probabilità di una pura distribuzione esponenziale negativa di parametro scalato $\mu(1 - \rho)$:
@@ -1745,13 +1717,9 @@ Applicando il logaritmo naturale ad ambo i membri:
 \[
 -\mu(1 - \rho)s_r = \ln\left(1 - \frac{r}{100}\right) \implies s_r = \frac{-\ln\left(1 - \frac{r}{100}\right)}{\mu(1 - \rho)}
 \]
-Dato che $T = \frac{1}{\mu(1 - \rho)}$, la relazione si compatta nella formula:
+Dato che $T = \frac{1}{\mu(1 - \rho)}$ e il tempo medio di servizio è $\bar{x} = \frac{1}{\mu}$, la relazione si compatta nelle due forme equivalenti:
 \[
-\boxed{s_r = T \frac{-\ln\left(1 - \frac{r}{100}\right)}{1 - \rho} \cdot (1 - \rho) = \frac{-T \ln\left(1 - \frac{r}{100}\right)}{1}}
-\]
-che nelle slide viene presentata esplicitando il fattore di normalizzazione rispetto alla componente di carico:
-\[
-\boxed{s_r = T \frac{-\ln(1 - r/100)}{1 - \rho}}
+\boxed{s_r = -T \ln\!\left(1 - \frac{r}{100}\right) = \bar{x}\,\frac{-\ln\!\left(1 - \frac{r}{100}\right)}{1 - \rho}}
 \]
 
 \subsection{Esempi Operativi Di Applicazione Del Modello M/M/1}
@@ -1759,16 +1727,16 @@ che nelle slide viene presentata esplicitando il fattore di normalizzazione risp
 I modelli di accodamento a singolo servitore trovano estesa applicazione nell'ingegneria del software e nelle infrastrutture distribuite cloud:
 
 \begin{itemize}
-    \item \textbf{Sistemi di Osservabilità e Monitoraggio}: Piattaforme open source standard de facto quali \textbf{Prometheus} e \textbf{Grafana} raccolgono flussi massivi di metriche serie storiche prodotte da container e nodi fisici. Quando uno \emph{scraper} interroga periodicamente gli endpoint applicativi per immagazzinare i campioni su time-series database (TSDB), il modello $\mathrm{M/M/1}$ descrive la coda di ingestione delle richieste di scrittura. Permette di stimare la latenza di inserimento, determinare il throughput massimo sostenibile dal database senza perdita di consistenza temporale e calibrare gli intervalli di campionamento.
+    \item \textbf{Sistemi di Osservabilità e Monitoraggio}: Piattaforme open source standard de facto quali \textbf{Prometheus} e \textbf{Grafana} (cfr.\ \emph{2.2) Cloud Computing}) raccolgono flussi massivi di metriche serie storiche prodotte da container e nodi fisici. Quando uno \emph{scraper} interroga periodicamente gli endpoint applicativi per immagazzinare i campioni su time-series database (TSDB), il modello $\mathrm{M/M/1}$ descrive la coda di ingestione delle richieste di scrittura. Permette di stimare la latenza di inserimento, determinare il throughput massimo sostenibile dal database senza perdita di consistenza temporale e calibrare gli intervalli di campionamento.
     \item \textbf{Servizi di Assistenza Clienti e Call Center Mono-Operatore}: Un unico operatore gestisce chiamate che sopraggiungono secondo un processo di Poisson con frequenza media nota; la durata di ogni sessione risolutiva è modellata mediante una distribuzione esponenziale. Il formalismo analitico fornisce gli strumenti per garantire accordi sui livelli di servizio (SLA) quantificando la percentuale di utenti che attende meno di una soglia prestabilita.
     \item \textbf{Gestione Delle Richieste Su Cloud Storage}: Nodi di archiviazione a singolo thread o istanze di storage cloud (ad es. microservizi dedicati alla persistenza su dischi a blocchi o bucket a oggetti) gestiscono code di richieste di upload, download e manipolazione metadati. Con arrivi stocastici e tempi di trasmissione esponenziali, l'analisi del percentile $s_r$ previene il degradamento del servizio dimensionando correttamente la capacità di I/O.
 \end{itemize}
 
 \newpage
 
-% MODELLO M/M/INIFINITO
+% MODELLO M/M/INFINITO
 
-\section{Modello M/M/\texorpdfstring{$\infty$}{infinito}: Coda A Risorse Infinite}
+\section{Modello M/M/\texorpdfstring{$\infty$}{infinito}: Coda A Risorse Infinite}\label{sec:mm_inf}
 
 \subsection{Catena Di Nascita E Morte E Distribuzione Di Poisson}
 
@@ -1807,15 +1775,15 @@ Il tempo medio di sistema $T$ coincide rigorosamente con il tempo medio di servi
 
 L'astrazione della coda $\mathrm{M/M/\infty}$ modella accuratamente scenari ad elasticità quasi istantanea e ad alta concorrenza:
 \begin{itemize}
-    \item \textbf{Piattaforme di Serverless Computing}: In architetture basate su FaaS (\emph{Function-as-a-Service}, es. AWS Lambda, Google Cloud Functions, Knative su Kubernetes), le istanze di esecuzione delle funzioni vengono allocate dinamicamente on-demand al manifestarsi dell'evento di trigger. Supponendo che il pool di nodi sottostante disponga di capacità sufficiente da azzerare i tempi di accodamento, il modello $\mathrm{M/M/\infty}$ descrive la concorrenza istantanea del sistema, consentendo di stimare il numero medio di micro-container $\bar{N} = \lambda/\mu$ attivati contemporaneamente per gestire il traffico.
-    \item \textbf{Servizi di Video Streaming Distribuiti}: Grandi piattaforme CDN (\emph{Content Delivery Network}) come YouTube o Netflix servono milioni di stream video paralleli instradandoli verso cluster geograficamente distribuiti. L'enorme scalarità dell'infrastruttura fa sì che ogni sessione utente riceva un canale di streaming indipendente; il sistema si comporta come una linea a capacità virtualmente illimitata con ritardi di accesso trascurabili.
+    \item \textbf{Piattaforme di Serverless Computing}: In architetture basate su FaaS (\emph{Function-as-a-Service}, es. AWS Lambda, Google Cloud Functions, Knative su Kubernetes, oppure OpenFaaS analizzato nella dispensa \emph{3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti}), le istanze di esecuzione delle funzioni vengono allocate dinamicamente on-demand al manifestarsi dell'evento di trigger. Supponendo capacità sufficiente ad azzerare l'accodamento e trascurando il \emph{cold start} (discusso in \emph{3.3)}), il modello $\mathrm{M/M/\infty}$ descrive la concorrenza istantanea del sistema, consentendo di stimare il numero medio di micro-container $\bar{N} = \lambda/\mu$ attivati contemporaneamente per gestire il traffico.
+    \item \textbf{Servizi di Video Streaming Distribuiti}: Grandi piattaforme CDN (\emph{Content Delivery Network}) come YouTube o Netflix servono milioni di stream video paralleli instradandoli verso cluster geograficamente distribuiti. L'enorme scalabilità dell'infrastruttura fa sì che ogni sessione utente riceva un canale di streaming indipendente; il sistema si comporta come una linea a capacità virtualmente illimitata con ritardi di accesso trascurabili.
 \end{itemize}
 
 \newpage
 
 % MODELLO M/M/m E FORMULA DI ERLANG-C
 
-\section{Modello M/M/m E Formula Di Attesa Di Erlang-C}
+\section{Modello M/M/m E Formula Di Attesa Di Erlang-C}\label{sec:erlang_c}
 
 \subsection{Dinamica Degli Stati Del Sistema M/M/m}
 
@@ -1878,7 +1846,7 @@ La formula di Erlang-C quantifica l'effetto dell'aggregazione delle risorse (\em
 
 \subsection{Applicazione Dimensionamento Call Center E Calcolo Con Abaco}
 
-Si consideri il problema di dimensionamento presentato nelle slide: un centralino telefonico pone le chiamate in attesa su un buffer comune.
+Si consideri il seguente problema di dimensionamento: un centralino telefonico pone le chiamate in attesa su un buffer comune.
 \begin{itemize}[noitemsep]
     \item Traffico Poissoniano offerto: $A_o = \frac{\lambda}{\mu} = 25\text{ Erlang}$;
     \item Numero di giunzioni (servitori paralleli): $m = 30$;
@@ -1892,17 +1860,17 @@ Volendo determinare la probabilità che una generica chiamata debba essere accod
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "estrattoSlideLezione.pdf"] Abaco di Erlang-C che correla intensità di traffico offerto in ascissa con la probabilità di ritardo in ordinata, con punto di lavoro marcato a C(30, 25) circa 0.1 — Slide 85 / Pagina 19 del PDF
 
-Inserendo i valori $m=30$ ed $A_o=25$ nell'abaco logaritmico della funzione di ritardo di Erlang-C riportato nella slide 85, in corrispondenza del punto di lavoro si ottiene direttamente una probabilità di ritardo pari a circa il $10\%$:
+Valutando esattamente la formula di Erlang-C per $m = 30$ e $A_o = 25\text{ Erl}$ ($\rho = 25/30 \approx 0{,}833$), si ottiene:
 \[
-C(30, 25) \approx 0{,}10 \implies P[\text{queue}] \approx 10\%
+C(30, 25) \approx 0{,}2499 \implies P[\text{queue}] \approx 25{,}0\%
 \]
-Ciò evidenzia che, pur lavorando con un fattore di saturazione dell'operatore superiore all'83\%, grazie all'elevato numero di giunzioni ($m=30$) solamente una chiamata su dieci sperimenta un ritardo prima di essere connessa.
+(a titolo di confronto, la probabilità di blocco Erlang-B senza coda sarebbe $E_{1,30}(25) \approx 0{,}0526$, ossia il $5{,}3\%$). Pur con un elevato fattore di utilizzazione ($83{,}3\%$), circa una chiamata su quattro deve attendere prima di essere connessa; per mantenere la probabilità di ritardo entro il $10\%$ con $A_o = 25\text{ Erl}$ occorre incrementare le giunzioni a $m = 33$, ottenendo $C(33, 25) \approx 0{,}0878$ (contro $C(32, 25) \approx 0{,}1269$).
 
 \subsection{Applicazioni Nel Cloud: Bilanciamento Del Carico E Autoscaling}
 
 Nelle infrastrutture cloud native, il modello $\mathrm{M/M/m}$ (spesso indicato nella letteratura dei sistemi come $\mathrm{M/M/c}$) costituisce la base algoritmica per:
 \begin{itemize}
-    \item \textbf{Autoscaling Orizzontale in Kubernetes (HPA)}: Il controller dell'\textbf{Horizontal Pod Autoscaler} incrementa o decrementa il numero di repliche di un Pod per soddisfare vincoli di utilizzo medio delle risorse CPU/RAM o soglie di latenza su metriche personalizzate. Attraverso il modello $\mathrm{M/M/c}$, è possibile anticipare il comportamento asintotico delle code HTTP/gRPC determinando a priori il numero esatto $m$ di Pod da istanziare per garantire che la probabilità di accodamento non ecceda una data soglia di SLA.
+    \item \textbf{Autoscaling Orizzontale in Kubernetes (HPA)}: Il controller dell'\textbf{Horizontal Pod Autoscaler} (cfr.\ \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}, autoscaling FaaS in \emph{3.3)} e strategie predittive/RL via MDP in \emph{2.2) Cloud Computing} e \emph{5) Non Affrontati A Lezione}) incrementa o decrementa il numero di repliche di un Pod per soddisfare vincoli di utilizzo medio delle risorse CPU/RAM o soglie di latenza su metriche personalizzate. Attraverso il modello $\mathrm{M/M/c}$, è possibile anticipare il comportamento asintotico delle code HTTP/gRPC determinando a priori il numero esatto $m$ di Pod da istanziare per garantire che la probabilità di accodamento non ecceda una data soglia di SLA.
     \item \textbf{Politiche Avanzate di Bilanciamento del Carico}: I proxy di \emph{ingress} o i componenti di \emph{Service Mesh} (ad es. Envoy, Istio) distribuiscono il traffico tra $m$ istanze applicative. Rispetto a strategie statiche e prive di stato (\emph{Round-Robin}), l'analisi delle code a più servitori dimostra come strategie reattive basate sullo stato della coda (\emph{Least Connections}) riducano la dispersione del tempo di risposta quando i tempi di esecuzione variano sensibilmente.
 \end{itemize}
 
@@ -1910,7 +1878,7 @@ Nelle infrastrutture cloud native, il modello $\mathrm{M/M/m}$ (spesso indicato 
 
 % MODELLO M/M/m/m E FORMULA DI ERLANG-B
 
-\section{Modello M/M/m/m E Formula Di Blocco Di Erlang-B}
+\section{Modello M/M/m/m E Formula Di Blocco Di Erlang-B}\label{sec:erlang_b}
 
 \subsection{Ipotesi Di Sistema A Perdita Pura}
 
@@ -1918,7 +1886,7 @@ Il modello $\mathrm{M/M/m/m/\infty}$ (spesso abbreviato in $\mathrm{M/M/m/m}$) d
 \begin{enumerate}[noitemsep]
     \item Gli intertempi di arrivo sono variabili esponenziali i.i.d. di parametro $\lambda$;
     \item I tempi di servizio sono variabili esponenziali i.i.d. di parametro $\mu$;
-    \item I processi di arrivo e di servizio sono statisticamente mutuamente indipendenti;
+    \item I processi di arrivo e di servizio sono statisticamente indipendenti;
     \item Il sistema dispone di $m$ servitori paralleli indipendenti e identici;
     \item \textbf{Capacità di coda nulla}: il sistema non ammette alcun buffer di attesa; una richiesta in arrivo che rilevi tutti gli $m$ servitori occupati viene immediatamente scartata e persa irreversibilmente.
 \end{enumerate}
@@ -1939,7 +1907,7 @@ Dall'equilibrio dei flussi di taglio tra stati contigui:
 \[
 P_k = P_0 \prod_{i=0}^{k-1} \frac{\lambda}{(i+1)\mu} = P_0 \left( \frac{\lambda}{\mu} \right)^k \frac{1}{k!}, \quad 0 < k \le m
 \]
-Definendo l'intensità di carico offerto $A_o = \frac{\lambda}{\mu}$ (espressa in Erlang), la probabilità dello stato $k$ diventa:
+Definendo l'intensità di carico offerto $A_o = \frac{\lambda}{\mu}$ (espressa in \emph{Erlang} [Erl], grandezza adimensionale pari al numero medio di canali contemporaneamente occupati in un sistema ipotetico con $m \to \infty$), la probabilità dello stato $k$ diventa:
 \[
 P_k = P_0 \frac{A_o^k}{k!}
 \]
@@ -1964,7 +1932,7 @@ Il calcolo computazionale diretto di $E_{1,m}(A_o)$ risulta proibitivo per valor
 \[
 \boxed{E_{1,m}(A_o) = \frac{A_o E_{1,m-1}(A_o)}{m + A_o E_{1,m-1}(A_o)}}
 \]
-avendo come condizione iniziale per un singolo servitore ($m=1$):
+avendo come condizione iniziale $E_{1,0}(A_o) = 1$, da cui per un singolo servitore ($m=1$):
 \[
 \boxed{E_{1,1}(A_o) = \frac{A_o}{1 + A_o}}
 \]
@@ -2001,10 +1969,10 @@ Un principio cardine delle reti di telecomunicazione e delle architetture cloud 
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "estrattoSlideLezione.pdf"] Andamento del coefficiente di utilizzazione rho in funzione del carico offerto Ao a parità di probabilità di blocco dell'1% — Slide 97 / Pagina 31 del PDF
 
-Come illustrato nella curva di slide 97:
+In particolare, a parità di soglia di blocco pari all'$1\%$:
 \begin{itemize}
     \item Per bassi carichi ($A_o < 5\text{ Erl}$, con numero di servitori $m$ ridotto), il coefficiente di utilizzazione è inferiore al $40\%$ ($\rho < 0{,}4$);
-    \item Per sistemi ad alta capacità ($A_o \ge 20\text{ Erl}$ e numero di servitori $m > 25$), il coefficiente di utilizzazione si eleva oltre il $65-70\%$, mantenendo invariata la garanzia di blocco all'1\%.
+    \item Per sistemi ad alta capacità ($A_o \ge 20\text{ Erl}$ e numero di servitori $m > 25$), il coefficiente di utilizzazione si eleva oltre il $65\text{--}70\%$, mantenendo invariata la garanzia di blocco all'$1\%$.
 \end{itemize}
 
 \subsection{Dimensionamento Ottimo Ed Esempio DHCP}
@@ -2013,9 +1981,15 @@ Nel dimensionamento ingegneristico di un sistema a perdite, stimato il carico of
 \[
 \boxed{E_{1,m}(A_o) \le \Pi_{\max}}
 \]
-Tale valore ottimo si determina sperimentalmente per tentativi incrementali partendo da $m=1$ mediante la relazione ricorsiva di Erlang.
+In ambito ingegneristico si presentano dunque due problemi duali:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Problema di progetto/dimensionamento}: noti il traffico offerto stimato $A_o$ e una soglia massima tollerabile di congestione $\Pi_{\max}$ (ad esempio $\Pi_p \le 1\%$), determinare il minimo numero intero di canali $m$ per tentativi incrementali mediante la ricorsione di Erlang.
+    \item \textbf{Problema di verifica/prestazioni}: tramite misurazioni sul campo si rileva il traffico medio effettivamente servito $A_s$ sulle $m$ linee operative; invertendo numericamente $A_s = A_o [1 - E_{1,m}(A_o)]$ si risale al traffico realmente offerto $A_o$ e alla probabilità effettiva di congestione $\Pi_p = E_{1,m}(A_o)$.
+\end{enumerate}
 
 \subsubsection{Caso Di Studio: Assegnazione Indirizzi In Un Server DHCP}
+Il dimensionamento del pool di indirizzi IPv4 in un server DHCP (cfr.\ la dispensa \emph{1) Ripasso Networking IP E Sicurezza}) illustra efficacemente il principio di pooling.
+
 Si consideri un server DHCP a cui perviene una domanda di indirizzi IP con intensità media complessiva pari ad $A_o = 100\text{ Erlang}$, con vincolo di probabilità di scarto strettamente inferiore all'1\% ($\Pi_p \le 0{,}01$).
 
 Valutiamo l'impatto architetturale della suddivisione di tale traffico aggregato su $n$ sottoreti indipendenti e separate (con $n \in \{1, 2, 4, 10, 25, 50, 100\}$), ripartendo uniformemente il carico $A_{oi} = A_o / n$ e determinando il fabbisogno di indirizzi $m_i$ per ciascuna subnet:
@@ -2047,142 +2021,94 @@ La segmentazione rigida delle risorse senza meccanismi di condivisione o rialloc
 
 % AA Markov_Processes [100-130]  ------------------------------------------------------------
 
-\section{Valutazione Delle Prestazioni Nei Sistemi A Perdita Pura: Formula Di Erlang-B Ed Esempio Applicativo PABX}
-
-Nello studio delle reti di telecomunicazione e delle infrastrutture di servizio a risorse condivise, una delle problematiche classiche di dimensionamento consiste nella determinazione della probabilità che una richiesta di servizio venga rifiutata a causa dell'indisponibilità di canali liberi. Tale scenario è tipico dei sistemi a \textbf{perdita pura} (\emph{loss systems}), nei quali non è presente alcuna memoria o coda di attesa: un utente che trova tutti i servitori occupati viene immediatamente scartato (\emph{dropped}) e abbandona il sistema senza ritentare nell'immediato.
-
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Rappresentazione formale del problema di stima della congestione ed equazione di bilancio del traffico servito nella formula di Erlang-B — Slide 100 / Pagina 1 del PDF
 
-\subsection{Modello M/M/m/m E Teoria Del Traffico Di Erlang}
+\subsection{Caso Applicativo PABX: Progetto, Verifica e Riconfigurazione}
 
-Un sistema a perdita pura con $m$ servitori indipendenti e identici viene classicamente descritto, secondo la notazione di Kendall, dal modello markoviano $\text{M/M/}m/m$. I parametri che lo caratterizzano sono:
-\begin{itemize}[noitemsep]
-    \item \textbf{Processo di arrivo markoviano ($\text{M}$)}: gli utenti sopraggiungono secondo un processo di Poisson con tasso medio $\lambda$ [richieste/unità di tempo], implicando tempi di inter-arrivo distribuiti esponenzialmente e indipendenti tra loro.
-    \item \textbf{Tempo di servizio markoviano ($\text{M}$)}: la durata di occupazione della risorsa (ad esempio la lunghezza di una conversazione telefonica o la trasmissione di un flusso) segue una distribuzione esponenziale negativa con valore medio pari a $E[S] = \frac{1}{\mu}$.
-    \item \textbf{Numero di servitori ($m$)}: il sistema dispone di $m$ linee o canali di comunicazione paralleli.
-    \item \textbf{Capacità del sistema ($m$)}: possono trovarsi contemporaneamente nel sistema al più $m$ utenti. La capacità totale coincide esattamente con il numero di servitori, per cui la dimensione della coda di attesa è identicamente nulla ($Q = 0$).
-\end{itemize}
-
-Il volume di traffico teoricamente indirizzato al sistema prende il nome di \textbf{traffico offerto} ($A_0$), espresso in \emph{Erlang} [Erl], ed è definito dal prodotto tra il tasso di arrivo e la durata media del servizio:
-\[
-A_0 = \lambda \cdot E[S] = \frac{\lambda}{\mu}
-\]
-L'Erlang è una grandezza adimensionale che rappresenta il numero medio di canali contemporaneamente impegnati che si osserverebbero qualora il sistema disponesse di un numero infinito di servitori ($m \to \infty$). In presenza di un numero finito $m$ di linee, una frazione delle chiamate troverà tutte le linee occupate. La probabilità che tutti gli $m$ servitori siano simultaneamente occupati coincide, per la proprietà PASTA, con la probabilità di blocco o \textbf{congestione di chiamata} (\emph{call congestion probability}), indicata con $\Pi_p$. Essa è quantificata dalla celebre formula di \textbf{Erlang-B} (o prima formula di Erlang, $E_{1,m}(A_0)$):
-\[
-\boxed{\Pi_p = E_{1,m}(A_0) = \frac{\displaystyle\frac{A_0^m}{m!}}{\displaystyle\sum_{k=0}^m \frac{A_0^k}{k!}}}
-\]
-Poiché una parte del traffico viene bloccata e respinta, il traffico effettivamente gestito dai servitori, detto \textbf{traffico servito} o \textbf{traffico smaltito} ($A_s$), risulterà strettamente inferiore al traffico offerto. La relazione analitica fondamentale che lega traffico offerto e traffico servito è data da:
-\[
-\boxed{A_s = A_0 \left[ 1 - E_{1,m}(A_0) \right]}
-\]
-In ambito ingegneristico si presentano tipicamente due problemi duali:
-\begin{enumerate}[noitemsep]
-    \item \textbf{Problema di progetto/dimensionamento}: noti il traffico offerto stimato $A_0$ e una soglia massima tollerabile di congestione (ad esempio $\Pi_p \le 1\%$), determinare il minimo numero intero di canali $m$ necessari a soddisfare il vincolo di qualità del servizio (\emph{Quality of Service}, QoS).
-    \item \textbf{Problema di verifica/prestazioni}: tramite misurazioni sul campo si rileva il traffico medio effettivamente servito $A_s$ sulle $m$ linee operative. Da $A_s$ e da $m$ si risale, invertendo numericamente la relazione di bilancio, al traffico realmente offerto $A_0$ e, di conseguenza, alla probabilità effettiva di congestione $\Pi_p = E_{1,m}(A_0)$ sperimentata dagli utenti.
-\end{enumerate}
-
-\subsection{Dimensionamento Delle Linee Di Un Centralino Telefonico Aziendale (PABX)}
-
-Si consideri un centralino telefonico automatico aziendale (\textbf{PABX}, \emph{Private Automatic Branch Exchange}) a servizio di una grande azienda. Il PABX è interconnesso alla rete telefonica generale mediante un fascio di giunzioni bidirezionali condivise. Si assumono le seguenti specifiche operative desunte dalle slide di lezione:
+Si consideri un centralino telefonico automatico aziendale (\textbf{PABX}, \emph{Private Automatic Branch Exchange}) a servizio di una grande azienda, interconnesso alla rete telefonica generale mediante un fascio di giunzioni bidirezionali condivise. Si assumono le seguenti specifiche operative:
 \begin{itemize}[noitemsep]
     \item Durante l'ora di punta (\emph{rush hour}), gli utenti interni attestati al centralino generano in media 140 chiamate uscenti dirette verso la rete pubblica.
     \item Nella medesima ora di punta, il numero medio di chiamate entranti provenienti dalla rete pubblica e dirette agli interni aziendali è pari a 180.
     \item I processi di arrivo delle chiamate sia entranti sia uscenti sono flussi di Poisson stocasticamente indipendenti.
-    \item La durata delle conversazioni segue una distribuzione esponenziale negativa con valor medio pari a 3 minuti ($\frac{3}{60}\text{ h} = 0.05\text{ h}$).
-    \item Il centralino opera come un sistema a perdita pura ($\text{M/M/}m/m$): le chiamate che trovano tutte le linee occupate vengono immediatamente respinte con segnale di occupato.
+    \item La durata delle conversazioni segue una distribuzione esponenziale negativa con valor medio pari a 3 minuti ($\frac{3}{60}\text{ h} = 0{,}05\text{ h}$).
+    \item Il centralino opera come un sistema a perdita pura ($\mathrm{M/M/m/m}$, buffer nullo $L = 0$): le chiamate che trovano tutte le linee occupate vengono immediatamente respinte con segnale di occupato.
     \item \textbf{Vincolo di modularità tecnologica}: le linee telefoniche fisiche possono essere installate e acquistate unicamente a blocchi modulari di 4 canali (ad esempio schede di interfaccia primarie o flussi a canali raggruppati).
 \end{itemize}
 
-L'obiettivo consiste nel calcolare il numero minimo di linee necessarie affinché la probabilità di congestione non ecceda l'1\% ($\Pi_p \le 0.01$) e nel ricavare la frequenza massima complessiva di chiamate ammissibili nell'ora di picco garantendo il medesimo livello di servizio.
+L'obiettivo consiste nel calcolare il numero minimo di linee necessarie affinché la probabilità di congestione non ecceda l'$1\%$ ($\Pi_p \le 0{,}01$) e nel ricavare la frequenza massima complessiva di chiamate ammissibili nell'ora di picco garantendo il medesimo livello di servizio.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Specifiche del problema di dimensionamento del PABX aziendale — Slide 101 / Pagina 2 del PDF
 
 \subsubsection{Calcolo Del Traffico Offerto}
 
-Poiché i processi delle chiamate uscenti ed entranti sono poissoniani e indipendenti, la loro sovrapposizione genera un processo di Poisson con tasso complessivo pari alla somma dei singoli tassi. Definiamo i contributi di traffico offerto uscente ($A_u$) ed entrante ($A_e$):
+Poiché i processi delle chiamate uscenti ed entranti sono poissoniani e indipendenti, la loro sovrapposizione genera un processo di Poisson con tasso complessivo pari alla somma dei singoli tassi (proprietà dimostrata nella Sezione~\ref{sec:burke_jackson}). Definiamo i contributi di traffico offerto uscente ($A_u$) ed entrante ($A_e$):
 \begin{align*}
     A_u &= \lambda_u \cdot E[S] = \frac{140\text{ chiamate}}{60\text{ minuti}} \times 3\text{ minuti} = 7\text{ Erl} \\
     A_e &= \lambda_e \cdot E[S] = \frac{180\text{ chiamate}}{60\text{ minuti}} \times 3\text{ minuti} = 9\text{ Erl}
 \end{align*}
-Il traffico offerto totale $A_0$ risulta pertanto:
+Il traffico offerto totale $A_o$ risulta pertanto:
 \[
-A_0 = A_u + A_e = 7\text{ Erl} + 9\text{ Erl} = 16\text{ Erl}
+A_o = A_u + A_e = 7\text{ Erl} + 9\text{ Erl} = 16\text{ Erl}
 \]
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Calcolo analitico del traffico offerto entrante, uscente e totale — Slide 102 / Pagina 3 del PDF
 
 \subsubsection{Determinazione Del Numero Di Canali E Applicazione Della Modularità}
 
-Per garantire il vincolo sulla probabilità di perdita, imponiamo:
-\[
-E_{1,m}(16) \le 0.01
-\]
-Dall'applicazione numerica della formula ricorsiva di Erlang-B:
-\[
-E_{1,m}(A_0) = \frac{\displaystyle\frac{A_0 E_{1,m-1}(A_0)}{m}}{1 + \displaystyle\frac{A_0 E_{1,m-1}(A_0)}{m}}, \quad \text{con } E_{1,0}(A_0) = 1
-\]
-si ricavano i valori per valori crescenti di $m$:
+Per garantire il vincolo sulla probabilità di perdita, imponiamo $E_{1,m}(16) \le 0{,}01$. Applicando la relazione ricorsiva di Erlang-B a partire da $E_{1,0}(A_o) = 1$, si ricavano i valori per $m$ crescente:
 \begin{align*}
-    E_{1,24}(16) &\approx 0.0140 \quad (> 0.01) \\
-    E_{1,25}(16) &\approx 0.0084 \quad (\le 0.01)
+    E_{1,24}(16) &\approx 0{,}0147 \quad (> 0{,}01) \\
+    E_{1,25}(16) &\approx 0{,}0093 \quad (\le 0{,}01)
 \end{align*}
 Il numero minimo teorico di servitori è dunque pari a $m = 25$. Tuttavia, il sistema impone un vincolo di modularità pari a 4: il numero di linee $m$ deve essere un multiplo intero di 4. Il minimo multiplo di 4 maggiore o uguale a 25 è:
 \[
 m = 28
 \]
-Avendo incrementato il numero di linee da 25 a 28 a causa della quantizzazione fisica delle interfacce, la probabilità di congestione effettivamente offerta all'utenza risulta sensibilmente inferiore al limite dell'1\%:
+Avendo incrementato il numero di linee da 25 a 28 a causa della quantizzazione fisica delle interfacce, la probabilità di congestione effettivamente offerta all'utenza risulta sensibilmente inferiore al limite dell'$1\%$:
 \[
-\Pi_{p,\text{effettivo}} = E_{1,28}(16) \approx 0.0019 \quad (0.19\%)
+\Pi_{p,\text{effettivo}} = E_{1,28}(16) \approx 0{,}0019 \quad (0{,}19\%)
 \]
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Risoluzione del vincolo di congestione e applicazione del vincolo di modularità a 28 linee — Slide 103 / Pagina 4 del PDF
 
 \subsubsection{Calcolo Della Frequenza Massima Di Chiamate Ammissibile}
 
-Disponendo di una dotazione sovradimensionata di $m = 28$ linee, il centralino è in grado di gestire un volume di traffico offerto superiore prima che la probabilità di perdita ritorni a toccare la soglia contrattuale dell'1\%. Si cerca il valore di picco $A_{0,\max}$ tale che:
+Disponendo di una dotazione sovradimensionata di $m = 28$ linee, il centralino è in grado di gestire un volume di traffico offerto superiore prima che la probabilità di perdita ritorni a toccare la soglia contrattuale dell'$1\%$. Si cerca il valore di picco $A_{o,\max}$ tale che $E_{1,28}(A_{o,\max}) \le 0{,}01$, ottenendo numericamente:
 \[
-E_{1,28}(A_{0,\max}) \le 0.01
-\]
-Risolvendo l'equazione implicita rispetto ad $A_{0,\max}$ si ricava:
-\[
-A_{0,\max} \approx 18.64\text{ Erl}
+A_{o,\max} \approx 18{,}64\text{ Erl}
 \]
 Dato che la durata media di ciascuna chiamata rimane costante e pari a $E[S] = 3\text{ minuti} = \frac{3}{60}\text{ ore}$, la frequenza massima di arrivo $\lambda_{\max}$ ammissibile nell'ora di punta si ottiene come:
 \[
-\lambda_{\max} = \frac{A_{0,\max}}{E[S]} = 18.64 \times \frac{60}{3} \approx 372.8 \approx 373\text{ chiamate/ora}
+\lambda_{\max} = \frac{A_{o,\max}}{E[S]} = 18{,}64 \times \frac{60}{3} \approx 372{,}8 \approx 373\text{ chiamate/ora}
 \]
-Il sistema è quindi in grado di tollerare fino a 373 chiamate all'ora garantendo ancora un tasso di rifiuto inferiore o uguale all'1\%.
+Il sistema è quindi in grado di tollerare fino a 373 chiamate all'ora garantendo ancora un tasso di rifiuto inferiore o uguale all'$1\%$.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Calcolo del carico massimo ammissibile e del corrispondente tasso di arrivo per 28 linee — Slide 104 / Pagina 5 del PDF
 
-\subsection{Monitoraggio Operativo E Riconfigurazione Della Capacità}
+\subsubsection{Monitoraggio Operativo E Riconfigurazione Della Capacità}
 
 A distanza di tempo dall'entrata in esercizio del PABX a 28 linee, viene svolta una campagna sperimentale di misurazione per monitorare la qualità del servizio erogato. L'analizzatore di rete misura direttamente il numero medio di linee simultaneamente occupate durante l'ora di punta, rilevando un'intensità media di traffico servito pari a:
 \[
-A_s = 20.42\text{ Erl}
+A_s = 20{,}42\text{ Erl}
 \]
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Dati operativi post-installazione: misura del traffico servito nell'ora di punta — Slide 105 / Pagina 6 del PDF
 
-Per valutare se il vincolo di QoS sia ancora rispettato, è necessario determinare il traffico complessivamente offerto $A_0$ risolvendo l'equazione non lineare del traffico servito:
+Per valutare se il vincolo di QoS sia ancora rispettato, è necessario determinare il traffico complessivamente offerto $A_o$ risolvendo l'equazione non lineare del traffico servito:
 \[
-A_0 \left[ 1 - E_{1,28}(A_0) \right] = 20.42
+A_o \left[ 1 - E_{1,28}(A_o) \right] = 20{,}42
 \]
-La soluzione per via numerica fornisce:
+La soluzione per via numerica fornisce $A_o = 21\text{ Erl}$. Con un traffico offerto di $21\text{ Erl}$ su un fascio di $m = 28$ linee, la probabilità di congestione sperimentata dalle chiamate risulta essere:
 \[
-A_0 = 21\text{ Erl}
+\Pi_p = E_{1,28}(21) \approx 0{,}0277 \quad (2{,}77\%)
 \]
-Con un traffico offerto di $21\text{ Erl}$ su un fascio di $m = 28$ linee, la probabilità di congestione sperimentata dalle chiamate risulta essere:
-\[
-\Pi_p = E_{1,28}(21) \approx 0.0277 \quad (2.77\%)
-\]
-Poiché la probabilità di rifiuto ($2.77\%$) supera nettamente la soglia di tollerabilità fissata all'1\% ($0.01$), il PABX non è più in grado di soddisfare i requisiti di servizio stabiliti. Questa degradazione è causata tipicamente dall'aumento organico dell'organico aziendale o da una mutata abitudine d'uso delle telecomunicazioni. Si rende pertanto necessaria una nuova procedura di dimensionamento per installare un numero aggiuntivo di gruppi di linee (in blocchi da 4) tale da ricondurre la probabilità di perdita al di sotto dell'1\%.
+Poiché la probabilità di rifiuto ($2{,}77\%$) supera nettamente la soglia di tollerabilità fissata all'$1\%$ ($0{,}01$), il PABX non è più in grado di soddisfare i requisiti di servizio stabiliti. Questa degradazione è causata tipicamente dall'aumento organico dell'organico aziendale o da una mutata abitudine d'uso delle telecomunicazioni. Si rende pertanto necessaria una nuova procedura di dimensionamento per installare un numero aggiuntivo di gruppi di linee (in blocchi da 4) tale da ricondurre la probabilità di perdita al di sotto dell'$1\%$.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Valutazione dello scostamento di QoS e determinazione della necessità di ri-dimensionamento — Slide 106 / Pagina 7 del PDF
 
 \newpage
 
-\section{Tecniche Di Multiplazione A Confronto: Multiplazione Statica Vs Dinamica}
+\section{Tecniche Di Multiplazione A Confronto: Multiplazione Statica Vs Dinamica}\label{sec:mux_static_dyn}
 
 Nei sistemi di elaborazione e nelle reti dati, una funzione architetturale basilare è svolta dai dispositivi di multiplazione e bilanciamento del carico. Si consideri un'infrastruttura formata da $N$ sorgenti di traffico (terminali utenti, pod di calcolo o thread indipendenti) che generano pacchetti dati da instradare su un canale di trasmissione condiviso avente capacità di servizio totale pari a $C$ [pacchetti/s o bit/s].
 
@@ -2253,15 +2179,15 @@ La multiplazione dinamica offre un tempo medio di sistema inferiore di un fattor
 
 \newpage
 
-\section{Modello Di Coda M/M/1/K A Capacità Finita}
+\section{Modello Di Coda M/M/1/K A Capacità Finita}\label{sec:mm1k}
 
-Nelle infrastrutture reali, sia fisiche sia virtualizzate, la memoria a disposizione per l'accodamento dei pacchetti o delle richieste di elaborazione è intrinsecamente limitata. Quando un buffer è saturo, i pacchetti in arrivo non possono essere memorizzati e subiscono uno scarto forzato (\emph{packet drop}). Il modello analitico canonico per descrivere tale fenomeno è la coda $\text{M/M/1/}K$.
+Nelle infrastrutture reali, sia fisiche sia virtualizzate, la memoria a disposizione per l'accodamento dei pacchetti o delle richieste di elaborazione è intrinsecamente limitata. Quando un buffer è saturo, i pacchetti in arrivo non possono essere memorizzati e subiscono uno scarto forzato (\emph{packet drop}). Il modello analitico canonico per descrivere tale fenomeno è la coda $\mathrm{M/M/1/}K$ (dove il quarto campo indica la \emph{capacità totale} del sistema $K$, secondo la convenzione ricordata nella Sottosezione~\ref{sec:kendall}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Catena di Markov a tempo continuo per il sistema di accodamento a capacità finita M/M/1/K — Slide 110 / Pagina 11 del PDF
 
 \subsection{Formalismo Della Catena Di Markov A Stati Finiti}
 
-Consideriamo un nodo servito da un singolo server con tasso di servizio esponenziale $\mu = \frac{C}{L}$ (ove $C$ è la capacità di linea in bit/s e $L$ è la lunghezza media dei pacchetti in bit, per cui $\frac{1}{\mu} = \frac{L}{C}$ rappresenta il tempo medio di trasmissione). Il buffer ha una capacità di memorizzazione limitata a $Q$ pacchetti in attesa. La capacità totale del sistema, includendo il pacchetto in corso di trasmissione sul servitore, è indicata con $K$:
+Consideriamo un nodo servito da un singolo server con tasso di servizio esponenziale $\mu = \frac{C_{\text{link}}}{L_{\text{pkt}}}$ (ove $C_{\text{link}}$ è la capacità di linea in bit/s e $L_{\text{pkt}}$ è la lunghezza media dei pacchetti in bit, per cui $\frac{1}{\mu} = \frac{L_{\text{pkt}}}{C_{\text{link}}}$ rappresenta il tempo medio di trasmissione; si usa il pedice per evitare collisioni con la capacità di sistema $C$ e di buffer $L$ della Sezione~\ref{sec:modello_astratto}). Il buffer ha una capacità di memorizzazione limitata a $Q$ pacchetti in attesa; includendo il pacchetto sul servitore, la capacità totale del sistema è:
 \[
 K = Q + 1
 \]
@@ -2277,28 +2203,21 @@ Il sistema è modellato come un processo di nascita e morte (\emph{birth-death p
 
 Le equazioni di bilancio di flusso globale per ciascun nodo della catena di Markov impongono che il flusso di probabilità entrante sia pari al flusso uscente:
 \[
-p_k \mu = p_{k-1} \lambda \implies p_k = p_0 \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} = p_0 \left( \frac{\lambda}{\mu} \right)^k, \quad \forall k \in \{1, \dots, K\}
+P_k \mu = P_{k-1} \lambda \implies P_k = P_0 \prod_{i=0}^{k-1} \frac{\lambda_i}{\mu_{i+1}} = P_0 \left( \frac{\lambda}{\mu} \right)^k, \quad \forall k \in \{1, \dots, K\}
 \]
-Definendo il traffico offerto come $A_0 = \frac{\lambda}{\mu}$, la probabilità dello stato generico $k$ si scrive come:
+Definendo il traffico offerto come $A_o = \frac{\lambda}{\mu}$, la probabilità dello stato generico $k$ si scrive come $P_k = P_0 A_o^k$. Applicando la condizione di normalizzazione $\sum_{k=0}^K P_k = 1$, si ottiene la probabilità di sistema vuoto ($P_0$):
 \[
-p_k = p_0 A_0^k
+P_0 = \frac{1}{1 + \displaystyle\sum_{i=1}^K A_o^i}
 \]
-Applicando la condizione di normalizzazione $\sum_{k=0}^K p_k = 1$, si ottiene l'espressione della probabilità che il sistema sia completamente vuoto ($p_0$):
+Per $A_o \neq 1$, la somma geometrica finita vale $\sum_{i=0}^K A_o^i = \frac{1 - A_o^{K+1}}{1 - A_o}$, da cui:
 \[
-p_0 = \frac{1}{1 + \displaystyle\sum_{i=1}^K A_0^i}
+P_0 = \frac{1 - A_o}{1 - A_o^{K+1}} \quad (\text{per } A_o \neq 1)
 \]
-Sfruttando la convergenza e la scomposizione della serie geometrica:
+Nel caso limite $A_o = 1$ (per continuità o somma diretta di $K+1$ termini unitari), la distribuzione diventa uniforme: $P_k = \frac{1}{K+1}$ per ogni $k \in \{0, \dots, K\}$. Complessivamente, la distribuzione stazionaria risulta:
 \[
-\sum_{i=1}^K A_0^i = \sum_{i=1}^\infty A_0^i - \sum_{i=K+1}^\infty A_0^i = \frac{A_0}{1 - A_0} - \frac{A_0^{K+1}}{1 - A_0}
-\]
-si può riscrivere il denominatore come:
-\[
-1 + \frac{A_0 - A_0^{K+1}}{1 - A_0} = \frac{1 - A_0^{K+1}}{1 - A_0} \implies p_0 = \frac{1 - A_0}{1 - A_0^{K+1}} \quad (\text{per } A_0 \neq 1)
-\]
-Di conseguenza, la distribuzione stazionaria di probabilità dello stato del sistema risulta essere:
-\[
-\boxed{p_k = \begin{cases}
-\displaystyle\frac{1 - A_0}{1 - A_0^{K+1}} A_0^k & \text{per } 0 \le k \le K \\[1em]
+\boxed{P_k = \begin{cases}
+\displaystyle\frac{1 - A_o}{1 - A_o^{K+1}} A_o^k & \text{per } 0 \le k \le K, \; A_o \neq 1 \\[1em]
+\displaystyle\frac{1}{K+1} & \text{per } 0 \le k \le K, \; A_o = 1 \\[0.8em]
 0 & \text{per } k > K
 \end{cases}}
 \]
@@ -2307,21 +2226,24 @@ Di conseguenza, la distribuzione stazionaria di probabilità dello stato del sis
 
 \subsection{Probabilità Di Rifiuto E Traffico Servito}
 
-A differenza del sistema $M/M/1$ a capacità infinita (che richiede tassativamente la condizione di stabilità $\rho < 1$), il sistema $M/M/1/K$ ammette una distribuzione stazionaria ben definita per \emph{qualsiasi} valore di traffico offerto $A_0 \in (0, \infty)$, poiché lo spazio degli stati è finito e le eccedenze di carico vengono sistematicamente scartate.
+A differenza del sistema $\mathrm{M/M/1}$ a capacità infinita (che richiede tassativamente la condizione di stabilità $\rho < 1$), il sistema $\mathrm{M/M/1/}K$ ammette una distribuzione stazionaria ben definita per \emph{qualsiasi} valore di traffico offerto $A_o \in (0, \infty)$, poiché lo spazio degli stati è finito e le eccedenze di carico vengono sistematicamente scartate.
 
-Per la proprietà PASTA, un pacchetto che perviene al sistema troverà il buffer completamente pieno con probabilità pari alla probabilità limite dello stato $K$. La \textbf{probabilità di rifiuto} o blocco (\emph{loss probability}) $P_{\text{rifiuto}}$ è dunque:
+Per la proprietà PASTA (Sezione~\ref{sec:pasta}), un pacchetto che perviene al sistema troverà il buffer completamente pieno con probabilità pari a $P_K$. La \textbf{probabilità di rifiuto} o blocco (\emph{loss probability}) $P_{\text{rifiuto}}$ è dunque:
 \[
-P_{\text{rifiuto}} = p_K = \frac{1 - A_0}{1 - A_0^{K+1}} A_0^K
+P_{\text{rifiuto}} = P_K = \begin{cases}
+\displaystyle\frac{1 - A_o}{1 - A_o^{K+1}} A_o^K, & A_o \neq 1 \\[0.8em]
+\displaystyle\frac{1}{K+1}, & A_o = 1
+\end{cases}
 \]
 Il traffico effettivo che attraversa il nodo e viene completato con successo (traffico servito $A_s$) corrisponde alla quota-parte del traffico offerto non soggetta a rifiuto:
 \[
-A_s = A_0 (1 - P_{\text{rifiuto}})
+A_s = A_o (1 - P_{\text{rifiuto}})
 \]
 Il throughput effettivo del sistema espresso in pacchetti al secondo risulta pertanto pari a $\gamma = \lambda (1 - P_{\text{rifiuto}})$.
 
 \subsection{Applicazione Operativa: Edge Computing E Nodi Gateway IoT}
 
-I modelli di accodamento a capacità finita come l'$\text{M/M/1/}K$ trovano impiego primario nella progettazione e ottimizzazione delle architetture di \textbf{Edge Computing} applicate all'\textbf{Internet of Things (IoT)}.
+I modelli di accodamento a capacità finita come l'$\mathrm{M/M/1/}K$ trovano impiego primario nella progettazione e ottimizzazione delle architetture di \textbf{Edge Computing} applicate all'\textbf{Internet of Things (IoT)}.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Esempi applicativi ed edge gateway IoT modellati mediante code a capacità limitata — Slide 112 / Pagina 13 del PDF
 
@@ -2329,12 +2251,12 @@ Nei contesti di computazione distribuita periferica:
 \begin{itemize}[noitemsep]
     \item Una moltitudine di dispositivi IoT periferici (sensori ambientali, telecamere industriali, attuatori) genera flussi intermittenti di telemetria diretti verso un \textbf{Edge Gateway}.
     \item Il gateway periferico dispone di capacità computazionale, banda di rete e memoria RAM intrinsecamente circoscritte rispetto a un datacenter centralizzato, configurando vincoli rigidi sulla dimensione delle code di ricezione.
-    \item La modellazione analitica del gateway come coda $\text{M/M/1/}K$ consente di stabilire a priori la dimensione ottimale del buffer $Q$ e la capacità di calcolo minima $\mu$ richieste per garantire che la probabilità di perdita di pacchetti critici di telemetria resti al di sotto delle soglie di affidabilità imposte, minimizzando al contempo la latenza media end-to-end senza incorrere in sovradimensionamenti hardware ingiustificati.
+    \item La modellazione analitica del gateway come coda $\mathrm{M/M/1/}K$ consente di stabilire a priori la dimensione ottimale del buffer $Q$ e la capacità di calcolo minima $\mu$ richieste per garantire che la probabilità di perdita di pacchetti critici di telemetria resti al di sotto delle soglie di affidabilità imposte, minimizzando al contempo la latenza media end-to-end senza incorrere in sovradimensionamenti hardware ingiustificati (a livello applicativo, meccanismi complementari di \emph{Queue-Based Load Leveling} e \emph{Throttling} HTTP~\texttt{429} sono illustrati nella dispensa \emph{2.1) Cloud Computing}).
 \end{itemize}
 
 \newpage
 
-\section{Proprietà PASTA (Poisson Arrivals See Time Averages)}
+\section{Proprietà PASTA (Poisson Arrivals See Time Averages)}\label{sec:pasta}
 
 Nello studio probabilistico dei sistemi di servizio, assume un'importanza basilare distinguere la proporzione di tempo che il sistema trascorre in un dato stato dalla frazione di utenti che, giungendo al sistema, trovano tale stato. La proprietà \textbf{PASTA} (\emph{Poisson Arrivals See Time Averages}) sancisce l'equivalenza fondamentale tra queste due differenti prospettive di osservazione.
 
@@ -2358,7 +2280,7 @@ Si consideri una catena di Markov a tempo continuo stazionaria ed ergodica indic
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Formulazione del teorema PASTA e ipotesi LAA (Lack of Anticipation Assumption) — Slide 114 / Pagina 15 del PDF
 
 \begin{theorem}
-In un sistema di accodamento che soddisfa l'\textbf{ipotesi di non anticipazione} (\textbf{LAA}, \emph{Lack of Anticipation Assumption}), secondo cui gli inter-arrivi futuri e i tempi di servizio passati degli utenti già giunti al sistema sono mutuamente indipendenti:
+In un sistema di accodamento che soddisfa l'\textbf{ipotesi di non anticipazione} (\textbf{LAA}, \emph{Lack of Anticipation Assumption}), secondo cui gli interarrivi futuri e i tempi di servizio passati degli utenti già giunti al sistema sono mutuamente indipendenti:
 \begin{enumerate}
     \item Se il processo di arrivo è un \textbf{processo di Poisson}, allora la distribuzione dello stato osservata dai clienti all'istante di arrivo coincide esattamente con la distribuzione media temporale dello stato:
     \[
@@ -2370,9 +2292,9 @@ In un sistema di accodamento che soddisfa l'\textbf{ipotesi di non anticipazione
 
 \subsection{Dimostrazione Analitica Della Proprietà PASTA}
 
-Sia $A(t, t+\delta)$ l'evento corrispondente al verificarsi di un arrivo nell'intervallo semiaperto a destra $[t, t+\delta)$. La probabilità $a_n(t)$ che un utente arrivato all'istante $t$ trovi il sistema nello stato $n$ è espressa dalla probabilità condizionata:
+Sia $A(t, t+\delta)$ l'evento corrispondente al verificarsi di \emph{almeno un} arrivo nell'intervallo semiaperto a destra $[t, t+\delta)$ (per un processo di Poisson la probabilità di due o più arrivi è $o(\delta)$, per cui nel limite $\delta \to 0^+$ tale condizionamento coincide con il singolo arrivo). La probabilità $a_n(t)$ che un utente arrivato all'istante $t$ trovi il sistema nello stato $n$ è espressa da:
 \[
-a_n(t) = \lim_{\delta \to 0} P\{N(t^-) = n \mid A(t, t+\delta)\}
+a_n(t) = \lim_{\delta \to 0^+} P\{N(t^-) = n \mid A(t, t+\delta)\}
 \]
 Applicando la definizione di probabilità condizionata di Bayes:
 \[
@@ -2412,7 +2334,7 @@ a_1 = 0
 \]
 Al contrario, dal punto di vista temporale, in ogni ciclo periodico di 10 secondi il sistema ha un utente presente per 9 secondi ed è vuoto per 1 secondo. La frazione di tempo medio in cui il sistema è occupato ($p_1$) vale:
 \[
-p_1 = \frac{9}{10} = 0.9 \neq a_1
+p_1 = \frac{9}{10} = 0{,}9 \neq a_1
 \]
 Questo controesempio dimostra che \textbf{le medie campionate dagli utenti non coincidono affatto con le medie temporali} se gli arrivi non seguono una distribuzione di Poisson.
 
@@ -2422,7 +2344,7 @@ Questo controesempio dimostra che \textbf{le medie campionate dagli utenti non c
 
 Si consideri un sistema con:
 \begin{itemize}[noitemsep]
-    \item Tempi di inter-arrivo indipendenti e identicamente distribuiti (IID) secondo una distribuzione uniforme tra 2 e 4 secondi: $T_{\text{arr}} \sim \mathcal{U}(2, 4)$. Il tempo medio di inter-arrivo è $E[T_{\text{arr}}] = 3\text{ s}$, per cui $\lambda = \frac{1}{3}\text{ s}^{-1}$.
+    \item Tempi di interarrivo indipendenti e identicamente distribuiti (IID) secondo una distribuzione uniforme tra 2 e 4 secondi: $T_{\text{arr}} \sim \mathcal{U}(2, 4)$. Il tempo medio di interarrivo è $E[T_{\text{arr}}] = 3\text{ s}$, per cui $\lambda = \frac{1}{3}\text{ s}^{-1}$.
     \item Tempi di servizio deterministici pari a 1 secondo ($S = 1\text{ s}$, $T_{\text{serv}} = 1$).
 \end{itemize}
 Poiché l'intervallo minimo tra due arrivi consecutivi è di 2 secondi e il tempo di servizio è di solo 1 secondo, ciascun cliente trova tassativamente il sistema vuoto al suo arrivo:
@@ -2441,7 +2363,7 @@ Si riscontra anche in questo caso una netta discrepanza: $a_1 = 0 \neq p_1 = \fr
 
 \subsubsection{Caso 3: Violazione Dell'Ipotesi LAA Con Arrivi Di Poisson}
 
-Si consideri un flusso di arrivo perfettamente poissoniano, ma in cui il tempo di servizio del cliente $i$-esimo ($S_i$) è correlato al tempo di inter-arrivo fino al cliente successivo ($T_{i+1}$), violando apertamente la condizione di non anticipazione LAA:
+Si consideri un flusso di arrivo perfettamente poissoniano, ma in cui il tempo di servizio del cliente $i$-esimo ($S_i$) è correlato al tempo di interarrivo fino al cliente successivo ($T_{i+1}$), violando apertamente la condizione di non anticipazione LAA:
 \[
 S_i = \alpha T_{i+1}, \quad \text{con } 0 < \alpha < 1
 \]
@@ -2449,7 +2371,7 @@ Poiché $\alpha < 1$, il servizio del cliente $i$ termina sempre prima dell'arri
 \[
 a_1 = 0
 \]
-Tuttavia, la frazione media di tempo in cui il server è occupato coincide con il rapporto tra il valore atteso della durata di servizio e il valore atteso dell'inter-arrivo:
+Tuttavia, la frazione media di tempo in cui il server è occupato coincide con il rapporto tra il valore atteso della durata di servizio e il valore atteso dell'interarrivo:
 \[
 p_1 = \frac{E[S_i]}{E[T_{i+1}]} = \frac{\alpha E[T_{i+1}]}{E[T_{i+1}]} = \alpha \neq 0
 \]
@@ -2465,7 +2387,7 @@ ovvero la probabilità che un utente, nell'istante esatto in cui abbandona il si
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Relazione fra distribuzioni all'arrivo an e alla partenza dn mediante principio di conservazione degli stati — Slide 118 / Pagina 19 del PDF
 
-In qualsiasi sistema di accodamento a salti unitari (in cui le transizioni di stato avvengono unicamente per incrementi unitari $+1$ dovuti a singoli arrivi e decrementi unitari $-1$ dovuti a singole partenze):
+In qualsiasi sistema di accodamento a salti unitari \emph{senza perdite} (in cui le transizioni di stato avvengono unicamente per incrementi unitari $+1$ dovuti a singoli arrivi e decrementi unitari $-1$ dovuti a singole partenze; per sistemi a capacità finita $K < \infty$ l'identità vale per gli arrivi effettivamente \emph{ammessi} $a_n^{\text{adm}} = d_n$ sugli stati $n = 0, \dots, K - 1$):
 \begin{itemize}[noitemsep]
     \item Il numero totale di transizioni dallo stato $n$ allo stato $n+1$ in un intervallo di tempo esteso differisce dal numero di transizioni dallo stato $n+1$ allo stato $n$ al più di un'unità.
     \item Di conseguenza, la frequenza asintotica con cui un arrivo trova $n$ utenti deve uguagliare la frequenza asintotica con cui una partenza lascia $n$ utenti nel sistema:
@@ -2481,7 +2403,7 @@ Ciò significa che, a regime, \textbf{un utente che entra nel sistema, un utente
 
 \newpage
 
-\section{Reti Di Code E Teoremi Fondamentali: Da Burke A Jackson}
+\section{Reti Di Code E Teoremi Fondamentali: Da Burke A Jackson}\label{sec:burke_jackson}
 
 Nelle moderne infrastrutture cloud e nei sistemi distribuiti a microservizi, le richieste computazionali non vengono processate da un singolo nodo isolato, bensì attraversano un grafo complesso di code interconnesse (router virtuali, load balancer, nodi di calcolo, storage backend). L'analisi di queste topologie si fonda sulle proprietà algebriche dei processi di Poisson e su due teoremi cardine della teoria delle reti di code: il teorema di Burke e il teorema di Jackson.
 
@@ -2509,9 +2431,9 @@ I processi di Poisson godono di proprietà di stabilità rispetto alle operazion
 
 Consideriamo la composizione a cascata di due sistemi di servizio disposti in \emph{tandem}: le entità completate dal primo nodo $M/M/1$ transitano direttamente come traffico di ingresso per il secondo nodo di servizio.
 
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Modello di due code M/M/1 connesse in tandem per lo studio del processo di inter-partenza — Slide 121 / Pagina 22 del PDF
+% [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Modello di due code M/M/1 connesse in tandem per lo studio del processo di interpartenza — Slide 121 / Pagina 22 del PDF
 
-Ci si domanda quale sia la distribuzione statistica degli intervalli di tempo tra partenze consecutive dal primo nodo (inter-departure times, $d(t)$), che fungono da inter-arrivi al secondo nodo.
+Ci si domanda quale sia la distribuzione statistica degli intervalli di tempo tra partenze consecutive dal primo nodo (inter-departure times, $d(t)$), che fungono da interarrivi al secondo nodo.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Scomposizione degli eventi all'uscita di un cliente da una coda M/M/1 — Slide 122 / Pagina 23 del PDF
 
@@ -2521,7 +2443,7 @@ Siano:
     \item $d(t)$ la densità di probabilità degli intervalli tra uscite successive, con trasformata di Laplace $D(s)$.
 \end{itemize}
 
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Trasformate di Laplace degli inter-tempi condizionati allo stato di coda vuota o occupata — Slide 123 / Pagina 24 del PDF
+% [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Trasformate di Laplace degli intertempi condizionati allo stato di coda vuota o occupata — Slide 123 / Pagina 24 del PDF
 
 All'istante in cui un cliente completa il proprio servizio e abbandona il nodo 1, si possono verificare due scenari mutuamente esclusivi:
 \begin{enumerate}
@@ -2537,7 +2459,7 @@ All'istante in cui un cliente completa il proprio servizio e abbandona il nodo 1
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Dimostrazione algebrica dell'equivalenza fra processo di partenza e processo di Poisson — Slide 124 / Pagina 25 del PDF
 
-Ricordando che la probabilità stazionaria che il nodo sia non vuoto è pari a $\rho = \frac{\lambda}{\mu_1}$, mentre la probabilità che sia vuoto è $1 - \rho$, la trasformata di Laplace complessiva $D(s)$ si ottiene per il teorema della probabilità totale:
+Poiché nel nodo 1 la probabilità stazionaria di occupazione è $\rho = \frac{\lambda}{\mu_1}$ e quella di vuoto è $1 - \rho$, la trasformata di Laplace complessiva $D(s)$ si ottiene per il teorema della probabilità totale:
 \begin{align*}
     D(s) &= (1 - \rho) D(s) \big|_{\text{coda vuota}} + \rho D(s) \big|_{\text{coda non vuota}} \\
          &= \left( 1 - \frac{\lambda}{\mu_1} \right) \left( \frac{\lambda}{s + \lambda} \right) \left( \frac{\mu_1}{s + \mu_1} \right) + \frac{\lambda}{\mu_1} \left( \frac{\mu_1}{s + \mu_1} \right) \\
@@ -2552,7 +2474,7 @@ Antitrasformando $D(s) = \frac{\lambda}{s + \lambda}$ nel dominio del tempo si r
 \]
 Questo risultato costituisce la tesi del \textbf{Teorema di Burke}:
 \begin{theorem}[Teorema di Burke]
-In un sistema $M/M/1$ (ed estendibile al caso $M/M/m$) stabile ($\lambda < \mu$):
+In un sistema $\mathrm{M/M/1}$ stabile ($\lambda < \mu$), ed estendibile al caso $\mathrm{M/M/m}$ stabile ($\lambda < m\mu$):
 \begin{enumerate}
     \item Il processo di partenza è un processo di Poisson con il medesimo tasso medio $\lambda$ del processo di arrivo.
     \item All'istante arbitrario $t$, il numero di clienti presenti nel nodo 1 è stocasticamente indipendente dalla sequenza degli istanti di partenza antecedenti a $t$.
@@ -2562,11 +2484,11 @@ In un sistema $M/M/1$ (ed estendibile al caso $M/M/m$) stabile ($\lambda < \mu$)
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Implicazione architetturale di Burke: disaccoppiamento in reti feed-forward e transizione a Jackson — Slide 125 / Pagina 26 del PDF
 
-Il teorema di Burke implica che in qualsiasi rete di code orientata priva di anelli di retroazione (\textbf{reti feed-forward}), ciascun nodo può essere analizzato individualmente come se fosse isolato dal resto del sistema.
+\emph{Nota dimostrativa}: la derivazione via Laplace prova la distribuzione marginale esponenziale degli intervalli di interpartenza; la dimostrazione completa del Teorema di Burke stabilisce inoltre la loro mutua indipendenza. In qualsiasi rete orientata priva di anelli di retroazione (\textbf{reti feed-forward}), ciascun nodo può dunque essere analizzato individualmente come se fosse isolato dal resto del sistema.
 
 \subsection{Teorema Di Jackson Per Reti Di Code Aperte}
 
-Il teorema di Burke non è direttamente applicabile quando la topologia di rete presenta anelli di re-instradamento o retroazione (\emph{feedback loop}): se un pacchetto può essere re-immesso in una coda già visitata, gli inter-arrivi effettivi a quella coda non sono più indipendenti e perdono la natura poissoniana microscopica. Questa criticità viene risolta dal fondamentale \textbf{Teorema di Jackson} (1957) per \textbf{reti di code aperte} (\emph{open queueing networks}).
+Il teorema di Burke non è direttamente applicabile quando la topologia di rete presenta anelli di reinstradamento o retroazione (\emph{feedback loop}): se un pacchetto può essere reimmesso in una coda già visitata, gli interarrivi effettivi a quella coda non sono più indipendenti e perdono la natura poissoniana microscopica. Questa criticità viene risolta dal fondamentale \textbf{Teorema di Jackson} (1957) per \textbf{reti di code aperte} (\emph{open queueing networks}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Condizioni operative per una rete aperta di Jackson a K stazioni di servizio — Slide 126 / Pagina 27 del PDF
 
@@ -2574,7 +2496,7 @@ Si consideri una rete aperta composta da $K$ stazioni di servizio (nodi) soddisf
 \begin{enumerate}[noitemsep]
     \item Ciascun nodo $k \in \{1, \dots, K\}$ dispone di $c_k$ servitori paralleli con tempi di servizio esponenziali indipendenti di tasso $\mu_k$.
     \item Gli utenti provenienti dall'esterno entrano al generico nodo $k$ secondo un processo di Poisson stazionario con tasso esogeno $\lambda_k \ge 0$.
-    \item Una volta terminato il servizio al nodo $k$, il cliente viene instradato istantaneamente al nodo $j$ con probabilità markoviana $p_{kj}$, oppure abbandona definitivamente la rete con probabilità $d_k = 1 - \sum_{j=1}^K p_{kj}$.
+    \item Una volta terminato il servizio al nodo $k$, il cliente viene instradato istantaneamente al nodo $j$ con probabilità markoviana $p_{kj}$, oppure abbandona definitivamente la rete con probabilità $d_k = 1 - \sum_{j=1}^K p_{kj}$, con matrice di routing $\bm{P} = [p_{kj}]$ substocastica e priva di sottoreti chiuse assorbenti (così che $\bm{I} - \bm{P}^T$ risulti invertibile e ogni cliente lasci la rete in tempo finito).
 \end{enumerate}
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Equazioni di traffico globale e forma a prodotto della distribuzione congiunta di Jackson — Slide 127 / Pagina 28 del PDF
@@ -2604,7 +2526,7 @@ Questo risultato ha una rilevanza concettuale profonda: sebbene il flusso micros
 
 \subsection{Esempio Di Rete Jackson A Tre Nodi Con Routing Probabilistico}
 
-Si consideri l'architettura a tre nodi schematizzata nelle slide didattiche.
+Si consideri la seguente architettura a tre nodi con instradamento probabilistico.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Schema topologico e grafo di routing per una rete Jackson a tre nodi interconnessi — Slide 128 / Pagina 29 del PDF
 
@@ -2631,11 +2553,11 @@ si imposta il sistema algebrico per la determinazione dei carichi effettivi:
 \Lambda_3 = \lambda_3 + (1 - p_{12}) \Lambda_1
 \end{cases}
 \]
-Risolvendo tale sistema lineare a tre incognite, si determinano in modo univoco i tassi totali di arrivo $\Lambda_1, \Lambda_2, \Lambda_3$. Verificata la condizione di stabilità $\Lambda_k < \mu_k$ per ciascun nodo, l'intera distribuzione congiunta di probabilità degli utenti nella rete è ottenuta dal semplice prodotto delle distribuzioni geometriche marginali.
+Il sistema lineare ammette soluzione unica $(\Lambda_1, \Lambda_2, \Lambda_3)$ in ogni configurazione priva di ciclo chiuso assorbente (ossia escludendo il caso degenere $p_{21} = 1 \land (p_{12} = 1 \lor p_{32} = 1)$). Assumendo nodi a singolo servitore ($c_k = 1$) e verificata la condizione di stabilità $\Lambda_k < \mu_k$ per ciascun nodo, l'intera distribuzione congiunta degli utenti nella rete è data dal prodotto delle distribuzioni geometriche marginali.
 
 \newpage
 
-\section{Ipotesi Di Indipendenza Di Kleinrock E Modelli Di Coda Avanzati Nei Sistemi Cloud}
+\section{Ipotesi Di Indipendenza Di Kleinrock E Modelli Di Coda Avanzati Nei Sistemi Cloud}\label{sec:kleinrock_mg1}
 
 Nelle reti telematiche geografiche e nei datacenter moderni, i pacchetti conservano inalterata la propria dimensione durante il transito attraverso nodi successivi. Questo fatto induce una correlazione statistica deterministica tra i tempi di servizio che il medesimo pacchetto richiederà sui vari link della rete, violando in linea di principio l'ipotesi di rinnovamento markoviano richiesta dai modelli di Jackson.
 
@@ -2645,7 +2567,7 @@ Nelle reti telematiche geografiche e nei datacenter moderni, i pacchetti conserv
 
 Formulata da Leonard Kleinrock negli anni '60 durante gli studi pionieristici per la rete ARPANET, l'\textbf{Ipotesi di Indipendenza di Kleinrock} stabilisce che:
 \begin{quote}
-\emph{L'operazione di aggregazione e fusione di molteplici flussi di pacchetti eterogenei su una linea di trasmissione condivisa ha un effetto stocastico assimilabile al ripristino dell'indipendenza mutua tra i tempi di inter-arrivo e le lunghezze dei pacchetti.}
+\emph{L'operazione di aggregazione e fusione di molteplici flussi di pacchetti eterogenei su una linea di trasmissione condivisa ha un effetto stocastico assimilabile al ripristino dell'indipendenza mutua tra i tempi di interarrivo e le lunghezze dei pacchetti.}
 \end{quote}
 In termini formali, Kleinrock suggerisce di approssimare il comportamento di una rete a commutazione di pacchetto assumendo che, a ogni attraversamento di un nuovo nodo, la lunghezza del pacchetto venga \textbf{campionata nuovamente in modo indipendente} da una distribuzione esponenziale negativa.
 
@@ -2660,32 +2582,32 @@ Tale semplificazione, confermata da estese campagne sperimentali e simulazioni M
 
 \subsection{Modelli Di Coda Avanzati Nei Sistemi Cloud: Dal Modello M/G/1 Ai Microservizi}
 
-Nelle infrastrutture cloud-native, le assunzioni di tempi di servizio puramente esponenziali risultano sovente restrittive. Operazioni di calcolo complesse o accessi a dischi persistenti evidenziano varianze o distribuzioni deterministiche che richiedono l'impiego del modello markoviano generalizzato $\text{M/G/1}$ (arrivi di Poisson con parametro $\lambda$, tempi di servizio generali con distribuzione arbitraria $G$, valor medio $\frac{1}{\mu}$ e varianza $\sigma_S^2$, servitore singolo).
+Nelle infrastrutture cloud-native, le assunzioni di tempi di servizio puramente esponenziali risultano sovente restrittive. Operazioni di calcolo complesse o accessi a dischi persistenti evidenziano varianze o distribuzioni deterministiche che richiedono l'impiego del modello markoviano generalizzato $\mathrm{M/G/1}$ (arrivi di Poisson con parametro $\lambda$, tempi di servizio generali con distribuzione arbitraria $G$, valor medio $\frac{1}{\mu}$ e varianza $\sigma_S^2$, servitore singolo).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Applicazioni operative avanzate: Service Mesh e Storage in Kubernetes modellate con code M/G/1 — Slide 130 / Pagina 31 del PDF
 
-Nel modello $\text{M/G/1}$, il tempo medio di attesa in coda è governato dalla formula di \textbf{Pollaczek-Khinchine}:
+Nel modello $\mathrm{M/G/1}$, il tempo medio di attesa in coda è governato dalla formula di \textbf{Pollaczek-Khinchine}:
 \[
 W_q = \frac{\lambda E[S^2]}{2(1 - \rho)} = \frac{\rho + \lambda \mu \sigma_S^2}{2(\mu - \lambda)}
 \]
 da cui si evince come la dispersione statistica (varianza $\sigma_S^2$) del tempo di elaborazione impatti direttamente la latenza media sperimentata dal sistema.
 
-Nelle slide di riferimento vengono evidenziati due campi di applicazione operativa del modello $\text{M/G/1}$ nelle architetture cloud moderne:
+Due campi emblematici di applicazione operativa del modello $\mathrm{M/G/1}$ nelle architetture cloud moderne sono descritti nel seguito.
 
-\subsubsection{1. Gestione Del Traffico Nei Service Mesh (Istio, Linkerd)}
+\subsubsection{Gestione Del Traffico Nei Service Mesh (Istio, Linkerd)}
 
 Nei paradigmi architetturali a microservizi basati su container, le comunicazioni inter-servizio orizzontali (\emph{East-West traffic}) sono intermediate da proxy sidecar (ad esempio Envoy) coordinati da un \textbf{Service Mesh} come Istio o Linkerd:
 \begin{itemize}[noitemsep]
     \item \textbf{Problematica}: le chiamate API REST o gRPC tra decine di microservizi possono manifestare colli di bottiglia e amplificazioni della latenza dovute a servizi intermedi sovraccarichi o a code di instradamento sbilanciate.
-    \item \textbf{Modellazione con $\text{M/G/1}$}: le richieste HTTP in arrivo a un microservizio sono generate dall'aggregazione di molti client (processo approssimativamente di Poisson), ma il tempo di elaborazione della logica di business e delle query database ha una distribuzione generale non esponenziale. L'uso di code $\text{M/G/1}$ consente al control plane del service mesh di stimare analiticamente la latenza attesa e i tempi di accodamento, ottimizzando algoritmi di bilanciamento del carico a minima latenza (\emph{least request}, \emph{peak EWMA}) e configurando soglie di \emph{circuit breaking} adeguate.
+    \item \textbf{Modellazione con $\mathrm{M/G/1}$}: le richieste HTTP in arrivo a un microservizio sono generate dall'aggregazione di molti client (processo approssimativamente di Poisson), ma il tempo di elaborazione della logica di business e delle query database ha una distribuzione generale non esponenziale. L'uso di code $\mathrm{M/G/1}$ consente al control plane del service mesh di stimare analiticamente la latenza attesa e i tempi di accodamento, ottimizzando algoritmi di bilanciamento del carico a minima latenza (\emph{least request}, \emph{peak EWMA}) e configurando soglie di \emph{circuit breaking} adeguate (cfr.\ i pattern \emph{Sidecar}/\emph{Ambassador} e \emph{Circuit Breaker} nella dispensa \emph{2.1) Cloud Computing} e l'orchestrazione sidecar/Istio in \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}).
 \end{itemize}
 
-\subsubsection{2. Gestione Dello Storage In Kubernetes Per Applicazioni Stateful}
+\subsubsection{Gestione Dello Storage In Kubernetes Per Applicazioni Stateful}
 
 In ambiente Kubernetes, le applicazioni che necessitano di conservare lo stato (ad esempio cluster di database relazionali PostgreSQL o NoSQL Cassandra) richiedono volumi persistenti:
 \begin{itemize}[noitemsep]
     \item \textbf{Problematica}: l'accesso concorrente a dischi condivisi di rete o a storage software-defined (Ceph, EBS, Longhorn) genera code di richieste I/O di lettura e scrittura. Se non governate, tali contese inducono starvation e picchi di ritardo che degradano le transazioni applicative.
-    \item \textbf{Modellazione con $\text{M/G/1}$}: le richieste di I/O generate dalle istanze database possono essere modellate come arrivi di Poisson, mentre la durata dell'accesso fisico (tempo di \emph{seek}, latenza di rete dello storage distribuito, scrittura su memorie a blocchi) possiede una distribuzione generale $G$. Il modello analitico consente di stimare accuratamente il tempo di attesa per le operazioni di I/O, dimensionando in modo ottimale il throughput IOPS allocato alle \textbf{Persistent Volume Claim (PVC)} e ai corrispondenti \textbf{Persistent Volumes (PV)} per soddisfare i requisiti di Service Level Agreement (SLA).
+    \item \textbf{Modellazione con $\mathrm{M/G/1}$}: le richieste di I/O generate dalle istanze database possono essere modellate come arrivi di Poisson, mentre la durata dell'accesso fisico (tempo di \emph{seek}, latenza di rete dello storage distribuito, scrittura su memorie a blocchi) possiede una distribuzione generale $G$. Il modello analitico consente di stimare accuratamente il tempo di attesa per le operazioni di I/O, dimensionando in modo ottimale il throughput IOPS allocato alle \textbf{Persistent Volume Claim (PVC)} e ai corrispondenti \textbf{Persistent Volumes (PV)} (approfonditi insieme a \emph{StatefulSet} nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti} e allo storage AWS EBS in \emph{2.1) Cloud Computing}) per soddisfare i requisiti di Service Level Agreement (SLA).
 \end{itemize}
 
 

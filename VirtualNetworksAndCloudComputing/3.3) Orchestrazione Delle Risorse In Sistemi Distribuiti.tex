@@ -229,8 +229,6 @@
 \begin{document}
 \maketitle
 
-% AA Orchestrazione_3 [1-23] ------------------------------
-
 \section{Dall'Hardware Al Serverless: Evoluzione Dei Paradigmi Di Deployment}
 
 Lo sviluppo, la distribuzione e l'esecuzione del software aziendale hanno attraversato una profonda transizione architetturale negli ultimi decenni. Tale percorso evolutivo è stato guidato dalla necessità costante di minimizzare i costi di capitale (\emph{Capital Expenditure}, CapEx) e i costi operativi (\emph{Operational Expenditure}, OpEx), riducendo al contempo il cosiddetto \emph{time-to-market} e l'onere sistemistico a carico dei team di sviluppo.
@@ -254,18 +252,13 @@ Nel paradigma tradizionale precedente l'avvento del cloud computing, l'intera ca
 Con l'introduzione delle prime piattaforme cloud (tipicamente fornite secondo il modello dell'infrastruttura come servizio, \emph{Infrastructure as a Service} - IaaS), le aziende hanno iniziato a demandare a terzi la gestione fisica del datacenter. Questo passaggio ha eliminato per l'utente il passaggio \textbf{Deploy hardware}. L'infrastruttura sottostante diviene accessibile tramite API su base scalabile e condivisa (\emph{multi-tenant}), trasformando i costi fissi d'acquisto in costi operativi elastici a consumo.
 
 \subsubsection{Virtualizzazione Basata Su Hypervisor (Macchine Virtuali)}
-La maturazione delle tecnologie di virtualizzazione hardware (hypervisor di Tipo 1 \emph{bare-metal} come VMware ESXi o KVM, e Tipo 2 \emph{hosted}) ha consentito l'astrazione e la suddivisione delle risorse fisiche di un singolo elaboratore bare-metal in molteplici \textbf{Virtual Machines} (VM) logicamente isolate. Ogni VM dispone di una copia completa del proprio sistema operativo \emph{guest}, di uno stack di driver virtualizzati e di risorse di memoria ed elaborazione rigidamente allocate. In questa fase, la manutenzione dell'hardware e la gestione dello strato di virtualizzazione di base ricadono interamente sul cloud provider, liberando lo sviluppatore dal secondo step sistemistico. Ciononostante, ogni VM richiede l'installazione e la manutenzione continuativa del proprio sistema operativo guest (gestione di package manager, aggiornamenti del kernel, hardening di sicurezza), inducendo un significativo overhead in termini di impronta di memoria e tempi di boot (nell'ordine dei minuti).
+La maturazione degli hypervisor (Tipo 1 \emph{bare-metal}, es. VMware ESXi o KVM, e Tipo 2 \emph{hosted}, approfonditi nella dispensa \emph{2.1) Cloud Computing}) ha consentito di suddividere un server fisico in molteplici \textbf{Virtual Machines} (VM) logicamente isolate, ciascuna dotata di sistema operativo \emph{guest}, driver virtualizzati e risorse allocate. Benché la manutenzione dell'hardware e dello strato di virtualizzazione ricada sul provider, ogni VM richiede la gestione del proprio OS guest (package manager, kernel, hardening), con overhead di memoria e tempi di boot nell'ordine dei minuti.
 
 \subsubsection{Containerizzazione Di Sistema E Applicativa}
 \label{subsubsec:containerization_review}
-Per superare la ridondanza sistemistica delle VM, la tecnologia di \textbf{containerizzazione} (standardizzata industrialmente da Docker e dai motori basati su standard di settore) ha introdotto un'astrazione a livello di sistema operativo. Anziché emulare una scheda madre e un hardware completo per far girare un intero kernel guest:
-\begin{itemize}[noitemsep]
-    \item I container condividono lo stesso kernel del sistema operativo host.
-    \item L'isolamento delle risorse e dello spazio di visibilità viene garantito nativamente dal kernel Linux mediante due primitive fondamentali: i \textbf{namespaces} (che virtualizzano le risorse di sistema come PID, mount point, stack di rete di livello 3 e 4, IPC e utenti) e i \textbf{control groups} (\textbf{cgroups}, che governano e limitano quantitativamente l'utilizzo di CPU, memoria RAM, I/O su disco e throughput di rete).
-\end{itemize}
-Con i container, il packaging del software si standardizza: l'applicazione include unicamente i propri binari, le librerie dipendenti e le configurazioni minime necessarie, impacchettate all'interno di una \emph{container image}. Più istanze containerizzate possono coesistere ed essere eseguite in parallelo sullo stesso OS host in millisecondi. Tale standardizzazione ha favorito l'affermarsi delle architetture a \textbf{microservizi}, in cui sistemi complessi e monolitici vengono disaggregati in servizi compatti, autonomi e componibili, interconnessi tramite protocolli applicativi leggeri (come REST via HTTP o gRPC).
+Per superare la ridondanza delle VM, la \textbf{containerizzazione} (Docker e motori conformi agli standard di settore) introduce un'astrazione a livello di sistema operativo in cui i container condividono il kernel host e sfruttano le primitive Linux di \textbf{namespaces} e \textbf{cgroups} (trattate in dettaglio insieme al confronto VM vs container e all'architettura a microservizi nella dispensa \emph{2.1) Cloud Computing}). L'applicazione viene impacchettata con i soli binari, librerie e configurazioni necessarie in una \emph{container image}, avviabile in millisecondi e ideale per disaggregare sistemi monolitici in \textbf{microservizi} leggeri interconnessi via REST/HTTP o gRPC.
 
-Tuttavia, pur eliminando l'overhead di virtualizzazione dell'hardware, la containerizzazione sposta la complessità operativa sulla gestione del cluster di orchestrazione (ad esempio Kubernetes), richiedendo la configurazione manuale di controllori di replica, ingress controller, politiche di autoscaling orizzontale e allocazione statica di quote di risorse.
+Tuttavia, pur eliminando l'overhead della virtualizzazione hardware, la containerizzazione sposta la complessità operativa sull'orchestrazione del cluster (come Kubernetes, approfondito nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}), richiedendo la configurazione di controllori di replica, Ingress Controller, politiche di autoscaling orizzontale e quote di risorse.
 
 
 \subsection{Il Paradigma Serverless: Definizione E Motivazioni Ingegneristiche}
@@ -291,14 +284,12 @@ Come schematizzato nella catena di rilascio serverless:
 L'aspetto cardine dell'architettura serverless risiede nella sua \textbf{scalabilità ad hoc} (\emph{ad hoc scalability}). A differenza delle architetture convenzionali in cui le istanze computazionali rimangono costantemente allocate in attesa di richieste (generando costi orari fissi e consumo persistente di memoria e cicli di clock), un'applicazione serverless:
 \begin{enumerate}[noitemsep]
     \item \textbf{Scala orizzontalmente in modo del tutto automatico ed elastico}: all'aumentare delle richieste concorrenti in ingresso, la piattaforma istanzia istantaneamente nuovi esecutori isolati per gestire il picco.
-    \item \textbf{Implementa la scalabilità a zero (\emph{scale-to-zero})}: qualora non vi siano eventi o richieste HTTP in arrivo, la piattaforma dealloca integralmente le risorse di calcolo associate, riducendo a zero il carico su CPU, rete e archiviazione volatile. Conseguentemente, per l'utente i costi operativi associati all'elaborazione si annullano del tutto durante i periodi di inattività.
+    \item \textbf{Implementa la scalabilità a zero (\emph{scale-to-zero})}: qualora non vi siano eventi o richieste HTTP in arrivo, la piattaforma dealloca integralmente le risorse di calcolo associate, riducendo a zero il carico su CPU, rete e archiviazione volatile. Conseguentemente, per l'utente i costi operativi associati all'elaborazione si annullano del tutto durante i periodi di inattività (si veda la Sezione~\ref{subsec:scale_to_zero} per l'analisi dettagliata dello \emph{scale-to-zero} e del \emph{cold start}).
 \end{enumerate}
 
 \newpage
 
-% ==============================================================================
-% SEZIONE 2: SERVERLESS COMPUTE MANIFESTO
-% ==============================================================================
+\newpage
 
 \section{I Principi Fondamentali: Il Serverless Compute Manifesto}
 
@@ -312,7 +303,7 @@ Un'architettura serverless pura aderisce a un modello computazionale reattivo go
 \begin{enumerate}[label=\textbf{\arabic*.}]
     \item \textbf{Functions as the building blocks} (Le funzioni come blocchi costitutivi elementari).
     \item \textbf{No servers, VMs, or containers} (Nessuna assunzione di gestione di server, macchine virtuali o container).
-    \item \textbf{No storage} (Assenza di memoria di massa locale persistente ed epimeralità dei processi).
+    \item \textbf{No storage} (Assenza di memoria di massa locale persistente ed effimeralità dei processi).
     \item \textbf{Implicitly fault-tolerant functions} (Tolleranza intrinseca e implicita ai guasti).
     \item \textbf{Scalability with the request} (Scalabilità strettamente proporzionale alla frequenza delle richieste).
     \item \textbf{No cost for idle time} (Totale azzeramento dei costi durante i periodi di inattività).
@@ -347,9 +338,7 @@ Il framework serverless non deve imporre vincoli restrittivi o linguaggi di prog
 
 \newpage
 
-% ==============================================================================
-% SEZIONE 3: CASI D'USO E CONFRONTO ARCHITETTURALE
-% ==============================================================================
+\newpage
 
 \section{Casi D'Uso Tipici E Analisi Architetturale Comparativa}
 
@@ -378,7 +367,7 @@ Le proprietà di elasticità istantanea, costo proporzionale all'uso e natura \e
 \end{figure}
 
 
-\subsection{Confronto Su Caso Studio: E-Commerce Monolitico, Microservizi E Serverless}
+\subsection{Confronto Su Caso Studio: E-Commerce A Microservizi Vs Serverless}
 
 Consideriamo la progettazione del backend di una piattaforma e-commerce, scomposta logicamente in quattro componenti: \textbf{Frontend}, \textbf{Backend applicativo}, \textbf{Database} e modulo di \textbf{Autenticazione/Sicurezza}.
 
@@ -398,7 +387,7 @@ Nell'approccio a microservizi classico:
 Nella riprogettazione interamente serverless:
 \begin{itemize}[noitemsep]
     \item La logica di backend dinamica viene polverizzata in singole funzioni scritte per piattaforme FaaS (come AWS Lambda, Google Cloud Functions o cluster OpenFaaS on-premises).
-    \item La componente Frontend statica (HTML, file JavaScript compilati, bundle CSS, asset grafici) non risiede su un web server Nginx o Apache permanentemente allocato, ma viene servita a basso costo tramite servizi di \textbf{Object Storage} (quali AWS S3 o Google Cloud Storage), integrati eventualmente con una rete CDN (\emph{Content Delivery Network}).
+    \item La componente Frontend statica (HTML, file JavaScript compilati, bundle CSS, asset grafici) non risiede su un web server Nginx o Apache permanentemente allocato, ma viene servita a basso costo tramite servizi di \textbf{Object Storage} (quali AWS S3 o Google Cloud Storage), integrati eventualmente con una rete CDN (\emph{Content Delivery Network}), secondo il pattern \emph{Static Content Hosting} descritto nella dispensa \emph{2.1) Cloud Computing} (dove è trattato anche l'accesso diretto protetto tramite \emph{Valet Key}).
     \item Il modulo Database viene affidato a istanze scalabili e gestite dal fornitore (\emph{managed DB}).
     \item Con questo disaccoppiamento, l'intera applicazione garantisce robustezza, alta disponibilità e autogestione elastica senza richiedere l'allocazione statica di server host.
 \end{itemize}
@@ -406,7 +395,7 @@ Nella riprogettazione interamente serverless:
 
 \subsection{Matrice Comparativa: Microservizi Vs Funzioni (FaaS)}
 
-Sebbene sia i microservizi che le funzioni serverless possano sfruttare container Docker come tecnologia sottostante di isolamento (come vedremo nell'architettura di OpenFaaS), i due paradigmi divergono profondamente nella granularità logica, nel modello temporale e nelle assunzioni sullo stato.
+Sebbene sia i microservizi (introdotti nella dispensa \emph{2.1) Cloud Computing}) sia le funzioni serverless possano sfruttare container Docker come tecnologia sottostante di isolamento (come nell'architettura di OpenFaaS), i due paradigmi divergono profondamente per granularità logica, modello temporale e gestione dello stato, come sintetizzato nella Tabella~\ref{tab:microservizi_vs_faas}.
 
 \begin{table}[H]
 \centering
@@ -430,9 +419,7 @@ Sebbene sia i microservizi che le funzioni serverless possano sfruttare containe
 
 \newpage
 
-% ==============================================================================
-% SEZIONE 4: FAAS: TASSONOMIA E MODELLO OPERATIVO
-% ==============================================================================
+\newpage
 
 \section{Function As A Service (FaaS): Tassonomia Cloud E Modello Operativo}
 
@@ -448,12 +435,12 @@ La discontinuità rispetto al cloud convenzionale risiede nel \textbf{modello di
     \item Nel modello FaaS, il cliente viene addebitato \textbf{esclusivamente per la frazione temporale in cui la logica del codice è effettivamente in esecuzione} (spesso contabilizzata a scatti di centinaia o decine di millisecondi). All'arrivo dell'evento, la piattaforma istanzia la funzione, ne computa il risultato e spegne o congela l'ambiente esecutivo.
 \end{itemize}
 
-\paragraph{Cenni storici:} La prima piattaforma FaaS disponibile al pubblico fu introdotta nel 2014 da \texttt{hook.io}, un progetto open-source concepito per ospitare webhooks e microservizi reattivi. Successivamente, i maggiori Cloud Service Provider hanno rilasciato le proprie soluzioni commerciali: Amazon Web Services con \textbf{AWS Lambda} (fine 2014), seguita da Google (\textbf{Google Cloud Functions}), Microsoft (\textbf{Azure Functions}), IBM (\textbf{IBM Cloud Functions}, basata su Apache OpenWhisk) e Oracle.
+\paragraph{Cenni storici:} La prima piattaforma FaaS disponibile al pubblico fu introdotta nel 2014 da \texttt{hook.io}, un progetto open-source concepito per ospitare webhooks e microservizi reattivi. Successivamente, i maggiori Cloud Service Provider hanno rilasciato le proprie soluzioni commerciali: Amazon Web Services con \textbf{AWS Lambda} (fine 2014), seguita da Google (\textbf{Google Cloud Functions}), Microsoft (\textbf{Azure Functions}), IBM (\textbf{IBM Cloud Functions}, basata su Apache OpenWhisk; servizio gestito successivamente deprecato nel 2023--2024 a favore di IBM Cloud Code Engine) e Oracle.
 
 
 \subsection{Tassonomia Delle Responsabilità Nel Cloud: IaaS, PaaS, SaaS E FaaS}
 
-Per posizionare con chiarezza il FaaS all'interno della gerarchia delle tecnologie cloud, è utile riassumere la ripartizione dei compiti tra fornitore (\emph{Cloud Provider}) e cliente (\emph{Customer}):
+Richiamando la gerarchia dei modelli di servizio della dispensa \emph{2.1) Cloud Computing} e il modello di responsabilità condivisa della dispensa \emph{1) Ripasso Networking IP E Sicurezza}, la Tabella~\ref{tab:cloud_models} sintetizza la ripartizione dei compiti tra fornitore (\emph{Cloud Provider}) e cliente (\emph{Customer}) includendo il livello FaaS:
 
 \begin{table}[H]
 \centering
@@ -493,12 +480,12 @@ Ogni sistema FaaS deve implementare nativamente quattro proprietà architettural
     \item \textbf{Managed (Amministrazione infrastrutturale integrata)}: L'utente FaaS non gestisce macchine, cluster o bilanciatori di carico. Il provisioning e la configurazione dei server sono presi in carico direttamente dal software di controllo della piattaforma.
 \end{enumerate}
 
-Le suddette proprietà accomunano sia i servizi gestiti proprietari dei cloud provider pubblici (AWS Lambda, Azure Functions, GCP Functions), sia i framework open-source e on-premises distribuibili internamente nei propri datacenter, tra cui spiccano \textbf{OpenFaaS}, \textbf{Apache OpenWhisk} e \textbf{Kubeless}.
+Le suddette proprietà accomunano sia i servizi gestiti proprietari dei cloud provider pubblici (AWS Lambda, Azure Functions, GCP Functions), sia i framework open-source e on-premises distribuibili internamente nei propri datacenter, tra cui spiccano \textbf{OpenFaaS}, \textbf{Apache OpenWhisk} e \textbf{Kubeless} (quest'ultimo non più attivamente mantenuto/archiviato).
 
 
 \subsection{La Convergenza Tra Kubernetes E Serverless}
 
-Nati nello stesso periodo storico (attorno al 2014), \textbf{Kubernetes} e il paradigma \textbf{Serverless} hanno inizialmente seguito percorsi paralleli. Con il tempo, Kubernetes si è affermato come il sistema di orchestrazione e gestione dei container di fatto standard nell'industria per carichi sia stateless (frontend, API server) che stateful (database, broker di messaggistica).
+Nati nello stesso periodo storico (attorno al 2014), \textbf{Kubernetes} (approfondito nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}) e il paradigma \textbf{Serverless} hanno inizialmente seguito percorsi paralleli. Con il tempo, Kubernetes si è affermato come il sistema di orchestrazione e gestione dei container di fatto standard nell'industria per carichi sia stateless (frontend, API server) che stateful (database, broker di messaggistica).
 
 Lungi dall'essere in contrapposizione, le due tecnologie presentano una profonda sinergia architetturale:
 \begin{itemize}
@@ -509,9 +496,7 @@ Lungi dall'essere in contrapposizione, le due tecnologie presentano una profonda
 
 \newpage
 
-% ==============================================================================
-% SEZIONE 5: OPENFAAS: ARCHITETTURA E COMPONENTI
-% ==============================================================================
+\newpage
 
 \section{OpenFaaS: Architettura, Standard OCI E Componenti Fondamentali}
 
@@ -522,7 +507,7 @@ Inizialmente concepito nel 2016 per integrarsi strettamente con \textbf{Docker S
 
 \subsection{Il Ruolo Degli Standard OCI (Open Container Initiative)}
 
-Un punto di forza architetturale di OpenFaaS risiede nella sua aderenza agli standard promossi dall'\textbf{Open Container Initiative (OCI)}, fondata nel giugno 2015 sotto l'egida della Linux Foundation da aziende leader del settore (tra cui Docker, Red Hat e Google).
+Adottando il modello a container richiamato nella Sezione~\ref{subsubsec:containerization_review} (e dettagliato nella dispensa \emph{2.1) Cloud Computing}), OpenFaaS fonda la propria portabilità sugli standard dell'\textbf{Open Container Initiative (OCI)}, fondata nel giugno 2015 sotto l'egida della Linux Foundation da aziende leader del settore (tra cui Docker, Red Hat e Google).
 
 L'OCI definisce tre specifiche cardine per garantire l'interoperabilità tra motori e registri container:
 \begin{enumerate}[noitemsep]
@@ -548,11 +533,15 @@ OpenFaaS è distribuito secondo diverse varianti licenziative e operative:
 \end{itemize}
 
 
-\subsection{Anatomia Dei Componenti Principali Di OpenFaaS}
+\subsection{Anatomia Dei Componenti Principali E Flusso Concettuale Su Kubernetes}
 
-L'architettura interna di OpenFaaS si articola su tre componenti fondamentali cooperanti:
+OpenFaaS si integra nativamente con \textbf{Kubernetes}, delegando l'orchestrazione dei container alle astrazioni di base già trattate nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}: \textbf{Pod} (unità schedulabile condividente rete e volumi), \textbf{Deployment} (riconciliazione dichiarativa delle repliche, \emph{rolling update} e \emph{self-healing}) e \textbf{Service} (endpoint stabile via \textbf{ClusterIP} e DNS interno verso i Pod selezionati tramite \emph{label}). Il componente di raccordo ufficiale è \textbf{faas-netes}, il quale traduce la definizione ad alto livello di una funzione serverless nella corrispondente coppia \textbf{Deployment} e \textbf{Service} nel cluster.
+
+La Figura~\ref{fig:openfaas_components} illustra l'interazione tra i componenti interni di OpenFaaS e l'infrastruttura Kubernetes.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Serverless Computing and OpenFaas.pdf"] Diagramma a blocchi dei componenti core di OpenFaaS: API Gateway, Function Watchdog, Prometheus, Swarm/Kubernetes e Docker — Slide 19 / Pagina 19 del PDF
+
+% [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_Lecture.pdf"] Architettura concettuale e workflow di OpenFaaS su Kubernetes (Gateway, faas-netes, Prometheus, Alertmanager, NATS, Registry) — Slide 19 / Pagina 1 del PDF
 
 \begin{figure}[H]
 \centering
@@ -687,30 +676,41 @@ L'architettura interna di OpenFaaS si articola su tre componenti fondamentali co
 \label{fig:openfaas_components}
 \end{figure}
 
-\subsubsection{1. OpenFaaS API Gateway}
-L'\textbf{API Gateway} rappresenta la porta d'ingresso esclusiva di tutto il framework OpenFaaS verso il mondo esterno. Le sue mansioni ingegneristiche includono:
-\begin{itemize}[noitemsep]
-    \item Esposizione delle rotte HTTP/REST per consentire l'interazione con l'utente (tramite web portal, chiamate REST o comandi CLI).
-    \item Gestione del ciclo di vita CRUD delle funzioni: creazione, aggiornamento, rimozione delle definizioni.
-    \item Smistamento e reverse-proxy delle invocazioni in ingresso verso le istanze corrette dei container delle funzioni.
-    \item Raccolta e aggregazione in tempo reale delle metriche di funzionamento: conteggio complessivo delle invocazioni, latenza e durata temporale di esecuzione, e conteggio delle repliche attive.
-    \item Gestione dell'autoscaling: all'aumentare della frequenza delle richieste, il Gateway dialoga con il provider sottostante per incrementare o decrementare il numero di container associati alla funzione.
-\end{itemize}
+L'architettura complessiva orchestra l'elaborazione delle richieste, il deployment, la telemetria e la scalabilità orizzontale mediante i seguenti moduli cooperanti:
 
-\subsubsection{2. Prometheus Integrato}
-Il sistema open-source di monitoraggio basato su serie temporali \textbf{Prometheus} è pre-integrato e rilasciato all'interno dei manifest o del chart Helm di OpenFaaS. Il server Prometheus effettua lo \emph{scraping} periodico delle metriche esposte dall'API Gateway in formato standard. Tali metriche non assolvono solo a scopi di osservabilità visuale per l'utente, ma costituiscono la base analitica su cui l'autoscaler prende decisioni di scaling orizzontale o di \emph{scale-to-zero}.
+\begin{enumerate}
+    \item \textbf{OpenFaaS API Gateway}: costituisce il punto di ingresso univoco (\emph{single point of contact}) verso l'esterno. Espone \textbf{REST API}, la console web (\textbf{UI}) e l'interfaccia \textbf{\texttt{faas-cli}}; gestisce autenticazione e autorizzazione, ciclo di vita CRUD delle funzioni (creazione, aggiornamento, rimozione), instradamento/\emph{reverse proxy} verso le istanze corrette, aggregazione in tempo reale delle metriche (conteggio invocazioni, durata, repliche attive) e invio dei comandi di autoscaling al provider sottostante.
+    \item \textbf{faas-netes (FaaS Provider per Kubernetes)}: riceve dal Gateway le direttive sul ciclo di vita delle funzioni (creazione, aggiornamento, rimozione, scalabilità) e dialoga con il \textbf{kube-apiserver} di Kubernetes tramite API cifrate su canale TLS per istanziare o riconfigurare i Deployment e i Service corrispondenti.
+    \item \textbf{Docker / Container Registry}: registro di immagini (pubblico, come Docker Hub, o privato) che ospita le immagini compilate delle funzioni pronte per l'\emph{image pull} da parte dei \emph{Worker Nodes}.
+    \item \textbf{NATS JetStream}: \emph{message broker} orientato alla persistenza dei messaggi, impiegato nelle invocazioni asincrone per disaccoppiare temporalmente e funzionalmente chiamante ed esecutore (\emph{nota storica}: nelle versioni meno recenti di OpenFaaS era adottato \emph{NATS Streaming}, ufficialmente giunto a fine supporto nel giugno 2023 e sostituito da JetStream).
+    \item \textbf{Prometheus, Alertmanager E Autoscaler}: stack di osservabilità e scalabilità elastica (per il ruolo generale di Prometheus e Grafana in ambito cloud si rimanda alla dispensa \emph{2.2) Cloud Computing}). Prometheus è pre-integrato nel chart Helm di OpenFaaS ed effettua lo \emph{scraping} periodico delle metriche esposte dal Gateway, dai Pod delle funzioni e da \texttt{faas-netes}; al superamento delle soglie definite, \textbf{Alertmanager} invia notifiche su canali esterni (Slack, email, webhook) e sollecita l'\textbf{Autoscaler}, che ordina a \texttt{faas-netes} di adeguare le repliche su Kubernetes (approfondimento in Sezione~\ref{sec:autoscaling}).
+    \item \textbf{Function Watchdog}: micro-server HTTP compilato staticamente in \textbf{Go} e incorporato in ogni immagine container di funzione tra l'API Gateway e il codice applicativo. Nella modalità classica adatta il traffico HTTP agli stream POSIX (\texttt{stdin}/\texttt{stdout}), consentendo di eseguire qualsiasi binario o script senza server web integrato; nella modalità moderna \texttt{of-watchdog} opera da \emph{reverse proxy} verso un server HTTP locale. Il funzionamento dettagliato è trattato nella Sezione~\ref{sec:watchdog}.
+\end{enumerate}
 
-\subsubsection{3. Function Watchdog (Il Micro-Server Di Adattamento)}
-Il \textbf{Function Watchdog} è una delle invenzioni architetturali più distintive di OpenFaaS. Si tratta di un server web estremamente compatto e performante, compilato staticamente in \textbf{Golang}, incorporato all'interno di ciascuna immagine container di funzione, posizionato logicamente tra l'API Gateway e la logica scritta dallo sviluppatore.
+\subsubsection{Workflow Operativo End-To-End In Nove Fasi}
 
-Il suo principio di funzionamento si basa sull'astrazione degli stream di I/O dello standard POSIX:
-\begin{itemize}[noitemsep]
-    \item Il Watchdog apre una porta TCP ed attende le richieste HTTP in ingresso inoltrate dal Gateway.
-    \item Alla ricezione della richiesta, il Watchdog effettua il \emph{marshalling} del payload HTTP e lo inoltra al processo applicativo dell'utente attraverso il canale di \textbf{standard input (\texttt{stdin})}.
-    \item Il processo utente elabora i dati ricevuti da standard input e scrive il risultato finale sul canale di \textbf{standard output (\texttt{stdout})}.
-    \item Il Watchdog intercetta i dati emessi su \texttt{stdout}, serializza la risposta in formato HTTP conforme (aggiungendo opportuni header e codici di stato HTTP) e la trasmette al Gateway, che la recapita infine al client chiamante.
-\end{itemize}
-Questo modello consente di rendere serverless qualsiasi binario, eseguibile o script bash senza dover incorporare server HTTP complessi all'interno del codice utente. Nelle versioni avanzate (come il modello \emph{Classic Watchdog} e il moderno \emph{of-watchdog}), il Watchdog supporta anche l'invocazione mediante socket HTTP locali in-memory, eliminando l'overhead di fork del processo ad ogni chiamata.
+La dinamica completa di una richiesta attraverso i componenti sopra descritti si articola in nove fasi sequenziali:
+
+\begin{enumerate}
+    \item \textbf{Invio Della Richiesta}: il client trasmette una richiesta HTTP/HTTPS indirizzata al Gateway OpenFaaS.
+    \item \textbf{Instradamento Del Gateway}: il Gateway valida la richiesta e ne determina la natura:
+    \begin{itemize}[noitemsep]
+        \item Se \textbf{sincrona}, inoltra immediatamente il flusso dati verso l'endpoint del Service Kubernetes associato alla funzione.
+        \item Se \textbf{asincrona}, accetta il carico, pubblica l'evento sul corrispondente \emph{topic} di \textbf{NATS JetStream} e restituisce un codice \texttt{202 Accepted} al client.
+    \end{itemize}
+    \item \textbf{Interazione Con Le API Di Kubernetes}: per deployment o riconfigurazioni di scala, \texttt{faas-netes} invoca il \texttt{kube-apiserver} per creare o aggiornare i Deployment associati.
+    \item \textbf{Pulling E Scheduling}: l'agente locale di nodo (\textbf{Kubelet}) ordina al container runtime di scaricare l'immagine della funzione dal Container Registry designato e avvia la schedulazione dei Pod sui nodi computazionali.
+    \item \textbf{Raccolta Delle Metriche (Metodologia R.E.D.)}: \textbf{Prometheus} effettua lo scraping continuo delle metriche operative seguendo lo schema \textbf{R.E.D.}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Rate}: frequenza di arrivo delle richieste misurata in richieste al secondo (\texttt{req/s}).
+        \item \textbf{Errors}: tasso di richieste terminate con errore (fallimenti interni o risposte HTTP \texttt{5xx}).
+        \item \textbf{Duration}: latenza o tempo di risposta complessivo per servire la richiesta.
+    \end{itemize}
+    \item \textbf{Innesco Degli Allarmi}: al superamento delle soglie prefissate (carico elevato, tassi di errore persistenti o saturazione di CPU/memoria), \textbf{Alertmanager} emette notifiche verso canali esterni (Slack, posta elettronica, webhook).
+    \item \textbf{Attuazione Della Scalabilità}: l'\textbf{Autoscaler} valuta le metriche R.E.D. e invoca \texttt{faas-netes} per adeguare il numero di repliche nel Deployment della funzione.
+    \item \textbf{Esecuzione Della Funzione}: il container esegue la logica applicativa, producendo la risposta per il flusso sincrono o consumando il messaggio dalla coda asincrona.
+    \item \textbf{Chiusura Del Ciclo}: il client riceve la risposta applicativa finale (modalità sincrona) oppure ha già ottenuto l'identificativo di tracciamento (\emph{acknowledgment}) nella modalità asincrona.
+\end{enumerate}
 
 \newpage
 
@@ -737,8 +737,9 @@ Ogni funzione registrata all'interno della piattaforma è rigorosamente definita
 
 
 \subsection{La Toolchain Di Sviluppo: Il Ciclo Di Vita Con \texttt{faas-cli}}
+\label{subsec:faas_cli_lifecycle}
 
-Il ciclo di sviluppo operativo che porta una funzione dal codice sorgente locale all'esecuzione distribuita sul cluster segue una sequenza definita governata dal comando \texttt{faas-cli}:
+Il ciclo di sviluppo operativo che porta una funzione dal codice sorgente locale all'esecuzione distribuita sul cluster segue una sequenza definita governata dal comando \texttt{faas-cli} (negli esempi multi-funzione il manifest YAML assume convenzionalmente il nome \texttt{stack.yml}; per la variante atomica \texttt{faas-cli up} si veda la Sezione~\ref{subsec:of_watchdog_impl}):
 
 \begin{lstlisting}[language=bash, caption={Fasi operative della toolchain di sviluppo e deployment con \texttt{faas-cli}.}]
 # 1. Creazione del template e scrittura del sorgente
@@ -771,13 +772,13 @@ curl -X POST http://gateway.openfaas.local:8080/function/my-function -d "Hello O
 
 \newpage
 
-% ==============================================================================
-% SEZIONE 7: STACK ARCHITETTURALE E MODI DI INVOCAZIONE
-% ==============================================================================
+\paragraph{Raccordo Pratico Con Kubernetes:} La procedura operativa completa per installare OpenFaaS su cluster Kubernetes mediante \textbf{\texttt{arkade}} (\texttt{openfaas-ce}), installare \texttt{faas-cli}, esporre la UI web tramite \texttt{port-forward} (\texttt{127.0.0.1:8080}) e recuperare la password \texttt{basic-auth} dal relativo Secret è svolta passo-passo nella dispensa \emph{3.2) Kubernetes Journey}.
+
+\newpage
 
 \section{Stack Architetturale Concettuale E Modalità Di Invocazione}
 
-Un ecosistema FaaS in produzione non opera in modo isolato, ma si inserisce all'interno di una moderna architettura software cloud-native distribuita su livelli funzionali disaccoppiati.
+Un ecosistema FaaS in produzione non opera in modo isolato, ma si inserisce all'interno di una moderna architettura software cloud-native distribuita su tre livelli funzionali disaccoppiati (Figura~\ref{fig:openfaas_stack}).
 
 \subsection{La Pila Architetturale A Tre Livelli}
 
@@ -842,14 +843,15 @@ Come sintetizzato nel diagramma:
 \subsubsection{I Due Utilizzi Fondamentali Di Prometheus In OpenFaaS}
 La presenza del server Prometheus integrato assolve a due precisi scopi operativi:
 \begin{enumerate}[noitemsep]
-    \item \textbf{Alimentazione dei meccanismi di autoscaling e Scale-to-Zero}: I tassi di invocazione HTTP al secondo ($req/s$) e le metriche di inattività raccolte da Prometheus sono interrogati costantemente dal motore di scaling e dall'\textbf{Horizontal Pod Autoscaler (HPA)} di Kubernetes per calcolare il numero ottimale di repliche Pod da mantenere, azzerando le istanze qualora non si registrino chiamate per un intervallo temporale configurabile.
-    \item \textbf{Osservabilità E Visualizzazione Tramite Dashboard Grafana}: Prometheus esporta le metriche verso dashboard interattive \textbf{Grafana} (offerte ai clienti OpenFaaS Standard/Enterprise), garantendo al personale operativo la visibilità real-time su errori 4xx/5xx, saturazione di memoria e tempi di risposta al 95-esimo e 99-esimo percentile.
+    \item \textbf{Alimentazione dei meccanismi di autoscaling e Scale-to-Zero}: I tassi di invocazione HTTP al secondo (\texttt{req/s}) e le metriche di inattività raccolte da Prometheus alimentano il motore di scaling e l'\textbf{Horizontal Pod Autoscaler (HPA)} di Kubernetes per adeguare le repliche Pod e abilitare lo \emph{scale-to-zero} (approfonditi nella Sezione~\ref{sec:autoscaling} e nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}).
+    \item \textbf{Osservabilità E Visualizzazione Tramite Dashboard Grafana}: Prometheus esporta le metriche verso dashboard interattive \textbf{Grafana} (disponibili per OpenFaaS Standard/Enterprise; cfr. stack di osservabilità in \emph{2.2) Cloud Computing}), garantendo visibilità real-time su errori \texttt{4xx}/\texttt{5xx}, saturazione di memoria e tempi di risposta al 95-esimo e 99-esimo percentile.
 \end{enumerate}
+
 
 
 \subsection{Modelli Di Invocazione: Sincrono Vs Asincrono Con NATS JetStream}
 
-Le funzioni distribuite su OpenFaaS supportano due modelli di invocazione distinti in base al vincolo temporale della transazione.
+OpenFaaS implementa due modelli disgiunti di esecuzione — \textbf{sincrono} e \textbf{asincrono} — che divergono nella gestione della sessione di rete del client, dello stato e dei vincoli di latenza. La Figura~\ref{fig:async_invocation} schematizza il flusso asincrono tramite message broker.
 
 \begin{figure}[H]
 \centering
@@ -880,156 +882,62 @@ Le funzioni distribuite su OpenFaaS supportano due modelli di invocazione distin
 \end{figure}
 
 \subsubsection{Invocazione Sincrona (\emph{Synchronous Invocation})}
-Nell'invocazione sincrona convenzionale:
-\begin{itemize}[noitemsep]
-    \item Il client chiama l'endpoint \texttt{/function/<nome-funzione>} dell'API Gateway mantenendo aperta la connessione TCP.
-    \item Il Gateway trasmette direttamente la chiamata all'istanza della funzione tramite il Watchdog.
-    \item Il client rimane bloccato in attesa (\emph{blocking I/O}) finché il codice della funzione non ha completato l'elaborazione e il risultato non viene retrocesso lungo lo stack HTTP.
-    \item Questo modello è adatto unicamente per operazioni a latenza ridotta (inferiori a pochi secondi), ma soffre di gravi limitazioni in presenza di job lunghi a causa di timeout di rete HTTP e saturazione del pool di thread del client chiamante.
-\end{itemize}
 
-\subsubsection{Invocazione Asincrona Mediante Accodamento (\emph{Queued Asynchronous Invocation})}
-Per superare i limiti delle elaborazioni prolungate, l'esecuzione di batch o la gestione di carichi di traffico impulsivi, OpenFaaS integra nativamente un'infrastruttura di accodamento basata sul broker di messaggistica \textbf{NATS JetStream} (\emph{JetStream for OpenFaaS}):
-\begin{enumerate}
-    \item \textbf{Inoltro della richiesta asincrona}: Il client indirizza la chiamata HTTP verso il percorso \texttt{/async-function/<nome-funzione>}.
-    \item \textbf{Ricezione e conferma istantanea}: L'API Gateway agisce come un \textbf{Producer}: intercetta la richiesta HTTP, ne serializza l'intero payload (inclusi header, query param e body) all'interno di un messaggio inoltrato su un topic dedicato di NATS JetStream, e risponde immediatamente al client con un codice di stato \textbf{HTTP 202 Accepted}.
-    \item \textbf{Disaccoppiamento della transazione}: Il client non rimane bloccato in attesa: la transazione HTTP tra client e funzione viene formalmente disaccoppiata nel tempo e nello spazio. Il chiamante può liberare le proprie risorse ed eventualmente sottoscrivere canali di notifica \emph{out-of-band} (es. webhook di ritorno) per recepire l'esito finale.
-    \item \textbf{Consumo controllato tramite Queue-Worker}: Un componente dedicato, denominato \textbf{Queue-Worker}, opera come \textbf{Subscriber} nei confronti di NATS JetStream. Il Queue-Worker estrae i messaggi dalla coda in base alla capacità computazionale residua del cluster, deserializza la richiesta HTTP originale e invoca direttamente la funzione associata.
-\end{enumerate}
-
-Questo meccanismo di accodamento protegge l'infrastruttura di calcolo sottostante da condizioni di saturazione improvvisa (\emph{traffic spikes}), garantendo che le richieste vengano memorizzate in modo duraturo all'interno del broker e smaltite ordinatamente al ritmo massimo consentito dai limiti di scalabilità del cluster.
-
-% AA Orchestrazione_3 [24-46] ------------------------------
-
-\section{Architettura E Flusso Concettuale Di OpenFaaS Su Kubernetes}
-
-Il paradigma \emph{Serverless}, e nello specifico il modello \textbf{Function-as-a-Service} (FaaS), astrae completamente la gestione dell'infrastruttura sottostante, consentendo allo sviluppatore di concentrarsi esclusivamente sulla logica di business incapsulata in funzioni discrete ed eseguite su richiesta (\emph{on-demand}). Nell'ambito dei sistemi distribuiti moderni, \textbf{OpenFaaS} si colloca come un \emph{framework} serverless \emph{cloud-agnostic} progettato per essere eseguito su piattaforme di orchestrazione di container, primariamente \textbf{Kubernetes}.
-
-Per comprendere appieno come OpenFaaS interagisca con Kubernetes, è opportuno richiamare brevemente la gerarchia delle astrazioni fornite da quest'ultimo:
-\begin{itemize}
-    \item Un \textbf{Pod} rappresenta la minima unità computazionale schedulabile in Kubernetes e incapsula uno o più container che condividono lo stesso spazio di indirizzamento di rete (\emph{network namespace}) e gli stessi volumi di archiviazione.
-    \item Un \textbf{Deployment} è un controllore di livello superiore preposto alla gestione dichiarativa del ciclo di vita dei Pod, assicurando che il numero specificato di repliche desiderate (\emph{desired state}) sia costantemente allineato allo stato effettivo del cluster (\emph{current state}), gestendo operazioni di aggiornamento progressivo (\emph{rolling update}) e ripristino automatico in caso di guasto (\emph{self-healing}).
-    \item Un \textbf{Service} fornisce un punto di terminazione di rete stabile e invariante (dotato di un indirizzo IP virtuale interno denominato \textbf{ClusterIP} e di una risoluzione DNS associata nel cluster) che funge da bilanciatore di carico verso i singoli Pod effimeri selezionati tramite etichette (\emph{labels}).
-\end{itemize}
-
-All'interno di questo ecosistema, il componente di raccordo fondamentale è \textbf{faas-netes}, ovvero il \emph{provider} ufficiale di OpenFaaS per Kubernetes. Il compito di \texttt{faas-netes} è tradurre le definizioni ad alto livello di una funzione serverless nei corrispondenti oggetti nativi del \emph{Control Plane} di Kubernetes. In altri termini, la distribuzione (\emph{deployment}) di una funzione OpenFaaS corrisponde all'effettiva creazione di una coppia \textbf{Deployment} e \textbf{Service} all'interno del cluster.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_Lecture.pdf"] Architettura concettuale e workflow di OpenFaaS su Kubernetes (Gateway, faas-netes, Prometheus, Alertmanager, NATS, Registry) — Slide 19 / Pagina 1 del PDF
-
-\subsection{Componenti Chiave E Workflow Operativo End-To-End}
-
-L'architettura complessiva orchestra l'elaborazione delle richieste, il deployment, il monitoraggio delle prestazioni e la scalabilità orizzontale attraverso la stretta integrazione dei seguenti moduli:
-
-\begin{enumerate}
-    \item \textbf{OpenFaaS Gateway}: costituisce il punto di ingresso univoco (\emph{single point of contact}) per tutte le interazioni verso la piattaforma. Espone una serie di \textbf{REST API}, una console grafica (\textbf{UI}) e l'interfaccia a riga di comando (\textbf{faas-cli}). Il Gateway assolve funzioni critiche di autenticazione e autorizzazione delle chiamate, instradamento (\emph{routing}) verso i container di esecuzione, e adozione di decisioni operative preliminari relative alla tipologia di invocazione.
-    \item \textbf{faas-netes}: riceve dal Gateway le richieste di gestione del ciclo di vita delle funzioni (creazione, aggiornamento, rimozione, scalabilità) e dialoga direttamente con il server \textbf{kube-apiserver} di Kubernetes tramite API crittografate su canale TLS per istanziare o riconfigurare le risorse native del cluster.
-    \item \textbf{Docker Registry}: è il registro dei container (pubblico, come Docker Hub, o privato) che ospita i binari e le immagini già compilate delle funzioni, pronte per essere scaricate (\emph{image pull}) dai nodi di lavoro (\emph{Worker Nodes}) durante la fase di scheduling.
-    \item \textbf{NATS Streaming}: un \emph{message broker} orientato alla persistenza dei messaggi, impiegato per gestire le code di elaborazione nelle invocazioni asincrone, disaccoppiando temporalmente e funzionalmente il chiamante dall'esecutore.
-    \item \textbf{Prometheus, Alertmanager E Autoscaler}: lo stack di telemetria e scalabilità automatica. Prometheus effettua il campionamento (\emph{scraping}) periodico delle metriche operative esposte dal Gateway, dai pod delle funzioni e da \texttt{faas-netes}. Sulla base di tali metriche, Alertmanager invia notifiche in caso di anomalie e sollecita l'\textbf{Autoscaler}, il quale ordina a \texttt{faas-netes} di rimodulare il conteggio delle repliche su Kubernetes.
-\end{enumerate}
-
-La dinamica di un'interazione completa si articola rigorosamente in nove fasi sequenziali:
-
-\begin{enumerate}
-    \item \textbf{Invio Della Richiesta}: il client trasmette una richiesta HTTP/HTTPS indirizzata al Gateway OpenFaaS.
-    \item \textbf{Instradamento Del Gateway}: il Gateway valida la richiesta e ne determina la natura:
-    \begin{itemize}
-        \item Se la richiesta è \textbf{sincrona}, il Gateway inoltra immediatamente il flusso dati verso l'endpoint esposto dal Service Kubernetes associato alla funzione.
-        \item Se la richiesta è \textbf{asincrona}, il Gateway accetta il carico, pubblica l'evento sul corrispondente \emph{topic} del message broker \textbf{NATS Streaming} e restituisce un codice di stato \texttt{202 Accepted} al client.
-    \end{itemize}
-    \item \textbf{Interazione Con Le API Di Kubernetes}: qualora la chiamata sia finalizzata al deployment o alla riconfigurazione di scala, \texttt{faas-netes} invoca le API di Kubernetes per allocare o riconfigurare i Deployment associati.
-    \item \textbf{Pulling E Scheduling}: l'agente locale di nodo (\textbf{Kubelet}) ordina al container runtime di scaricare l'immagine della funzione dal Docker Registry designato e provvede alla schedulazione dei Pod sui nodi computazionali.
-    \item \textbf{Raccolta Delle Metriche}: l'istanza di \textbf{Prometheus} effettua lo scraping continuo delle metriche operative. Per ciascuna risorsa monitorata, il campionamento segue la metodologia \textbf{R.E.D.}:
-    \begin{itemize}
-        \item \textbf{Rate}: la frequenza di arrivo delle richieste misurata in richieste al secondo ($rps$).
-        \item \textbf{Errors}: il tasso di richieste che esitano in codici di errore (fallimenti interni o risposte HTTP $5xx$).
-        \item \textbf{Duration}: la latenza o tempo di risposta complessivo registrato per servire la richiesta.
-    \end{itemize}
-    \item \textbf{Innesco Degli Allarmi}: al superamento di soglie prefissate (es. carico elevato, tassi di errore persistenti o saturazione di CPU/memoria), \textbf{Alertmanager} emette allarmi dedicati verso canali esterni (Slack, posta elettronica, webhook).
-    \item \textbf{Attuazione Della Scalabilità}: l'\textbf{Autoscaler} valuta le metriche R.E.D. e invoca \texttt{faas-netes} per adeguare il numero di repliche nel Deployment della funzione.
-    \item \textbf{Esecuzione Della Funzione}: il container esegue la logica applicativa richiesta, producendo la risposta per la pipeline sincrona o completando il consumo del messaggio dalla coda asincrona.
-    \item \textbf{Chiusura Del Ciclo}: il client riceve la risposta applicativa finale (nel flusso sincrono) oppure ha già ricevuto l'identificativo di tracciamento (\emph{acknowledgment}) nel flusso asincrono.
-\end{enumerate}
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 2: MODALITÀ DI INVOCAZIONE DELLE FUNZIONI
-% ==============================================================================
-
-\section{Modalità Di Invocazione Delle Funzioni}
-
-La piattaforma OpenFaaS implementa due modalità disgiunte di esecuzione: l'invocazione \textbf{sincrona} e l'invocazione \textbf{asincrona}. Tali modalità divergono profondamente nella gestione della sessione di rete del client, nella gestione dello stato e nei vincoli di latenza ammessi.
-
-\subsection{Invocazione Sincrona}
-
-Nell'invocazione sincrona, la connessione a livello di trasporto tra il client e l'architettura serverless rimane costantemente aperta e attiva fino alla conclusione dell'elaborazione o all'eventuale intercettazione di un \emph{timeout}. Il Gateway funge da intermediario obbligato (\emph{reverse proxy}), esponendo la rotta standard:
+Nell'invocazione sincrona, la connessione TCP tra client e piattaforma rimane aperta e attiva fino al completamento dell'elaborazione o allo scadere di un \emph{timeout}. Il Gateway funge da \emph{reverse proxy}, esponendo la rotta standard:
 \begin{center}
-    \texttt{http://<gateway-url>/function/<function\_name>}
+    \texttt{http://\textless gateway-url\textgreater/function/\textless function\_name\textgreater}
 \end{center}
+(in forma relativa \texttt{/function/\textless nome-funzione\textgreater}). Il client invia una richiesta HTTP \texttt{GET} o \texttt{POST} con il nome della funzione nel percorso URI; il Gateway verifica la disponibilità del servizio e inoltra il payload attraverso il Watchdog all'istanza container.
 
-Il client invia una richiesta HTTP di tipo \texttt{GET} o \texttt{POST} specificando il nome della funzione nel percorso URI. Il Gateway verifica la disponibilità del servizio e instrada i byte del corpo applicativo verso il container. Il container elabora l'input, produce il risultato e lo trasmette al Gateway, il quale a sua volta lo rimanda al client.
-
-Le caratteristiche distintive includono:
-\begin{itemize}
-    \item \textbf{Comportamento Bloccante}: il thread chiamante del client si arresta in attesa della ricezione del pacchetto di risposta.
-    \item \textbf{Feedback Istantaneo}: il risultato finale o l'esito diagnostico viene recapitato all'interno dello stesso ciclo di richiesta-risposta HTTP.
-    \item \textbf{Sensibilità Ai Timeout}: qualora il tempo di esecuzione ecceda i parametri di configurazione del socket o dei proxy intermedi, la connessione viene terminata con un errore di rete (\emph{gateway timeout}).
+Le caratteristiche distintive comprendono:
+\begin{itemize}[noitemsep]
+    \item \textbf{Comportamento Bloccante}: il thread chiamante del client resta sospeso (\emph{blocking I/O}) fino alla ricezione della risposta.
+    \item \textbf{Feedback Istantaneo}: il risultato finale o l'esito diagnostico viene recapitato all'interno dello stesso ciclo richiesta-risposta HTTP.
+    \item \textbf{Sensibilità Ai Timeout}: elaborazioni che superano i timeout dei socket o dei proxy intermedi terminano con un errore di rete (\emph{gateway timeout}) e rischiano di saturare il pool di thread del chiamante.
 \end{itemize}
-
-Questo modello è ideale per casi d'uso ad elaborazione in tempo reale (\emph{real-time processing}), validazione sincrona di dati, calcoli immediati e applicazioni interattive (come API per front-end web o mobile), caratterizzate da tempi di risposta brevi e prevedibili. Tra i vantaggi si annoverano la semplicità di sviluppo, tracciamento e debug; di contro, la modalità sincrona non è adatta a carichi di lavoro computazionalmente onerosi, ad alta latenza o che richiedono tempi di elaborazione lunghi, pena l'esaurimento dei pool di connessione o il verificarsi di timeout frequenti.
+Questo modello è indicato per elaborazioni \emph{real-time}, validazioni sincrone, calcoli immediati e API interattive caratterizzate da latenze ridotte (inferiori a pochi secondi) e prevedibili, garantendo semplicità di sviluppo, tracciamento e debug; risulta invece inadatto a job lunghi o computazionalmente onerosi.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_Lecture.pdf"] Architettura di invocazione sincrona in Kubernetes tramite Ingress, OpenFaaS Gateway e Service ClusterIP — Slide 21 / Pagina 6 del PDF
 
-\subsubsection{Realizzazione Operativa Su Kubernetes E Mitigazione Del Cold-Start}
+\paragraph{Realizzazione Operativa Su Kubernetes:} Ciascuna funzione distribuita su OpenFaaS si traduce in un \textbf{Deployment} e in un \textbf{Service} Kubernetes esposto internamente via \textbf{ClusterIP} sulla porta \texttt{80}. Il traffico esterno attraversa un \textbf{Ingress Controller} verso il Gateway, che instrada la chiamata al Service sfruttando il bilanciamento interno di \texttt{kube-proxy} (per i dettagli di Ingress, ClusterIP e \texttt{kube-proxy} si rimanda alla dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}).
 
-Sotto il profilo infrastrutturale, ciascuna funzione distribuita tramite OpenFaaS si concretizza in un \textbf{Deployment} e in un \textbf{Service} Kubernetes associato, quest'ultimo esposto internamente via \textbf{ClusterIP} sulla porta \texttt{80}. Il traffico esterno transita attraverso un controllore di ingresso (\textbf{Ingress Controller}) verso il Gateway OpenFaaS, che a sua volta instrada il traffico verso il Service della funzione, sfruttando il bilanciamento di carico interno fornito dal meccanismo di proxying di Kubernetes (\texttt{kube-proxy}).
-
-A titolo di esempio, il comando da interfaccia CLI per istanziare una funzione da repository pubblico è il seguente:
+A titolo di esempio, il comando CLI per istanziare una funzione dallo store pubblico e i comandi di introspezione degli oggetti creati nel namespace dedicato \texttt{openfaas-fn} sono:
 \begin{lstlisting}[language=bash]
 faas-cli store deploy cows
 \end{lstlisting}
-
-È possibile ispezionare gli oggetti Kubernetes generati nello specifico \emph{namespace} dedicato alle funzioni (\texttt{openfaas-fn}) mediante i comandi di introspezione nativi:
 \begin{lstlisting}[language=bash]
 kubectl get -n openfaas-fn service/cows -o yaml
 kubectl get -n openfaas-fn deploy/cows -o yaml
 \end{lstlisting}
+Per mitigare la latenza di \emph{cold-start} descritta nella Sezione~\ref{subsec:scale_to_zero}, OpenFaaS imposta di default un limite inferiore di \textbf{almeno una replica attiva} tramite l'etichetta di autoscaling \texttt{com.openfaas.scale.min = 1}.
 
-Un aspetto teorico fondamentale nella progettazione di architetture FaaS riguarda il fenomeno del \textbf{cold-start}. Nei modelli serverless puri (\emph{scale-to-zero}), quando una funzione non riceve traffico, il conteggio delle repliche scende a zero. All'arrivo di una richiesta, l'orchestratore deve schedulare un nuovo Pod, allocare le risorse computazionali, istanziare il container ed eseguire l'ambiente di runtime prima di poter processare la richiesta. Tale sequenza introduce una latenza iniziale non trascurabile.
+\subsubsection{Invocazione Asincrona E Architettura Del Queue-Worker}
 
-Per default, OpenFaaS elude questa problematica configurando, tramite etichette di autoscaling (\emph{auto-scaling labels}), un limite inferiore vincolante pari ad \textbf{almeno una replica attiva} per ogni funzione (\(\text{min\_replicas} = 1\)). In tal modo, un container rimane costantemente attivo e in ascolto, garantendo un'elaborazione istantanea senza i ritardi tipici dell'avvio a freddo.
+Per elaborazioni prolungate (batch, rendering multimediale, inferenza ML) o picchi di traffico impulsivi (es. ingestione da sensori IoT), OpenFaaS adotta l'invocazione \textbf{asincrona} basata su \textbf{NATS JetStream} (\emph{JetStream for OpenFaaS}; nelle versioni precedenti basata su NATS Streaming), che disaccoppia nel tempo e nello spazio produttore della richiesta ed esecutore.
 
-\subsection{Invocazione Asincrona E Architettura Del Queue-Worker}
-
-Quando le funzioni eseguono operazioni su larga scala (elaborazione batch, rendering di file multimediali, inferenza su modelli di Machine Learning) o gestiscono picchi di traffico massivi (ingestione da sensori IoT), il modello sincrono si rivela inadeguato. In tali circostanze si adotta l'invocazione \textbf{asincrona}, che attua il disaccoppiamento temporale e spaziale tra produttore della richiesta e consumatore del servizio.
-
-L'endpoint esposto dal Gateway per le chiamate asincrone assume la forma:
+L'endpoint esposto dal Gateway assume la forma:
 \begin{center}
-    \texttt{http://<gateway-url>/async-function/<function\_name>}
+    \texttt{http://\textless gateway-url\textgreater/async-function/\textless function\_name\textgreater}
 \end{center}
-
-Il client invia una richiesta HTTP \texttt{POST}; il Gateway non attende l'esito della computazione, ma accoda immediatamente il carico utile su una coda di messaggistica gestita tramite \textbf{NATS Streaming} (o alternativamente Apache Kafka). Contestualmente, il Gateway restituisce al client una risposta istantanea contenente l'intestazione standard di accettazione (\texttt{202 Accepted}) e un identificatore univoco di tracciamento denominato \textbf{call-id}.
+(in forma relativa \texttt{/async-function/\textless nome-funzione\textgreater}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_Lecture.pdf"] Flusso di interazione asincrona in OpenFaaS con NATS/Kafka e queue-worker — Slide 23 / Pagina 10 del PDF
 
-La logica di consumo e instradamento differito è delegata a un componente specializzato: il \textbf{queue-worker}.
-\begin{itemize}
-    \item Il \texttt{queue-worker} è un Deployment Kubernetes indipendente che viene eseguito all'interno del namespace di controllo della piattaforma (tipicamente \texttt{openfaas}). Esso appartiene dunque al piano di controllo/dati del sistema OpenFaaS e non allo spazio applicativo utente.
-    \item Il \texttt{queue-worker} agisce come sottoscrittore (\emph{subscriber}) della coda messaggi. Non appena le risorse del cluster lo consentono, estrae (\emph{dequeue}) il messaggio in attesa.
-    \item Successivamente, il \texttt{queue-worker} esegue una chiamata HTTP \textbf{sincrona} verso l'indirizzo interno del Kubernetes Service associato alla funzione.
-    \item La funzione riceve la richiesta esattamente come se fosse stata invocata in modo sincrono, la elabora e restituisce il risultato al \texttt{queue-worker}.
-    \item Se la richiesta si conclude con successo, il worker invia un messaggio di riscontro (\emph{acknowledgment}) al message broker, rimuovendo il messaggio dalla coda; in caso di errore, può gestire politiche di retry o instradare l'evento verso una coda di messaggi scartati (\textbf{Dead Letter Queue}, DLQ).
-    \item Se il client necessita di ricevere il risultato finale, non potendo rimanere in attesa su un socket aperto, può registrare un \textbf{webhook}. Al termine dell'esecuzione, il \texttt{queue-worker} si fa carico di recapitare il payload risultante all'indirizzo callback specificato dal client.
-\end{itemize}
+Il flusso operativo si articola in quattro fasi principali:
+\begin{enumerate}
+    \item \textbf{Inoltro della richiesta asincrona}: il client invia una richiesta HTTP \texttt{POST} verso l'endpoint \texttt{/async-function/...}.
+    \item \textbf{Ricezione, accodamento e conferma istantanea}: il Gateway agisce come \textbf{Producer}, serializza l'intero payload HTTP (header, query parameter e body) su un topic dedicato di \textbf{NATS JetStream} (o, in configurazioni alternative, Apache Kafka) e restituisce immediatamente al client \textbf{HTTP 202 Accepted} corredato da un identificatore univoco di tracciamento denominato \textbf{call-id}.
+    \item \textbf{Disaccoppiamento della transazione}: il client non rimane bloccato in attesa, libera immediatamente le proprie risorse e può registrare un canale di notifica \emph{out-of-band} (\textbf{webhook} di callback) per ricevere l'esito finale.
+    \item \textbf{Consumo controllato tramite \texttt{queue-worker}}: un Deployment Kubernetes indipendente eseguito nel namespace di controllo \texttt{openfaas} (piano di controllo/dati della piattaforma, non dello spazio utente) opera come \textbf{Subscriber} della coda. In base alla capacità residua del cluster, il \texttt{queue-worker} estrae (\emph{dequeue}) il messaggio, deserializza la richiesta HTTP e invoca in modo \textbf{sincrono} il Service Kubernetes interno della funzione:
+    \begin{itemize}[noitemsep]
+        \item In caso di esito positivo, invia l'\emph{acknowledgment} al broker rimuovendo il messaggio e, se registrato, recapita il payload risultante all'URL del \textbf{webhook} del client.
+        \item In caso di errore, gestisce politiche di \emph{retry} o instrada l'evento verso una coda di messaggi scartati (\textbf{Dead Letter Queue}, DLQ; si veda il teorema DLQ nella dispensa \emph{2.1) Cloud Computing}).
+    \end{itemize}
+\end{enumerate}
 
-Questo approccio garantisce elevata resilienza: il message broker funge da polmone assorbente per picchi improvvisi di richieste, prevenendo la saturazione delle funzioni applicative ed evitando il drop dei pacchetti.
+In questo modo il broker funge da polmone assorbente contro i \emph{traffic spikes}, memorizzando durevolmente le richieste in attesa e prevenendo saturazione e drop dei pacchetti.
 
 \newpage
-
-% ==============================================================================
-% SEZIONE 3: IL SISTEMA DI TEMPLATE DI OPENFAAS
-% ==============================================================================
 
 \section{Il Sistema Di Template Di OpenFaaS}
 
@@ -1059,6 +967,7 @@ L'albero dei file generato dal template presenta la seguente organizzazione:
 \begin{lstlisting}[language=dockerfile]
 FROM openfaas/python3-flask-debian:latest
 \end{lstlisting}
+    {\footnotesize\emph{Nota didattica}: il frammento sopra semplifica il modello a singola immagine di base; nei template ufficiali OpenFaaS il \texttt{Dockerfile} adotta una build \emph{multi-stage} che copia il binario di \texttt{of-watchdog} (es. da \texttt{ghcr.io/openfaas/of-watchdog}) sopra un'immagine Python snella.}
     \item \textbf{index.py}: costituisce il \textbf{runtime di ingresso} (\emph{entrypoint runtime}). Implementa un micro-server HTTP basato su Flask e supportato dal server WSGI \textbf{Waitress}. Questo componente si pone in ascolto delle connessioni HTTP in ingresso, riceve il payload dal Watchdog, e invoca programmaticamente il metodo \texttt{handler.handle(req)}. In sostanza, trasforma una semplice funzione Python in un microservizio web reattivo.
     \item \textbf{requirements.txt (a livello root)}: elenca le dipendenze essenziali del runtime di base OpenFaaS (ad esempio \texttt{Flask} e \texttt{waitress}).
     \item \textbf{Cartella \texttt{function/}}: contiene il codice sorgente scritto dallo sviluppatore:
@@ -1083,9 +992,13 @@ def handle(req):
 
 % ==============================================================================
 % SEZIONE 4: IL RUOLO DEL WATCHDOG E MECCANISMI DI ESECUZIONE
-% ==============================================================================
 
-\section{Il Ruolo Del Watchdog E Meccanismi Di Esecuzione}
+\paragraph{Raccordo Pratico:} L'utilizzo guidato di \texttt{faas-cli template store pull python3-flask} e la generazione dello scaffold di una funzione reale (\texttt{faas-cli new pydict --lang python3-flask-debian}) sono illustrati nella dispensa \emph{3.2) Kubernetes Journey}.
+
+\newpage
+
+\section{Il Watchdog E La Sua Evoluzione: Da Classic Watchdog A \texttt{of-watchdog}}
+\label{sec:watchdog}
 
 La concezione originaria del cloud serverless prevedeva l'avvio di un container all'arrivo dell'evento scatenante e la sua immediata distruzione alla terminazione del calcolo. Sebbene questo garantisse il massimo isolamento, introduceva un sovraccarico inaccettabile dovuto ai tempi di \emph{bootstrap} dell'ambiente operativo.
 
@@ -1148,80 +1061,46 @@ Il vantaggio primario del Classic Watchdog risiede nella sua estrema semplicità
 
 Tuttavia, il costo computazionale associato alla creazione (\texttt{fork}) e alla successiva distruzione (\texttt{teardown}) di un intero processo per ogni singola richiesta HTTP determina un grave collo di bottiglia prestazionale sotto carichi elevati. L'overhead di gestione della memoria e della CPU penalizza la velocità massima di processamento delle richieste.
 
-\subsection{Evoluzione Verso l'of-watchdog (HTTP Mode)}
 
-Per superare i limiti strutturali del Classic Watchdog, OpenFaaS ha sviluppato l'\textbf{of-watchdog} (noto anche come Watchdog in \textbf{HTTP mode}).
+\subsection{Evoluzione Verso l'\texttt{of-watchdog} (HTTP Mode)}
 
-Nell'\texttt{of-watchdog}, il processo che incapsula la funzione non viene più forzato a ripartire da capo a ogni invocazione, né la comunicazione passa attraverso gli stream serializzati \texttt{stdin}/\texttt{stdout}. Al contrario, la funzione avvia un proprio server HTTP interno (come nel caso del modulo Flask/Waitress analizzato per Python) che rimane permanentemente attivo all'interno del container. L'\texttt{of-watchdog} si limita ad agire da \textbf{reverse proxy ad alte prestazioni}, trasmettendo le chiamate al server interno tramite socket HTTP su interfaccia \texttt{localhost}.
-
-Questo cambio di paradigma architetturale produce vantaggi determinanti:
-\begin{itemize}
-    \item \textbf{Eliminazione Del Ritardo Di Forking}: la funzione risponde con latenze sensibilmente inferiori, supportando elevati tassi di concorrenza.
-    \item \textbf{Persistenza Delle Risorse Calde}: mantenendo il processo attivo in memoria tra richieste successive, è possibile preservare connessioni verso database (\emph{connection pooling}), mantenere file aperti, memorizzare tabelle in cache o mantenere in RAM modelli computazionalmente pesanti (come reti neurali o modelli di Machine Learning) senza doverli ricaricare a ogni singola chiamata.
-    \item \textbf{Supporto Allo Streaming}: consente il passaggio efficiente e continuo di flussi di dati bidirezionali ad alta intensità di throughput.
-\end{itemize}
-
-\newpage
-
-% AA Orchestrazione_3 [47-69] ------------------------------
-
-\section{Evoluzione Del Watchdog: Da Classic Watchdog A of-watchdog}
-
-\subsection{Richiamo Architetturale: Dal Modello Fork-Exec Al Reverse Proxy}
-Nel paradigma Serverless e Function-as-a-Service (\emph{FaaS}), la funzione utente deve essere isolata, incapsulata e resa invocabile tramite interfacce di rete standardizzate. Nel contesto di OpenFaaS, il componente deputato a interfacciare il mondo esterno (rappresentato dall'API Gateway) con il codice applicativo è il \textbf{Watchdog}.
-
-Nella sua prima incarnazione, nota come \textbf{Classic Watchdog}, il sistema operava secondo un classico modello \emph{CGI-like} (\emph{Common Gateway Interface}):
-\begin{itemize}[noitemsep]
-    \item Il watchdog viene eseguito come processo principale (PID 1) all'interno del container ed espone una porta HTTP (solitamente la \texttt{8080}).
-    \item All'arrivo di ogni singola richiesta HTTP, il watchdog effettua una chiamata di sistema \texttt{fork()} ed \texttt{exec()} per generare un nuovo processo figlio effimero contenente la logica della funzione.
-    \item Il corpo (\emph{body}) della richiesta HTTP viene iniettato nel processo figlio attraverso lo standard input (\texttt{STDIN}), mentre la risposta elaborata viene catturata dallo standard output (\texttt{STDOUT}) e rediretta al chiamante; eventuali messaggi diagnostici vengono raccolti dallo standard error (\texttt{STDERR}).
-\end{itemize}
-Sebbene questo approccio garantisca la massima portabilità e consenta di eseguire qualsiasi binario Linux o script senza richiedere un runtime server integrato, esso introduce un severo collo di bottiglia prestazionale: il costo computazionale e la latenza legati al ciclo di creazione, inizializzazione e distruzione del processo per ciascuna invocazione (\emph{process creation overhead}).
-
-Per superare tale limitazione preservando al contempo la compatibilità con l'ecosistema di orchestrazione, è stato introdotto l'\textbf{of-watchdog} (\emph{OpenFaaS Watchdog}), progettato per operare in modalità \textbf{HTTP mode}. In questa configurazione, l'\texttt{of-watchdog} cessa di comportarsi come un semplice intermediario I/O basato su stream di testo e assume il ruolo di un vero e proprio \textbf{reverse proxy} HTTP ad alte prestazioni.
+Per superare il collo di bottiglia del \emph{fork}/\emph{teardown} per singola richiesta, OpenFaaS ha sviluppato l'\textbf{\texttt{of-watchdog}} (modalità \textbf{HTTP mode}). In questa architettura il processo della funzione non viene ricreato a ogni invocazione né comunica tramite gli stream serializzati \texttt{stdin}/\texttt{stdout}, ma avvia un proprio server HTTP interno (come Flask/Waitress in Python) che resta attivo in memoria; l'\texttt{of-watchdog} opera quindi da \textbf{reverse proxy} HTTP ad alte prestazioni.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_watchdog_connectors_autoscaling.pdf"] Diagramma architetturale di of-watchdog in HTTP mode: il processo genitore (watchdog) effettua il fork iniziale del child server HTTP (porta 3000), fungendo da reverse proxy HTTP in ascolto sulla porta 8080 — Slide 3 / Pagina 3 del PDF
 
-Come illustrato nello schema architetturale:
-\begin{enumerate}
-    \item All'avvio del container, il watchdog (processo padre) effettua una singola operazione di \texttt{fork} per istanziare il server applicativo della funzione (processo figlio, o \emph{upstream server}), il quale si mette in ascolto su una porta TCP interna all'ambiente di rete del container (tipicamente \texttt{localhost:3000} o \texttt{localhost:8080} a seconda del template).
-    \item L'\texttt{of-watchdog} apre un socket di ascolto esterno sulla porta \texttt{8080} per ricevere il traffico proveniente dall'OpenFaaS Gateway o dalla rete di Kubernetes.
-    \item Per ogni richiesta in arrivo, il watchdog non distrugge né ricrea il processo figlio; al contrario, esegue un inoltro trasparente della richiesta HTTP verso l'upstream locale (\emph{reverse proxying}), attende la risposta HTTP generata dal processo applicativo e la reinvia al client chiamante.
+Il meccanismo operativo si articola in tre fasi:
+\begin{enumerate}[noitemsep]
+    \item All'avvio del container, l'\texttt{of-watchdog} (processo padre) esegue una \textbf{singola} operazione di \texttt{fork} per istanziare il server applicativo figlio (\emph{upstream server}), il quale si pone in ascolto su una porta TCP interna \emph{distinta} da quella del watchdog (tipicamente \texttt{127.0.0.1:3000} o \texttt{127.0.0.1:5000}, configurata tramite la variabile d'ambiente \texttt{upstream\_url}).
+    \item L'\texttt{of-watchdog} apre il socket di ascolto esterno sulla porta \texttt{8080} per ricevere il traffico dal Gateway OpenFaaS o dalla rete Kubernetes.
+    \item Per ogni richiesta in arrivo, il watchdog non distrugge né ricrea il processo figlio, ma inoltra la richiesta HTTP verso l'upstream locale (\emph{reverse proxying}), attende la risposta e la reinvia al chiamante.
 \end{enumerate}
 
-Questo cambio di paradigma comporta vantaggi operativi e prestazionali sostanziali:
+Questo cambio di paradigma produce vantaggi operativi e prestazionali determinanti:
 \begin{itemize}[noitemsep]
-    \item \textbf{Abbattimento della latenza e incremento del throughput}: eliminando la creazione di processi per-request, le richieste consecutive vengono servite con latenze dell'ordine dei millisecondi, consentendo una gestione efficiente dell'alta concorrenza.
-    \item \textbf{Conservazione dello stato caldo (\emph{Warm Process})}: il processo applicativo rimane residente in memoria. Di conseguenza, pool di connessioni a database relazionali (es. PostgreSQL, MySQL) o non relazionali possono essere aperti una sola volta durante la fase di \emph{bootstrap} e riutilizzati per tutte le successive richieste servite dalla medesima replica.
-    \item \textbf{Inizializzazione una-tantum di modelli e dati}: file pesanti, parametri di configurazione o modelli di Machine Learning possono essere scaricati nel \emph{filesystem} locale (ad esempio in \texttt{/tmp/}) oppure pre-caricati nei tensori di memoria durante l'inizializzazione, azzerando i costi di I/O sulle invocazioni ricorrenti.
-    \item \textbf{Adozione di web framework standard}: non occorre adottare librerie client personalizzate o costrutti di trapping I/O proprietari; gli sviluppatori possono strutturare la logica sfruttando framework consolidati quali Express.js per Node.js, Flask o FastAPI per Python, il pacchetto \texttt{net/http} nativo per Go, Sinatra per Ruby o Sun HTTP/Gradle per Java.
+    \item \textbf{Abbattimento della latenza e incremento del throughput}: eliminando la creazione di processi per-request, le chiamate vengono servite in millisecondi con supporto all'alta concorrenza e allo \textbf{streaming} bidirezionale ad alto throughput.
+    \item \textbf{Persistenza delle risorse calde (\emph{Warm Process})}: il processo resta residente in memoria, consentendo di riutilizzare pool di connessioni verso database (es. PostgreSQL, MySQL), file aperti e cache in-memory tra richieste successive.
+    \item \textbf{Inizializzazione una-tantum di modelli e dati}: file pesanti, configurazioni o modelli di Machine Learning possono essere scaricati in \texttt{/tmp/} o pre-caricati in RAM durante il bootstrap, azzerando i costi di I/O sulle invocazioni ricorrenti.
+    \item \textbf{Adozione di web framework standard}: gli sviluppatori utilizzano framework consolidati quali Express.js (Node.js), Flask o FastAPI (Python), \texttt{net/http} (Go), Sinatra (Ruby), \texttt{com.sun.net.httpserver}, Spark Java o Spring Boot (Java).
 \end{itemize}
 
 \subsection{Supporto Ai Metodi HTTP E Gestione Del Content-Type}
-L'\texttt{of-watchdog} implementa la specifica HTTP/1.1 e supporta la semantica completa dei metodi RESTful sia per le chiamate che prevedono un payload, sia per quelle prive di corpo:
+L'\texttt{of-watchdog} implementa la specifica HTTP/1.1 e supporta la semantica completa dei metodi RESTful:
 \begin{itemize}[noitemsep]
-    \item \textbf{Metodi con corpo}: \texttt{POST}, \texttt{PUT}, \texttt{DELETE}, \texttt{UPDATE} (o \texttt{PATCH}). Il watchdog esegue lo \emph{streaming} del corpo della richiesta verso l'upstream server senza alterarne l'integrità binaria.
-    \item \textbf{Metodi senza corpo}: \texttt{GET}. L'invocazione attraversa il reverse proxy preservando query string, percorsi e intestazioni.
+    \item \textbf{Metodi con corpo}: \texttt{POST}, \texttt{PUT}, \texttt{PATCH}, \texttt{DELETE}. Il watchdog esegue lo \emph{streaming} del payload verso l'upstream senza alterarne l'integrità binaria.
+    \item \textbf{Metodi senza corpo}: \texttt{GET}. La chiamata attraversa il reverse proxy preservando query string, percorsi e intestazioni.
 \end{itemize}
-Va notato che, per ragioni di coerenza interna e convenzione d'uso, le chiamate dirette instradate dall'API Gateway verso le funzioni fanno uso prevalente del metodo \texttt{POST}.
+Per convenzione interna, le invocazioni dirette instradate dall'API Gateway verso le funzioni utilizzano prevalentemente il metodo \texttt{POST}.
 
-In merito all'intestazione di negoziazione del formato \texttt{Content-Type}, il watchdog applica di default una logica simmetrica basata su quella del client:
-\begin{itemize}[noitemsep]
-    \item Se il client trasmette un payload con intestazione \texttt{Content-Type: application/json}, il watchdog propagherà automaticamente la medesima dichiarazione nella risposta al fine di mantenere allineato il parsing del payload.
-    \item Analogamente, qualora la richiesta presenti \texttt{Content-Type: text/plain}, la risposta manterrà tale attributo di default.
-\end{itemize}
-Qualora la funzione richieda un formato di risposta vincolato e indipendente dall'input (ad esempio se restituisce sempre un flusso \texttt{application/octet-stream} o un file SVG/PNG a fronte di una chiamata testuale), è possibile forzare tale intestazione a livello di container impostando la variabile d'ambiente:
+Per l'intestazione \texttt{Content-Type}, il watchdog applica di default una logica simmetrica rispetto alla richiesta del client (\texttt{application/json} $\rightarrow$ \texttt{application/json}; \texttt{text/plain} $\rightarrow$ \texttt{text/plain}). Qualora la funzione debba forzare un formato di risposta indipendente dall'input (es. \texttt{application/octet-stream}, SVG o PNG), è possibile sovrascrivere tale euristica impostando la variabile d'ambiente (via direttiva \texttt{ENV} nel \texttt{Dockerfile} o sotto \texttt{environment:} in \texttt{stack.yml}):
 \begin{lstlisting}[language=bash]
 content_type="application/json"
 \end{lstlisting}
-Tale override sovrascrive qualsiasi euristica automatica di corrispondenza applicata dal proxy.
 
-\subsection{Implementazione Applicativa Su of-watchdog E Ciclo Di Vita faas-cli}
-Dal punto di vista dello sviluppatore, un microservizio o una funzione impacchettata con \texttt{of-watchdog} deve presentarsi come un server HTTP pienamente qualificato, responsabile dell'intero ciclo di elaborazione: gestione delle intestazioni, decodifica del corpo, calcolo della risposta e generazione del corretto codice di stato HTTP (\emph{HTTP status code}).
+\subsection{Implementazione Applicativa Su \texttt{of-watchdog} E Comando \texttt{faas-cli up}}
+\label{subsec:of_watchdog_impl}
+Dal punto di vista dello sviluppatore, una funzione impacchettata con \texttt{of-watchdog} si presenta come un server HTTP autonomo responsabile di intestazioni, decodifica del payload, logica di risposta e codice di stato HTTP. L'esempio Python Flask seguente mostra la separazione delle porte tra server applicativo (\texttt{5000}) e reverse proxy \texttt{of-watchdog} (\texttt{8080}):
 
-Un esempio canonico di funzione realizzata mediante il micro-framework Python Flask illustra la semplicità del modello:
-
-\begin{lstlisting}[language=python, caption={Implementazione di una funzione compatibile con of-watchdog tramite Flask.}]
+\begin{lstlisting}[language=python, caption={Implementazione di una funzione compatibile con \texttt{of-watchdog} tramite Flask (upstream sulla porta \texttt{5000}, con \texttt{upstream\_url=http://127.0.0.1:5000}).}]
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
@@ -1237,21 +1116,15 @@ def handle_request():
     return jsonify({"message": f"Hello, {name}"})
 
 if __name__ == '__main__':
-    # Il server ascolta sulla porta interna predefinita configurata nel Dockerfile
-    app.run(host='0.0.0.0', port=8080)
+    # Porta interna distinta dalla 8080 esposta da of-watchdog nel container
+    app.run(host='127.0.0.1', port=5000)
 \end{lstlisting}
 
-Una volta codificata la funzione, il ciclo di rilascio viene automatizzato dallo strumento da riga di comando ufficiale, la \texttt{faas-cli}. Le fasi operative prevedono:
-\begin{enumerate}
-    \item \texttt{faas-cli build}: legge il file di configurazione (\texttt{stack.yml}) e genera localmente l'immagine Docker invocando la build multi-stage definita dal template selezionato.
-    \item \texttt{faas-cli push}: invia l'immagine compilata a un registro remoto accessibile dal cluster di esecuzione (ad esempio Docker Hub, Quay o un registro privato aziendale).
-    \item \texttt{faas-cli deploy}: contatta l'API Gateway di OpenFaaS comunicando i metadati della funzione (riferimento all'immagine, etichette di scaling, variabili d'ambiente e vincoli di schedulazione), innescando la creazione dei manifesti di Deployment su Kubernetes.
-\end{enumerate}
-Per velocizzare le fasi di test e continuous delivery, il comando:
+Una volta codificata la funzione, il rilascio segue la sequenza \texttt{build}--\texttt{push}--\texttt{deploy} basata su \texttt{stack.yml} già descritta nella Sezione~\ref{subsec:faas_cli_lifecycle} (con build \emph{multi-stage} del template verso un registro remoto come Docker Hub, Quay o un registry privato). Per velocizzare le fasi di test e \emph{continuous delivery}, il comando:
 \begin{lstlisting}[language=bash]
 faas-cli up
 \end{lstlisting}
-concatena ed esegue atomicamente l'intera sequenza \emph{build-push-deploy}. Questo disaccoppiamento basato su container OCI garantisce a OpenFaaS una completa agnolicità rispetto al linguaggio di programmazione, superando le rigide restrizioni dei motori FaaS proprietari vincolati a runtime proprietari.
+concatena ed esegue atomicamente l'intera sequenza \emph{build-push-deploy}. Questo disaccoppiamento basato su container OCI garantisce a OpenFaaS una completa agnosticità rispetto al linguaggio di programmazione, superando le restrizioni dei motori FaaS proprietari vincolati a specifici runtime.
 
 \newpage
 
@@ -1268,7 +1141,7 @@ Il ciclo operativo di base di un connettore si articola in tre fasi distinte:
 \begin{enumerate}
     \item \textbf{Sottoscrizione (\emph{Subscription})}: il connettore stabilisce una connessione persistente verso il broker di messaggistica esterno (ad esempio un cluster Apache Kafka, un broker MQTT o una coda SQS) e si iscrive ai canali o argomenti (\emph{topic}) di interesse.
     \item \textbf{Ascolto (\emph{Listening})}: il componente rimane in attesa di eventi o pacchetti in arrivo sulla sorgente, gestendo autonomamente le conferme di ricezione (\emph{acknowledgement}), i meccanismi di polling e i retry a livello di trasporto.
-    \item \textbf{Inoltro (\emph{Send / Invocation})}: alla ricezione di un messaggio, il connettore estrae il payload utile (\emph{value}) e formula una richiesta HTTP verso l'endpoint \texttt{/function/<nome-funzione>} del Gateway di OpenFaaS, attivando l'esecuzione della funzione corrispondente.
+    \item \textbf{Inoltro (\emph{Send / Invocation})}: alla ricezione di un messaggio, il connettore estrae il payload utile (\emph{value}) e formula una richiesta HTTP verso l'endpoint \texttt{/function/\textless nome-funzione\textgreater} del Gateway di OpenFaaS, attivando l'esecuzione della funzione corrispondente.
 \end{enumerate}
 
 Questo approccio presenta vantaggi progettuali decisivi:
@@ -1280,7 +1153,7 @@ Questo approccio presenta vantaggi progettuali decisivi:
 \subsection{Tassonomia Dei Connettori Principali}
 L'ecosistema OpenFaaS mette a disposizione connettori modulari per i principali paradigmi di messaggistica e integrazione:
 \begin{itemize}
-    \item \textbf{NATS Streaming Connector}: basato sull'architettura NATS (broker ultra-leggero nativo del mondo cloud-native), è ideale per scenari di elaborazione eventi asincroni scalabili, architetture IoT e microservizi reattivi a bassissima latenza. Un esempio tipico è un sensore che pubblica rilevazioni telemetriche sul canale \texttt{sensor-data}; il connettore intercetta il messaggio e invoca la relativa pipeline di sanitizzazione.
+    \item \textbf{NATS JetStream Connector} (\emph{in precedenza NATS Streaming Connector}): basato sull'architettura NATS (broker ultra-leggero nativo del mondo cloud-native), è ideale per scenari di elaborazione eventi asincroni scalabili, architetture IoT e microservizi reattivi a bassissima latenza. Un esempio tipico è un sensore che pubblica rilevazioni telemetriche sul canale \texttt{sensor-data}; il connettore intercetta il messaggio e invoca la relativa pipeline di sanitizzazione.
     \item \textbf{Apache Kafka Connector}: progettato per l'elaborazione distribuita di flussi di dati ad altissimo throughput e volumi massivi in tempo reale (ad esempio ingestione di stream di log applicativi \texttt{app-logs}, analytics e tracciamento clickstream).
     \item \textbf{MQTT Connector}: si interfaccia con il protocollo MQTT (\emph{Message Queuing Telemetry Transport}), standard de facto per l'Internet of Things e la sensoristica remota a basso consumo energetico. Permette, ad esempio, a una sonda termica di pubblicare su un topic \texttt{temperature}, scatenando funzioni di analisi predittiva.
     \item \textbf{Cron Connector}: agisce come un pianificatore temporale integrato, scatenando le funzioni sulla base di espressioni schedulate (ad esempio ogni minuto, ogni ora, o giornalmente alle ore 02:00 per la generazione di report e il cleanup di tabelle).
@@ -1292,17 +1165,8 @@ L'ecosistema OpenFaaS mette a disposizione connettori modulari per i principali 
 \subsection{Approfondimento: Integrazione Con Apache Kafka E Il connector-sdk}
 Per comprendere nel dettaglio il meccanismo di instradamento degli eventi, è opportuno analizzare l'interazione con un cluster \textbf{Apache Kafka}.
 
-\subsubsection{Richiamo Dei Concetti Fondamentali Di Apache Kafka}
-Kafka è una piattaforma di streaming distribuito basata sul paradigma log ad alte prestazioni:
-\begin{itemize}[noitemsep]
-    \item \textbf{Producer}: entità applicativa che pubblica record sui topic di Kafka.
-    \item \textbf{Broker}: nodo server del cluster Kafka che memorizza i dati e serve i consumatori.
-    \item \textbf{Topic}: canale logico di categorizzazione dei messaggi (es. \texttt{signup}, \texttt{payment}, \texttt{orders}).
-    \item \textbf{Partition}: unità fondamentale di memorizzazione e parallelismo. Ciascun topic è suddiviso in una o più partizioni distribuite sui diversi broker.
-    \item \textbf{Consumer e Consumer Group}: entità che leggono i messaggi scorrendo le partizioni. I membri di un gruppo si spartiscono le partizioni in modo trasparente e bilanciato.
-    \item \textbf{Offset}: identificatore numerico progressivo e immutabile che traccia l'esatta posizione del consumatore all'interno di una partizione. A differenza delle code tradizionali, i messaggi non vengono cancellati dopo la lettura, ma conservati per un periodo configurabile (\emph{retention period}, es. 7 giorni), permettendo a nuovi connettori o servizi di rielaborare la serie storica.
-\end{itemize}
-
+\subsubsection{Integrazione Con Apache Kafka: Richiamo Essenziale}
+Come analizzato nella dispensa \emph{2.2) Cloud Computing} (architetture di ingestion e streaming distribuito) e nella dispensa \emph{2.1) Cloud Computing} (pattern Pub/Sub e \emph{Dead Letter Queue}), Apache Kafka organizza i record pubblicati dai \emph{Producer} sui \emph{Broker} in canali logici (\emph{Topic}, es. \texttt{signup}, \texttt{payment}, \texttt{orders}) suddivisi in \emph{Partition} per il parallelismo. I \emph{Consumer} appartenenti a un medesimo \emph{Consumer Group} si ripartiscono le partizioni e tracciano la posizione tramite un \emph{Offset} numerico progressivo; grazie al \emph{retention period} configurabile (es. 7 giorni), i messaggi non vengono eliminati dopo la lettura ma restano disponibili per essere rielaborati anche da nuovi connettori o funzioni.
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_watchdog_connectors_autoscaling.pdf"] Architettura di dettaglio del Kafka Connector e OpenFaaS: query a /system/functions, costruzione della Function Map e invocazione di /function/email-welcome tramite Gateway — Slide 12 / Pagina 12 del PDF
 
 \subsubsection{Dinamica Di Risoluzione Dei Topic E connector-sdk}
@@ -1310,59 +1174,62 @@ Il connettore di Kafka viene realizzato sfruttando il \textbf{connector-sdk}, un
 \begin{enumerate}
     \item All'avvio e a intervalli periodici prefissati, il connettore interroga l'endpoint di sistema del Gateway:
     \begin{lstlisting}[language=bash]
-    GET /system/functions
+GET /system/functions
     \end{lstlisting}
     \item L'endpoint restituisce la lista di tutte le funzioni attive nel cluster, corredate dai rispettivi metadati ed etichette (\textbf{annotations}). Quando una funzione viene rilasciata, essa definisce nel proprio descrittore (\texttt{stack.yml}) a quale topic desidera essere associata:
     \begin{lstlisting}[language=yaml]
-    functions:
-      email-welcome:
-        image: openfaas/email-welcome:latest
-        annotations:
-          topic: signup
+functions:
+  email-welcome:
+    image: openfaas/email-welcome:latest
+    annotations:
+      topic: signup
     \end{lstlisting}
+    {\footnotesize\emph{Nota}: estratto illustrativo di \texttt{stack.yml} (campi \texttt{lang:}/\texttt{provider:} omessi per brevità e tag \texttt{:latest} mantenuto a scopo didattico).}
     \item Il \texttt{connector-sdk} compila in memoria una tabella di lookup dinamica (\textbf{Function Map}) associando le chiavi dei topic agli endpoint delle funzioni (es. il topic \texttt{signup} punta a \texttt{email-welcome}, mentre un topic di fatturazione punterebbe a \texttt{billing-audit}).
     \item Quando un Producer Kafka pubblica sulla partizione del topic \texttt{signup} il messaggio JSON:
     \begin{lstlisting}[language=json]
-    {"userid": 1013}
+{"userid": 1013}
     \end{lstlisting}
     il \texttt{kafka-connector} (agendo come regolare Kafka Consumer all'interno del proprio gruppo) esegue il polling del messaggio.
     \item Il connettore consulta la Function Map, individua che per \texttt{signup} è registrata la funzione \texttt{email-welcome}, ed effettua la chiamata HTTP POST verso il Gateway:
     \begin{lstlisting}[language=bash]
-    POST /function/email-welcome HTTP/1.1
-    Host: gateway:8080
-    Content-Type: application/json
+POST /function/email-welcome HTTP/1.1
+Host: gateway:8080
+Content-Type: application/json
 
-    {"userid": 1013}
+{"userid": 1013}
     \end{lstlisting}
 \end{enumerate}
 
 Grazie a questo design, l'unica responsabilità del codice specifico del connettore è interfacciare il driver di ricezione della coda; tutta la logica di tracciamento, mapping delle funzioni e dispatch HTTP è interamente gestita dal framework condiviso.
 
+
 \newpage
 
 \section{Meccanismi E Strategie Di Autoscaling In OpenFaaS}
+\label{sec:autoscaling}
 
 \subsection{Architettura Di Rilevamento E Decisione: Prometheus Ed Alertmanager}
 Una delle proprietà fondamentali dei sistemi Serverless è l'elasticità autonoma, ovvero la capacità di allocare e deallocare risorse a fronte di fluttuazioni nel volume di carico. In OpenFaaS, l'autoscaling unisce i meccanismi dell'ecosistema Kubernetes con euristiche applicative a grana fine basate su metriche in tempo reale.
 
 L'architettura comprende:
 \begin{itemize}[noitemsep]
-    \item \textbf{Prometheus}: effettua costantemente lo \emph{scraping} delle metriche operative esposte dal Gateway e dai singoli watchdog (latenza, richieste al secondo, richieste in volo, errori).
+    \item \textbf{Prometheus}: effettua costantemente lo \emph{scraping} delle metriche operative esposte dal Gateway e dai singoli watchdog (latenza, richieste al secondo, richieste in volo, errori; cfr. dispensa \emph{2.2) Cloud Computing}).
     \item \textbf{Alertmanager}: riceve regole di allerta da Prometheus; quando una metrica supera una determinata soglia preimpostata per un intervallo di valutazione stabilito, spara un evento di allerta.
     \item \textbf{faas-netes}: operatore e runtime controller che traduce le direttive di OpenFaaS in entità Kubernetes (\emph{Deployments}, \emph{Pods}, \emph{Services}).
 \end{itemize}
 
 A livello implementativo, OpenFaaS supporta due canali di autoscaling complementari:
 \begin{enumerate}
-    \item \textbf{Kubernetes Horizontal Pod Autoscaler (HPA)}: delega l'autoscaling direttamente alle API native di Kubernetes sulla base dell'utilizzo medio di CPU, memoria o Custom Metrics.
-    \item \textbf{Logica Interna Di OpenFaaS (Prometheus/Alertmanager e Queue-Worker)}: in modalità asincrona, il sistema monitora la profondità della coda dei messaggi (in NATS o Kafka) e adatta tempestivamente il numero di \emph{queue-worker} e repliche per assorbire carichi di lavoro caratterizzati da forti raffiche (\emph{bursty traffic}).
+    \item \textbf{Kubernetes Horizontal Pod Autoscaler (HPA)}: delega l'autoscaling alle API native di Kubernetes su CPU, memoria o Custom Metrics (cfr. Pipeline e formula HPA nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}).
+    \item \textbf{Logica Interna Di OpenFaaS (Prometheus/Alertmanager e Queue-Worker)}: in modalità asincrona, il sistema monitora la profondità della coda dei messaggi (in NATS JetStream o Kafka) e adatta tempestivamente il numero di \emph{queue-worker} e repliche per assorbire carichi di lavoro caratterizzati da forti raffiche (\emph{bursty traffic}).
 \end{enumerate}
 
 La gestione delle repliche viene vincolata per ciascuna funzione mediante etichette dedicate (\emph{labels}):
 \begin{itemize}[noitemsep]
     \item \texttt{com.openfaas.scale.min}: definisce il numero minimo di repliche garantite attive (valore di default: $1$).
     \item \texttt{com.openfaas.scale.max}: imposta il limite superiore insuperabile di pod istanziabili.
-    \item \texttt{com.openfaas.scale.factor}: specifica la percentuale di incremento o decremento delle repliche ad ogni emissione di un allarme da parte dell'Alertmanager (default: $20\%$, configurabile nell'intervallo $[0, 100]$).
+    \item \texttt{com.openfaas.scale.factor}: specifica la percentuale rispetto al massimo (\texttt{scale.max}) di incremento delle repliche quando scatta l'allarme di carico di Alertmanager (default: $20\%$, configurabile in $[0, 100]$). Quando l'allarme rientra, l'autoscaler basato su Alertmanager riporta la funzione a \texttt{com.openfaas.scale.min} anziché decrementare a passi di \texttt{scale.factor}.
 \end{itemize}
 
 \subsection{Modalità Di Scaling Avanzate: Capacity, RPS, CPU}
@@ -1400,6 +1267,7 @@ Il parametro $\rho_{\text{target}}$ funge da moltiplicatore della tolleranza di 
     \item Un valore \textbf{basso} di $\rho_{\text{target}}$ (es. $0.7$) riduce fittiziamente la capacità nominale del pod, forzando una scalatura \textbf{anticipata, più reattiva e sensibile} ai picchi.
     \item Un valore \textbf{alto} di $\rho_{\text{target}}$ (prossimo a $1.0$) rende la scalatura più \textbf{conservativa}, massimizzando lo sfruttamento delle risorse esistenti prima di allocare nuovi pod.
 \end{itemize}
+Si noti che algebricamente $N_{\text{ready}} \cdot \bar{L}_{\text{pod}} = L_{\text{total}}$, e che nella pratica il valore effettivo viene sempre vincolato all'intervallo $[N_{\min}, N_{\max}]$ fissato da \texttt{com.openfaas.scale.min} e \texttt{com.openfaas.scale.max}.
 
 \subsection{Esempi Numerici Svolti}
 
@@ -1433,11 +1301,11 @@ Ricalcolo del numero di repliche necessarie:
     N_{\text{desired}} &= \left\lceil 3 \times \left( \frac{8.33}{5 \times 1.0} \right) \right\rceil \\
     &= \lceil 3 \times 1.666 \rceil = \lceil 4.998 \rceil = 5\text{ repliche}.
 \end{align*}
-Il sistema scala a 5 istanze.
+(Usando la frazione esatta $\bar{L}_{\text{pod}} = \frac{25}{3}$, si ottiene esattamente $3 \times \frac{25/3}{5} = 5$.) Il sistema scala dunque a 5 istanze.
 
 Successivamente, il traffico cessa completamente, portando il carico a $L_{\text{total}} = 0$:
 \begin{equation*}
-    \bar{L}_{\text{pod}} = \frac{0}{3} = 0 \implies N_{\text{desired}} = \left\lceil 3 \times \left( \frac{0}{5} \right) \right\rceil = 0.
+    \bar{L}_{\text{pod}} = \frac{0}{5} = 0 \implies N_{\text{desired}} = \left\lceil 5 \times \left( \frac{0}{5} \right) \right\rceil = 0.
 \end{equation*}
 Tuttavia, poiché è impostato un limite minimo di funzionamento (\texttt{com.openfaas.scale.min = 1}), il sistema non azzera l'allocazione, ma esegue un \emph{scale-down} controllato riportando le repliche al valore soglia:
 \begin{equation*}
@@ -1461,6 +1329,7 @@ Sostituendo i valori nella formula:
 In questo scenario, sebbene il carico ($90$) sia nominalmente inferiore alla capacità teorica del singolo pod ($100$), l'autoscaler assegna cautelativamente una seconda replica in virtù del fattore di sensibilità, prevenendo l'intasamento della coda.
 
 \subsection{Lo Scale-To-Zero Ed Il Fenomeno Del Cold Start}
+\label{subsec:scale_to_zero}
 Nelle installazioni a risorse limitate o in ambienti Public Cloud in cui il billing è strettamente legato al consumo orario dei nodi, la possibilità di scalare a zero repliche (\textbf{Scale to Zero}) in assenza di traffico rappresenta un meccanismo chiave di ottimizzazione dei costi.
 
 Tuttavia, l'attivazione di una funzione quando non vi sono pod pronti comporta l'insorgenza della latenza di primo avvio, nota come \textbf{Cold Start}. Il Cold Start si compone fisicamente delle seguenti fasi sequenziali:
@@ -1474,11 +1343,14 @@ Tuttavia, l'attivazione di una funzione quando non vi sono pod pronti comporta l
 
 Per mitigare l'impatto del Cold Start senza rinunciare ai vantaggi dello Scale-to-Zero, si adottano le seguenti contromisure architetturali:
 \begin{itemize}[noitemsep]
-    \item \textbf{Mantenimento di almeno una replica attiva}: per servizi critici o ad alta reattività, si imposta \texttt{com.openfaas.scale.min >= 1}, evitando a priori la disattivazione totale.
-    \item \textbf{Invocazione Asincrona}: instradando le chiamate non tempo-sensibili attraverso la coda interna (NATS Streaming), il client riceve istantaneamente una risposta \texttt{202 Accepted} e il ritardo di avvio viene disaccoppiato dall'esperienza utente.
+    \item \textbf{Mantenimento di almeno una replica attiva}: per servizi critici o ad alta reattività, si imposta \texttt{com.openfaas.scale.min $\geq$ 1}, evitando a priori la disattivazione totale.
+    \item \textbf{Invocazione Asincrona}: instradando le chiamate non tempo-sensibili attraverso la coda interna (NATS JetStream), il client riceve istantaneamente una risposta \texttt{202 Accepted} e il ritardo di avvio viene disaccoppiato dall'esperienza utente.
     \item \textbf{Pre-pulling delle immagini}: pre-caricamento delle immagini Docker su ciascun nodo worker tramite DaemonSet per eliminare il costo di rete del download.
     \item \textbf{Ottimizzazione dei Probe}: configurazione dei controlli di \emph{Liveness} e \emph{Readiness} di Kubernetes con cadenza più aggressiva (\emph{faster cadence}, es. intervalli di polling nell'ordine dei $500\text{ ms}$).
     \item \textbf{Dimensionamento dei Timeout di Inattività}: lo scale-down a zero deve intervenire solo dopo un intervallo di inattività prolungato. La regola euristica consigliata consiste nell'impostare l'inattività minima prima dello spegnimento ad almeno $2\times$ il valore del massimo timeout applicativo configurato.
 \end{itemize}
+
+
+\paragraph{Collegamento Alla Teoria Delle Code:} Dal punto di vista modellistico, il comportamento elastico ideale di una piattaforma serverless a risorse virtualmente illimitate è rappresentato dalla coda $M/M/\infty$, mentre la gestione di un pool finito di $m$ repliche con attesa in coda corrisponde al modello $M/M/m$ (formula di Erlang-C), entrambi trattati nella dispensa \emph{4) Processi Markoviani E Teoria Delle Code}.
 
 \end{document}

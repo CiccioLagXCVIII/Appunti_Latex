@@ -172,28 +172,18 @@
 
 % AA Metadati Del Documento
 \title{3.2) Kubernetes Journey}
-
+\author{Francesco Lo Verde (su dispensa di laboratorio di Gianluca Reali, v. 2026)}
 \date{\today}
-
-\author{Francesco Lo Verde}
 \widowpenalty=10000
 \clubpenalty=10000
 \begin{document}
-% AA Parte 1
-% --- Pagina 1 ---
-
-\title{\textbf{Kubernetes Journey}}
-\author{Gianluca Reali}
-\date{v. 2026}
 
 {\centering
 \LARGE\textbf{Kubernetes Journey}\par
 \vspace{0.5em}
-\large Gianluca Reali\par
+\large Dispensa di laboratorio (orig. Gianluca Reali, v. 2026)\par
 \vspace{0.3em}
 \normalsize Per i miei studenti\par
-\vspace{0.3em}
-v. 2026\par
 }
 
 \vspace{1.5em}
@@ -229,10 +219,7 @@ La rete NAT kubernetes è mostrata di seguito:
 % Pulsanti: Applica | Ripristina
 % Riquadro evidenziato: PRESTARE ATTENZIONE A SELEZIONARE Reti con NAT
 
-\begin{figure}[H]
-\centering
-\caption{Rete NAT creata in VirtualBox ed utilizzata}
-\end{figure}
+{\footnotesize\emph{Nota figura}: rete NAT \texttt{kubernetes} (\texttt{192.168.43.0/24}, DHCP abilitato) configurata in VirtualBox come riportato nel commento architetturale sopra.}
 
 In ciascuna VM, modificare il file \texttt{/etc/netplan/01-network-manager-all.yaml}, configurando gli indirizzi IP (\texttt{192.168.43.10/24} nel nodo Master e \texttt{192.168.43.11/24} nel nodo worker), come nel seguente esempio:
 
@@ -240,11 +227,6 @@ In ciascuna VM, modificare il file \texttt{/etc/netplan/01-network-manager-all.y
 network:
  version: 2
  renderer: NetworkManager
-\end{lstlisting}
-
-% --- Pagina 2 ---
-
-\begin{lstlisting}[language=yaml]
  ethernets:
   enp0s3:
    dhcp4: no
@@ -256,11 +238,11 @@ network:
     addresses: [8.8.8.8, 8.8.4.4]
 \end{lstlisting}
 
-Rimuovere o rinominare il file \texttt{/etc/netplan/50-cloud-init.yaml.bak} (se presente)
+Rinominare o rimuovere il file \texttt{/etc/netplan/50-cloud-init.yaml} (se presente), quindi applicare la configurazione:
 
 \begin{lstlisting}[language=bash]
 $ sudo mv /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.bak
-$ sudo netplan try (or sudo netplan apply)
+$ sudo netplan try   # in alternativa: sudo netplan apply
 \end{lstlisting}
 
 Se si desidera utilizzare l'opzione ``appunti condivisi'' (shared clipboard), ricordarsi di configurare l'interfaccia di rete virtuale della VM per operare in modalità promiscua.
@@ -286,6 +268,7 @@ node2
 \end{lstlisting}
 
 \subsection{Guida all'installazione del cluster Kubernetes tramite Kubespray}
+\label{subsec:kubespray_install}
 
 Successivamente, creare le chiavi su entrambi gli host per consentire la connessione senza password tramite una coppia di chiavi pubblica/privata. Eseguire il seguente comando su entrambe le VM per installare il server SSH.
 
@@ -300,8 +283,6 @@ $ ssh-keygen -t rsa
 \end{lstlisting}
 
 Non digitare alcuna password, altrimenti il comportamento passwordless risulterebbe impossibile.
-
-% --- Pagina 3 ---
 
 Dopo la generazione, è necessario far scambiare la chiave pubblica tra gli host. Copiare la chiave pubblica su tutti i nodi del cluster (incluso il nodo Master (node1), poiché Ansible effettuerà una connessione SSH anche con localhost). Su entrambi gli host, eseguire i seguenti comandi:
 
@@ -320,11 +301,12 @@ Durante l'esecuzione del playbook, Ansible richiede i privilegi di root. Oltre a
 Dopo la riga \texttt{\%sudo ALL=(ALL:ALL) ALL} inserire
 
 \begin{lstlisting}
-root ALL=(ALL) NOPASSWD: ALL (this is probably overkill, but the root operation of Ansible could use it)
+# Nota: la prima riga potrebbe essere superflua, ma le operazioni root di Ansible possono richiederla
+root ALL=(ALL) NOPASSWD: ALL
 vncc ALL=(ALL) NOPASSWD: ALL
 \end{lstlisting}
 
-Verificare la presenza di file nella directory \texttt{/etc/sudoers.d/} che potrebbero sovrascrivere le regole appena inserite. Ad esempio, in Lubuntu è necessario rimuovere il file con \texttt{rm 10-installer}.
+Verificare la presenza di file nella directory \texttt{/etc/sudoers.d/} che potrebbero sovrascrivere le regole appena inserite. Ad esempio, in Lubuntu è necessario rimuovere il file con \texttt{sudo rm /etc/sudoers.d/10-installer}.
 
 Infine, è necessario installare Python su tutti i nodi, poiché Ansible lo richiede:
 
@@ -335,7 +317,7 @@ $ sudo pip3 install --upgrade pip
 
 Ora è possibile verificare la versione con \texttt{pip --version}
 
-Kubespray è uno strumento che automatizza l'installazione di Kubernetes e del cluster tramite un playbook Ansible. Come primo passo, scaricare il repository da GitHub.
+Come introdotto nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti} (sezione \emph{Kubeadm vs Kubespray}), Kubespray automatizza l'installazione di Kubernetes tramite playbook Ansible. Come primo passo, scaricare il repository da GitHub.
 
 Nel nodo master è possibile scaricare Kubespray.
 
@@ -358,12 +340,10 @@ $ pip install -U -r requirements.txt
 
 Ora avviare la configurazione opportuna (\url{https://github.com/kubernetes-sigs/kubespray})
 
-% --- Pagina 4 ---
-
 Copiare la directory \texttt{inventory/sample} come \texttt{inventory/mycluster}
 
 \begin{lstlisting}[language=bash]
-$ cp -rfp inventory/sample inventory/mycluster (sample folder for this example)
+$ cp -rfp inventory/sample inventory/mycluster   # cartella di esempio
 \end{lstlisting}
 
 All'interno di mycluster, modificare il file \texttt{inventory.ini} come segue:
@@ -380,12 +360,13 @@ node2 ansible_host=192.168.43.11
 Modificare il file \texttt{inventory/mycluster/group\_vars/all/all.yml} :
 
 \begin{lstlisting}[language=yaml]
-upstream_dns_servers: ........remove #
-- 8.8.8.8
-- 8.8.4.4
+# Decommentare le righe seguenti rimuovendo il carattere '#'
+upstream_dns_servers:
+  - 8.8.8.8
+  - 8.8.4.4
 \end{lstlisting}
 
-Modificare il file \texttt{inventory/mycluster/group\_vars/k8s-cluster/k8s-cluster.yml} specificando gli IP e le subnet da utilizzare, come segue:
+Modificare il file \texttt{inventory/mycluster/group\_vars/k8s\_cluster/k8s-cluster.yml} (\emph{nota}: nelle release Kubespray precedenti alla v2.25 la directory era denominata \texttt{k8s-cluster} col trattino) specificando gli IP e le subnet da utilizzare:
 
 \begin{lstlisting}[language=yaml]
 kube_config_dir: /etc/kubernetes
@@ -408,8 +389,6 @@ Spiegazione:
 
 \texttt{kube\_service\_addresses} - Subnet per gli IP del cluster (il valore predefinito è \texttt{10.233.0.0/18}). Non deve sovrapporsi a \texttt{kube\_pods\_subnet}
 
-% --- Pagina 5 ---
-
 \texttt{kube\_pods\_subnet} - Subnet per gli IP dei Pod (il valore predefinito è \texttt{10.233.64.0/18}). Non deve sovrapporsi a \texttt{kube\_service\_addresses}.
 
 \texttt{kube\_network\_node\_prefix} - Subnet allocata per singolo nodo per gli IP dei pod. I bit rimanenti in \texttt{kube\_pods\_subnet} stabiliscono quanti \texttt{kube\_nodes} possono essere presenti nel cluster. L'impostazione di questo valore a $>$ 25 genererà un'asserzione nei playbook se la variabile \texttt{kubelet\_max\_pods} non viene anch'essa regolata di conseguenza (asserzione non applicabile a Calico, che non lo utilizza come limite rigido; vedere le dimensioni dei blocchi IP di Calico).
@@ -422,7 +401,7 @@ container_manager: containerd
 resolvconf_mode: host_resolvconf
 \end{lstlisting}
 
-Tuttavia, i Pod creati con l'opzione \texttt{hostnetwork: true}, ossia che utilizzano l'interfaccia di rete dell'host, non possono raggiungere il DNS del cluster.
+Tuttavia, i Pod creati con l'opzione \texttt{hostNetwork: true} (che condividono lo stack di rete dell'host) non raggiungono di default il DNS del cluster senza impostare \texttt{dnsPolicy: ClusterFirstWithHostNet} (cfr. dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}).
 
 Prima di eseguire il playbook, è una buona norma effettuare un reset per assicurarsi che tutto sia pulito e pronto all'uso, poiché l'esecuzione del playbook di configurazione richiede diverso tempo.
 
@@ -434,9 +413,7 @@ Prima di eseguire il playbook, è una buona norma effettuare un reset per assicu
 # And be mind it will remove the current kubernetes cluster (if it's running)!
 \end{lstlisting}
 
-Prima di utilizzare il file \texttt{reset.yml}, come descritto di seguito, apportare le seguenti modifiche nel file \texttt{inventory/mycluster/group\_vars/k8s-cluster/k8s-cluster.yml}:
-
-rimuovere la ``v'' nella variabile ``\texttt{kube\_version = v1.32.2}'' (sembra che non ce ne sia bisogno)
+Prima di eseguire \texttt{reset.yml}, verificare in \texttt{inventory/mycluster/group\_vars/k8s\_cluster/k8s-cluster.yml} il formato YAML della versione Kubernetes (usare \texttt{:}, non \texttt{=}): ad esempio \texttt{kube\_version: "1.32.2"} (rimuovendo l'eventuale prefisso ``\texttt{v}'' se non richiesto dalla release Kubespray utilizzata).
 
 ora connettersi via SSH reciprocamente (\texttt{ssh node1} dal worker, \texttt{ssh node2} dal master) e rispondere yes. Quindi uscire da entrambe le connessioni.
 
@@ -454,8 +431,6 @@ $ ansible-playbook -i inventory/mycluster/inventory.ini --become --become-user=r
 
 Una volta completata l'installazione, è necessario installare kubectl sul nodo master per gestire il cluster come segue:
 
-% --- Pagina 6 ---
-
 \begin{lstlisting}[language=bash]
 $ sudo snap install kubectl --classic
 \end{lstlisting}
@@ -471,7 +446,7 @@ Per utilizzarlo come utente vncc, procedere secondo la seguente procedura:
 Dalla directory home, creare una directory nascosta kube:
 
 \begin{lstlisting}[language=bash]
-$ mkdir .kube
+$ mkdir -p $HOME/.kube
 $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 \end{lstlisting}
@@ -484,7 +459,7 @@ $ kubectl get nodes
 
 \subsection{Implementazione di un servizio di esempio}
 
-Creare il seguente file manifesto YAML ed effettuarne il deploy utilizzando \texttt{Kubectl create -f <filename>}:
+Creare il seguente file manifesto YAML ed effettuarne il deploy utilizzando \texttt{kubectl create -f \textless filename\textgreater}:
 
 \begin{lstlisting}[language=yaml]
 apiVersion: apps/v1
@@ -517,11 +492,6 @@ spec:
   type: NodePort
   #type: ExternalName
   #externalName: cname.dns
-\end{lstlisting}
-
-% --- Pagina 7 ---
-
-\begin{lstlisting}[language=yaml]
   selector:
     app: proxy
   ports:
@@ -548,12 +518,12 @@ spec:
           service:
             name: nginx-service
             port:
-              number: 80
+              number: 8080   # deve coincidere con la port del Service nginx-service
 \end{lstlisting}
 
-Verificare quanto creato e commentarlo. Perché il servizio risponde da node1 a \texttt{curl 192.168.43.11:30007} e a \texttt{curl <cluster\_IP>:8080}? Perché il nodo apre la NodePort sull'interfaccia ``fisica'', mentre il pod è raggiungibile dall'interno del cluster tramite il cluster\_IP.
+Verificare quanto creato e commentarlo. Perché il servizio risponde da node1 a \texttt{curl 192.168.43.11:30007} e a \texttt{curl \textless cluster\_IP\textgreater:8080}? Perché il nodo apre la \texttt{NodePort} sull'interfaccia ``fisica'', mentre il servizio è raggiungibile dall'interno del cluster tramite il \texttt{ClusterIP}. \emph{Nota}: la risorsa \texttt{nginx-ingress} richiede un Ingress Controller installato (con relativo \texttt{ingressClassName}), configurato nella Sezione~\ref{sec:ingress_lab}.
 
-\subsection{Deployment della UI della Kubernetes Dashboard}
+\subsection{Deployment della UI del cluster: Headlamp (sostituto di Kubernetes Dashboard)}
 
 Il progetto Kubernetes Dashboard è stato archiviato e non è più mantenuto attivamente. Per le nuove installazioni, la documentazione ufficiale di Kubernetes raccomanda di utilizzare \textbf{Headlamp}
 
@@ -570,11 +540,6 @@ $ helm upgrade --install headlamp headlamp/headlamp --namespace headlamp --creat
 Release "headlamp" does not exist. Installing it now.
 NAME: headlamp
 LAST DEPLOYED: Tue Apr 14 15:19:19 2026
-\end{lstlisting}
-
-% --- Pagina 8 ---
-
-\begin{lstlisting}
 NAMESPACE: headlamp
 STATUS: deployed
 REVISION: 1
@@ -590,9 +555,7 @@ NOTES:
  kubectl create token headlamp --namespace headlamp
 \end{lstlisting}
 
-Il primo comando blocca la shell per il port forwarding. Per eseguire il secondo comando aprire un'altra shell, ottenere il token e utilizzarlo nell'interfaccia web. Utilizzando i due comandi sopra indicati, la seguente interfaccia viene aperta su \texttt{http://localhost:8080}
-
-% --- Pagina 9 ---
+Il primo comando blocca la shell per il port forwarding. Per eseguire il secondo comando aprire un'altra shell, ottenere il token e utilizzarlo nell'interfaccia web. Utilizzando i due comandi sopra indicati, l'interfaccia web viene aperta su \texttt{http://localhost:8080}. \emph{Attenzione}: anche il Gateway di OpenFaaS usa la porta locale \texttt{8080}; terminare questo \texttt{port-forward} (o rimappare a \texttt{8081:4466}) prima di esporre OpenFaaS.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Kubernetes_Journey.pdf"] Schermata del terminale con esecuzione di port-forward e creazione del token per Headlamp, affiancata dalla dashboard web di Headlamp (Overview del cluster) — Pagina 9 del PDF
 % Testo presente nell'immagine (Terminale superiore):
@@ -611,7 +574,7 @@ Il primo comando blocca la shell per il port forwarding. Per eseguire il secondo
 % CPU: 0%, Memory: 0% 19.31 GB, Pods: 14/14 Requested 100.0%, Nodes: 2/2 Ready 100.0%
 % Events / Only warnings (10)
 
-\subsection{HorizontalPODAutoscaler}
+\subsection{Metrics Server e laboratorio Horizontal Pod Autoscaler (HPA)}
 
 La prima cosa da fare è la creazione del metrics server. Per prima cosa scaricare il seguente manifesto:
 
@@ -623,25 +586,24 @@ Aprire il file e inserire la seguente riga:
 
 \begin{lstlisting}[language=yaml]
 apiVersion: apps/v1
-k8s-app: metrics-server
-name: metrics-server
-namespace: kube-system
+kind: Deployment
+metadata:
+  labels:
+    k8s-app: metrics-server
+  name: metrics-server
+  namespace: kube-system
 spec:
-\end{lstlisting}
-
-% --- Pagina 10 ---
-
-\begin{lstlisting}[language=yaml]
-... skipped ...
-spec:
-  containers:
-  - args:
-    - --cert-dir=/tmp
-    - --secure-port=10250
-    - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
-    - --kubelet-use-node-status-port
-    - --metric-resolution=15s
-    - --kubelet-insecure-tls        # ADD THIS
+  template:
+    spec:
+      containers:
+      - name: metrics-server
+        args:
+        - --cert-dir=/tmp
+        - --secure-port=10250
+        - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+        - --kubelet-use-node-status-port
+        - --metric-resolution=15s
+        - --kubelet-insecure-tls    # ADD THIS
 \end{lstlisting}
 
 Ora creare il metrics server, come segue
@@ -655,7 +617,7 @@ Verificare che tutti i Pod siano in esecuzione.
 Ora facciamo uso dell'HPA. Ho adattato la documentazione disponibile all'indirizzo:
 \url{https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/}
 
-Un HorizontalPodAutoscaler (in breve HPA) aggiorna automaticamente una risorsa di carico di lavoro (come un Deployment o uno StatefulSet), con l'obiettivo di scalare automaticamente il carico di lavoro per adeguarlo alla domanda.
+Per la teoria, la \emph{Resource Metrics Pipeline} e la formula di dimensionamento HPA si rimanda alla dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti} (sezione \emph{HPA}). Qui si esegue il laboratorio pratico con \texttt{php-apache}.
 
 Per dimostrare un HorizontalPodAutoscaler, si avvierà prima un Deployment che esegue un container utilizzando l'immagine \texttt{hpa-example}, esponendolo come Service tramite il seguente manifesto:
 
@@ -691,18 +653,13 @@ metadata:
   labels:
     run: php-apache
 spec:
-\end{lstlisting}
-
-% --- Pagina 11 ---
-
-\begin{lstlisting}[language=yaml]
   ports:
   - port: 80
   selector:
     run: php-apache
 \end{lstlisting}
 
-Ora, se il server è in esecuzione, creare l'autoscaler utilizzando il seguente manifesto, \texttt{kubectl apply -f ./<filename>}:
+Ora, se il server è in esecuzione, creare l'autoscaler utilizzando il seguente manifesto, \texttt{kubectl apply -f ./\textless filename\textgreater}:
 
 \begin{lstlisting}[language=yaml]
 apiVersion: autoscaling/v2
@@ -734,20 +691,15 @@ Successivamente, osservare come l'autoscaler reagisce all'aumento di carico. Per
 $ kubectl run -i --tty load-generator --rm --image=busybox:1.28 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"
 \end{lstlisting}
 
-Questo comando crea un Pod che sovraccarica il Deployment. Ora verificare i Pod attivi. Si dovrebbero vedere le repliche create.
+Questo comando crea un Pod che sovraccarica il Deployment (\emph{nota}: il tag \texttt{busybox:1.28} è storico e mantenuto per coerenza col laboratorio). Ora verificare i Pod attivi per osservare la creazione delle repliche.
 
-\section{Funzionalità aggiuntive:}
+\section{Add-on aggiuntivi tramite Kubespray (Storage, cert-manager, Metrics Server)}
 
 Modificare \texttt{\textasciitilde/kubespray/inventory/mycluster/group\_vars/k8s\_cluster/addons.yml} per abilitare il local volume provisioner in modo da poter utilizzare i volumi persistenti e il cert manager per poter in seguito effettuare automaticamente il provisioning dei certificati SSL:
 
 \begin{lstlisting}[language=yaml]
 # Enable local volume provisioner for persistent storage
 local_volume_provisioner_enabled: true
-\end{lstlisting}
-
-% --- Pagina 12 ---
-
-\begin{lstlisting}[language=yaml]
 ...
 # Enable cert-manager for automatic management of SSL certificates
 cert_manager_enabled: true
@@ -762,30 +714,29 @@ metrics_server_host_network: false
 metrics_server_replicas: 1
 \end{lstlisting}
 
-Dalla directory radice di Kubespray (\texttt{\textasciitilde/kubespray}), eseguire il playbook \texttt{cluster.yml} come fatto per l'installazione iniziale:
+Dalla directory radice di Kubespray (\texttt{\textasciitilde/kubespray}), eseguire il playbook \texttt{cluster.yml} come fatto nella Sezione~\ref{subsec:kubespray_install}:
 
 \begin{lstlisting}[language=bash]
 $ cd ~/kubespray
-# $ ansible-playbook -i inventory/mycluster/hosts.yaml -b cluster.yml (non farlo)
+# Nota: usare inventory.ini (non hosts.yaml, che non corrisponde al nostro inventario)
 $ source /home/vncc/kubespray-venv/bin/activate
 $ ansible-playbook -i inventory/mycluster/inventory.ini --become --become-user=root --private-key=~/.ssh/id_rsa cluster.yml
 \end{lstlisting}
 
 Perché funziona e non compromette nulla? I playbook di Kubespray sono strutturati per essere eseguiti più volte senza alcun effetto collaterale. Ansible analizzerà lo stato corrente del cluster, confronterà le configurazioni e installerà solo i nuovi add-on abilitati (cert-manager, local-volume-provisioner, metrics-server). I componenti che sono già presenti e funzionanti, come il cluster Kubernetes e il pod nginx, non verranno modificati.
 
-\section{Load Balancer}
+\section{Load Balancer (MetalLB)}
+\label{sec:metallb}
 
 Per abilitare \textbf{MetalLB}:
 
-\subsection*{Opzione 1 (Passare all'opzione 2)}
+\subsection{Opzione 1 — Abilitazione via Kubespray (solo riferimento; procedere con l'Opzione 2)}
 
 Nel file \texttt{\textasciitilde/kubespray/inventory/mycluster/group\_vars/k8s\_cluster/k8s-cluster.yml}
 
 \begin{lstlisting}[language=yaml]
 kube_proxy_strict_arp: true
 \end{lstlisting}
-
-% --- Pagina 13 ---
 
 Nel file \texttt{\textasciitilde/kubespray/inventory/mycluster/group\_vars/k8s\_cluster/addons.yml}
 
@@ -798,21 +749,21 @@ metallb_ip_range:
   - 192.168.1.200-192.168.1.220
 \end{lstlisting}
 
-\subsection*{Opzione 2}
+\subsection{Opzione 2 — Installazione diretta via manifest (procedura consigliata)}
 
 In alternativa (eseguire questa procedura), è possibile installare il file in un cluster già esistente come segue:
 
 Esistono tre modalità supportate per installare MetalLB: utilizzando normali manifesti Kubernetes, utilizzando Kustomize oppure utilizzando Helm. Procederemo utilizzando i manifesti.
 
-\subsubsection*{Preparazione}
+\subsubsection{Preparazione (modalità strictARP)}
 
 Se si sta utilizzando kube-proxy in modalità IPVS, a partire da Kubernetes v1.14.2 è necessario abilitare la modalità strict ARP.
 
 È possibile ottenere questo risultato modificando la configurazione di kube-proxy nel cluster corrente:
 
 \begin{lstlisting}[language=bash]
-$ kubectl edit configmap -n kube-system kube-proxy (if you like the vi editor)
-$ KUBE_EDITOR="nano" kubectl edit configmap -n kube-system kube-proxy (if you like the prefer the nano editor)
+$ kubectl edit configmap -n kube-system kube-proxy                       # editor vi
+$ KUBE_EDITOR="nano" kubectl edit configmap -n kube-system kube-proxy   # editor nano
 \end{lstlisting}
 
 e impostare:
@@ -836,11 +787,9 @@ sed -e "s/strictARP: false/strictARP: true/" | \
 kubectl diff -f - -n kube-system
 \end{lstlisting}
 
-% --- Pagina 14 ---
-
 \begin{lstlisting}[language=bash]
 # actually apply the changes, returns nonzero returncode on errors only
-ARP$ kubectl get configmap kube-proxy -n kube-system -o yaml | \
+$ kubectl get configmap kube-proxy -n kube-system -o yaml | \
 sed -e "s/strictARP: false/strictARP: true/" | \
 kubectl apply -f - -n kube-system
 \end{lstlisting}
@@ -874,7 +823,9 @@ NAME                                      DESIRED   CURRENT   READY   AGE
 replicaset.apps/controller-7d678cf54      1         1         1       37s
 \end{lstlisting}
 
-\subsubsection*{Configurazione (Vedere anche \url{https://metallb.universe.tf/configuration/})}
+\subsubsection{Configurazione di \texttt{IPAddressPool} e \texttt{L2Advertisement}}
+
+Per il riferimento ufficiale si veda \url{https://metallb.universe.tf/configuration/}.
 
 Ora creare il pool di indirizzi \texttt{ipaddresspool.yaml}, un nuovo Kind introdotto in questa versione che ha sostituito il vecchio metodo di provisioning della configurazione dell'address pool con ConfigMap:
 
@@ -882,11 +833,6 @@ Ora creare il pool di indirizzi \texttt{ipaddresspool.yaml}, un nuovo Kind intro
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
-\end{lstlisting}
-
-% --- Pagina 15 ---
-
-\begin{lstlisting}[language=yaml]
   name: default-pool
   namespace: metallb-system
 spec:
@@ -894,13 +840,11 @@ spec:
   - 192.168.1.240-192.168.1.250
 \end{lstlisting}
 
-IMPORTANTE: Assicurarsi di escludere gli indirizzi IP utilizzati dal pool di indirizzi del server DHCP della rete domestica, se presente.
+\textbf{IMPORTANTE (subnet di laboratorio):} i manifest di esempio usano \texttt{192.168.1.240-192.168.1.250} (e nell'Opzione~1 \texttt{192.168.1.200-192.168.1.220}); nella rete NAT VirtualBox di questo laboratorio (\texttt{192.168.43.0/24}) occorre sostituire il range con indirizzi liberi della \emph{stessa} sottorete (es. \texttt{192.168.43.240-192.168.43.250}), escludendo sempre il pool assegnato dal server DHCP.
 
-La modalità Layer 2 non richiede che gli IP siano associati alle interfacce di rete dei nodi worker. Funziona rispondendo direttamente alle richieste ARP sulla rete locale, fornendo l'indirizzo MAC della macchina ai client.
+A differenza dei cloud pubblici (in cui il \emph{Cloud Controller Manager} alloca e instrada nativamente l'IP esterno; cfr. dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}), in un cluster bare-metal la rete locale non conosce gli IP assegnati ai \emph{Service} di tipo \texttt{LoadBalancer}. In modalità Layer~2, MetalLB non richiede di associare tali IP alle interfacce dei worker: risponde direttamente alle richieste ARP sulla LAN (cfr. dispensa \emph{1) Ripasso Networking IP E Sicurezza}) associando l'IP scelto dall'\texttt{IPAddressPool} al MAC del nodo designato.
 
-In questo esempio collegheremo MetalLB agli indirizzi compresi tra 192.168.1.240 e 192.168.1.250 della rete domestica.
-
-A tal fine dobbiamo creare un manifesto aggiuntivo ed effettuare il provisioning di un oggetto di tipo \texttt{L2Advertisement} (anch'esso un kind introdotto di recente), utilizzando il seguente manifesto \texttt{l2advertisement.yaml}
+A tal fine si applica il manifesto \texttt{l2advertisement.yaml} (versione didattica MetalLB \texttt{v0.14.3}):
 
 \begin{lstlisting}[language=yaml]
 apiVersion: metallb.io/v1beta1
@@ -912,14 +856,6 @@ spec:
   ipAddressPools:
   - default-pool
 \end{lstlisting}
-
-Questo viene utilizzato per configurare MetalLB, il ``load balancer'' per cluster Kubernetes in ambienti bare-metal (come questo). Fondamentalmente, indica a MetalLB come ``annunciare'' gli indirizzi IP ai servizi esterni al cluster.
-
-Il file configura la modalità L2 di MetalLB. Quando si crea un servizio LoadBalancer nel cluster, MetalLB gli assegna un IP da un pool definito in precedenza. Il file L2Advertisement dice a MetalLB: ``L'IP prelevato dal pool denominato default-pool deve essere annunciato sulla rete locale tramite il protocollo ARP.'' In un cloud pubblico (AWS, GCP, Azure), quando si richiede un LoadBalancer, il cloud provider fornisce un IP che è già configurato e annunciato dal rispettivo router centrale. Il cluster non deve ``comunicare'' nulla a nessuno.
-
-In bare-metal, la rete non è a conoscenza dell'esistenza del cluster. Se il router vede un pacchetto indirizzato a 192.168.1.100, non sa che tale pacchetto deve arrivare al nodo node1.
-
-Qualcuno deve comunicarlo al router, e questo compito spetta a MetalLB tramite l'annuncio.
 
 Ora applicare entrambi i manifesti come segue:
 
@@ -937,12 +873,10 @@ $ kubectl create deploy nginx --image=nginx --replicas=1
 Ora esporre il servizio nginx verso l'esterno:
 
 \begin{lstlisting}[language=bash]
-$ kubectl expose deployment nginx --type LoadBalancer --port 80 --target-port 8080
+$ kubectl expose deployment nginx --type LoadBalancer --port 80 --target-port 80   # l'immagine nginx ascolta su 80
 \end{lstlisting}
 
 Controllare il risultato e visualizzare l'IP esterno configurato:
-
-% --- Pagina 16 ---
 
 \begin{lstlisting}[language=bash]
 $ kubectl get svc
@@ -950,9 +884,9 @@ NAME    TYPE           CLUSTER-IP    EXTERNAL-IP     PORT(S)        AGE
 nginx   LoadBalancer   10.233.44.6   192.168.1.240   80:31236/TCP   10m
 \end{lstlisting}
 
-\section{Installare OpenFaas}
+\section{Installazione di OpenFaaS}
 
-\subsection{Installare Arkade}
+\subsection{Installazione di \texttt{arkade}}
 
 Utilizzeremo \textbf{arkade} per installare OpenFaaS. Arkade è una CLI open-source che facilita la gestione delle app. È scritta in linguaggio Go e utilizza helm chart e kubectl per installare applicazioni sul cluster Kubernetes.
 
@@ -963,11 +897,11 @@ $ sudo apt update
 $ curl -sLS https://get.arkade.dev | sudo sh
 \end{lstlisting}
 
-\subsection{Installare OpenFaas}
+\subsection{Installazione di OpenFaaS tramite \texttt{arkade}}
 
 Una volta installato arkade, scaricare OpenFaaS utilizzando il comando:
 
-È necessario installare una storageclass per la gestione dei volumi e renderla predefinita:
+È necessario installare una \texttt{StorageClass} predefinita per i volumi (\emph{nota}: se è già stato abilitato \texttt{local\_volume\_provisioner} tramite Kubespray, verificare che non coesistano due provisioner predefiniti):
 
 \begin{lstlisting}[language=bash]
 $ kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml
@@ -975,11 +909,12 @@ $ kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storag
 $ arkade install openfaas-ce --basic-auth-password vncc
 \end{lstlisting}
 
-In questo modo, OpenFaaS viene installato utilizzando l'helm chart ufficiale. OpenFaaS è stato installato con la propria password ``vncc'' (funziona solo per OpenFaaS Pro, altrimenti controllare la password generata utilizzando il comando pertinente nella sezione Comandi Utili) e con faasIdler.dryRun disabilitato. Questo è necessario per l'autoscaling.
+In questo modo, OpenFaaS viene installato utilizzando l'helm chart ufficiale. OpenFaaS è stato installato con la propria password ``vncc'' (funziona solo per OpenFaaS Pro; in Community Edition recuperare la password generata come indicato di seguito e nella Sezione~\ref{sec:prontuario}) e con faasIdler.dryRun disabilitato. Questo è necessario per l'autoscaling.
 
 È anche possibile eseguire nuovamente arkade install con nuovi parametri e l'installazione di OpenFaaS verrà aggiornata.
 
-\subsection{Installare faas-cli}
+\subsection{Installazione di \texttt{faas-cli} ed esposizione del Gateway}
+\label{subsec:port_forward_openfaas}
 
 La \textbf{faas-cli} è richiesta una volta completata l'installazione di OpenFaaS. Viene utilizzata per effettuare il deploy e testare le funzioni con OpenFaaS. Installarla utilizzando il comando:
 
@@ -991,8 +926,6 @@ $ curl -sL https://cli.openfaas.com | sudo sh
   \item \texttt{-L}, \texttt{--location}: se il server segnala che la pagina richiesta è stata spostata in una posizione differente (indicata tramite l'header Location: e un codice di risposta 3XX), questa opzione fa sì che curl ripeta la richiesta verso la nuova posizione.
   \item \texttt{-s}, \texttt{--silent}: modalità silenziosa o quieta. Non mostra l'indicatore di avanzamento né i messaggi di errore. Rende curl muto. Restituisce comunque i dati richiesti, potenzialmente anche sul terminale/stdout a meno che non vengano reindirizzati.
 \end{itemize}
-
-% --- Pagina 17 ---
 
 In seguito inoltrare tutte le richieste inviate a \texttt{http://localhost:8080} tramite il comando \texttt{kubectl port-forward}.
 
@@ -1008,7 +941,7 @@ Questa connessione rimane aperta per tutto il tempo in cui il processo è in ese
 
 Ora accedere all'interfaccia web di OpenFaaS utilizzando l'URL \url{http://127.0.0.1:8080}.
 
-Si noti nella finestra dei comandi sottostante che è stato effettuato l'accesso alla password e quest'ultima non corrisponde a ``vncc''. Ciò è dovuto all'utilizzo della Community Edition. Per ottenere la password:
+In OpenFaaS Community Edition la password generata non corrisponde a ``\texttt{vncc}'' (si eviti in produzione di salvarla in chiaro in \texttt{password.txt} come nell'output di esempio). Per recuperarla:
 
 \begin{lstlisting}[language=bash]
 $ echo $(kubectl get secret -n openfaas basic-auth -o jsonpath="{.data.basic-auth-password}" | base64 --decode)
@@ -1038,8 +971,6 @@ L'username è \textbf{admin}.
 
 Possiamo ora effettuare il deploy di una nuova funzione su OpenFaaS facendo clic su \textbf{Deploy a new Function}.
 
-% --- Pagina 18 ---
-
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Kubernetes_Journey.pdf"] Schermata con finestra modale "Deploy A New Function" dell'interfaccia OpenFaaS e lista delle funzioni disponibili dallo store — Pagina 18 del PDF
 % Testo presente nell'immagine (Superiore):
 % Finestra di dialogo: Deploy A New Function
@@ -1057,8 +988,6 @@ Fare clic su deploy e la nuova funzione apparirà come mostrato.
 
 Selezionarla e invocarla. Verranno quindi mostrate le informazioni del nodo. In alternativa, è possibile utilizzare l'URL fornito per visualizzare le informazioni del nodo.
 
-% --- Pagina 19 ---
-
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Kubernetes_Journey.pdf"] Schermata della risposta HTTP invocando nodeinfo su OpenFaaS con parametri di sistema (Hostname, Arch, Total Mem, Uptime) e terminale a lato — Pagina 19 del PDF
 % Testo presente nell'immagine:
 % Response status: 200
@@ -1072,23 +1001,7 @@ Selezionarla e invocarla. Verranno quindi mostrate le informazioni del nodo. In 
 
 \subsection{Template}
 
-Prima di creare una nuova funzione, è essenziale comprendere il concetto di template in OpenFaaS. I template costituiscono fondamentalmente un wrapper per le proprie funzioni. Il medesimo template può essere impiegato per molteplici funzioni. OpenFaaS mette già a disposizione svariati template per diversi linguaggi di programmazione da cui partire.
-
-Esistono due tipologie di template a seconda del web server utilizzato:
-
-\begin{itemize}[noitemsep]
-  \item \textbf{classic watchdog} che utilizza il formato di template da\\
-  \url{https://github.com/openfaas/templates}
-  \item \textbf{of-watchdog} che utilizza il formato di template da\\
-  \url{https://github.com/openfaas-incubator?q=template&type=&language=}
-\end{itemize}
-
-I watchdog sono essenzialmente web server che operano come proxy per le richieste verso le nostre funzioni.
-
-Utilizzeremo i template che supportano il più recente of-watchdog. È possibile approfondire il funzionamento del watchdog di OpenFaaS su\\
-\url{https://docs.openfaas.com/architecture/watchdog/}.
-
-La componente più rilevante all'interno della directory dei template è il Dockerfile, il quale gestisce ogni aspetto: dal watchdog al modo e al percorso in cui la funzione viene posizionata all'interno del template. È inoltre possibile creare un proprio template personalizzato in base alle specifiche esigenze della propria funzione.
+Per la trattazione teorica completa sui template OpenFaaS, sul \emph{Template Store} e sull'evoluzione da \textbf{classic watchdog} a \textbf{\texttt{of-watchdog}} (HTTP mode) si rimanda alla dispensa \emph{3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti} (sezioni sui Template e sul Watchdog). I template ufficiali sono disponibili su \url{https://github.com/openfaas/templates} (in passato i template \texttt{of-watchdog} erano ospitati nell'organizzazione \texttt{openfaas-incubator}, ora consolidata); la documentazione sul watchdog è su \url{https://docs.openfaas.com/architecture/watchdog/}. In questo laboratorio si utilizza un template basato su \texttt{of-watchdog}.
 
 Scaricare il template Flask dallo store:
 
@@ -1097,9 +1010,6 @@ $ faas-cli template store pull python3-flask
 \end{lstlisting}
 
 Questo scaricherà tutti i template per Python dallo store di OpenFaaS all'interno della directory dei template nella propria cartella di progetto. Utilizzeremo il template \texttt{python3-flask-debian}. È possibile ignorare i rimanenti template oppure eliminarli.
-
-% AA Parte 2
-% --- Slide 1 / Pagina 1 ---
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "document.pdf"] Screenshot del terminale in Oracle VirtualBox che mostra la struttura ad albero della directory template/python3-flask-debian — Slide 1 / Pagina 1 del PDF
 % vncc@node1:~/template/python3-flask-debian$ tree
@@ -1118,9 +1028,9 @@ Questo scaricherà tutti i template per Python dallo store di OpenFaaS all'inter
 % `-- template.yml
 % 2 directories, 11 files
 
-Sopra è mostrata la struttura di base del template per tutti i linguaggi.
+L'albero della directory \texttt{template/python3-flask-debian} (riportato nel commento precedente) costituisce la struttura di base comune ai template OpenFaaS.
 
-\subsection*{Spiegazione della struttura del template}
+\subsection*{Struttura dei file del template e raccordo teorico}
 
 Se vogliamo creare template personalizzati, dobbiamo prima comprendere come funzionano. Vediamo innanzitutto da quali file è composto il template:
 \begin{itemize}[noitemsep]
@@ -1128,30 +1038,19 @@ Se vogliamo creare template personalizzati, dobbiamo prima comprendere come funz
     \item \texttt{index.py}, che è un entrypoint. Affinché la funzione funzioni, abbiamo bisogno di un file (entrypoint) che sia in ascolto delle richieste HTTP oppure legga da STDIO e inoltri tali richieste alla funzione stessa. Quale sia questo file di entrypoint dipende dal linguaggio, quindi si possono avere ad es. \texttt{main.go}, \texttt{index.py}, \texttt{index.js}, ecc.
     \item \texttt{handler.py} - Ora che abbiamo un entrypoint che passa le richieste alla nostra funzione, dobbiamo in qualche modo gestirle. A tale scopo abbiamo \texttt{handler.\{go,js,py...\}}, che svolge il lavoro effettivo e restituisce la risposta dalla funzione
     \item \textbf{Dipendenze} - Nella maggior parte dei casi, la funzione utilizzerà alcuni pacchetti. Questi possono essere specificati secondo le modalità proprie del linguaggio, ad esempio utilizzando \texttt{package.json} per JavaScript o \texttt{go.mod} per Golang. Il file \texttt{requirements.txt} nella directory principale del progetto contiene le dipendenze per la nostra applicazione Flask. Contiene Flask e waitress (WSGI).
-    \item \texttt{\_\_init\_\_.py} può anche essere vuoto, ma ha una funzione molto importante per Python nel contesto del template di \textbf{OpenFaaS}. Viene utilizzato principalmente per trasformare la cartella \texttt{./test} in un package Python valido e importabile. Ecco i due ruoli principali che svolge:
-    \begin{itemize}[noitemsep]
-        \item \textbf{Definisce una directory come package Python} Questo è il suo scopo fondamentale. Se osservi la struttura, nella cartella \texttt{test/} sono presenti i file \texttt{handler.py} e \texttt{requirements.txt}. Per consentire al sistema di importare il codice come se fosse una libreria (ad esempio, utilizzando \texttt{import test} o \texttt{from test import handler}), Python deve trovare un file \texttt{\_\_init\_\_.py} in tale directory. È sufficiente un file vuoto per segnalare "questa cartella è un package".
-        \item Di fatto, senza questo file, l'engine di \textbf{OpenFaaS} (\textbf{of-watchdog}) non sarebbe in grado di individuare e caricare la funzione \texttt{handle} scritta in \texttt{handler.py}.
-    \end{itemize}
-    \item \textbf{Dockerfile} (in \texttt{/home/vncc/build/<function\_name>}) - Infine, per impacchettare tutti questi file in una funzione abbiamo il Dockerfile, che si occupa sia del build, sia dei test, sia della creazione dell'immagine \emph{runner} finale su cui può essere eseguito il deployment in \textbf{OpenFaaS}.
+    \item \texttt{\_\_init\_\_.py} (anche vuoto) trasforma la cartella \texttt{function/} — che contiene \texttt{handler.py} e \texttt{requirements.txt} — in un package Python importabile (es. \texttt{from function import handler}). Senza questo file il runtime di ingresso \texttt{index.py} (eseguito da \texttt{of-watchdog}) non può individuare e caricare la funzione \texttt{handle}.
+    \item \textbf{Dockerfile} (assemblato in \texttt{/home/vncc/build/\textless function\_name\textgreater} durante \texttt{faas-cli build}) - Infine, per impacchettare tutti questi file in una funzione abbiamo il Dockerfile, che si occupa sia del build, sia dei test, sia della creazione dell'immagine \emph{runner} finale su cui può essere eseguito il deployment in \textbf{OpenFaaS}.
 \end{itemize}
 
-% --- Slide 2 / Pagina 2 ---
+Passiamo alla creazione di una funzione serverless dizionario (\texttt{pydict}) basata su \textbf{\texttt{nltk} e WordNet} (\emph{nota}: nelle versioni precedenti del laboratorio era impiegato il modulo \texttt{PyDictionary}).
 
-Ora che sappiamo da cosa è composta la funzione, come funziona in concreto? Esistono due versioni dei template di \textbf{OpenFaaS} - i template classici (\textbf{watchdog}) e i nuovi template beta (\textbf{of-watchdog}). Entrambi operano creando un piccolo webserver in Golang, che effettua il marshalling di una richiesta HTTP ricevuta sull'\textbf{API Gateway}, la quale viene quindi inoltrata alla funzione invocata. Questo per quanto riguarda le analogie; vediamo ora le differenze:
-\begin{itemize}[noitemsep]
-    \item \textbf{watchdog}: i template classici operano effettuando il fork di un processo per richiesta. Una volta avviato il fork del processo, il watchdog passa la richiesta HTTP tramite \texttt{stdin} e legge la risposta HTTP tramite \texttt{stdout}.
-\end{itemize}
-
-Possiamo ora creare una funzione Serverless. Ad esempio, creiamo una funzione dizionario che restituisce il significato delle parole richieste, utilizzando il modulo \texttt{PyDictionary}.
-
-Avendo a disposizione un template, possiamo utilizzarlo per generare l'impalcatura (scaffold) della funzione. Utilizziamo la directory \texttt{function} e il file \texttt{template.yml} all'interno della cartella del template \texttt{python3-flask-debianv}. Possiamo sfruttare tali elementi per creare la nostra nuova funzione tramite la \texttt{faas-cli} con il comando \texttt{faas-cli new <function-name> --lang <template-name>}
+Con la sintassi \texttt{faas-cli new \textless function-name\textgreater\ --lang \textless template-name\textgreater}, usiamo il template \texttt{python3-flask-debian} per generare lo scaffold della funzione:
 
 \begin{lstlisting}[language=bash]
 $ faas-cli new pydict --lang python3-flask-debian
 \end{lstlisting}
 
-Questo creerà una cartella con il nome della funzione (\texttt{pydict}) insieme ai contenuti visti in precedenza all'interno della cartella function del template, oltre a un file yaml con il nome della funzione (\texttt{stack.yml}). Rinomina il file in \texttt{pydict.yml}.
+Il comando crea la cartella \texttt{pydict/} (con i file provenienti da \texttt{function/}) e il manifest \texttt{pydict.yml} (in alcune versioni/opzioni come \texttt{--append} viene generato \texttt{stack.yml}, nel qual caso rinominarlo in \texttt{pydict.yml}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "document.pdf"] Screenshot dell'interfaccia web di OpenFaaS affiancata al terminale che mostra la cartella della funzione pydict creata con tree — Slide 2 / Pagina 2 del PDF
 % OPENFAAS nodeinfo
@@ -1166,8 +1065,6 @@ Questo creerà una cartella con il nome della funzione (\texttt{pydict}) insieme
 % 0 directories, 5 files
 
 Aggiungi la dipendenza al file \texttt{requirements.txt} della cartella della funzione (\texttt{pydict}).
-
-% --- Slide 3 / Pagina 3 ---
 
 \begin{lstlisting}
 nltk
@@ -1225,11 +1122,7 @@ def handle(req):
             "definition": syn.definition(),
             "examples": syn.examples() if syn.examples() else []
         })
-\end{lstlisting}
 
-% --- Slide 4 / Pagina 4 ---
-
-\begin{lstlisting}[language=Python]
     return {
         "statusCode": 200,
         "body": {
@@ -1241,7 +1134,7 @@ def handle(req):
 
 La funzione è completa.
 
-Poiché utilizziamo Kubernetes, è opportuno verificare lo stato dei deployment. \texttt{faas-cli} ha già creato un file yaml per la nostra funzione nella home directory (\texttt{/home/vncc/}), ovvero \texttt{pydict.yml}
+Al termine dello scaffold, \texttt{faas-cli} ha creato il manifest \texttt{pydict.yml} nella home directory (\texttt{/home/vncc/}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "document.pdf"] Screenshot dell'interfaccia OpenFaaS affiancata al terminale che mostra il contenuto del file pydict.yml con cat — Slide 4 / Pagina 4 del PDF
 % student@node1:~$ cat pydict.yml
@@ -1270,13 +1163,11 @@ Questo file fornirà a faas-cli informazioni sulle funzioni e sulle immagini di 
 Poiché stiamo utilizzando il registry di Docker Hub, dobbiamo modificare il tag dell'immagine per incorporarlo. Modifica il valore di image nel seguente:
 
 \begin{lstlisting}
-Image: <your_dockerhub_id>/pydict:latest
+image: <your_dockerhub_id>/pydict:latest
 \end{lstlisting}
 
-\subsection*{Port-Forward To Localhost:}
-Dobbiamo effettuare il port-forwarding del servizio gateway di \textbf{OpenFaas} verso la porta del nostro localhost (lo abbiamo già fatto sopra, ma qualora il forwarding debba essere reimpostato, si proceda come segue). Ricorda il gateway specificato nel file yaml.
-
-% --- Slide 5 / Pagina 5 ---
+\subsection*{Promemoria: port-forward del Gateway OpenFaaS su localhost}
+Qualora il \texttt{port-forward} configurato nella Sezione~\ref{subsec:port_forward_openfaas} si interrompa, ripristinarlo verificando il servizio nel namespace \texttt{openfaas} (assicurandosi che la porta locale \texttt{8080} non sia già occupata da Headlamp):
 
 Per verificare il gateway del servizio \textbf{OpenFaas}, esegui:
 \begin{lstlisting}[language=bash]
@@ -1298,7 +1189,8 @@ $ kubectl port-forward -n openfaas svc/gateway 8080:8080
 
 Sebbene il cluster sia distribuito localmente, al suo interno Kubernetes gestisce i propri indirizzi IP. Stiamo effettuando il port-forwarding per accedere al servizio interno al cluster Kubernetes dalla nostra macchina locale. Una volta fatto ciò, apri una nuova finestra di terminale. Possiamo compilare l'immagine (build), inviarla al registry (push) ed eseguirne il deployment su Kubernetes.
 
-\subsection*{Build dell'immagine:}
+\subsection{Installazione di Docker Engine e build dell'immagine}
+\label{subsec:docker_install_build}
 Prima di tutto è necessario \textbf{installare Docker} per poter elaborare il Dockerfile. Non confondere il container runtime installato nel cluster Kubernetes (\textbf{containerd}) con il demone Docker da utilizzare per creare le immagini Docker, non ancora installato nel sistema.
 
 Innanzitutto, disinstalla eventuali pacchetti in conflitto (sebbene non dovrebbero essere presenti nel sistema):
@@ -1306,7 +1198,7 @@ Innanzitutto, disinstalla eventuali pacchetti in conflitto (sebbene non dovrebbe
 $ for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
 \end{lstlisting}
 
-Si noti che il \textbf{containerd} di Kubernetes si trova nel nodo worker, pertanto non si verificano conflitti.
+\emph{Nota operativa}: sul nodo master (o su nodi che già eseguono il \texttt{containerd} installato da Kubespray), prestare attenzione al pacchetto \texttt{containerd.io} per non sovrascrivere la configurazione del runtime del cluster.
 
 Aggiorna i repository di Ubuntu:
 \begin{lstlisting}[language=bash]
@@ -1327,8 +1219,6 @@ $ sudo install -m 0755 -d /etc/apt/keyrings
 \end{lstlisting}
 Creazione della directory per le chiavi
 
-% --- Slide 6 / Pagina 6 ---
-
 \begin{enumerate}[noitemsep]
     \item \texttt{install}: comando che crea directory e imposta i permessi in un unico passaggio
     \item \texttt{-m 0755}: imposta i permessi su \texttt{rwxr-xr-x} (lettura/scrittura/esecuzione per root; solo lettura/esecuzione per gli altri)
@@ -1342,13 +1232,7 @@ $ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyri
 \end{lstlisting}
 Download della chiave GPG di Docker
 \begin{enumerate}[noitemsep]
-    \item \texttt{curl -fsSL}:
-    \begin{enumerate}[noitemsep]
-        \item \texttt{-f} (fail): non mostra output in caso di errore
-        \item \texttt{-s} (Silent): modalità silenziosa (nessuna barra di avanzamento)
-        \item \texttt{-S} (show error): mostra gli errori (insieme a \texttt{-s})
-        \item \texttt{-L} (location): segue i redirect se la pagina è stata spostata
-    \end{enumerate}
+    \item \texttt{curl -fsSL}: \texttt{-f} (silenzia l'output su errore HTTP), \texttt{-S} (mostra errori insieme a \texttt{-s}); per \texttt{-s} e \texttt{-L} cfr. Sezione~\ref{subsec:port_forward_openfaas}.
     \item \texttt{-o /etc/apt/keyrings/docker.asc}: salva il download nel file specificato
     \item \texttt{.asc}: estensione file GPG con armatura ASCII (chiave pubblica in formato testo)
 \end{enumerate}
@@ -1376,18 +1260,16 @@ Aggiunta del repository Docker alle sorgenti APT. Il comando scrive una riga in 
     \item \texttt{stable} Canale di rilascio (stable, test, nightly)
 \end{itemize}
 
-Normalmente, per scrivere un file in una directory protetta (\texttt{/etc/apt/sources.list.d/}) sarebbero necessari i privilegi di root. Un tentativo diretto \textbf{fallirebbe} poiché il redirect \texttt{>} viene eseguito dalla shell corrente, che non dispone dei permessi di scrittura in tale directory. Il comando \texttt{tee} risolve questo problema perché \texttt{echo} produce l'
+Normalmente, per scrivere un file in una directory protetta (\texttt{/etc/apt/sources.list.d/}) sarebbero necessari i privilegi di root. Un tentativo diretto \textbf{fallirebbe} poiché il redirect \texttt{\textgreater} viene eseguito dalla shell corrente, che non dispone dei permessi di scrittura in tale directory. Il comando \texttt{tee} risolve questo problema perché \texttt{echo} produce l'
 
-% --- Slide 7 / Pagina 7 ---
-
-output (la riga del repository), \texttt{|} (pipe) passa tale output a \texttt{sudo tee} e \textbf{sudo eleva i privilegi SOLO per il comando tee}. \texttt{tee} scrive l'output nel file e contemporaneamente lo mostra a schermo, ma ``\texttt{> /dev/null}'' sopprime l'output di tee verso il terminale.
+output (la riga del repository), \texttt{|} (pipe) passa tale output a \texttt{sudo tee} e \textbf{sudo eleva i privilegi SOLO per il comando tee}. \texttt{tee} scrive l'output nel file e contemporaneamente lo mostra a schermo, ma ``\texttt{\textgreater /dev/null}'' sopprime l'output di \texttt{tee} verso il terminale.
 
 \begin{lstlisting}[language=bash]
 $ sudo apt update
 $ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 \end{lstlisting}
 
-Si noti che il containerd di Kubernetes si trova nel nodo worker, pertanto non si verificano conflitti.
+Riconfermare l'avviso precedente su \texttt{containerd.io}: non sovrascrivere file di configurazione esistenti di \texttt{containerd} se richiesti dal gestore pacchetti.
 
 Durante l'installazione non modificare alcun file relativo a containerd quando viene presentata una relativa opzione.
 
@@ -1409,45 +1291,38 @@ $ newgrp docker
 \end{lstlisting}
 Avvia una nuova shell con il gruppo docker immediatamente attivo. È necessario poiché normalmente le modifiche ai gruppi richiedono la disconnessione e il successivo accesso per avere effetto. newgrp le rende attive immediatamente nella shell corrente.
 
-Sfortunatamente a volte è necessario riavviare la VM (altre opzioni diverse non hanno funzionato\dots). Ricordarsi di eseguire nuovamente il port-forwarding del servizio gateway di OpenFaas dopo il riavvio.
-
-\begin{lstlisting}[language=bash]
-kubectl port-forward -n openfaas svc/gateway 8080:8080
-\end{lstlisting}
+Sfortunatamente a volte è necessario riavviare la VM (altre opzioni diverse non hanno funzionato\dots). Dopo un eventuale riavvio della VM, riattivare il \texttt{port-forward} verso il gateway OpenFaaS come descritto nella Sezione~\ref{subsec:port_forward_openfaas}.
 
 Ora avvia il deployment del comando
 
-Modificare quindi la seguente riga nel file \texttt{pydict.yaml} come segue:
+Modificare la riga seguente nel manifest \texttt{pydict.yml} (\emph{nota}: le estensioni \texttt{.yml} e \texttt{.yaml} sono entrambe valide, ma manteniamo \texttt{pydict.yml} coerentemente con la fase di creazione):
 \begin{lstlisting}[language=yaml]
 image: <username hub>/pydict:latest
 \end{lstlisting}
 
+Eseguire il build senza \texttt{sudo}:
 \begin{lstlisting}[language=bash]
-$ faas-cli build -f pydict.yaml --no-cache (try without sudo)
+$ faas-cli build -f pydict.yml --no-cache
 \end{lstlisting}
 
-Per evitare di usare sudo, utilizzare il seguente comando:
+Qualora precedenti esecuzioni con \texttt{sudo} abbiano generato errori di permessi nella cartella temporanea \texttt{build/}, ripulire \textbf{esclusivamente} \texttt{build/} (mai \texttt{pydict/}, che contiene il codice sorgente!) e rilanciare il build senza \texttt{sudo}:
 \begin{lstlisting}[language=bash]
-$ sudo chown -R vncc:vncc ./build (Now avoid this, if the previous command should give you an error clean the old files created with sudo and then build without sudo:
-bash
-sudo rm -rf build/ pydict/
-faas-cli build -f pydict.yaml --no-cache
+$ sudo rm -rf build/
+$ faas-cli build -f pydict.yml --no-cache
 \end{lstlisting}
-
-% --- Slide 8 / Pagina 8 ---
 
 E poi:
 
-\subsection*{Push della nostra immagine sul Registry}
-Utilizza prima le tue credenziali per accedere a Docker Hub.
+\subsection{Push, deploy, invocazione e test di autoscaling su OpenFaaS}
+Accedere prima a Docker Hub (\emph{buona pratica di sicurezza}: preferire \texttt{docker login -u \textless username\textgreater\ --password-stdin} per non salvare la password nella cronologia della shell):
 \begin{lstlisting}[language=bash]
 $ docker login -u <username hub> -p <password>
 $ docker tag pydict <username hub>/pydict:latest
 \end{lstlisting}
-\emph{Questo non è necessario poiché faas-cli build applica già il tag all'immagine con il nome specificato nel file pydict.yaml. Se hai già impostato \texttt{image: <username hub>/pydict:latest} nel file YAML, il tag è già stato applicato automaticamente.}
+\emph{Nota}: il comando \texttt{docker tag} non è necessario poiché \texttt{faas-cli build} applica già automaticamente il tag specificato in \texttt{pydict.yml} (\texttt{image: \textless username hub\textgreater/pydict:latest}). Per i dettagli teorici sulla sequenza \texttt{build}--\texttt{push}--\texttt{deploy}--\texttt{up} e sul build Docker si vedano le dispense \emph{3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti} e \emph{2.1) Cloud Computing}.
 
 \begin{lstlisting}[language=bash]
-$ faas-cli push -f pydict.yaml
+$ faas-cli push -f pydict.yml
 \end{lstlisting}
 
 Ora per eseguire il deployment della funzione nel cluster, dobbiamo effettuare il login a faas-cli. Generiamo le credenziali per l'autenticazione.
@@ -1469,12 +1344,12 @@ $ echo -n $PASSWORD | faas-cli login --username admin --password-stdin
 
 Esegui il deployment della funzione:
 \begin{lstlisting}[language=bash]
-$ faas-cli deploy -f pydict.yaml -g http://127.0.0.1:8080
+$ faas-cli deploy -f pydict.yml -g http://127.0.0.1:8080
 \end{lstlisting}
 
 Tutti questi passaggi vengono eseguiti contemporaneamente dal comando
 \begin{lstlisting}[language=bash]
-$ faas-cli up -f pydict.yaml -g http://127.0.0.1:8080 --no-cache
+$ faas-cli up -f pydict.yml -g http://127.0.0.1:8080 --no-cache
 \end{lstlisting}
 
 Verifica se il deployment è andato a buon fine.
@@ -1484,7 +1359,7 @@ $ echo "brevity" | faas-cli invoke pydict
 \end{lstlisting}
 Osserva il risultato stampato.
 
-Per testare le funzionalità di autoscaling di \textbf{OpenFaas}, modifica il file \texttt{pydict.yaml} come segue:
+Per testare le funzionalità di autoscaling di \textbf{OpenFaaS} (per la formula e le modalità di scaling si veda la dispensa \emph{3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti}), modificare \texttt{pydict.yml} come segue (\emph{nota}: sostituire \texttt{gianlucareali} col proprio username Docker Hub; i valori delle etichette sono quotati come stringhe per piena compatibilità YAML):
 
 \begin{lstlisting}[language=yaml]
 version: 1.0
@@ -1493,23 +1368,18 @@ provider:
   gateway: http://127.0.0.1:8080
 functions:
   pydict:
-\end{lstlisting}
-
-% --- Slide 9 / Pagina 9 ---
-
-\begin{lstlisting}[language=yaml]
     lang: python3-flask-debian
     handler: ./pydict
     image: gianlucareali/pydict:latest
     labels:
-      com.openfaas.scale.min: 1
-      com.openfaas.scale.max: 5
-      com.openfaas.scale.factor: 100
+      com.openfaas.scale.min: "1"
+      com.openfaas.scale.max: "5"
+      com.openfaas.scale.factor: "100"
 \end{lstlisting}
 
 Esegui nuovamente il deployment della funzione come segue:
 \begin{lstlisting}[language=bash]
-$ faas-cli up -f pydict.yaml -g http://127.0.0.1:8080
+$ faas-cli up -f pydict.yml -g http://127.0.0.1:8080
 \end{lstlisting}
 
 Nel caso in cui le precedenti fasi di deployment abbiano modificato la proprietà del file (ownership), usa il prefisso sudo.
@@ -1524,7 +1394,7 @@ $ cmd='echo "brevity" | faas-cli invoke pydict'
 $ yes | pv -qL50 |xargs -n1 -P30 sh -c "$cmd" sh
 \end{lstlisting}
 
-Se la dashboard non è installata, è possibile installare rapidamente una dashboard Grafana privata per OpenFaaS come segue:
+Se la dashboard non è installata, è possibile avviare una dashboard Grafana per OpenFaaS (cfr. osservabilità in \emph{2.2) Cloud Computing}; \emph{nota}: il tag \texttt{stefanprodan/faas-grafana:4.6.3} è storico e mantenuto per coerenza col laboratorio):
 \begin{lstlisting}[language=bash]
 $ kubectl -n openfaas run --image=stefanprodan/faas-grafana:4.6.3 --port=3000 grafana
 \end{lstlisting}
@@ -1536,24 +1406,25 @@ $ kubectl port-forward pod/grafana 3000:3000 -n openfaas
 
 È ora possibile aprire questa dashboard di Grafana nel browser all'indirizzo \texttt{127.0.0.1:3000} e inserire la password predefinita per Grafana, che è \textbf{admin: admin}.
 
-% --- Slide 10 / Pagina 10 ---
-
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "document.pdf"] Screenshot della dashboard Grafana per OpenFaaS con grafici di Function rate, Replica scaling, Execution duration e Total requests (5408 richieste 200 OK) — Slide 10 / Pagina 10 del PDF
 % OpenFaaS Dashboard
 % Function rate | Replica scaling
 % Total requests - 200 OK: 5408 | Execution duration (s) | Total requests - 200 OK: 5408
 
-\section*{Uso della risorsa INGRESS}
+\section{Configurazione di NGINX Ingress Controller e risorsa Ingress}
+\label{sec:ingress_lab}
 
-\subsection*{Installazione dell'NGINX Ingress Controller}
+\subsection{Installazione dell'NGINX Ingress Controller}
 
-\subsubsection*{Creazione di un namespace per l'Ingress Controller}
+Per la teoria su \texttt{Ingress}, \texttt{IngressClass} e \texttt{Gateway API} si rimanda alla dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti}.
+
+\subsubsection{Creazione di un namespace per l'Ingress Controller}
 È buona norma installare l'Ingress Controller in un namespace dedicato.
 \begin{lstlisting}[language=bash]
 $ kubectl create namespace ingress-nginx
 \end{lstlisting}
 
-È possibile installare l'NGINX Ingress Controller utilizzando i manifest YAML ufficiali.
+Installare l'NGINX Ingress Controller tramite il manifest ufficiale (\emph{nota}: \texttt{controller-v1.8.1} è la versione fissata per il laboratorio; il profilo \texttt{provider/cloud/deploy.yaml} crea un Service di tipo \texttt{LoadBalancer}, che su bare-metal resta in stato \texttt{Pending} senza MetalLB configurato come nella Sezione~\ref{sec:metallb}):
 \begin{lstlisting}[language=bash]
 $ kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.8.1/deploy/static/provider/cloud/deploy.yaml -n ingress-nginx
 \end{lstlisting}
@@ -1566,8 +1437,6 @@ $ kubectl get pods -n ingress-nginx
 Creiamo un semplice deployment e service per un'applicazione di esempio.
 
 File: \texttt{example-app.yaml}
-
-% --- Slide 11 / Pagina 11 ---
 
 \begin{lstlisting}[language=yaml]
 apiVersion: apps/v1
@@ -1623,11 +1492,6 @@ spec:
   rules:
   - host: example.com
     http:
-\end{lstlisting}
-
-% --- Slide 12 / Pagina 12 ---
-
-\begin{lstlisting}[language=yaml]
       paths:
       - path: /
         pathType: Prefix
@@ -1683,11 +1547,6 @@ font-family: Tahoma, Verdana, Arial, sans-serif; }
 <h1>Welcome to nginx!</h1>
 <p>If you see this page, the nginx web server is successfully installed and
 working. Further configuration is required.</p>
-\end{lstlisting}
-
-% --- Slide 13 / Pagina 13 ---
-
-\begin{lstlisting}[language=html]
 <p>For online documentation and support please refer to
 <a href="http://nginx.org/">nginx.org</a>.<br/>
 Commercial support is available at
@@ -1702,7 +1561,7 @@ Se desideri rimuovere l'Ingress Controller e le risorse di esempio, puoi eseguir
 \begin{lstlisting}[language=bash]
 $ kubectl delete -f example-ingress.yaml
 $ kubectl delete -f example-app.yaml
-$ kubectl delete namespace ingress-nginx (this can be skipped to preserve the ingress controller)
+$ kubectl delete namespace ingress-nginx   # opzionale: saltare per mantenere il controller
 \end{lstlisting}
 
 Presta attenzione alla definizione della classe di ingress. Se qualcosa va storto, esegui il seguente comando per verificare se esiste una risorsa IngressClass:
@@ -1730,13 +1589,11 @@ Questo è un passaggio fondamentale poiché il controller NGINX utilizza l'Ingre
 
 \newpage
 
-\section*{Deployment orchestrato di un servizio di Machine Learning in Kubernetes}
+\section{Deployment manuale di un servizio di Machine Learning su Kubernetes}
 
 Vogliamo ora creare un'applicazione che addestri un semplice modello di ML tramite un Job, salvi questi dati in un Volume condiviso al fine di memorizzare i pesi del modello e crei un altro pod che utilizzi tali pesi per effettuare predizioni. Il pod sarà dotato di un servizio in grado di gestire richieste HTTP ed esposto all'esterno del cluster tramite un Service, in modo da poter effettuare richieste dal terminale Windows dell'host. Come primo approccio, mostriamo come istanziare il job per il training in modo dichiarativo utilizzando kubectl e il file yaml.
 
-\subsection*{Fase 1: Training e deployment di un modello ML addestrato}
-
-% --- Slide 14 / Pagina 14 ---
+\subsection{Fase 1: Training del modello, registry locale e \texttt{Job} di addestramento}
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "document.pdf"] Diagramma architetturale di Phase 1 (Training and Deployment of a trained ML model) e Phase 2 (Access to the trained ML model) — Slide 14 / Pagina 14 del PDF
 % --- Fase 1: Training e deployment di un modello ML addestrato ---
@@ -1773,59 +1630,15 @@ Vogliamo ora creare un'applicazione che addestri un semplice modello di ML trami
 % Creazione del service -> Classifier-service type="NodePort": port 5000, target_port=5000, node_port=30000
 % Richiesta esterna (ad es. da node1 o node2) -> Richiesta alla porta 3000 -> Nodeport: 3000 -> Inoltro di K8s alla porta 5000 -> Service: 5000 -> Inoltro di K8s alla porta 5000 -> Pod che esegue Flask: 5000
 
-\subsection*{Fase 2: Accesso al modello ML addestrato}
+Sul nodo worker è necessario disporre di Docker Engine: seguire la medesima procedura già illustrata nella Sezione~\ref{subsec:docker_install_build} (usando la chiave APT moderna \texttt{/etc/apt/keyrings/docker.asc}; in alternativa, in distribuzioni legacy si usava \texttt{gpg --dearmor} in \texttt{/usr/share/keyrings/docker-archive-keyring.gpg} con \texttt{apt-transport-https} e \texttt{\$(lsb\_release -cs)}).
 
-È necessario installare Docker nel nodo worker, come segue.
-
-% --- Slide 15 / Pagina 15 ---
-
-Installa alcune dipendenze prima di installare Docker:
+Assicurarsi infine che il demone Docker sia attivo sul worker e che l'utente appartenga al gruppo \texttt{docker}:
 \begin{lstlisting}[language=bash]
-$ sudo apt install apt-transport-https ca-certificates curl software-properties-common
+$ sudo systemctl enable --now docker
+$ sudo usermod -aG docker $USER && newgrp docker
+$ sudo docker --version
 \end{lstlisting}
-
-Docker utilizza una chiave GPG (GNU Privacy Guard, un'implementazione open source dello standard OpenPGP) per firmare i propri pacchetti. Aggiungi questa chiave al tuo sistema:
-\begin{lstlisting}[language=bash]
-$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-\end{lstlisting}
-
-Questo comando preleva la chiave pubblica GPG di Docker dalla sorgente ufficiale, la converte dal formato con armatura ASCII a binario (dearmor) e la memorizza nella directory dei keyring di sistema.
-
-Ora aggiungi il repository ufficiale di Docker per il tuo sistema:
-\begin{lstlisting}[language=bash]
-$ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-\end{lstlisting}
-
-Sostanzialmente, aggiunge il repository ufficiale di Docker all'elenco delle sorgenti APT. Prima stampa la riga di configurazione con le informazioni sul repository Docker, poi usa tee con sudo per scrivere il file (sono richiesti i permessi di root). \texttt{> /dev/null} viene utilizzato per evitare che l'output venga stampato a schermo.
-
-Dopo aver aggiunto il repository, aggiorna l'elenco dei pacchetti:
-\begin{lstlisting}[language=bash]
-$ sudo apt update
-\end{lstlisting}
-
-Ora puoi installare Docker:
-\begin{lstlisting}[language=bash]
-$ sudo apt install docker-ce
-\end{lstlisting}
-
-In caso di errori di aggiornamento o di installazione, come ad esempio ``Errore: Il pacchetto "docker-ce" non ha candidati da installare'', aprire il file \texttt{/etc/apt/sources.list.d/docker.list} e sostituire ``plucky stable'' con ``noble stable''.
-
-Assicurati che Docker sia avviato e si avvii automaticamente all'avvio del sistema:
-\begin{lstlisting}[language=bash]
-$ sudo systemctl start docker
-$ sudo systemctl enable docker
-\end{lstlisting}
-
-Aggiungi l'utente VNCC al gruppo docker:
-\begin{lstlisting}[language=bash]
-$ sudo usermod -aG docker $USER
-$ newgrp docker
-\end{lstlisting}
-
-Per verificare che Docker sia stato installato correttamente, puoi eseguire il seguente comando:
-\begin{lstlisting}[language=bash]
-sudo docker --version
-\end{lstlisting}
+(\emph{Nota}: se \texttt{apt} dovesse segnalare assenza del candidato \texttt{docker-ce} su Ubuntu, verificare in \texttt{/etc/apt/sources.list.d/docker.list} il nome in codice della release, es. \texttt{noble stable} anziché \texttt{plucky stable}.)
 
 Crea il Dockerfile nella home directory del nodo worker:
 \begin{lstlisting}[language=dockerfile]
@@ -1833,13 +1646,11 @@ FROM jupyter/scipy-notebook
 COPY train.py ./train.py
 \end{lstlisting}
 
-% --- Slide 16 / Pagina 16 ---
-
 Crea il file \texttt{train.py}, lo script Python per il training sul nodo worker:
 \begin{lstlisting}[language=Python]
 from sklearn import svm
 from sklearn import datasets
-from joblib import dump, load
+from joblib import dump   # nota: 'load' non e' necessario nello script di training
 clf = svm.SVC()
 X, y = datasets.load_iris(return_X_y=True)
 clf.fit(X,y)
@@ -1879,8 +1690,6 @@ $ docker build -t localhost:5000/ml-training .
 
 In altre parole, viene utilizzato per compilare un'immagine Docker a partire da un Dockerfile nella directory corrente (.), e applica all'immagine risultante uno specifico nome e tag (\texttt{localhost:5000/ml-training}). \texttt{localhost:5000} indica il registry verso cui effettuare il push o da cui effettuare il pull dell'immagine. Si tratta di un registry Docker locale in esecuzione sulla propria macchina sulla porta 5000. Ciò significa che l'immagine verrà memorizzata localmente, e \texttt{localhost:5000} è l'indirizzo del proprio registry Docker privato.
 
-% --- Slide 17 / Pagina 17 ---
-
 Ora invia l'immagine tramite push al registry locale:
 \begin{lstlisting}[language=bash]
 $ docker push localhost:5000/ml-training
@@ -1891,7 +1700,7 @@ Per verificare che l'immagine sia stata caricata correttamente:
 $ curl http://localhost:5000/v2/ml-training/tags/list
 \end{lstlisting}
 
-Giusto per compiere un passaggio intermedio, crea il file manifest \texttt{job.yaml} sul nodo master, al fine di istanziare il job in modo dichiarativo. Se ti senti sicuro, puoi saltare questo job.
+Come passaggio intermedio dichiarativo, creare \texttt{job.yaml} sul nodo master (\emph{note operative}: \texttt{localhost:5000/ml-training:latest} funziona solo se il Pod viene schedulato sullo stesso nodo che ospita \texttt{vncc-registry} con pull locale HTTP consentito in \texttt{containerd}; inoltre \texttt{Dockerfile} copia \texttt{train.py} in \texttt{/home/jovyan/train.py}, mentre \texttt{train.py} salva in \texttt{/home/vncc/svc\_model.model} — nel \texttt{Job} intermedio senza volume montato su \texttt{/home/vncc} assicurarsi che la directory esista o montare il PVC come in \texttt{deployment.py}):
 
 \begin{lstlisting}[language=yaml]
 apiVersion: batch/v1
@@ -1936,11 +1745,12 @@ $ source /home/vncc/kubespray-venv/bin/activate
 $ pip install kubernetes
 \end{lstlisting}
 
-% --- Slide 18 / Pagina 18 ---
+\subsection{Fase 2: Servizio di inferenza Flask (\texttt{prediction-app.py})}
 
-Crea ed esegui i seguenti file:
+Avviare lo script di orchestrazione completo dall'ambiente virtuale sul nodo master solo dopo aver creato \texttt{prediction-app.py} e \texttt{deployment.py}:
 \begin{lstlisting}[language=bash]
-$ (kubespray-venv) vncc@node1:~$ python3 deployment.py
+$ source /home/vncc/kubespray-venv/bin/activate
+$ python3 deployment.py
 \end{lstlisting}
 
 \texttt{prediction-app.py}
@@ -1983,11 +1793,9 @@ Alcune note:
 
 \texttt{app = Flask(\_\_name\_\_)}: crea un'istanza dell'applicazione Flask. \texttt{\_\_name\_\_} è una variabile speciale di Python che indica il nome del modulo corrente.
 
-\texttt{load('/home/volume/svc\_model.model')}: carica un modello di machine learning pre-addestrato da un file utilizzando joblib. Il file si trova in \texttt{/home/volume/svc\_model.model}, che è un volume montato all'interno del pod Kubernetes.
+\texttt{load('/home/vncc/svc\_model.model')}: carica il modello pre-addestrato tramite \texttt{joblib} dal volume persistente montato in \texttt{/home/vncc} all'interno del Pod Kubernetes.
 
 \texttt{model}: una variabile che contiene il modello caricato, pronto per essere utilizzato per effettuare predizioni.
-
-% --- Slide 19 / Pagina 19 ---
 
 \texttt{@app.route('/classify', methods=['POST'])}: definisce un endpoint HTTP POST all'URL \texttt{/classify}. Quando viene inviata una richiesta POST a questo endpoint, viene eseguita la funzione \texttt{classify()}.
 
@@ -2009,32 +1817,8 @@ Alcune note:
 
 \texttt{app.run(host='0.0.0.0', port=5000)}: avvia il server Flask in ascolto su tutte le interfacce di rete (0.0.0.0) sulla porta 5000. Ciò rende l'applicazione accessibile dall'esterno del pod.
 
-Il seguente script Python ripulisce il namespace di default dagli oggetti dovuti a tentativi precedenti, se presenti, e successivamente esegue il deployment di tutti gli oggetti fino alla creazione del servizio NodePort.
+Lo script completo \texttt{deployment.py}, che esegue la bonifica preventiva del namespace \texttt{default} e istanzia tutti gli oggetti fino al servizio \texttt{NodePort}, è analizzato nella sezione seguente.
 
-\texttt{deployment.py}
-\begin{lstlisting}[language=Python]
-from kubernetes import client, config
-from kubernetes.client.rest import ApiException
-import time
-
-#Caricamento della configurazione del cluster
-config.load_kube_config()
-#Questa riga carica il file di configurazione predefinito (di solito ~/.kube/config) per connettersi al cluster Kubernetes.
-
-# Inizializzazione dei client API
-v1 = client.CoreV1Api()
-batch_v1 = client.BatchV1Api()
-
-# Definizione delle variabili
-CONFIGMAP_NAME = "classifier-py-configmap"
-APP_PATH = "/home/vncc/prediction-app.py"
-
-# Eliminazione di tutti i Pod nel namespace "default"
-pods = v1.list_namespaced_pod('default')
-for pod in pods.items:
-\end{lstlisting}
-
-% AA Parte 3
 % ==============================================================================
 % SEZIONE: AUTOMAZIONE DEL CICLO DI VITA ML TRAMITE KUBERNETES PYTHON CLIENT
 % ==============================================================================
@@ -2061,8 +1845,26 @@ Il client distingue le API in base ai gruppi e alle versioni:
 Durante l'interrogazione delle risorse tramite chiamate di lettura (ad esempio \texttt{read\_namespaced\_pod}), qualora l'oggetto non sia presente nel cluster, il server API restituisce un codice di stato HTTP \texttt{404 Not Found}, intercettato nel codice Python attraverso l'eccezione \texttt{ApiException}. Tale errore non rappresenta un'anomalia di sistema, bensì la conferma che la risorsa può essere creata ex novo.
 
 \begin{lstlisting}[language=Python]
-print(f"Eliminando pod: {pod.metadata.name} nel namespace {pod.metadata.namespace}")
-v1.delete_namespaced_pod(pod.metadata.name, pod.metadata.namespace)
+from kubernetes import client, config
+from kubernetes.client.rest import ApiException
+import time
+
+# Caricamento della configurazione del cluster (di solito ~/.kube/config)
+config.load_kube_config()
+
+# Inizializzazione dei client API
+v1 = client.CoreV1Api()
+batch_v1 = client.BatchV1Api()
+
+# Definizione delle variabili
+CONFIGMAP_NAME = "classifier-py-configmap"
+APP_PATH = "/home/vncc/prediction-app.py"
+
+# Eliminazione di tutti i Pod nel namespace "default"
+pods = v1.list_namespaced_pod('default')
+for pod in pods.items:
+    print(f"Eliminando pod: {pod.metadata.name} nel namespace {pod.metadata.namespace}")
+    v1.delete_namespaced_pod(pod.metadata.name, pod.metadata.namespace)
 
 # Verifica e gestione del Pod "classifier-pod"
 try:
@@ -2111,6 +1913,8 @@ except ApiException as e:
         print(f"La ConfigMap 'classifier-py' non esiste, verra' creata.")
 \end{lstlisting}
 
+{\footnotesize\emph{Nota sul codice}: il ciclo \texttt{for} iniziale elimina già tutti i Pod nel namespace \texttt{default} (incluso \texttt{classifier-pod}), rendendo ridondante il controllo successivo; analogamente il commento sulla \texttt{ConfigMap} cita \texttt{'classifier-py'} mentre la variabile \texttt{CONFIGMAP\_NAME} vale \texttt{"classifier-py-configmap"}.}
+
 \subsubsection{Sincronizzazione E Attesa Attiva Nell'Eliminazione Dello Storage E Dei Servizi}
 
 La cancellazione delle risorse di storage richiede particolare attenzione architetturale. L'eliminazione di un \textbf{PersistentVolume} (PV) è un'operazione asincrona a livello di infrastruttura: il control plane contrassegna la risorsa con un timestamp di cancellazione (\emph{deletion timestamp}) e attende il distacco dei volumi fisici e la rimozione di eventuali \emph{finalizers}. Se il codice tentasse di ricreare un PV con lo stesso nome prima che il ciclo di deallocazione sia concluso, il server API rifiuterebbe la richiesta generando una collisione.
@@ -2118,6 +1922,8 @@ La cancellazione delle risorse di storage richiede particolare attenzione archit
 Per prevenire questa \emph{race condition}, il codice adotta un ciclo di sincronizzazione ad attesa attiva (\emph{polling} con \texttt{while True} e \texttt{time.sleep(2)}), interrogando continuativamente lo stato del PV fino alla ricezione dell'errore \texttt{404 Not Found}.
 
 \begin{lstlisting}[language=Python]
+# Nota: in produzione attendere anche la scomparsa del PVC (404) prima di rimuovere il PV,
+# poiche' il finalizer 'pv-protection' mantiene il PV in stato Terminating finche' il PVC esiste.
 # Verifica e gestione del PersistentVolumeClaim (PVC)
 try:
     v1.read_namespaced_persistent_volume_claim(name="ml-data-pvc", namespace="default")
@@ -2172,7 +1978,7 @@ Nel nostro scenario di addestramento:
 
 \subsubsection{Definizione Di PersistentVolume E PersistentVolumeClaim}
 
-Il \textbf{PersistentVolume} (PV) rappresenta la risorsa di storage concreta approvvigionata nel cluster, mentre il \textbf{PersistentVolumeClaim} (PVC) costituisce la richiesta di capacità e permessi avanzata da un utente o pod. Il volume viene configurato con:
+Richiamando le astrazioni di storage della dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti} (PV, PVC, \texttt{Retain}, \texttt{ReadWriteOnce}), in questo script il volume viene configurato con: Il volume viene configurato con:
 \begin{itemize}[noitemsep]
     \item \textbf{hostPath}: monta direttamente il percorso del file system del nodo host (\texttt{/home/vncc}) all'interno del pod. Sebbene in ambienti di produzione multi-nodo si preferiscano storage di rete (NFS, Ceph, CSI Cloud), nel contesto didattico su cluster a due nodi consente di ispezionare visivamente gli artefatti prodotti sul nodo worker.
     \item \textbf{persistent\_volume\_reclaim\_policy="Retain"}: preserva i dati fisici memorizzati su disco anche quando il PVC viene cancellato, evitando la perdita involontaria del modello addestrato.
@@ -2238,6 +2044,7 @@ job = client.V1Job( # Definizione del Job (client.V1Job):
                     client.V1Container(
                         name="trainer", # nome assegnato al container
                         image="localhost:5000/ml-training:latest", # immagine nel registry locale
+                        # Nota: verificare il path effettivo dello script nell'immagine (/home/jovyan/train.py vs /home/vncc/train.py montato dal PVC!)
                         command=["python3", "/home/vncc/train.py"], # esecuzione dello script di training
                         volume_mounts=[
                             client.V1VolumeMount(
@@ -2287,6 +2094,7 @@ All'avvio del container:
 # Creazione della ConfigMap
 config_map = client.V1ConfigMap(
     metadata=client.V1ObjectMeta(name=CONFIGMAP_NAME),
+    # Buona pratica: usare "with open(APP_PATH) as f: source = f.read()" per chiudere il file descriptor
     data={"prediction-app.py": open(APP_PATH).read()} # Carica il sorgente applicativo
 )
 v1.create_namespaced_config_map(namespace="default", body=config_map)
@@ -2343,7 +2151,7 @@ Il meccanismo di instradamento si articola su tre livelli di porte:
 \begin{itemize}[noitemsep]
     \item \texttt{port=5000}: porta logica su cui il servizio riceve le richieste all'interno della rete del cluster (\textbf{ClusterIP}).
     \item \texttt{target\_port=5000}: porta fisica su cui il demone Flask è in ascolto all'interno del container del pod.
-    \item \texttt{node\_port=30000}: porta statica allocata su tutte le interfacce fisiche di tutti i nodi del cluster (nell'intervallo standard 30000-32767). Il componente \textbf{kube-proxy} imposta regole di \emph{Network Address Translation} (iptables o IPVS) affinché il traffico indirizzato a \texttt{<NodeIP>:30000} venga inoltrato al pod, a prescindere dal nodo fisico su cui esso sia effettivamente in esecuzione.
+    \item \texttt{node\_port=30000}: porta statica allocata su tutte le interfacce fisiche di tutti i nodi del cluster (nell'intervallo standard 30000-32767). Il componente \textbf{kube-proxy} imposta regole di \emph{Network Address Translation} (iptables o IPVS) affinché il traffico indirizzato a \texttt{\textless NodeIP\textgreater:30000} venga inoltrato al pod, a prescindere dal nodo fisico su cui esso sia effettivamente in esecuzione.
 \end{itemize}
 
 \begin{lstlisting}[language=Python]
@@ -2392,13 +2200,14 @@ Il server elabora il payload JSON, converte l'array in una struttura compatibile
 
 \newpage
 
-% Autoscaling Intelligente Tramite Reinforcement Learning (PPO) Spostata In 5) Non Affrontati A Lezione.tex
+\paragraph{Estensione Verso L'Autoscaling Intelligente:} Un caso studio avanzato che integra algoritmi di \emph{Reinforcement Learning} (PPO) per il controllo adattivo delle repliche su Kubernetes è approfondito nella dispensa \emph{5) Non Affrontati A Lezione}.
 
 % ==============================================================================
 % SEZIONE: COMANDI UTILI DI AMMINISTRAZIONE, DIAGNOSTICA E CNI
 % ==============================================================================
 
 \section{Prontuario Operativo: Diagnostica Di Rete, Cluster E Componenti CNI}
+\label{sec:prontuario}
 
 L'amministrazione professionale di cluster Kubernetes bare-metal o virtualizzati richiede una solida padronanza degli strumenti di introspezione di sistema operativo e delle CLI di orchestrazione.
 
@@ -2408,11 +2217,13 @@ L'amministrazione professionale di cluster Kubernetes bare-metal o virtualizzati
 \begin{lstlisting}[language=bash]
 nmcli device show <interfacename>
 kubectl logs pydict-75d6857df5-sh54s -n openfaas-fn | more
-kubectl api-versions -o wide
+kubectl api-versions                # nota: -o wide non e' supportato da api-versions
+kubectl api-resources -o wide       # alternativa valida con -o wide
 kubectl describe pod kube-apiserver -n kube-system
 kubectl port-forward svc/web-servers 8080:80
 kubectl explain pods.spec
-kubectl config current-context kubernetes-admin@provaspray.local
+kubectl config current-context                                  # mostra il contesto corrente
+kubectl config use-context kubernetes-admin@provaspray.local    # imposta il contesto
 kubectl get serviceaccounts
 kubectl get endpoints
 kubectl get pv
@@ -2447,7 +2258,7 @@ sudo systemctl restart containerd
 \subsubsection{Generazione Di Carico E Registry Locale}
 Per sottoporre a benchmark o stress test un endpoint HTTP (es. la funzione OpenFaaS), si impiega un generatore di carico ad alte prestazioni come \texttt{hey}:
 \begin{lstlisting}[language=bash]
-hey -n 10000 -c 5 http://localhost:8080/
+hey -n 10000 -c 5 http://localhost:8080/function/<nome-funzione>   # esempio su OpenFaaS
 \end{lstlisting}
 Gestione del ciclo di vita del container del registry privato:
 \begin{lstlisting}[language=bash]
@@ -2459,11 +2270,12 @@ docker rm <registry name>
 \subsubsection{Configurazioni Di Kernel E Parametri Di Rete}
 Kubernetes richiede che il kernel Linux instradi correttamente i pacchetti tra interfacce fisiche e bridge virtuali:
 \begin{lstlisting}[language=bash]
-# Abilitazione permanente del packet forwarding IPv4
-echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
+# Abilitazione permanente del packet forwarding IPv4 (eseguire come root o con sudo tee)
+echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
 
-# Disabilitazione tassativa della memoria di swap (richiesta da kubelet)
-swapoff -a
+# Disabilitazione swap (non persistente al riavvio senza commentare le righe swap in /etc/fstab)
+sudo swapoff -a
 \end{lstlisting}
 
 \subsubsection{Query Avanzate Tramite Jsonpath E Formattazione Personalizzata}
@@ -2471,12 +2283,13 @@ Estrazione mirata di pod e container senza l'utilizzo di strumenti terzi di pars
 \begin{lstlisting}[language=bash]
 kubectl get pod -o="custom-columns=NAME:.metadata.name,INIT-CONTAINERS:.spec.initContainers[*].name,CONTAINERS:.spec.containers[*].name"
 
-kubectl get po -o jsonpath='{range .items[*]}{"pod: "}{.metadata.name}{"\n"}{range .spec.containers[*]}{"\tname: "}{.name}{"\n\timage: "}{.image}{"\n"}{end}' -n openfaas-fn
+kubectl get po -o jsonpath='{range .items[*]}{"pod: "}{.metadata.name}{"\n"}{range .spec.containers[*]}{"\tname: "}{.name}{"\n\timage: "}{.image}{"\n"}{end}{end}' -n openfaas-fn
 \end{lstlisting}
 
 \subsubsection{Gestione Delle Credenziali Di OpenFaaS}
 \begin{lstlisting}[language=bash]
-echo $(kubectl get secret -n openfaas basic-auth -o jsonpath="{.data.basic-auth-password}" | base64 --decode) > password.txt
+# Nota: in ambienti condivisi evitare di salvare credenziali in chiaro su disco (cfr. accesso UI OpenFaaS)
+echo -n $(kubectl get secret -n openfaas basic-auth -o jsonpath="{.data.basic-auth-password}" | base64 --decode) > password.txt
 echo Your admin password is: $(cat password.txt)
 kubectl get deploy --namespace openfaas
 kubectl rollout status -n openfaas deploy/gateway
@@ -2490,41 +2303,34 @@ systemctl list-unit-files --type=service | less
 sudo systemctl start <nome-servizio>
 sudo systemctl stop <nome-servizio>
 sudo systemctl restart <nome-servizio>
-sudo netstat -tulnp
+sudo netstat -tulnp   # richiede net-tools; alternativa nativa su Ubuntu 24.04: sudo ss -tulnp
 \end{lstlisting}
 
 \subsection{Analisi Architetturale Del CNI (Calico)}
 
-Il plugin \textbf{CNI} (Container Network Interface) definisce il modo in cui i pod ottengono un indirizzo IP routabile e come il traffico di rete viene instradato tra i nodi dell'infrastruttura. Uno dei CNI più utilizzati in installazioni \textbf{Kubespray} è \textbf{Project Calico}.
+Come trattato in dettaglio nella dispensa \emph{3.1) Orchestrazione Delle Risorse In Sistemi Distribuiti} (sezione su Calico), \textbf{Project Calico} supporta tre modalità di instradamento inter-nodo: BGP nativo non incapsulato (demone \textbf{BIRD}), tunneling \textbf{IP-in-IP} (\texttt{tunl0}, protocollo IP~4) e overlay \textbf{VXLAN} (\texttt{vxlan.calico}, porta UDP~4789).
 
-\subsubsection{Meccanismi Di Incapsulamento E Routing}
+\subsubsection{Verifica Della Modalità Di Incapsulamento}
 
-Calico supporta diverse modalità di instradamento del traffico inter-nodo:
-\begin{itemize}[noitemsep]
-    \item \textbf{BGP nativo (non incapsulato)}: ogni nodo del cluster funge da router BGP (tramite il demone \textbf{BIRD}), annunciando le rotte dei propri pod alla rete fisica sottostante. Non aggiunge alcun overhead di incapsulamento, garantendo le massime prestazioni.
-    \item \textbf{IP-in-IP}: crea un tunnel virtuale di livello 3 inserendo il pacchetto IP originale all'interno di un secondo pacchetto IP (protocollo IP 4). Introduce un'interfaccia di rete virtuale \texttt{tunl0} sul nodo host.
-    \item \textbf{VXLAN}: incapsula i frame di livello 2 (Ethernet) all'interno di pacchetti UDP sulla porta standard 4789. Permette l'overlay cross-subnet anche su infrastrutture di rete che bloccano il traffico IP-in-IP. L'interfaccia associata è solitamente denominata \texttt{vxlan.calico}.
-\end{itemize}
-
-Per verificare quale modalità di incapsulamento sia attiva, si interroga la risorsa personalizzata \texttt{FelixConfiguration}:
+Per controllare la configurazione attiva si interroga la risorsa personalizzata \texttt{FelixConfiguration}:
 \begin{lstlisting}[language=bash]
 $ kubectl get felixconfiguration -o yaml
 \end{lstlisting}
 \begin{itemize}[noitemsep]
-    \item Se \texttt{IpInIpEnabled: true} $\implies$ Calico utilizza la modalità di tunneling \textbf{IP-in-IP}.
-    \item Se \texttt{VXLanEnabled: true} $\implies$ Calico utilizza l'overlay \textbf{VXLAN}.
-    \item Se entrambi i parametri risultano \texttt{false} $\implies$ Calico opera in modalità \textbf{BGP} pura senza incapsulamento.
+    \item Se \texttt{ipipEnabled: true} $\implies$ Calico utilizza il tunneling \textbf{IP-in-IP} (in alcune versioni/schemi riportato informalmente come \texttt{IpInIpEnabled}).
+    \item Se \texttt{vxlanEnabled: true} $\implies$ Calico utilizza l'overlay \textbf{VXLAN} (talora riportato come \texttt{VXLanEnabled}).
+    \item Se entrambi risultano \texttt{false} $\implies$ Calico opera in modalità \textbf{BGP} pura senza incapsulamento.
 \end{itemize}
 
 \subsubsection{Verifica Del Datastore E Delle Interfacce Di Rete}
 
-Calico può memorizzare la propria tabella di routing e i criteri di sicurezza (\emph{Network Policies}) direttamente in un cluster \textbf{etcd} dedicato oppure riutilizzare l'API server di Kubernetes:
+Calico memorizza rotte e \emph{Network Policies} in un cluster \textbf{etcd} dedicato oppure nell'API server Kubernetes (tramite CRD):
 \begin{lstlisting}[language=bash]
-$ kubectl get configmap -n kube-system calico-config -o yaml | grep datastore
+$ kubectl get configmap -n kube-system calico-config -o yaml | grep -E "datastore|etcd_endpoints|calico_backend"
 \end{lstlisting}
 \begin{itemize}[noitemsep]
-    \item \texttt{datastore: kubernetes} $\implies$ Calico delega lo stato al control plane k8s tramite Custom Resource Definitions (CRD).
-    \item \texttt{datastore: etcd} $\implies$ Calico si collega a un cluster etcd indipendente.
+    \item Valore \texttt{kubernetes} (\texttt{datastore\_type} / CRD) $\implies$ stato delegato al control plane Kubernetes.
+    \item Valore \texttt{etcd} (\texttt{etcd\_endpoints} configurato) $\implies$ connessione a un cluster \texttt{etcd} indipendente.
 \end{itemize}
 
 Ispezione delle interfacce virtuali di overlay sul kernel del nodo host:
@@ -2541,8 +2347,8 @@ $ calicoctl get bgppeers
 A supporto delle attività pratiche e per consultazione bibliografica avanzata, si riportano i riferimenti documentali citati:
 \begin{itemize}[noitemsep]
     \item Guida all'installazione di Kubernetes tramite Kubespray: \url{https://elatov.github.io/2022/10/using-kubespray-to-install-kubernetes/}
-    \item Dashboard Web ufficiale di Kubernetes: \url{https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/}
-    \item Creazione di credenziali amministrative per la Dashboard: \url{https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/creating-sample-user.md}
+    \item Dashboard Web ufficiale di Kubernetes (\emph{progetto archiviato; sostituto consigliato: Headlamp}, \url{https://headlamp.dev/}): \url{https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/}
+    \item Creazione di credenziali amministrative per la Dashboard (\emph{storico}): \url{https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/creating-sample-user.md}
     \item Riferimento comandi \texttt{kubectl autoscale}: \url{https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#autoscale}
     \item Gestione avanzata dei carichi applicativi con kubectl: \url{https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands}
     \item Load Balancing bare-metal tramite MetalLB: \url{https://metallb.universe.tf/installation/#installation-by-manifest}
