@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{report}
+
+% — Codifica e lingua —
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+
+\usepackage{comment}
+
+% — Layout di pagina —
+\usepackage[margin=0.5in]{geometry}
+\usepackage[parfill]{parskip}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{-5pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+
+% — Colori ed evidenziazione —
+\usepackage[dvipsnames]{xcolor}
+\usepackage{soul}
+\definecolor{myhighlight}{RGB}{255,255,150}
+\sethlcolor{myhighlight}
+\definecolor{verdescuro}{rgb}{0.0, 0.39, 0.0}
+\definecolor{darkorange}{rgb}{0.8, 0.4, 0.1}
+\definecolor{necessitycolor}{HTML}{AE2012}
+\definecolor{sufficiencycolor}{HTML}{2A9D8F}
+\definecolor{prunedcolor}{gray}{0.75}
+\definecolor{prunedbg}{HTML}{FFD6D6}
+\definecolor{availablecolor}{gray}{0.4}
+
+% — Matematica e teoremi —
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage{mleftright}
+\usepackage{cases}
+\usepackage{cancel}
+
+% — Immagini, tabelle, liste e testo —
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+
+% — PGFPlots e TikZ —
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  automata,
+  positioning,
+  trees,
+  shapes.geometric,
+  backgrounds,
+  fit,
+  patterns
+}
+
+\tikzset{
+  cnode/.style={circle, draw, thick, minimum size=6mm},
+  lnode/.style={rectangle, draw, thick, minimum size=6mm, font=\small\ttfamily},
+  n_codeword/.style={cnode, fill=necessitycolor, text=white, font=\bfseries\small, minimum size=6mm},
+  n_pruned_node/.style={rectangle, draw, thick, fill=necessitycolor!20, text=necessitycolor!80, minimum size=5mm, font=\tiny\ttfamily},
+  s_assigned/.style={cnode, fill=sufficiencycolor, text=white, font=\bfseries\small, minimum size=6mm},
+  s_pruned/.style={cnode, draw=prunedcolor, fill=prunedcolor!20, text=prunedcolor},
+  s_available/.style={cnode, draw=prunedcolor!50, text=prunedcolor!50},
+  s_pruned_edge/.style={thick, draw=prunedcolor},
+  s_available_edge/.style={thick, draw=prunedcolor!50}
+}
+
+% — Macro personali comuni —
+\input{macros.tex}
+
+% — Collegamenti ipertestuali e metadati PDF —
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Frontespizio - Information and Estimation Theory},
+  pdfsubject={Information and Estimation Theory},
+  pdfauthor={Francesco Lo Verde}
+}
+
+\begin{document}
+
+\begin{titlepage}
+	\centering
+	\includegraphics[width=0.30\textwidth]{Images/logo-unipg.png}\par\vspace{1cm}
+	% TITOLO
+	\large{Riassunto di}\par
+	\large{\textbf{Information and Estimation Theory}}\par
+	\small{Corso di Laurea in Ingegneria Informatica e Robotica -- A.A. 2023-2024}\par
+	\textsc{\small{Dipartimento di Ingegneria}}\par
+	\vspace{0.5cm}
+	docente\par
+	Prof.~Giuseppe \textsc{Baruffa}\par
+	Prof.~Luca \textsc{Rugini}
+
+	\vspace{2cm}
+	\textbf{\huge{Information and Estimation Theory}}\par
+	\vspace{1.7cm}
+
+	\large{autore}\par
+	\vspace{0.2cm}
+	\begin{tabular}{ l l l }
+	\large{\textbf{Francesco}} & \large{\textbf{Lo Verde}} & \large{francesco.loverde@studenti.unipg.it}\\
+	\end{tabular}
+
+	\vfill
+	\raggedright
+	\small{Data ultimo aggiornamento: \today}
+\end{titlepage}
+
+\end{document}

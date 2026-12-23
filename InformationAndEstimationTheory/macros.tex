@@ -1,0 +1,105 @@
+% ==============================================================================
+% Macro, ambienti teorema e palette colori comuni
+% Information and Estimation Theory
+% ==============================================================================
+
+% — Formattazione e simboli matematici —
+\newcommand{\quotes}[1]{``#1''}          % doppi apici
+\newcommand{\mat}[1]{\begin{bmatrix}#1\end{bmatrix}} % matrici
+\AtBeginDocument{\renewcommand{\v}{\underline}} % vettori sottolineati (protetto da hyperref/puenc)
+\newcommand{\m}[1]{\pmb{#1}}             % matrici in grassetto
+\newcommand{\matr}[1]{\mathbf{#1}}       % matrici in grassetto (roman)
+\newcommand{\vect}[1]{\mathbf{#1}}       % vettori in grassetto (roman)
+\newcommand{\R}{\mathbb{R}}              % insieme dei numeri reali
+\AtBeginDocument{\renewcommand{\d}{\mathrm{d}}} % differenziale (protetto da hyperref/puenc)
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\ex}[2]{E_{#1} \left\{ #2 \right\}}
+\DeclareMathOperator{\E}{\mathbb{E}}     % operatore valore atteso
+\newcommand{\Var}{\text{Var}}            % operatore varianza
+\newcommand{\diffh}{h}                   % entropia differenziale (nats)
+\newcommand{\entropy}[1]{H\left(#1\right)}
+\newcommand{\KLdiv}[2]{D(#1 \| #2)}
+\newcommand{\Hb}[1]{H_b(#1)}
+
+% — Evidenziazioni testuali e semantiche —
+\newcommand{\chapterdid}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\textbluebf}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\enfasi}[1]{\textit{#1}}
+\newcommand{\keyterm}[1]{\textcolor{highlightcolor}{\textbf{#1}}}
+\newcommand{\mathA}[1]{\textcolor{mathhighlightcolorA}{\mathbf{#1}}}
+\newcommand{\mathB}[1]{\textcolor{mathhighlightcolorB}{\mathbf{#1}}}
+\newcommand{\concept}[1]{\textcolor{conceptcolor}{\textbf{#1}}}
+\newcommand{\comm}[1]{\textcolor{commentcolor}{\textit{#1}}}
+\newcommand{\blue}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\green}[1]{\textcolor{black!30!green}{\textbf{#1}}}
+\newcommand{\purple}[1]{\textcolor{purple}{\textbf{#1}}}
+\newcommand{\orange}[1]{\textcolor{orange}{\textbf{#1}}}
+
+% — Ambienti teorema —
+\newtheorem{theorem_env}{Teorema}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{property}{Property}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{theorem_info_ineq}{Teorema}
+\newtheorem{theorem_cond_entropy}{Teorema}
+
+\renewcommand{\proofname}{Dimostrazione}
+
+\newtheoremstyle{mio_teorema}{}{}{\itshape}{}{\bfseries}{.}{ }{}
+\theoremstyle{mio_teorema}
+\newtheorem{teorema}{Teorema}
+\newtheorem{corollario}{Corollario}
+
+% — Colori generali e semantici (deduplicati, valori effettivi mantenuti) —
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{darkred}{rgb}{0.55, 0.0, 0.0}
+\definecolor{darkgreen}{rgb}{0.0, 0.55, 0.0}
+\definecolor{darkmagenta}{RGB}{139,0,139}
+\definecolor{myblue}{rgb}{0.2, 0.2, 0.7}
+
+\definecolor{keywordblue}{RGB}{0,0,150}
+\definecolor{definitionred}{RGB}{180,0,0}
+\definecolor{theoremgreen}{RGB}{0,100,0}
+\definecolor{propertyorange}{RGB}{200,100,0}
+\definecolor{explanationpurple}{RGB}{100,0,100}
+\definecolor{formulabrown}{RGB}{139,69,19}
+
+\definecolor{highlightcolor}{rgb}{0.0, 0.0, 0.7}
+\definecolor{keytermcolor}{rgb}{0.0, 0.0, 0.6}
+\definecolor{mathhighlightcolorA}{rgb}{0.8, 0.0, 0.0}
+\definecolor{mathhighlightcolorB}{rgb}{0.0, 0.5, 0.5}
+\definecolor{conceptcolor}{rgb}{0.5, 0.0, 0.5}
+\definecolor{commentcolor}{rgb}{0.1, 0.5, 0.1}
+\definecolor{keyconcept}{HTML}{005F73}
+\definecolor{termcolor}{HTML}{9B2226}
+\definecolor{mathhighlight}{HTML}{AE2012}
+\definecolor{highlight}{HTML}{AE2012}
+
+% — Colori per Fano / Teoria dell'Informazione —
+\definecolor{colCommon}{RGB}{0,0,200}
+\definecolor{colZeroTerm}{RGB}{200,0,0}
+\definecolor{colHXhat}{RGB}{0,150,0}
+\definecolor{colHEhat}{RGB}{255,128,0}
+\definecolor{colHXEhat}{RGB}{128,0,128}
+\definecolor{colHXY}{RGB}{0,150,150}
+\definecolor{colOne}{RGB}{100,100,100}
+
+\definecolor{videoyellow}{HTML}{009999}
+\definecolor{videogreen}{HTML}{32CD32}
+\definecolor{videored}{HTML}{FF0000}
+\definecolor{videopurple}{HTML}{800080}
+\definecolor{videoorange}{HTML}{FFA500}
+
+% — Colori per Teoria della Decisione / grafici ROC e soglie —
+\definecolor{colormu0}{HTML}{008080}
+\definecolor{colormu1}{HTML}{FFA500}
+\definecolor{colorthres}{HTML}{FF0000}
+\definecolor{colorpfa}{HTML}{A52A2A}
+\definecolor{colorpd}{HTML}{8A2BE2}
+\definecolor{colorpdf}{HTML}{4682B4}
+\definecolor{colorgamma}{HTML}{FF0000}
+\definecolor{colorsnr}{HTML}{006400}
