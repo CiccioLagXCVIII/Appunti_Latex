@@ -104,3 +104,12 @@ promptAppuntiVirtualNetworks.md
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ==============================================================================
+# 8. File Che Non Devo Caricare
+# ==============================================================================
+InformationAndEstimationTheory/Altri_File/
+InformationAndEstimationTheory/Images_NonUsate/
+VirtualNetworksAndCloudComputing/Old_Files/
+InformationAndEstimationTheory/riferimenti_immagini.md
+_registro_canonico_vncc.md
