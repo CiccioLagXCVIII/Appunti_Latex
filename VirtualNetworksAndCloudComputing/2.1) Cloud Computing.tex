@@ -1,4 +1,4 @@
-﻿% AA Classe Del Documento
+% AA Classe Del Documento
 \documentclass[11pt, a4paper]{article}
 
 % AA Tipografia E Lingua
@@ -208,6 +208,7 @@
 \usepackage{pifont}
 
 % AA Riferimenti, Link Ipertestuali E Segnalibri
+\usepackage{xurl}
 \usepackage[unicode]{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -226,6 +227,8 @@
 \date{\today}
 
 \author{Francesco Lo Verde}
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \maketitle
 
@@ -400,7 +403,7 @@ Nel dominio dei sistemi di calcolo, con il termine \emph{runtime} si identifican
 
 \begin{itemize}
     \item \textbf{Distinzione tra Codice di Libreria e Codice di Runtime:} sebbene entrambi risiedano nello spazio di memoria dell'applicazione, il codice di libreria implementa funzionalità algoritmiche accessorie invocate esplicitamente (ad esempio librerie grafiche, matematiche o crittografiche). Il codice di runtime, al contrario, implementa la semantica fondamentale del linguaggio di programmazione stesso. Esso gestisce il layout della memoria (allocazione dinamica dello heap e dello stack), l'accesso alle variabili globali, i meccanismi di passaggio dei parametri nei frame di stack delle funzioni, la gestione delle eccezioni e l'interfacciamento a basso livello con le chiamate di sistema del kernel (\emph{system calls}).
-    \item \textbf{Impatto a seconda del paradigma di programmazione:} linguaggi a basso livello compilati direttamente in codice macchina (come il linguaggio C) possiedono un runtime estremamente snello (tipicamente circoscritto al modulo d'avvio `crt0`, responsabile della preparazione dello stack e del passaggio di `argc` e `argv` al `main`). Linguaggi dinamici, a oggetti o gestiti (quali Objective-C con il dynamic message passing, oppure Java e Python con Virtual Machine dotate di \emph{Garbage Collector}) possiedono runtime estesi e complessi. Il compilatore genera codice macchina formulando precise assunzioni operative sul runtime sottostante.
+    \item \textbf{Impatto a seconda del paradigma di programmazione:} linguaggi a basso livello compilati direttamente in codice macchina (come il linguaggio C) possiedono un runtime estremamente snello (tipicamente circoscritto al modulo d'avvio \texttt{crt0}, responsabile della preparazione dello stack e del passaggio di \texttt{argc} e \texttt{argv} al \texttt{main}). Linguaggi dinamici, a oggetti o gestiti (quali Objective-C con il dynamic message passing, oppure Java e Python con Virtual Machine dotate di \emph{Garbage Collector}) possiedono runtime estesi e complessi. Il compilatore genera codice macchina formulando precise assunzioni operative sul runtime sottostante.
 \end{itemize}
 
 In un'infrastruttura IaaS, l'amministratore deve occuparsi dell'installazione, configurazione e aggiornamento di questi ambienti (ad esempio la JVM per Java, l'interprete Python e i moduli binari CPython correlati). Nel modello PaaS, tale onere scompare: il runtime è offerto come servizio integrato e garantito dal fornitore di piattaforma.
@@ -917,22 +920,7 @@ Un pilastro fondamentale dell'infrastruttura Azure è costituito dalla diversifi
     \item Connettività distribuita: la piattaforma integra componenti di rete e middleware dedicati (quali Service Bus e reti ibride) per abilitare la comunicazione sicura e performante tra applicazioni distribuite residenti sia all'interno del perimetro del cloud, sia \emph{on-premises} in centri di calcolo aziendali remoti.
 \end{itemize}
 
-\subsection{La Piattaforma OpenStack Per L'Infrastruttura Come Servizio}
-
-Parallelamente ai fornitori di cloud pubblico, l'esigenza di realizzare architetture Infrastructure as a Service (IaaS) all'interno di data center privati ha portato alla standardizzazione industriale di OpenStack.
-
-OpenStack si configura come un vero e proprio sistema operativo distribuito per il cloud (\emph{cloud operating system}) il cui scopo primario consiste nell'aggregare, governare e orchestrare grandi pool di risorse fisiche eterogenee di calcolo (\emph{compute}), archiviazione (\emph{storage}) e connettività di rete (\emph{networking}) distribuite all'interno dell'intero data center.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing"] Schema architetturale a blocchi di OpenStack: interazione tra Dashboard, Compute, Networking, Storage, Shared Services e Standard Hardware — Slide 47 / Pagina 3 del PDF
-
-L'architettura logica di OpenStack è rigorosamente modulare e a microservizi:
-\begin{enumerate}[noitemsep]
-    \item Interfaccia Utente e Dashboard (Horizon): fornisce una console web centralizzata che consente agli amministratori di monitorare lo stato di salute dei nodi fisici e definire quote di utilizzo, permettendo al contempo agli utenti finali di allocare e gestire autonomamente macchine virtuali, indirizzi IP pubblici e volumi disco. Tutte le funzionalità esposte dalla GUI si appoggiano direttamente a un insieme completo di API RESTful.
-    \item Modulo di Calcolo (Nova): si occupa del ciclo di vita delle istanze virtuali, interfacciandosi con differenti ipervisori (principalmente KVM/QEMU) per pianificare e istanziare le macchine virtuali sui nodi fisici tramite algoritmi di \emph{scheduling} avanzati.
-    \item Modulo di Rete (Neutron): implementa il paradigma Software-Defined Networking (SDN), astraendo la topologia di rete fisica per fornire reti virtuali private multi-tenant isolate, switch virtuali, router software e funzionalità di incapsulamento avanzate (come VXLAN e GRE).
-    \item Moduli di Memorizzazione (Cinder e Swift): forniscono rispettivamente storage a blocchi persistente e rimovibile da collegare alle istanze virtuali (Cinder) e storage a oggetti scalabile e ridondato su scala geografica (Swift).
-    \item Servizi Condivisi e Astrazione Hardware: al di sotto dei motori operativi operano servizi trasversali condivisi, tra cui il componente di autenticazione e controllo degli accessi basato su ruoli (Keystone) e il catalogo delle immagini disco dei sistemi operativi (Glance). L'intero stack opera al di sopra di hardware standard convenzionale, garantendo l'assoluta indipendenza dai fornitori di apparati proprietari (\emph{vendor lock-in}).
-\end{enumerate}
+% La Piattaforma OpenStack Per L'Infrastruttura Come Servizio Spostata In 5) Non Affrontati A Lezione.tex
 
 \newpage
 
@@ -1061,7 +1049,7 @@ Per comprendere a fondo i compromessi del Cache-Aside, è opportuno formalizzare
 
 \begin{itemize}
     \item Read-Through: l'applicazione considera la cache come il proprio unico punto di contatto per le letture. In caso di assenza del dato (\emph{miss}), non è il codice applicativo a rivolgersi al database, bensì il gestore interno della cache (\emph{CacheStore}) che delega il caricamento trasparente dal database sottostante, inserisce la voce in memoria e la recapita all'applicazione.
-    \item Write-Through: quando l'applicazione aggiorna o inserisce un dato, scrive unicamente sulla cache. È quest'ultima che si fa carico di aggiornare in modo sincrono il database primario. L'operazione di salvataggio (es. `put(...)`) non ritorna l'esito positivo finché la scrittura su disco nel database sottostante non è andata a buon fine. Questo approccio garantisce forte coerenza ma non apporta alcun beneficio prestazionale alle operazioni di scrittura, le quali scontano comunque la latenza della persistenza fisica.
+    \item Write-Through: quando l'applicazione aggiorna o inserisce un dato, scrive unicamente sulla cache. È quest'ultima che si fa carico di aggiornare in modo sincrono il database primario. L'operazione di salvataggio (es. \texttt{put(...)}) non ritorna l'esito positivo finché la scrittura su disco nel database sottostante non è andata a buon fine. Questo approccio garantisce forte coerenza ma non apporta alcun beneficio prestazionale alle operazioni di scrittura, le quali scontano comunque la latenza della persistenza fisica.
     \item Write-Behind (o Write-Back): l'applicazione esegue la scrittura unicamente nella cache, la quale rilascia immediatamente il controllo al thread chiamante. La persistenza verso il database sottostante avviene in modalità completamente asincrona: le voci modificate vengono inserite in una coda gestita internamente (\emph{write-behind queue}) e riversate verso la base di dati dopo un ritardo configurabile (ad esempio da pochi secondi fino a diversi minuti). Tale architettura accelera drasticamente il throughput di scrittura e consente l'aggregazione di modifiche ripetute sul medesimo record, ma espone al rischio di perdita di dati in caso di crash improvviso del nodo di cache prima del flush su disco.
 \end{itemize}
 
@@ -2312,7 +2300,6 @@ L'adozione del Gateway Aggregation deve essere guidata da precisi requisiti infr
     \end{itemize}
 \end{itemize}
 
----
 
 \subsection{Gateway Routing Pattern}
 
@@ -2733,7 +2720,7 @@ spec:
         cpu: "1"
 \end{lstlisting}
 
-Nel manifest sopra riportato, il container operante all'interno del Pod `drone-management` viene confinato entro margini operativi precisi. Il costrutto `requests` specifica la dotazione minima garantita dallo scheduler del cluster ($64\,\text{MiB}$ di RAM e $250\,\text{m}$, ovvero $0{,}25$ di core CPU). Il costrutto `limits` fissa il tetto massimo invalicabile ($128\,\text{MiB}$ di memoria e $1$ core CPU intero). Qualora il container subisse un sovraccarico computazionale anomalo o un consumo incontrollato di memoria, il sottosistema del sistema operativo (\emph{cgroups}) e il demone \textbf{Kubelet} interverranno (ad esempio terminando il processo tramite l'\emph{Out-Of-Memory Killer} o limitando i cicli di clock con il \emph{CPU throttling}), impedendo la propagazione dell'esaurimento di risorse agli altri Pod co-allocati sul medesimo nodo worker.
+Nel manifest sopra riportato, il container operante all'interno del Pod \texttt{drone-management} viene confinato entro margini operativi precisi. Il costrutto \texttt{requests} specifica la dotazione minima garantita dallo scheduler del cluster ($64\,\text{MiB}$ di RAM e $250\,\text{m}$, ovvero $0{,}25$ di core CPU). Il costrutto \texttt{limits} fissa il tetto massimo invalicabile ($128\,\text{MiB}$ di memoria e $1$ core CPU intero). Qualora il container subisse un sovraccarico computazionale anomalo o un consumo incontrollato di memoria, il sottosistema del sistema operativo (\emph{cgroups}) e il demone \textbf{Kubelet} interverranno (ad esempio terminando il processo tramite l'\emph{Out-Of-Memory Killer} o limitando i cicli di clock con il \emph{CPU throttling}), impedendo la propagazione dell'esaurimento di risorse agli altri Pod co-allocati sul medesimo nodo worker.
 
 \newpage
 
@@ -2758,9 +2745,9 @@ Il meccanismo logico del pattern agisce come un \textbf{proxy} frapposto tra il 
 \begin{theorem}[Stati Operativi del Circuit Breaker]
 Il ciclo di vita del Circuit Breaker è descritto formalmente dalle seguenti configurazioni e regole di transizione:
 \begin{itemize}
-    \item \textbf{Closed (Chiuso):} Il circuito è a riposo e consente il normale passaggio delle richieste applicative verso il servizio di destinazione. Il proxy tiene traccia del conteggio dei fallimenti recenti avvenuti entro una finestra temporale prefissata. All'ingresso nello stato, il contatore dei fallimenti viene azzerato (`reset failure counter`). Se una chiamata fallisce, il contatore viene incrementato. Fintanto che il tasso o numero di errori rimane al di sotto di una determinata soglia critica, il circuito resta \emph{Closed}. Se la soglia di fallimento viene raggiunta o superata (\emph{Failure threshold reached}), il circuito scatta e transita istantaneamente nello stato \textbf{Open}.
-    \item \textbf{Open (Aperto):} In questo stato, il circuito intercetta tutte le invocazioni in arrivo senza inoltrarle alla destinazione: la richiesta fallisce immediatamente (`return failure`) sollevando un'eccezione o restituendo una risposta di cortesia predefinita (\emph{fallback}). Contestualmente all'ingresso nello stato \emph{Open}, viene avviato un contaminuti di sicurezza (`start timeout timer`). Lo scopo di questo timer è accordare al servizio bersaglio una finestra di quiete protetta per consentirne il ripristino. Fintanto che il timer scorre, nessun pacchetto applicativo raggiunge la risorsa degradata. Alla scadenza del timer (\emph{Timeout timer expired}), il circuito transita nello stato intermedio \textbf{Half-Open}.
-    \item \textbf{Half-Open (Semi-Aperto):} Il circuito opera in modalità di collaudo e autorizza il passaggio di un contingente strettamente limitato di richieste applicative esplorative verso il servizio downstream. All'ingresso, il contatore dei successi viene azzerato (`reset success counter`). Se le richieste pilota vengono elaborate con successo, il contatore di successo viene incrementato; al raggiungimento di una determinata soglia favorevole (\emph{Success count threshold reached}), il sistema deduce che la causa di malfunzionamento è stata risolta e transita nuovamente nello stato ordinario \textbf{Closed}, resettando integralmente i contatori. Se viceversa anche una singola operazione esplorativa dovesse fallire (\emph{Operation failed}), il circuito deduce che l'anomalia persiste: transita immediatamente a ritroso verso lo stato \textbf{Open} e fa ripartire il contaminuti di attesa.
+    \item \textbf{Closed (Chiuso):} Il circuito è a riposo e consente il normale passaggio delle richieste applicative verso il servizio di destinazione. Il proxy tiene traccia del conteggio dei fallimenti recenti avvenuti entro una finestra temporale prefissata. All'ingresso nello stato, il contatore dei fallimenti viene azzerato (\texttt{reset failure counter}). Se una chiamata fallisce, il contatore viene incrementato. Fintanto che il tasso o numero di errori rimane al di sotto di una determinata soglia critica, il circuito resta \emph{Closed}. Se la soglia di fallimento viene raggiunta o superata (\emph{Failure threshold reached}), il circuito scatta e transita istantaneamente nello stato \textbf{Open}.
+    \item \textbf{Open (Aperto):} In questo stato, il circuito intercetta tutte le invocazioni in arrivo senza inoltrarle alla destinazione: la richiesta fallisce immediatamente (\texttt{return failure}) sollevando un'eccezione o restituendo una risposta di cortesia predefinita (\emph{fallback}). Contestualmente all'ingresso nello stato \emph{Open}, viene avviato un contaminuti di sicurezza (\texttt{start timeout timer}). Lo scopo di questo timer è accordare al servizio bersaglio una finestra di quiete protetta per consentirne il ripristino. Fintanto che il timer scorre, nessun pacchetto applicativo raggiunge la risorsa degradata. Alla scadenza del timer (\emph{Timeout timer expired}), il circuito transita nello stato intermedio \textbf{Half-Open}.
+    \item \textbf{Half-Open (Semi-Aperto):} Il circuito opera in modalità di collaudo e autorizza il passaggio di un contingente strettamente limitato di richieste applicative esplorative verso il servizio downstream. All'ingresso, il contatore dei successi viene azzerato (\texttt{reset success counter}). Se le richieste pilota vengono elaborate con successo, il contatore di successo viene incrementato; al raggiungimento di una determinata soglia favorevole (\emph{Success count threshold reached}), il sistema deduce che la causa di malfunzionamento è stata risolta e transita nuovamente nello stato ordinario \textbf{Closed}, resettando integralmente i contatori. Se viceversa anche una singola operazione esplorativa dovesse fallire (\emph{Operation failed}), il circuito deduce che l'anomalia persiste: transita immediatamente a ritroso verso lo stato \textbf{Open} e fa ripartire il contaminuti di attesa.
 \end{itemize}
 \end{theorem}
 
@@ -2792,7 +2779,7 @@ L'ingegnerizzazione di un Circuit Breaker in ambienti di produzione su larga sca
 
 \begin{itemize}
     \item \textbf{Concorrenza Elevata:} Il medesimo circuito può essere attraversato da decine di migliaia di richieste parallele. La gestione atomica dei contatori di stato e delle transizioni della FSM non deve introdurre sezioni critiche bloccanti o degradare la reattività del sistema attraverso \emph{lock contention}.
-    \item \textbf{Accelerated Circuit Breaking (Scatto Immediato):} Se il servizio remoto risponde esplicitamente con codici HTTP indicativi di saturazione severa, quali \textbf{HTTP 429} (\emph{Too Many Requests} generato da logiche di rate-limiting) o \textbf{HTTP 503} (\emph{Service Unavailable}), il circuito può essere configurato per scattare immediatamente a \emph{Open} senza attendere il superamento della soglia numerica di errori. Tali risposte possono veicolare nell'header un'indicazione temporale (es. `Retry-After`), che il circuito può utilizzare per settare dinamicamente la durata del proprio timer di \emph{Open}.
+    \item \textbf{Accelerated Circuit Breaking (Scatto Immediato):} Se il servizio remoto risponde esplicitamente con codici HTTP indicativi di saturazione severa, quali \textbf{HTTP 429} (\emph{Too Many Requests} generato da logiche di rate-limiting) o \textbf{HTTP 503} (\emph{Service Unavailable}), il circuito può essere configurato per scattare immediatamente a \emph{Open} senza attendere il superamento della soglia numerica di errori. Tali risposte possono veicolare nell'header un'indicazione temporale (es. \texttt{Retry-After}), che il circuito può utilizzare per settare dinamicamente la durata del proprio timer di \emph{Open}.
     \item \textbf{Differenziazione delle Eccezioni:} I fallimenti non possiedono tutti la medesima gravità sistemica. Un'eccezione causata da timeout per rallentamento temporaneo può richiedere una tolleranza più elevata (più tentativi ammissibili prima di scattare), mentre un'eccezione di rete irreversibile o di rifiuto totale della connessione (\emph{Connection Refused}) deve forzare lo scatto con una soglia minima.
     \item \textbf{Differenziazione delle Risorse Sottostanti (Resource Differentiation):} È rischioso utilizzare un unico circuito monolitico per una risorsa che maschera partizioni o nodi indipendenti. In un database frammentato su più nodi (\emph{sharded database}), se un singolo shard è irraggiungibile mentre tutti gli altri sono sani, un circuito globale unificato finirebbe per inibire l'accesso all'intero archivio, bloccando indebitamente query destinate a nodi operativi. In tali contesti, il Circuit Breaker deve essere istanziato con granularità per-nodo o per-shard.
     \item \textbf{Testing e Probing Attivo (Health Check):} Oltre all'attesa passiva del timer per passare a \emph{Half-Open}, il circuito può effettuare periodicamente un controllo attivo (\emph{ping}) invocando uno specifico endpoint di diagnosi esposto dal servizio remoto, conformemente ai dettami dell'\textbf{Health Endpoint Monitoring Pattern}.
@@ -2816,7 +2803,7 @@ I tre pattern messaggistici primari analizzati sono:
 
 \subsection{Pattern Di Coordinamento Distribuito: Il Choreography Pattern}
 
-In contrapposizione al modello di **Orchestrazione** (in cui un'entità centralizzata funge da "direttore d'orchestra" invocando i singoli servizi mediante chiamate sincrone punto-a-punto e tracciando rigidamente l'avanzamento dei task), il \textbf{Choreography Pattern} adotta un paradigma di collaborazione decentralizzato ed emergente. I servizi operano in piena autonomia decisionale, reagendo e scambiandosi eventi mediante un'infrastruttura di intermediazione messaggistica (\emph{message broker}) come Apache Kafka o RabbitMQ.
+In contrapposizione al modello di \textbf{Orchestrazione} (in cui un'entità centralizzata funge da "direttore d'orchestra" invocando i singoli servizi mediante chiamate sincrone punto-a-punto e tracciando rigidamente l'avanzamento dei task), il \textbf{Choreography Pattern} adotta un paradigma di collaborazione decentralizzato ed emergente. I servizi operano in piena autonomia decisionale, reagendo e scambiandosi eventi mediante un'infrastruttura di intermediazione messaggistica (\emph{message broker}) come Apache Kafka o RabbitMQ.
 
 \subsubsection{Orchestrazione vs Coreografia: Analisi Dei Trade-Off}
 
@@ -2912,15 +2899,15 @@ L'adozione del modello a pubblicazione/sottoscrizione offre rilevanti vantaggi s
 La corretta implementazione del pattern Pub/Sub in ambienti mission-critical richiede l'analisi di vincoli rigorosi:
 
 \begin{itemize}
-    \item \textbf{Utilizzo di Tecnologie Consolidate:} È sconsigliato sviluppare sottosistemi di messaggistica personalizzati \emph{in-house}. È opportuno adottare soluzioni gestite erogate dai \emph{cloud provider} (ad esempio **Azure Service Bus**, **Azure Event Hubs**, **Azure Event Grid**) oppure prodotti di consolidata maturità architetturale (quali **Apache Kafka**, **RabbitMQ**, **Apache ActiveMQ**, **NATS** o **Redis Pub/Sub**).
+    \item \textbf{Utilizzo di Tecnologie Consolidate:} È sconsigliato sviluppare sottosistemi di messaggistica personalizzati \emph{in-house}. È opportuno adottare soluzioni gestite erogate dai \emph{cloud provider} (ad esempio \textbf{Azure Service Bus}, \textbf{Azure Event Hubs}, \textbf{Azure Event Grid}) oppure prodotti di consolidata maturità architetturale (quali \textbf{Apache Kafka}, \textbf{RabbitMQ}, \textbf{Apache ActiveMQ}, \textbf{NATS} o \textbf{Redis Pub/Sub}).
     \item \textbf{Filtraggio e Selezione dei Messaggi (Message Subsetting):} Raramente un subscriber necessita dell'intero volume di messaggi prodotto. Il broker deve consentire il restringimento dei dati recapitati mediante:
     \begin{itemize}[noitemsep]
         \item \emph{Filtraggio per Argomenti (Topics):} ogni topic definisce un canale di trasmissione tematico dedicato, a cui i consumatori possono iscriversi selettivamente;
         \item \emph{Filtraggio per Contenuto (Content Filtering):} il broker ispeziona i metadati o il payload del messaggio, instradandolo verso il sottoscrittore solo se soddisfa determinati predicati logici definiti dal consumer;
-        \item \emph{Sottoscrizioni con Caratteri Jolly (Wildcard Subscribers):} possibilità per i sottoscrittori di legarsi a insiemi gerarchici di topic tramite wildcard (es. `ordini.europa.*`).
+        \item \emph{Sottoscrizioni con Caratteri Jolly (Wildcard Subscribers):} possibilità per i sottoscrittori di legarsi a insiemi gerarchici di topic tramite wildcard (es. \texttt{ordini.europa.*}).
     \end{itemize}
     \item \textbf{Sicurezza degli Accessi:} Le connessioni ai canali devono essere governate da stringenti criteri di autenticazione e autorizzazione (es. TLS mutuo, SAS token, RBAC) per scongiurare intercettazioni illecite (\emph{eavesdropping}) o iniezioni abusive di messaggi.
-    \item \textbf{Unidirezionalità e Comunicazione Bidirezionale:} I canali Pub/Sub operano strutturalmente a senso unico (\emph{unidirectional}). Se un subscriber deve riscontrare l'elaborazione o inviare un esito di stato al publisher originale, l'interazione deve essere integrata con il **Request/Reply Pattern**, il quale alloca un canale dedicato aggiuntivo di risposta (\emph{reply channel}) tracciato tramite correlazione di ID.
+    \item \textbf{Unidirezionalità e Comunicazione Bidirezionale:} I canali Pub/Sub operano strutturalmente a senso unico (\emph{unidirectional}). Se un subscriber deve riscontrare l'elaborazione o inviare un esito di stato al publisher originale, l'interazione deve essere integrata con il \textbf{Request/Reply Pattern}, il quale alloca un canale dedicato aggiuntivo di risposta (\emph{reply channel}) tracciato tramite correlazione di ID.
     \item \textbf{Ordinamento Dei Messaggi E Idempotenza:} Nelle reti distribuite su larga scala, \textbf{l'ordine di ricezione dei messaggi da parte delle istanze consumer non è garantito}, potendo differire dall'ordine temporale esatto di emissione. L'elaborazione applicativa deve pertanto essere rigorosamente progettata per essere \textbf{idempotente}:
 \end{itemize}
 
@@ -3053,7 +3040,7 @@ La formalizzazione del pattern richiede la definizione di parametri quantitativi
 
 \subsection{Esempio Realizzativo: Code Di Priorità Con Redis Ed RQ}
 
-Un'implementazione pratica del pattern a code multiple può essere realizzata sfruttando un'infrastruttura di memorizzazione in memoria con **Redis** e il framework di gestione code **RQ (Redis Queue)** in ambiente Python.
+Un'implementazione pratica del pattern a code multiple può essere realizzata sfruttando un'infrastruttura di memorizzazione in memoria con \textbf{Redis} e il framework di gestione code \textbf{RQ (Redis Queue)} in ambiente Python.
 
 Il codice seguente illustra la suddivisione tra le code logiche e la delega condizionale in base alla classe di servizio del cliente:
 
@@ -3104,7 +3091,7 @@ if __name__ == '__main__':
 
 \subsubsection{Dinamica Operativa Dei Worker}
 
-La separazione logica in due code distinte (`high` e `low`) non è sufficiente se il demone di esecuzione dei task non viene istruito circa l'ordine gerarchico di prelievo. Il comportamento differenziale si determina avviando il processo worker con la sintassi:
+La separazione logica in due code distinte (\texttt{high} e \texttt{low}) non è sufficiente se il demone di esecuzione dei task non viene istruito circa l'ordine gerarchico di prelievo. Il comportamento differenziale si determina avviando il processo worker con la sintassi:
 
 \begin{lstlisting}[language=bash, caption={Avvio del processo worker con priorita' gerarchica}]
 rq worker high low
@@ -3112,12 +3099,12 @@ rq worker high low
 
 Il comando impone al worker una specifica direttiva di consumo:
 \begin{enumerate}
-    \item Il processo effettua preliminarmente il polling e lo scaricamento di tutti i task presenti sulla coda indicata per prima (`high`).
-    \item Solo nel momento in cui la coda `high` risulta completamente svuotata, il worker preleva i compiti accumulati nella coda secondaria (`low`).
-    \item Se durante l'elaborazione di un job secondario o al termine dello stesso sopraggiungono nuovi messaggi nella coda `high`, il worker ritorna immediatamente a processare la coda prioritaria.
+    \item Il processo effettua preliminarmente il polling e lo scaricamento di tutti i task presenti sulla coda indicata per prima (\texttt{high}).
+    \item Solo nel momento in cui la coda \texttt{high} risulta completamente svuotata, il worker preleva i compiti accumulati nella coda secondaria (\texttt{low}).
+    \item Se durante l'elaborazione di un job secondario o al termine dello stesso sopraggiungono nuovi messaggi nella coda \texttt{high}, il worker ritorna immediatamente a processare la coda prioritaria.
 \end{enumerate}
 
-In questo modo, la transazione `PREMIUM` simulata nello script Python verrà sistematicamente acquisita ed evasa dal sistema prima della richiesta `FREE`, realizzando concretamente l'isolamento prestazionale e il rispetto delle gerarchie operative prefissate.
+In questo modo, la transazione \texttt{PREMIUM} simulata nello script Python verrà sistematicamente acquisita ed evasa dal sistema prima della richiesta \texttt{FREE}, realizzando concretamente l'isolamento prestazionale e il rispetto delle gerarchie operative prefissate.
 
 % BB -----------------------------------------------------------------------------------------------------------
 
@@ -3147,7 +3134,6 @@ La virtualizzazione dell'elaborazione (\emph{Compute Virtualization}) si articol
 
 Grazie a questo strato di astrazione, ciascun sistema operativo ospitato (\emph{Guest OS}) opera sotto la perfetta illusione di esercitare il controllo totale ed esclusivo su un calcolatore fisico indipendente. In virtù di questo principio, una singola piattaforma hardware fisica può gestire carichi di lavoro eterogenei (ad esempio istanze multiple di distribuzioni Linux affiancate a istanze Microsoft Windows) oppure carichi omogenei con requisiti operativi distinti.
 
----
 
 \subsection{Architettura Del Calcolatore E Set Di Istruzioni (ISA)}
 
@@ -3171,7 +3157,6 @@ I componenti strutturali primari definiti da un'ISA comprendono:
     \item \textbf{Modalità di esecuzione (\emph{Execution Modes})}: la distinzione gerarchica tra livelli di privilegio nell'esecuzione delle istruzioni, comunemente strutturata nella separazione tra \textbf{modalità utente} (\emph{user mode}) e \textbf{modalità privilegiata} (\emph{privileged mode} o \emph{kernel mode}).
 \end{itemize}
 
----
 
 \subsection{Separazione Dei Privilegi: API, Chiamate Di Sistema E User ISA}
 
@@ -3179,17 +3164,17 @@ In un sistema operativo moderno, la sicurezza, la stabilità e l'isolamento dei 
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[>=Stealth, node distance=1.2cm, auto]
-        \node [draw, rectangle, fill=backcolour, minimum width=9cm, minimum height=0.7cm] (apps) {\textbf{Applicazioni Utente}};
-        \node [draw, rectangle, fill=theoryblue!20, minimum width=9cm, minimum height=0.7cm, below of=apps] (libs) {\textbf{Librerie di Sistema} (es. \texttt{glibc})};
-        \node [draw, rectangle, fill=orange!20, minimum width=9cm, minimum height=0.7cm, below of=libs] (os) {\textbf{Sistema Operativo} (\emph{Kernel})};
-        \node [draw, rectangle, fill=codegray!30, minimum width=9cm, minimum height=0.7cm, below of=os] (hw) {\textbf{Hardware Fisico} (CPU, RAM, Dispositivi)};
+    \begin{tikzpicture}[>=Stealth, node distance=1.3cm, auto]
+        \node [draw, rectangle, fill=backcolour, minimum width=6.4cm, minimum height=0.7cm] (apps) {\textbf{Applicazioni Utente}};
+        \node [draw, rectangle, fill=theoryblue!20, minimum width=6.4cm, minimum height=0.7cm, below of=apps] (libs) {\textbf{Librerie di Sistema} (es. \texttt{glibc})};
+        \node [draw, rectangle, fill=orange!20, minimum width=6.4cm, minimum height=0.7cm, below of=libs] (os) {\textbf{Sistema Operativo} (\emph{Kernel})};
+        \node [draw, rectangle, fill=codegray!30, minimum width=6.4cm, minimum height=0.7cm, below of=os] (hw) {\textbf{Hardware Fisico} (CPU, RAM, Dispositivi)};
 
-        \draw [->, thick] (apps) -- node[right, font=\footnotesize] {Chiamate API (\emph{Application Programming Interface})} (libs);
-        \draw [->, thick] (libs) -- node[right, font=\footnotesize] {Chiamate di Sistema (\emph{System Calls} / Trap)} (os);
-        \draw [->, thick] (os) -- node[right, font=\footnotesize] {Istruzioni Privilegiate dell'ISA} (hw);
+        \draw [->, thick] (apps) -- node[right, font=\footnotesize, align=left] {Chiamate API\\(\emph{Application Programming Interface})} (libs);
+        \draw [->, thick] (libs) -- node[right, font=\footnotesize, align=left] {Chiamate di Sistema\\(\emph{System Calls} / Trap)} (os);
+        \draw [->, thick] (os) -- node[right, font=\footnotesize, align=left] {Istruzioni Privilegiate\\dell'ISA} (hw);
 
-        \draw [->, thick, dashed] (apps.west) to [bend right=45] node[left, font=\footnotesize] {User ISA (istruzioni unprivileged dirette)} (hw.west);
+        \draw [->, thick, dashed] (apps.west) to [bend right=45] node[left, font=\footnotesize, align=right] {User ISA\\(istruzioni unprivileged\\dirette)} (hw.west);
     \end{tikzpicture}
     \caption{Stratificazione delle interfacce dal software applicativo all'hardware.}
     \label{fig:layer_interfaces}
@@ -3203,7 +3188,6 @@ Analizzando i differenti livelli evidenziati nello schema:
     \item \textbf{ISA Del Sistema Operativo}: non si riferisce strettamente a una specifica sintattica di istruzioni binarie, bensì all'architettura interna con cui il kernel governa l'accesso ai componenti del sistema. Definisce la logica algoritmica attraverso cui il sistema operativo organizza il file system, gestisce i descrittori dei processi, programma il controllore degli interrupt e implementa la memoria virtuale.
 \end{enumerate}
 
----
 
 \subsection{Architettura Del Virtual Machine Monitor: Dispatcher, Allocator E Interpreti}
 
@@ -3292,7 +3276,6 @@ Un hypervisor di Tipo 2 viene installato ed eseguito come un normale processo de
     \item \textbf{Esempi notevoli}: Oracle VM VirtualBox e VMware Workstation.
 \end{itemize}
 
----
 
 \subsection{Le Tre Generazioni Di Soluzioni Software: Dalla Binary Translation All'Assistenza Hardware}
 
@@ -3326,7 +3309,6 @@ A partire dal 2005--2006, i produttori di silicio hanno introdotto estensioni ar
     \item \textbf{Impatto computazionale}: garantisce prestazioni vicine a quelle del bare-metal per l'esecuzione del codice, supporta sistemi operativi guest completamente non modificati ed elimina l'onere della traduzione binaria dinamica.
 \end{itemize}
 
----
 
 \subsection{Cronologia Delle Tecnologie Di Virtualizzazione (1960–2020)}
 
@@ -3381,7 +3363,6 @@ La svolta epocale nel commercio marittimo coincise con l'introduzione del \textb
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_2"] Docker come container intermodale per il codice software: risoluzione della matrice infernale — Slide 19-20 / Pagine 19-20 del PDF
 
----
 
 \subsection{Concetto Di Container E Separazione Delle Competenze (Dev vs Ops)}
 
@@ -3395,7 +3376,6 @@ L'adozione di Docker ridefinisce in modo rigoroso la \textbf{separazione delle r
     \item \textbf{L'Ingegnere Operativo (\emph{Oscar the Ops Guy})}: si concentra su quanto risiede \emph{all'esterno} del container. Governa il monitoraggio dello stato di salute, l'aggregazione centralizzata dei log, i criteri di routing e configurazione di rete, le politiche di accesso remoto e l'allocazione delle risorse fisiche. Dal punto di vista dell'infrastruttura, tutti i container espongono la medesima interfaccia uniforme per il ciclo di vita: operazioni come \texttt{start}, \texttt{stop}, \texttt{restart}, \texttt{attach} e la migrazione tra host si eseguono sempre allo stesso modo, a prescindere dal linguaggio con cui l'applicativo è stato compilato.
 \end{itemize}
 
----
 
 \subsection{Confronto Architetturale Diretto: Macchine Virtuali vs Container}
 
@@ -3441,7 +3421,6 @@ Docker non costituisce un ambiente di esecuzione a sé stante dotato di un propr
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_2"] Stack architetturale dei componenti del kernel Linux alla base di Docker (libcontainer, cgroups, namespaces, netlink, capabilities, selinux, apparmor) — Slide 23 / Pagina 23 del PDF
 
----
 
 \subsection{Namespaces E Partizionamento Delle Risorse}
 
@@ -3457,7 +3436,6 @@ I \textbf{namespaces} rappresentano la tecnologia del kernel Linux concepita per
     \item \textbf{Time Namespace}: isola l'orologio interno di sistema (\texttt{CLOCK\_MONOTONIC} e \texttt{CLOCK\_BOOTTIME}).
 \end{itemize}
 
----
 
 \subsection{Control Groups (Cgroups): Allocazione E Limiti Di Risorsa}
 
@@ -3469,7 +3447,6 @@ Se i namespaces determinano \emph{cosa un processo può vedere}, i \textbf{Contr
     \item \textbf{Controllo (\emph{Control})}: consentono di congelare lo stato operativo (\emph{freeze}), arrestare o risvegliare all'istante l'intero albero di processi associati a un cgroup mediante un unico comando atomico inviato al file system virtuale di gestione.
 \end{enumerate}
 
----
 
 \subsection{Sicurezza E Strumenti Di Controllo: Capabilities, AppArmor, SELinux E Libvirt}
 
@@ -3508,7 +3485,6 @@ L'architettura si articola su tre componenti principali:
 
 Per agevolare l'integrazione con sistemi esterni, Docker distribuisce librerie di sviluppo ufficiali (\textbf{SDK}) per linguaggi quali Go e Python, che consentono di programmare e automatizzare le operazioni di gestione dei container senza passare per la shell di sistema.
 
----
 
 \subsection{Oggetti Docker: Immagini A Livelli (CoW), Container E Registri}
 
@@ -3538,7 +3514,6 @@ Il funzionamento dell'ecosistema poggia sulla manipolazione di oggetti software 
     \end{itemize}
 \end{itemize}
 
----
 
 \subsection{Anatomia Dettagliata Di Un Comando: Il Flusso Operativo Di \texttt{docker run}}
 
@@ -3564,7 +3539,6 @@ I passaggi esecutivi interni che si susseguono comprendono:
     \item \textbf{Cessazione e arresto}: quando l'utente digita il comando \texttt{exit} all'interno della shell bash, il processo con $\text{PID} = 1$ termina regolarmente con codice di ritorno. Il daemon rileva la terminazione del processo principale e passa il container nello stato di arresto (\emph{Stopped}). È fondamentale sottolineare che \emph{il container non viene automaticamente rimosso}: il suo stato e i file modificati nel layer R/W restano salvati su disco e possono essere riavviati con \texttt{docker start} oppure eliminati definitivamente con \texttt{docker rm}.
 \end{enumerate}
 
----
 
 \subsection{Distribuzione E Sicurezza Delle Immagini: Docker Hub E Docker Content Trust}
 
@@ -3587,7 +3561,6 @@ L'impatto architetturale introdotto dallo strato di virtualizzazione è stato og
 
 I test sono stati condotti su piattaforme server di classe enterprise \textbf{IBM System x3650 M4}, equipaggiate con processori Intel Sandy Bridge-EP Xeon E5-2665 (frequenza base di 2.4 GHz, turbo boost fino a 3.0 GHz, 16 core fisici con Hyper-Threading abilitato per un totale di 32 core logici) e una dotazione di memoria primaria pari a 256 GB di RAM.
 
----
 
 \subsection{Prestazioni Di I/O E Sovraccarico Di Emulazione}
 
@@ -3627,7 +3600,6 @@ Come si evince dai dati:
 \end{itemize}
 Questo divario è riconducibile all'elevata frequenza di \textbf{cambi di contesto} e alla generazione di eventi di trap (VM-Exit) richiesti per ogni pacchetto trasferito: la gestione delle interruzioni virtuali deve comunque passare attraverso la mediazione dell'hypervisor, saturando i core di calcolo in attività di gestione del contesto anziché nell'esecuzione di calcoli utili.
 
----
 
 \subsection{Latenza Real-Time E Test Con Cyclictest}
 
@@ -3650,7 +3622,6 @@ La quantificazione sperimentale della latenza è stata condotta impiegando \text
     \item \textbf{KVM}: registra una degradazione considerevole, con picchi di latenza dispersi che salgono fino a \textbf{\SI{9000}{\micro\second}} (9 millisecondi). Questo comportamento irregolare è determinato dalle latenze introdotte dal meccanismo di \emph{vCPU preemption}, dai ritardi di iniezione degli interrupt virtualizzati da parte dell'hypervisor e dal tempo speso per transitare avanti e indietro tra la modalità di root e non-root (costo di salvataggio e ripristino dei registri della VM durante le VM-Exit).
 \end{itemize}
 
----
 
 \subsection{Calcolo Scientifico E Vincoli Di Ottimizzazione Hardware (Linpack)}
 
@@ -3687,7 +3658,6 @@ Il ciclo di vita di un container coincide esattamente con la durata operativa de
 
 Un container non è progettato per fungere da contenitore statico di un intero sistema operativo general-purpose, bensì come un involucro isolato e riproducibile per l'esecuzione deterministica di un applicativo. Lo strumento formale impiegato per dichiarare la composizione di tale ambiente è il \textbf{Dockerfile}.
 
----
 
 \subsection{Anatomia Di Un Dockerfile E Meccanismo Di Layering}
 
@@ -3721,7 +3691,6 @@ EXPOSE 8000
 ENTRYPOINT /opt/indico/entrypoint.sh
 \end{lstlisting}
 
----
 
 \subsection{Sintassi E Direttive Fondamentali: FROM, ARG, WORKDIR Ed ENV}
 
@@ -3753,7 +3722,6 @@ ADD . $FOO              # Il compilatore espande in: ADD . /bar
 COPY \$FOO /quux        # Carattere di escape: copia il file denominato "$FOO" in /quux
 \end{lstlisting}
 
----
 
 \subsection{Gestione Dei File Nel File System Del Container: COPY vs ADD}
 
@@ -3794,7 +3762,6 @@ La linea guida ingegneristica standard stabilisce pertanto che l'uso di \texttt{
 ADD rootfs.tar.xz /
 \end{lstlisting}
 
----
 
 \subsection{Esecuzione Di Comandi: RUN Nella Forma Shell Ed Exec}
 
@@ -3834,7 +3801,6 @@ RUN ["/bin/bash", "-c", "echo hello"]
 \end{lstlisting}
 \end{itemize}
 
----
 
 \subsection{Configurazione Dell'Esecuzione: Il Dualismo Tra ENTRYPOINT E CMD}
 
@@ -3877,7 +3843,6 @@ In questo assetto:
 
 È fondamentale evidenziare che l'impiego della \emph{shell form} per \texttt{ENTRYPOINT} (es. \texttt{ENTRYPOINT /path/bin}) costituisce una prassi sconsigliata: avviando l'eseguibile come figlio di \texttt{/bin/sh}, quest'ultima non inoltrerà per default i segnali POSIX (\texttt{SIGTERM}) al processo applicativo, impedendo un corretto arresto controllato (\emph{graceful shutdown}) del container. La \emph{exec form} assicura invece che il processo applicativo acquisisca direttamente il ruolo di $\text{PID} = 1$.
 
----
 
 \subsection{Esposizione Di Porte Di Rete: La Direttiva EXPOSE}
 
@@ -3909,7 +3874,6 @@ Sebbene tale architettura garantisca l'isolamento e la rapida creazione di nuove
     \item \textbf{Crescita delle dimensioni dell'immagine}: i file temporanei o i log accumulati nel layer di scrittura incrementano la dimensione complessiva del container su disco, ostacolandone la migrazione e il monitoraggio.
 \end{itemize}
 
----
 
 \subsection{Tassonomia Dello Storage: Named Volumes, Bind Mounts E Tmpfs Mounts}
 
@@ -3971,11 +3935,10 @@ Per svincolare la persistenza dei dati dal ciclo di vita del container, Docker m
     \item \textbf{I Montaggi in Memoria (\emph{tmpfs Mounts})}: riservati a scritture temporanee volatili, mappano una porzione della memoria RAM dell'host all'interno del container. I dati non transitano né sul disco host né sul layer scrivibile Copy-on-Write, garantendo le massime prestazioni possibili per l'elaborazione di chiavi di cifratura effimere, file temporanei ad alta frequenza o segreti di processo che non devono lasciare traccia persistente.
 \end{enumerate}
 
----
 
 \subsection{Analisi Delle Strategie Di Persistenza: Il Caso Di Studio Di Redis}
 
-L'applicazione pratica delle strategie di gestione dello stato emerge nell'analisi di un database in-memory ad alte prestazioni come **Redis** (\emph{Remote Dictionary Server}). In assenza di configurazioni correttive, Redis conserva le strutture dati esclusivamente nella memoria RAM allocata dal processo. Per garantire tolleranza ai guasti, il motore offre diverse modalità operative di salvataggio su storage secondario persistente:
+L'applicazione pratica delle strategie di gestione dello stato emerge nell'analisi di un database in-memory ad alte prestazioni come \textbf{Redis} (\emph{Remote Dictionary Server}). In assenza di configurazioni correttive, Redis conserva le strutture dati esclusivamente nella memoria RAM allocata dal processo. Per garantire tolleranza ai guasti, il motore offre diverse modalità operative di salvataggio su storage secondario persistente:
 
 \begin{enumerate}
     \item \textbf{RDB (\emph{Redis Database Backup})}: effettua istantanee puntuali a intervalli temporali definiti (\emph{point-in-time snapshots}) salvando l'intero dataset compresso su un file binario su disco (\texttt{dump.rdb}). Presenta un'eccellente compattezza e rapidità di ripristino all'avvio, ma introduce il rischio di perdita dei dati elaborati tra un intervallo di snapshotting e l'altro in caso di arresto anomalo.
@@ -4000,11 +3963,10 @@ La stringa vuota passata al parametro \texttt{--save ""} inibisce l'allocazione 
 
 \subsection{Il Sottosistema Di Rete Pluggabile E Il Modello CNM/Drivers}
 
-Uno dei fattori abilitanti dell'architettura Docker è la capacità di interconnettere carichi applicativi distribuiti garantendo isolamento o integrazione trasparente con le reti fisiche preesistenti. L'infrastruttura di rete di Docker è completamente agnostica rispetto al sistema operativo dell'host ed è concepita secondo un modello modulare e innestabile (\emph{pluggable}), denominato **Container Network Model (CNM)**.
+Uno dei fattori abilitanti dell'architettura Docker è la capacità di interconnettere carichi applicativi distribuiti garantendo isolamento o integrazione trasparente con le reti fisiche preesistenti. L'infrastruttura di rete di Docker è completamente agnostica rispetto al sistema operativo dell'host ed è concepita secondo un modello modulare e innestabile (\emph{pluggable}), denominato \textbf{Container Network Model (CNM)}.
 
 All'interno del CNM, l'engine astrae la connettività per mezzo di driver intercambiabili specializzati, sollevando l'applicazione dall'onere di conoscere la topologia sottostante: due container possono cooperare tramite socket di rete indipendentemente dal fatto che si trovino sullo stesso nodo o su cluster eterogenei distribuiti.
 
----
 
 \subsection{Tassonomia Dei Driver Di Rete}
 
@@ -4013,14 +3975,13 @@ Docker mette a disposizione un catalogo nativo di driver di rete specializzati:
 \begin{itemize}
     \item \textbf{\texttt{bridge}}: è il driver di rete predefinito. Quando un container viene avviato senza parametri di rete espliciti, esso viene automaticamente collegato a una rete di tipo bridge. I container appartenenti alla medesima rete bridge possono scambiarsi pacchetti IP in un dominio di broadcast isolato, pur rimanendo protetti rispetto all'esterno.
     \item \textbf{\texttt{host}}: rimuove la barriera di isolamento di rete tra il container e il sistema operativo host. Il container non acquisisce un proprio stack IP o una propria tabella di routing separata all'interno di un network namespace, bensì effettua il binding dei propri servizi direttamente sulle porte e sulle interfacce fisiche dell'host. Se un'applicazione containerizzata con driver host apre la porta 80, essa risulterà accessibile direttamente all'indirizzo IP fisico del server senza passare da alcun livello di port mapping.
-    \item \textbf{\texttt{overlay}}: consente di creare una rete virtuale cifrata a livello 2/3 sovrapposta (\emph{overlay network}) che estende il piano di connettività attraverso molteplici daemon Docker residenti su host fisici distinti. Costituisce la spina dorsale per la comunicazione scalabile tra servizi distribuiti in cluster **Docker Swarm**, eliminando la necessità di configurare instradamenti statici a livello di router di sistema operativo.
+    \item \textbf{\texttt{overlay}}: consente di creare una rete virtuale cifrata a livello 2/3 sovrapposta (\emph{overlay network}) che estende il piano di connettività attraverso molteplici daemon Docker residenti su host fisici distinti. Costituisce la spina dorsale per la comunicazione scalabile tra servizi distribuiti in cluster \textbf{Docker Swarm}, eliminando la necessità di configurare instradamenti statici a livello di router di sistema operativo.
     \item \textbf{\texttt{macvlan}}: permette di assegnare a ciascun container un indirizzo fisico MAC univoco dedicato, facendolo apparire alle apparecchiature di rete (switch, router fisici) come un calcolatore fisico reale direttamente collegato alla LAN. Il driver instrada il traffico basandosi sulla commutazione di livello 2; rappresenta la scelta primaria per migrare applicazioni legacy o macchine virtuali vincolate alla presenza di un indirizzo IP appartenente alla medesima subnet aziendale non instradata.
     \item \textbf{\texttt{ipvlan}}: conferisce all'amministratore un controllo granulare sia sugli schemi di indirizzamento IPv4 che IPv6. Rispetto a macvlan, consente di operare sia a livello 2 (gestendo i tag 802.1Q delle VLAN di trunking) sia a livello 3 (IPvlan L3), demandando l'instradamento direttamente all'infrastruttura fisica sottostante (\emph{underlay network}) ed evitando i limiti imposti dal filtraggio di indirizzi MAC multipli sulle porte degli switch fisici.
     \item \textbf{\texttt{none}}: disabilita completamente lo stack di rete per il container. All'interno del rispettivo network namespace viene inizializzata unicamente l'interfaccia di loopback (\texttt{lo}), escludendo qualsiasi scheda virtuale. Risulta idoneo per l'esecuzione di calcoli sensibili o batch di compressione batch completamente segregati.
     \item \textbf{Plugin di rete di terze parti}: interfacce esterne fornite da produttori o dalla community (es. Calico, Weave Net, Cisco ACI) per integrare l'ecosistema Docker all'interno di complesse architetture Software-Defined Networking (SDN).
 \end{itemize}
 
----
 
 \subsection{Rete Bridge Utente E Meccanismi Di Port Mapping (Iptables E NAT)}
 
@@ -4032,11 +3993,11 @@ L'amministratore può creare una o più reti bridge isolate tramite CLI:
 \begin{lstlisting}[language=bash]
 $ docker network create -d bridge --subnet 10.0.0.0/24 --gateway 10.0.0.1 bridgenet1
 \end{lstlisting}
-L'impiego di una rete **bridge definita dall'utente** (\emph{user-defined bridge}) offre un vantaggio chiave rispetto alla rete bridge predefinita (\texttt{docker0}): integra un servizio di \textbf{risoluzione DNS automatico}. Due o più container collegati alla medesima rete utente possono comunicare semplicemente invocando i reciproci nomi di container (es. \texttt{ping redis-db}), senza richiedere l'assegnazione o la manipolazione manuale di indirizzi IP statici.
+L'impiego di una rete \textbf{bridge definita dall'utente} (\emph{user-defined bridge}) offre un vantaggio chiave rispetto alla rete bridge predefinita (\texttt{docker0}): integra un servizio di \textbf{risoluzione DNS automatico}. Due o più container collegati alla medesima rete utente possono comunicare semplicemente invocando i reciproci nomi di container (es. \texttt{ping redis-db}), senza richiedere l'assegnazione o la manipolazione manuale di indirizzi IP statici.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_2"] Schema del Port Mapping e della traslazione NAT tramite bridge Linux tra porta host (8080) e porta container (80) — Slide 18 / Pagina 45 del PDF
 
-Il meccanismo di inoltro del traffico tra la rete fisica e l'ambiente isolato del container è illustrato nella configurazione di **Port Mapping**:
+Il meccanismo di inoltro del traffico tra la rete fisica e l'ambiente isolato del container è illustrato nella configurazione di \textbf{Port Mapping}:
 \begin{lstlisting}[language=bash]
 $ docker container run -d -p 8080:80 --name webserver nginx
 \end{lstlisting}
@@ -4105,7 +4066,6 @@ $ docker image push node:2.0
 $ docker --help
 \end{lstlisting}
 
----
 
 \subsection{Limiti Dell'Approccio Manuale E Nascita Di Docker Compose}
 
@@ -4118,7 +4078,7 @@ Gestire una simile architettura mediante comandi elementari da riga di comando (
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_2"] Confronto concettuale tra l'approccio Naive (gestione manuale container per container) e Docker Compose (orchestrazione dichiarativa unificata tramite compose.yml) — Slide 8 / Pagina 35 del PDF
 
-**Docker Compose** risolve queste inefficienze offrendo uno strumento dichiarativo per descrivere e governare applicazioni multi-container all'interno di un unico file di configurazione formattato in sintassi YAML (\texttt{docker-compose.yml}).
+\textbf{Docker Compose} risolve queste inefficienze offrendo uno strumento dichiarativo per descrivere e governare applicazioni multi-container all'interno di un unico file di configurazione formattato in sintassi YAML (\texttt{docker-compose.yml}).
 
 Il ciclo di vita con Docker Compose si standardizza in un flusso a tre passi:
 \begin{enumerate}
@@ -4132,7 +4092,6 @@ $ docker compose down    # Arresto ordinato e rimozione di container e reti
 \end{lstlisting}
 \end{enumerate}
 
----
 
 \subsection{Struttura E Sintassi Di Un File docker-compose.yml}
 
@@ -4181,11 +4140,10 @@ services:
       - "6379"                   # Apertura della porta di comunicazione interna
 \end{lstlisting}
 
----
 
 \subsection{Cenni Di Orchestrazione Su Scala: Docker Swarm vs Kubernetes}
 
-Nel momento in cui l'architettura applicativa richiede di scalare orizzontalmente su decine o centinaia di nodi fisici per gestire picchi di carico e garantire tolleranza ai guasti, l'impiego di un singolo motore Docker o di Docker Compose non è più sufficiente. Emerge quindi la necessità di piattaforme di **Orchestrazione di Container**:
+Nel momento in cui l'architettura applicativa richiede di scalare orizzontalmente su decine o centinaia di nodi fisici per gestire picchi di carico e garantire tolleranza ai guasti, l'impiego di un singolo motore Docker o di Docker Compose non è più sufficiente. Emerge quindi la necessità di piattaforme di \textbf{Orchestrazione di Container}:
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_2"] Schema architetturale a microservizi di riferimento eShopOnContainers di Microsoft (Client apps, Docker host, Microservizi con database autonomi, Event Bus e API Gateway) — Slide 21 / Pagina 48 del PDF
 
@@ -4198,7 +4156,7 @@ Il panorama dell'orchestrazione su cluster è dominato da due soluzioni:
     \end{itemize}
     \item \textbf{Kubernetes (K8s)}: la piattaforma open source di riferimento industriale, sviluppata inizialmente da Google per orchestrare le proprie infrastrutture globali e poi donata alla \emph{Cloud Native Computing Foundation} (CNCF).
     \begin{itemize}
-        \item \emph{Architettura}: adotta un modello a nodi gerarchici diviso tra piano di controllo (\emph{Control Plane} o \emph{Master}) e nodi operativi (\emph{Worker Nodes}), articolando i carichi di lavoro in costrutti modulari quali **Pod** (la più piccola unità di esecuzione, composta da uno o più container strettamente accoppiati), **Namespaces**, **Services**, **ConfigMaps** e controller di stato.
+        \item \emph{Architettura}: adotta un modello a nodi gerarchici diviso tra piano di controllo (\emph{Control Plane} o \emph{Master}) e nodi operativi (\emph{Worker Nodes}), articolando i carichi di lavoro in costrutti modulari quali \textbf{Pod} (la più piccola unità di esecuzione, composta da uno o più container strettamente accoppiati), \textbf{Namespaces}, \textbf{Services}, \textbf{ConfigMaps} e controller di stato.
         \item \emph{Vantaggi competitivi}: vastissima comunità open-source; supporto per qualsiasi sistema operativo e hardware; capacità intrinseche di scalabilità automatica (\emph{Horizontal Pod Autoscaling}) e auto-riparazione (\emph{Self-Healing}, tramite riavvio o rischedulazione dei Pod guasti); monitoraggio e telemetria integrabili con ampi ecosistemi; disponibilità di offerte gestite native su tutti i principali provider cloud (\textbf{Google GKE}, \textbf{Microsoft AKS}, \textbf{Amazon EKS}).
     \end{itemize}
 \end{enumerate}
@@ -4224,20 +4182,18 @@ Il sistema comprende tre componenti distinti racchiusi in container indipendenti
     \item \textbf{Container di Calcolo Interattivo (Jupyter Notebook)}: fornisce un ambiente di esecuzione scientifico impiegato per l'inserimento iniziale dei dati, l'analisi statistica e l'amministrazione del grafo mediante script Python.
 \end{enumerate}
 
----
 
 \subsection{Componenti Software E Protocolli Di Comunicazione}
 
 L'architettura impiega componenti e protocolli eterogenei:
 \begin{itemize}
-    \item \textbf{Flask}: micro-framework per il linguaggio Python concepito per la realizzazione rapida di servizi web e API REST. La sua architettura è conforme alle specifiche dello standard **Web Server Gateway Interface (WSGI)**, il quale definisce una convenzione di chiamata universale tra i server web (es. Gunicorn, uWSGI) e le applicazioni scritte in linguaggio Python.
-    \item \textbf{Neo4j}: motore per database orientato ai grafi (\emph{Graph Database}). A differenza dei database relazionali (basati su tabelle e chiavi esterne) o documentali, Neo4j memorizza le informazioni sotto forma di **nodi** (entità), **relazioni** (collegamenti orientati con valenza semantica) e **proprietà** (metadati chiave-valore associati a nodi e archi). L'interrogazione del grafo avviene mediante il linguaggio dichiarativo **Cypher**.
+    \item \textbf{Flask}: micro-framework per il linguaggio Python concepito per la realizzazione rapida di servizi web e API REST. La sua architettura è conforme alle specifiche dello standard \textbf{Web Server Gateway Interface (WSGI)}, il quale definisce una convenzione di chiamata universale tra i server web (es. Gunicorn, uWSGI) e le applicazioni scritte in linguaggio Python.
+    \item \textbf{Neo4j}: motore per database orientato ai grafi (\emph{Graph Database}). A differenza dei database relazionali (basati su tabelle e chiavi esterne) o documentali, Neo4j memorizza le informazioni sotto forma di \textbf{nodi} (entità), \textbf{relazioni} (collegamenti orientati con valenza semantica) e \textbf{proprietà} (metadati chiave-valore associati a nodi e archi). L'interrogazione del grafo avviene mediante il linguaggio dichiarativo \textbf{Cypher}.
     \item \textbf{Protocollo Bolt}: è il protocollo applicativo a livello di trasporto proprietario ottimizzato per Neo4j. Progettato per essere fortemente tipizzato e binario, Bolt viene instradato su una normale connessione TCP (sulla porta standard \texttt{7687}) o via WebSocket, consentendo l'esecuzione remota ad alta velocità di query Cypher e la serializzazione binaria dei risultati verso i driver applicativi ufficiali Python.
     \item \textbf{Driver di Base Dati}: modulo software applicativo incaricato di implementare la conformità con uno standard di connessione verso il DBMS (quali ODBC, JDBC o il driver nativo Bolt).
     \item \textbf{Jupyter Notebook}: ambiente di calcolo interattivo basato su interfaccia web che combina codice eseguibile, formule matematiche, testo formattato in Markdown e grafici visuali in una struttura a celle sequenziali.
 \end{itemize}
 
----
 
 \subsection{Implementazione Del Backend E Frontend In Flask}
 
@@ -4248,7 +4204,7 @@ L'interfaccia grafica dell'applicazione adotta il paradigma di rendering server-
 La cartella di sviluppo presenta la seguente organizzazione:
 \begin{itemize}
     \item La directory \texttt{src/templates/} contiene i file sorgente HTML dinamici: \texttt{index.html} (pagina iniziale dell'interfaccia utente), \texttt{actors.html} (visualizzazione dell'elenco degli attori), \texttt{movies.html} (catalogo delle pellicole), \texttt{movies\_actor.html} (relazioni film-attori) e \texttt{actors\_movie.html}.
-    \item La generazione dinamica delle pagine è affidata alla funzione \texttt{render\_template} del modulo \texttt{flask.templating}, che compila le pagine interpolando le strutture dati restituite dalle query con i modelli HTML basandosi sul motore di templating **Jinja2**.
+    \item La generazione dinamica delle pagine è affidata alla funzione \texttt{render\_template} del modulo \texttt{flask.templating}, che compila le pagine interpolando le strutture dati restituite dalle query con i modelli HTML basandosi sul motore di templating \textbf{Jinja2}.
     \item La raccolta dell'input utente fa largo uso del tag HTML \texttt{<input>}. La flessibilità del tag è governata dall'attributo fondamentale \texttt{type}, che supporta oltre venti definizioni semantiche standard:
     \begin{quote}
         \texttt{button}, \texttt{checkbox}, \texttt{color}, \texttt{date}, \texttt{datetime-local}, \texttt{email}, \texttt{file}, \texttt{hidden}, \texttt{image}, \texttt{month}, \texttt{number}, \texttt{password}, \texttt{radio}, \texttt{range}, \texttt{reset}, \texttt{search}, \texttt{submit}, \texttt{tel}, \texttt{text} (valore di default), \texttt{time}, \texttt{url}, \texttt{week}.
@@ -4278,7 +4234,6 @@ def search_handler():
 \end{lstlisting}
 Il metodo \texttt{HEAD} viene agganciato automaticamente ogni volta che è consentito il metodo \texttt{GET}; in tal caso Flask esegue la funzione restituendo al client esclusivamente le intestazioni HTTP e scartando il corpo della risposta. Le richieste di pre-flight \texttt{OPTIONS} sono invece gestite in autonomia dal server per negoziare le intestazioni di sicurezza senza attivare il codice della rotta.
 
----
 
 \subsection{Il Dockerfile Dell'Applicazione Web}
 
@@ -4312,7 +4267,6 @@ La dinamica di compilazione prevede:
     \item L'esecuzione del comando \texttt{pip install -r requirements.txt}, che consolida un layer statico contenente tutti i binari delle librerie esterne compilate.
 \end{enumerate}
 
----
 
 \subsection{Orchestrazione Con Docker Compose: Reti, Volumi E Dipendenze Di Avvio}
 
@@ -4376,7 +4330,6 @@ L'architettura configurata all'interno del file manifest evidenzia specifiche sc
     \end{itemize}
 \end{itemize}
 
----
 
 \subsection{Operazioni Nel Jupyter Notebook: Ingestione Dati E Query Cypher}
 
@@ -4401,7 +4354,7 @@ import sys
     \item Viene mandato in esecuzione lo script \texttt{jupyter\_notebook.txt}, che si connette via protocollo Bolt all'endpoint \texttt{bolt://neo4j:7687} e inserisce l'insieme di nodi rappresentanti attori e pellicole cinematografiche, collegandoli con relazioni orientate (es. \texttt{(:Actor)-[:ACTED\_IN]->(:Movie)}).
 \end{enumerate}
 
-Le operazioni di interrogazione e pulizia dell'ambiente database vengono formulate mediante la sintassi dichiarativa del linguaggio **Cypher**:
+Le operazioni di interrogazione e pulizia dell'ambiente database vengono formulate mediante la sintassi dichiarativa del linguaggio \textbf{Cypher}:
 \begin{itemize}
     \item \textbf{Visualizzazione dell'intero grafo}: la seguente clausola individua qualsiasi entità nodale $n$ appartenente allo spazio vettoriale del database e ne restituisce la collezione completa:
 \begin{lstlisting}[language=sql]
@@ -4415,871 +4368,20 @@ MATCH (n) DETACH DELETE n;
 
 % BB ---------------------------------------------------------------------------------------------------------------------------
 
-% ==============================================================================
-% CAPITOLO: ARCHITETTURA E COMPONENTI DI OPENSTACK
-% ==============================================================================
-
-\section{Introduzione Ad OpenStack E Modello Architetturale}
-
-Nel paradigma del \emph{Cloud Computing}, l'infrastruttura come servizio (\textbf{Infrastructure as a Service}, IaaS) rappresenta il livello fondamentale in cui le risorse fisiche di calcolo, memorizzazione e connettività di rete vengono astratte, aggregate e messe a disposizione sotto forma di entità virtuali configurabili programmaticamente. \textbf{OpenStack} si posiziona in questo contesto come un vero e proprio sistema operativo per il cloud (\emph{Cloud Operating System}), progettato per orchestrare e gestire grandi pool di risorse eterogenee distribuite all'interno di uno o più centri di elaborazione dati (\emph{datacenter}).
-
-\subsection{Principi Ispiratori E Astrazione Delle Risorse}
-
-L'obiettivo cardine di OpenStack consiste nel superare i vincoli proprietari delle infrastrutture tradizionali mediante l'impiego di standard aperti e architetture modulari. Il sistema consente agli operatori e agli amministratori di sistema di mantenere un controllo capillare sulle risorse fisiche sottostanti (\emph{Standard Hardware}), abilitando al contempo un modello \emph{self-service} per gli utenti finali. Questi ultimi possono richiedere, allocare e deallocare istanze virtuali, volumi di memorizzazione e topologie di rete arbitrarie in totale autonomia, interagendo sia attraverso un'interfaccia grafica web (\textbf{Horizon Dashboard}) sia mediante \textbf{API RESTful} ed interfacce a riga di comando (\textbf{CLI}).
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma architetturale a livelli di OpenStack: interfaccia Dashboard Horizon, servizi di Compute, Networking e Storage posizionati sopra i servizi condivisi e l'hardware standard — Slide 2 / Pagina 2 del PDF
-
-Come schematizzato nel livello concettuale fondamentale, OpenStack si colloca tra l'hardware grezzo e le applicazioni utente:
-\begin{itemize}[noitemsep]
-    \item \textbf{Hardware Standard}: server con architetture convenzionali x86\_64 (CPU, RAM), dischi locali o collegati tramite Storage Area Network (SAN), e interfacce di rete fisiche (NIC).
-    \item \textbf{OpenStack Shared Services}: servizi trasversali condivisi (autenticazione, catalogo delle risorse, message broker e database relazionali).
-    \item \textbf{Core IaaS Services}: i motori operativi dedicati alla computazione (\emph{Compute}), alla rete virtuale (\emph{Networking}) e all'archiviazione (\emph{Storage}).
-    \item \textbf{Interfacce Di Controllo E Accesso}: il cruscotto web unificato (\emph{Dashboard}) e gli strati di esportazione delle API pubbliche accessibili dall'esterno.
-\end{itemize}
-
-\subsection{Ecosistema Esteso: Strumenti Di Automazione E Servizi Terzi}
-
-La natura aperta di OpenStack ne permette l'integrazione fluida con piattaforme e strumenti di gestione superiori, abilitando scenari che spaziano dalla gestione del metallo nudo (\emph{Bare Metal}) alla virtualizzazione tramite hypervisor, fino all'orchestrazione avanzata di \emph{container}.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Schema di integrazione di OpenStack con tool nativi (SDK, Horizon) e servizi terzi (Kubernetes, Cloud Foundry, Terraform) sopra risorse Bare Metal, VM e Container — Slide 3 / Pagina 3 del PDF
-
-Gli operatori possono scegliere se impiegare gli strumenti integrati nativi forniti dal progetto, quali l'\textbf{OpenStack SDK} e l'interfaccia \textbf{Horizon}, oppure disaccoppiare la gestione operativa appoggiandosi a tool di automazione e piattaforme esterne:
-\begin{itemize}
-    \item \textbf{Terraform}: è uno strumento \emph{open-source} di \emph{Infrastructure as Code} (IaC) sviluppato da HashiCorp. Consente di definire, creare e aggiornare l'infrastruttura di rete, calcolo e memorizzazione tramite file di configurazione dichiarativi scritti in \textbf{HCL} (\emph{HashiCorp Configuration Language}). Invece di invocare manualmente le API di OpenStack, l'ingegnere specifica lo stato desiderato dell'infrastruttura (macchine virtuali, indirizzi IP fluttuanti, regole di sicurezza) e il motore di Terraform pianifica ed esegue le chiamate necessarie per convergere a tale topologia in maniera riproducibile e deterministica.
-    \item \textbf{Cloud Foundry}: rappresenta una piattaforma aperta di tipo \emph{Platform as a Service} (PaaS). Astrae completamente l'infrastruttura computazionale sottostante agli sviluppatori software, automatizzando il ciclo di vita applicativo, il bilanciamento del carico, la scalabilità orizzontale automatica (\emph{auto-scaling}) e la registrazione dei microservizi, basandosi sull'incapsulamento del codice all'interno di container applicativi standardizzati.
-    \item \textbf{Kubernetes}: orchestratore di carichi di lavoro containerizzati, che può utilizzare OpenStack sia come fornitore IaaS di macchine virtuali o nodi bare-metal su cui poggiare i nodi \emph{Control Plane} e \emph{Worker}, sia per richiedere dinamicamente volumi a blocchi e bilanciatori di carico esterni tramite i rispettivi plugin \emph{Cloud Provider Interface} (CPI) e \emph{Container Storage Interface} (CSI).
-\end{itemize}
-
-\subsection{Tipologie Di Moduli E Componenti Operativi}
-
-Da un punto di vista sistemistico, i vari servizi che compongono OpenStack non costituiscono un monolite software, bensì una costellazione di micro-moduli distribuiti che rientrano in tre precise categorie esecutive:
-\begin{enumerate}
-    \item \textbf{Demoni (\emph{Daemons})}: processi eseguiti costantemente in \emph{background} sui server host. Nei sistemi operativi Linux, questi demoni vengono tipicamente gestiti come unità di servizio da \texttt{systemd} (ad esempio, \texttt{nova-api}, \texttt{neutron-server}, \texttt{glance-api}). Hanno il compito di rimanere in ascolto di richieste di rete o di consumare code di messaggi.
-    \item \textbf{Script E Strumenti Ausiliari}: file eseguibili e automazioni utilizzati per inizializzare ambienti virtuali, gestire migrazioni di schemi di database relazionali (es. tramite \texttt{alembic}), verificare la conformità funzionale dell'infrastruttura ed eseguire test di integrazione continui.
-    \item \textbf{Interfacce A Riga Di Comando (\emph{CLI})}: strumenti client (unificati sotto il comando \texttt{openstack}) che consentono a utenti e amministratori di formattare parametri, generare richieste HTTP strutturate e sottomettere chiamate verso gli endpoint delle API di ciascun servizio.
-\end{enumerate}
-
-Tutti i servizi OpenStack autenticano obbligatoriamente ogni singola transazione per mezzo di un componente centrale comune di gestione dell'identità (\textbf{Keystone}). Le comunicazioni tra i diversi servizi avvengono tramite API pubbliche RESTful, fatto salvo per le procedure amministrative interne che richiedono privilegi specifici di sistema.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Architettura logica dettagliata di OpenStack con interconnessioni tra componenti, bus AMQP, DB condiviso e API gateway — Slide 4 / Pagina 4 del PDF
-
-\subsection{Architettura Concettuale Delle Interdipendenze}
-
-Il disaccoppiamento architetturale impone che ogni progetto gestisca il proprio dominio di competenza e cooperi con gli altri mediante contratti di interfaccia ben definiti. Internamente, ciascun servizio OpenStack si compone di processi distinti:
-\begin{itemize}[noitemsep]
-    \item Almeno un processo \textbf{API Process}, che riceve le chiamate in ingresso (over HTTP/HTTPS), valida la sintassi della richiesta, verifica l'autenticità del token crittografico rilasciato da Keystone e la traduce in un comando interno.
-    \item Uno o più processi di elaborazione e coordinamento (\textbf{Worker Process}, \textbf{Schedulers}, \textbf{Conductors}), incaricati di eseguire l'effettiva logica di business, interagire con le code asincrone e impartire istruzioni ai driver dell'hypervisor o dei dispositivi di rete fisici.
-\end{itemize}
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma concettuale delle relazioni tra servizi (Keystone, Horizon, Nova, Neutron, Cinder, Swift, Glance, Trove, Ironic, Sahara, Heat) — Slide 5 / Pagina 5 del PDF
-
-Tra i moduli ausiliari integrati si distinguono:
-\begin{itemize}
-    \item \textbf{Trove}: servizio di \emph{Database as a Service} (DBaaS), ideato per orchestrare istanze di database relazionali (es. MySQL, PostgreSQL) o non relazionali (NoSQL come MongoDB, Cassandra), sollevando l'utente dalla complessità di backup, ripristino, configurazione e manutenzione dei cluster dati.
-    \item \textbf{Ironic}: modulo specializzato nel \emph{bare-metal provisioning}. Nato originariamente come driver sperimentale scorporato da Nova (\emph{nova-baremetal-driver}), Ironic consente di distribuire immagini del sistema operativo direttamente su server fisici privi di hypervisor intermedio, sfruttando protocolli di accensione e controllo fuori banda (\textbf{IPMI}, Redfish) e avvii di rete tramite \textbf{PXE} (\emph{Preboot Execution Environment}).
-    \item \textbf{Sahara}: piattaforma progettata per fornire agli utenti un meccanismo dichiarativo e automatizzato per il dispiegamento e la configurazione rapida di cluster dedicati al trattamento di grandi volumi di dati (\emph{Big Data Processing Frameworks}), quali Apache Hadoop, Apache Spark e Apache Storm.
-\end{itemize}
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 2: COMUNICAZIONE INTER-SERVIZIO E MESSAGE ORIENTED MIDDLEWARE
-% ==============================================================================
-
-\section{Comunicazione Inter-Servizio E Message-Oriented Middleware (MOM)}
-
-Un'infrastruttura cloud come OpenStack costituisce a tutti gli effetti un \textbf{sistema distribuito su larga scala}. I processi che la compongono possono risiedere su nodi distinti all'interno della stessa \emph{server farm} o persino su datacenter dislocati in diverse aree geografiche. Tali processi devono cooperare per presentarsi all'esterno come un'applicazione monolitica coerente e resiliente, garantendo un'elevata tolleranza ai guasti transitori di rete o di elaborazione.
-
-\subsection{Limiti Delle Architetture Tradizionali: Database E REST Sincrono}
-
-Nella progettazione dei canali di interconnessione tra componenti interni ad alta frequenza di scambio, la condivisione dello stato tramite un database centralizzato o per mezzo di chiamate sincrone HTTP/REST presenta criticità strutturali non trascurabili:
-\begin{itemize}
-    \item \textbf{Condivisione Tramite Database Relazionale}: sebbene una base di dati conforme ai criteri ACID garantisca consistenza e persistenza durevole, essa è ottimizzata per memorizzare dati strutturati e recuperare informazioni di stato, non per fare da tramite attivo al flusso di messaggi (\emph{inter-process communication}). L'adozione del database come intermediario costringe a ricorrere a costosi meccanismi di polling ciclico, determinando contese sui blocchi di lettura/scrittura (\emph{locking overhead}) e colli di bottiglia prestazionali difficilmente scalabili.
-    \item \textbf{Chiamate Sincrone HTTP/REST}: il paradigma REST basato su HTTP assicura un'eccellente interoperabilità verso l'esterno ed è leggero, ma impone un accoppiamento temporale stretto di tipo sincrono (richiesta-risposta bloccante). Se il destinatario di una chiamata è momentaneamente irraggiungibile, congestionato o in fase di riavvio, il tentativo di connessione fallisce o va in \emph{timeout}, provocando la perdita irreversibile della trasmissione a meno di non implementare complesse logiche applicative di riprova (\emph{retry}).
-\end{itemize}
-
-\subsection{Il Modello Store-And-Forward E I Pattern A Code}
-
-Per ovviare a tali problemi, OpenStack adotta un'architettura lassamente accoppiata basata su un \textbf{Message-Oriented Middleware} (MOM), impiegando un sistema di messaggistica asincrono con paradigma \emph{Store-and-Forward}.
-
-\begin{theorem}[Principio Dello Store-And-Forward]
-Nel modello \emph{Store-and-Forward}, il mittente non recapita il messaggio direttamente al processo destinatario finale, bensì lo affida a un intermediario software specializzato, denominato \textbf{Message Broker}. Il broker assume la custodia formale del messaggio, salvandolo temporaneamente in una coda di memoria o su disco non volatile (\emph{store}) e provvedendo a inoltrarlo (\emph{forward}) non appena il processo consumatore risulta disponibile, registrato e pronto alla lavorazione.
-\end{theorem}
-
-Questo meccanismo disaccoppia i processi secondo tre assi fondamentali:
-\begin{itemize}[noitemsep]
-    \item \textbf{Disaccoppiamento Spaziale}: il produttore non ha necessità di conoscere la locazione fisica (indirizzo IP e porta) del consumatore.
-    \item \textbf{Disaccoppiamento Temporale}: produttore e consumatore non devono essere attivi contemporaneamente durante la transazione.
-    \item \textbf{Disaccoppiamento Delle Prestazioni}: un picco improvviso di richieste viene assorbito dalla capacità di bufferizzazione della coda, evitando il collasso per saturazione dei nodi di calcolo.
-\end{itemize}
-
-I pattern architetturali implementati sono prevalentemente due: il modello punto-a-punto (\textbf{Queue-based Point-to-Point}), utilizzato per il bilanciamento del carico tra worker omogenei (\emph{competing consumers}), e il modello pubblicazione-sottoscrizione (\textbf{Publisher-Subscriber}), in cui un evento o una notifica di stato viene distribuita in \emph{broadcast} selettivo a molteplici agenti interessati.
-
-\subsection{Il Protocollo AMQP E L'Integrazione Con RabbitMQ}
-
-Lo standard aperto adottato da OpenStack a livello applicativo è l'\textbf{Advanced Message Queuing Protocol} (\textbf{AMQP}).
-
-AMQP è un protocollo binario operante al livello 7 dello stack OSI, progettato specificamente per ambienti enterprise che esigono garanzie formali sull'affidabilità e l'integrità dei flussi informativi. Esso presuppone un protocollo di trasporto affidabile sottostante, identificato nello standard \textbf{TCP} (\emph{Transmission Control Protocol}), e integra meccanismi nativi di autenticazione e cifratura fondati su standard industriali quali \textbf{SASL} (\emph{Simple Authentication and Security Layer}) e \textbf{TLS} (\emph{Transport Layer Security}).
-
-La specifica formale di AMQP si articola in quattro layer cooperanti:
-\begin{enumerate}
-    \item \textbf{Type System}: un sistema formale di codifica unificata dei tipi di dato primitivi e composti, indipendente dal linguaggio di programmazione dei singoli nodi.
-    \item \textbf{Protocollo Asincrono Simmetrico}: un insieme di convenzioni di framing per il trasferimento asincrono bidirezionale di frame di controllo e di carico utile tra due processi (\emph{peer-to-peer}).
-    \item \textbf{Formato Standard Del Messaggio}: una struttura dati uniforme ed estendibile che separa le intestazioni di instradamento (\emph{headers}), le proprietà di consegna e il corpo del messaggio (\emph{payload}).
-    \item \textbf{Funzionalità Di Messaggistica Standardizzate}: le entità logiche che governano l'elaborazione del traffico: \emph{Exchanges} (che ricevono i messaggi e ne valutano i criteri di routing), \emph{Queues} (strutture FIFO che accumulano i pacchetti) e \emph{Bindings} (le regole formali di associazione tra exchange e code).
-\end{enumerate}
-
-\subsubsection{Garanzie Di Consegna Del Protocollo}
-
-Il protocollo consente di formalizzare rigorosi contratti di affidabilità, parametrizzabili in base alla criticità dell'operazione:
-\begin{itemize}
-    \item \textbf{At-most-once}: il messaggio viene recapitato al più una volta, o non recapitato affatto. Nessun riscontro (\emph{acknowledgment}) viene atteso; le perdite dovute a crash sono tollerate a fronte della massima rapidità trasmissiva.
-    \item \textbf{At-least-once}: il messaggio raggiunge con certezza la destinazione, ma possono verificarsi duplicazioni qualora l'ACK di conferma del consumatore vada smarrito sulla rete.
-    \item \textbf{Exactly-once}: semantica ideale in cui la consegna del messaggio è garantita esattamente una singola volta, resa possibile dalla combinazione di canali idempotenti, transazioni distribuite o filtri di deduplicazione a livello broker.
-\end{itemize}
-
-All'interno dell'architettura di riferimento OpenStack, l'implementazione predefinita del message broker è affidata a \textbf{RabbitMQ}, il quale risiede sul nodo di controllo (\textbf{Controller Node}).
-
-Ad esempio, all'interno del sottosistema di calcolo (\textbf{Nova}), componenti come \texttt{nova-api}, \texttt{nova-scheduler} e \texttt{nova-conductor} non si scambiano mai messaggi di controllo diretti su socket TCP privati, ma pubblicano e prelevano messaggi attraverso code gestite da RabbitMQ. Parallelamente, lo stato persistente dell'infrastruttura (metadati dei server, mappature degli indirizzi, allocazioni di quote) viene salvato su una base di dati relazionale ACID, tipicamente implementata con cluster \textbf{MariaDB} o \textbf{MySQL} (oppure SQLite per installazioni minime di testing).
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 3: TASSONOMIA DEI SERVIZI OPENSTACK
-% ==============================================================================
-
-\section{Tassonomia Dei Servizi Fondamentali E Ausiliari}
-
-L'ecosistema OpenStack adotta una suddivisione rigorosa delle responsabilità architetturali, assegnando a ciascun macro-ambito un progetto specifico contraddistinto da un nome convenzionale.
-
-\subsection{Servizi Di Infrastruttura Primari (Core Services)}
-
-\begin{itemize}
-    \item \textbf{Dashboard (Horizon)}: interfaccia utente su protocollo web (HTTPS). Funge da punto di accesso unificato grafico (\emph{self-service portal}) per interagire con i vari sottosistemi OpenStack. Consente di avviare macchine virtuali, associare indirizzi IP pubblici/fluttuanti, definire router virtuali e configurare le regole di isolamento e controllo degli accessi.
-    \item \textbf{Compute (Nova)}: il nucleo computazionale dell'intera piattaforma. Ha la responsabilità esclusiva di orchestrare il ciclo di vita completo delle istanze di calcolo (macchine virtuali o server fisici). Nova si occupa di:
-    \begin{itemize}[noitemsep]
-        \item Ricevere richieste di creazione di istanze tramite la propria API.
-        \item Selezionare il nodo host ottimale su cui distribuire il carico (\emph{scheduling}).
-        \item Interfacciarsi con l'hypervisor locale per avviare, arrestare, mettere in pausa, ridimensionare o deallocare le risorse.
-    \end{itemize}
-    \item \textbf{Networking (Neutron)}: realizza il paradigma di connettività di rete distribuita come servizio (\textbf{Network-Connectivity-as-a-Service}). Fornisce una completa astrazione logica su switch, router, subnet, indirizzi IP e firewall. Presenta un'architettura altamente modulare basata su plugin e driver, consentendo l'integrazione di SDN avanzati, apparati hardware multi-vendor e tecnologie di virtualizzazione di rete tradizionali.
-\end{itemize}
-
-\subsection{Servizi Di Supporto E Condivisi (Shared Services)}
-
-I servizi condivisi garantiscono il supporto orizzontale a tutti i moduli del cloud:
-\begin{itemize}
-    \item \textbf{Identity Service (Keystone)}: fornisce l'infrastruttura centralizzata di autenticazione (\emph{AuthN}) e autorizzazione (\emph{AuthZ}). Conserva il catalogo globale degli endpoint (\textbf{Service Catalog}), fornendo agli utenti e ai servizi gli indirizzi URL univoci a cui inoltrare le chiamate API.
-    \item \textbf{Image Service (Glance)}: agisce da registro e archivio centrale per le immagini disco dei sistemi operativi delle macchine virtuali (immagini ISO, QCOW2, RAW). Quando Nova avvia un'istanza, invoca Glance per reperire l'immagine di partenza e copiarla sul disco di avvio locale o su un volume storage.
-    \item \textbf{Telemetry (Ceilometer)}: monitora, cattura e raccoglie metriche d'uso relative a CPU, memoria, storage e traffico di rete generato da ciascun tenant o singola istanza. I dati archiviati da Ceilometer sono impiegati per finalità di fatturazione analitica (\emph{billing}), auditing, benchmarking prestazionale, e come segnale di attivazione per le politiche di scalabilità orizzontale.
-\end{itemize}
-
-\subsection{Servizi Di Memorizzazione (Storage Services)}
-
-OpenStack disaccoppia la memorizzazione in due paradigmi architetturali profondamente eterogenei:
-
-\begin{itemize}
-    \item \textbf{Object Storage (Swift)}: sistema di archiviazione per dati non strutturati (file multimediali, backup, archivi statici) accessibile esclusivamente tramite API HTTP RESTful. A differenza di un comune file system, non supporta il montaggio di directory logiche né la gestione di puntatori POSIX. I file vengono trattati come oggetti immutabili corredati di metadati. L'architettura è nativamente distribuita e scalabile orizzontalmente (\emph{scale-out}): per massimizzare la tolleranza ai guasti, ogni oggetto viene duplicato su molteplici dischi e server differenti dislocati nel cluster, garantendo consistenza e durabilità anche a fronte di rotture hardware simultanee.
-    \item \textbf{Block Storage (Cinder)}: fornisce dispositivi di memorizzazione persistente a blocchi (\emph{persistent block storage}) alle istanze virtuali in esecuzione. Un volume Cinder può essere formattato con qualsiasi file system nativo ed essere montato come disco rigido secondario (o volume di boot primario) da parte della macchina virtuale. Grazie a un'architettura flessibile a driver aperti, Cinder astrae controller di storage aziendali eterogenei (dischi locali LVM, Ceph, iSCSI, Fibre Channel, storage proprietari SAN/NAS).
-\end{itemize}
-
-\subsection{Servizi Di Orchestrazione Superiore}
-
-\begin{itemize}
-    \item \textbf{Orchestration (Heat)}: motore dichiarativo di orchestrazione di applicazioni cloud complesse. Heat consente di formalizzare l'intera composizione di un'architettura (server, reti, gruppi di sicurezza, volumi di archiviazione e regole di auto-scaling) all'interno di modelli testuali leggibili. Supporta il formato nativo \textbf{HOT} (\emph{Heat Orchestration Template}), strutturato in sintassi YAML, e garantisce piena compatibilità retroattiva con i template di \textbf{AWS CloudFormation}, esponendo sia un'API REST nativa OpenStack sia una Query API compatibile con CloudFormation.
-\end{itemize}
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 4: ARCHITETTURA DI RIFERIMENTO DEI NODI E LAYOUT DI RETE
-% ==============================================================================
-
-\section{Architettura Di Riferimento Dei Nodi E Layout Di Rete}
-
-Un'installazione reale di OpenStack distribuisce i servizi sopra una serie di nodi fisici specializzati, delineando un'architettura modulare in cui ciascuna classe di host adempie a una funzione computazionale o di controllo ben precisa.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Requisiti hardware per la configurazione di riferimento: Controller Node, Compute Node 1, Block Storage Node 1, Object Storage Node 1 e 2 — Slide 14 / Pagina 14 del PDF
-
-\subsection{Tipologie Di Nodi E Requisiti Hardware}
-
-La configurazione di riferimento comunemente raccomandata prevede la separazione in quattro tipologie di server fisici:
-
-\begin{enumerate}
-    \item \textbf{Controller Node (Nodo Di Controllo)}:
-    Costituisce il punto nevralgico di gestione del cloud. Ospita i servizi di identità (Keystone), il catalogo immagini (Glance), le porzioni di coordinamento e gestione delle API di Compute e Networking (\texttt{nova-api}, \texttt{neutron-server}), i rispettivi agenti di monitoraggio, l'interfaccia Horizon, oltre ai servizi ausiliari critici: il database relazionale (SQL), il broker di messaggistica (RabbitMQ) e il demone di sincronizzazione temporale \textbf{NTP} (\emph{Network Time Protocol}), fondamentale per la coerenza dei certificati e dei log distribuiti.
-    \begin{itemize}[noitemsep]
-        \item \emph{Requisiti hardware minimi}: 1--2 CPU, \SI{8}{\giga\byte} di RAM, \SI{100}{\giga\byte} di storage su disco.
-        \item \emph{Connettività}: richiede obbligatoriamente un minimo di **due interfacce di rete fisiche (NIC)**.
-    \end{itemize}
-
-    \item \textbf{Compute Node (Nodo Di Calcolo)}:
-    È la macchina fisica deputata all'esecuzione effettiva delle istanze virtuali utente. Esegue la componente \emph{hypervisor} di Compute; nell'ecosistema OpenStack standard, l'ipervisore di riferimento predefinito è \textbf{KVM} (\emph{Kernel-based Virtual Machine}). Il nodo ospita inoltre l'agente locale di Neutron (\texttt{neutron-agent}) incaricato di collegare le interfacce delle VM ai virtual switch locali (es. Open vSwitch o Linux Bridge) e di applicare i meccanismi di filtraggio dei pacchetti tramite i \textbf{Security Groups}.
-    \begin{itemize}[noitemsep]
-        \item \emph{Requisiti hardware minimi}: 2--4+ core CPU (con supporto alla virtualizzazione hardware VT-x/AMD-V abilitata), \SI{8}{\giga\byte}+ di RAM (scalabile a seconda del numero di istanze ospitate), \SI{100}{\giga\byte}+ di archiviazione locale.
-        \item \emph{Connettività}: richiede un minimo di **due interfacce di rete (NIC)**. L'infrastruttura è orizzontalmente scalabile mediante l'aggiunta di $N$ nodi di calcolo.
-    \end{itemize}
-
-    \item \textbf{Block Storage Node (Nodo Di Memorizzazione A Blocchi)}:
-    Nodo opzionale deputato a ospitare i volumi persistenti allocati da Cinder e i servizi di file system condiviso (\emph{Manila}). Contiene dischi fisici addizionali o partizioni dedicate (es. \texttt{/dev/sdb}, \texttt{/dev/sdc}) che vengono aggregate in volumi logici tramite LVM o storage dedicati.
-    \begin{itemize}[noitemsep]
-        \item \emph{Requisiti hardware minimi}: 1--2 CPU, \SI{4}{\giga\byte} di RAM, \SI{100}{\giga\byte}+ di spazio disco per i volumi.
-        \item \emph{Connettività}: richiede almeno **una interfaccia di rete (NIC)**. Nelle installazioni di produzione è fortemente raccomandato l'uso di una rete dedicata isolata per evitare interferenze con il traffico di gestione.
-    \end{itemize}
-
-    \item \textbf{Object Storage Nodes (Nodi Di Memorizzazione Ad Oggetti)}:
-    Server fisici che contengono i dischi dedicati alla persistenza di account, container e oggetti gestiti da Swift. Si utilizzano solitamente cluster composti da nodi multipli (Node 1, Node 2, \dots) per soddisfare il fattore di replica dei blocchi.
-    \begin{itemize}[noitemsep]
-        \item \emph{Requisiti hardware minimi}: 1--2 CPU, \SI{4}{\giga\byte}+ di RAM, \SI{100}{\giga\byte}+ di storage grezzo (\texttt{/dev/sdb}, \texttt{/dev/sdc}).
-        \item \emph{Connettività}: richiede almeno **una interfaccia di rete fisica (NIC)**.
-    \end{itemize}
-\end{enumerate}
-
-\subsection{Topologia E Segmentazione Delle Reti Fisiche E Virtuali}
-
-La corretta segregazione del traffico è un requisito primario per garantire sicurezza, determinismo prestazionale e isolamento tra tenant.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Layout topologico di rete: indirizzamento IP su Management Network (10.0.0.0/24), Provider Network (203.0.113.0/24), NAT e Internet — Slide 18 / Pagina 18 del PDF
-
-L'architettura di rete si articola su domini logici distinti:
-\begin{itemize}
-    \item \textbf{Management Network} (\texttt{10.0.0.0/24}): una rete privata interna impiegata esclusivamente per la comunicazione amministrativa tra i nodi OpenStack. Su questo canale viaggiano le query tra le API e il database MariaDB, i flussi AMQP del broker RabbitMQ e le comunicazioni di stato tra i demoni.
-    Ad esempio:
-    \begin{itemize}[noitemsep]
-        \item Controller Node: \texttt{10.0.0.11/24} (su \texttt{Interface 1})
-        \item Compute Node 1: \texttt{10.0.0.31/24} (su \texttt{Interface 1})
-        \item Block Storage Node 1: \texttt{10.0.0.41/24} (su \texttt{Interface 1})
-        \item Object Storage Node 1: \texttt{10.0.0.51/24} (su \texttt{Interface 1})
-        \item Object Storage Node 2: \texttt{10.0.0.52/24} (su \texttt{Interface 1})
-    \end{itemize}
-    \item \textbf{Provider Network} (\texttt{203.0.113.0/24}): piano di rete che connette l'infrastruttura virtuale alla rete fisica esterna (Internet o Intranet aziendale). Sui nodi Compute e Controller, la seconda interfaccia di rete (\texttt{Interface 2}) è direttamente collegata a questo segmento, permettendo l'esposizione degli indirizzi IP esterni e l'attraversamento di gateway con \textbf{NAT} (\emph{Network Address Translation}).
-\end{itemize}
-
-\subsection{Alternative Di Virtualizzazione Con Neutron: Provider Vs. Self-Service}
-
-Nell'implementazione di Neutron si distinguono due modelli operativi:
-
-\begin{figure}[H]
-\centering
-\begin{tabularx}{\textwidth}{p{4.2cm}X}
-\toprule
-\textbf{Opzione Di Rete} & \textbf{Caratteristiche E Dettagli Implementativi} \\
-\midrule
-\textbf{Opzione 1: Provider Networks} &
-Rappresenta l'approccio più semplice ed essenziale. Il servizio di rete opera prevalentemente al \textbf{Layer 2} dello stack ISO/OSI (bridging e switching locale). Le reti virtuali create dalle VM vengono collegate direttamente alle interfacce di rete fisiche mediante \textbf{VLAN} (standard IEEE 802.1Q).
-\vspace{0.15cm}
-Il routing al \textbf{Layer 3} non viene effettuato da OpenStack, ma è demandato interamente all'infrastruttura dei router fisici aziendali. Neutron si limita a distribuire la configurazione IP alle macchine virtuali mediante un server interno di \textbf{DHCP}. \\
-\addlinespace
-\textbf{Opzione 2: Self-Service Networks} &
-Estende l'infrastruttura introducendo il routing di \textbf{Layer 3} virtualizzato e distribuito. Consente ai singoli tenant di configurare reti private personalizzate e indipendenti, disaccoppiate dalla topologia fisica mediante protocolli di \textbf{incapsulamento overlay}, in particolare \textbf{VXLAN} (\emph{Virtual Extensible LAN}).
-\vspace{0.15cm}
-L'inoltro dei pacchetti verso le reti fisiche e verso Internet avviene mediante router software interni gestiti da Neutron con tecniche di \textbf{SNAT} (\emph{Source NAT}) per il traffico in uscita e \textbf{Floating IP} (\emph{DNAT}) per il traffico in ingresso. Questa opzione è indispensabile per erogare servizi a valore aggiunto quali il \textbf{Load Balancer as a Service} (\textbf{LBaaS}) e il \textbf{Firewall as a Service} (\textbf{FWaaS}). \\
-\bottomrule
-\end{tabularx}
-\caption{Confronto tra i modelli di virtual networking in OpenStack Neutron.}
-\end{figure}
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 5: GESTIONE DELLE ISTANZE E OVERCOMMIT DELLE RISORSE
-% ==============================================================================
-
-\section{Gestione Operativa Delle Istanze E Overcommit Delle Risorse}
-
-L'utilizzo pratico di OpenStack ruota attorno alla gestione delle entità operative fondamentali: progetti, utenti, immagini di avvio e profili dimensionali di calcolo.
-
-\subsection{Identità Di Base E Concetto Di Istanza}
-
-Un'installazione di base definisce convenzionalmente due tenant (progetti) e account predefiniti:
-\begin{itemize}[noitemsep]
-    \item \textbf{admin}: utente privilegiato, titolare dei diritti amministrativi globali sull'intero cloud.
-    \item \textbf{demo}: utente privo di privilegi infrastrutturali, impiegato per collaudi funzionali all'interno del progetto omonimo.
-\end{itemize}
-
-Nel lessico di OpenStack, una macchina virtuale in esecuzione viene formalmente definita **istanza** (\emph{instance}). L'avvio di un'istanza richiede la fornitura di una specifica **immagine** (\emph{image}), ovvero una copia statica contenente il disco di un sistema operativo preconfigurato. OpenStack garantisce la compatibilità con una vasta gamma di distribuzioni Linux (\emph{Ubuntu, RedHat, Fedora, SUSE, Debian}) e con sistemi operativi Microsoft Windows.
-
-Per le attività di collaudo rapido e sviluppo si impiega frequentemente l'immagine minimale **CirrOS** (es. \texttt{cirros-0.3.2-x86\_64-uec}): una distribuzione Linux leggera, appositamente ottimizzata per richiedere risorse minime (pochi megabyte di RAM) e convalidare l'integrità del percorso di rete e dello storage.
-
-\subsection{Gestione Delle Coppie Di Chiavi Crittografiche (Keypair)}
-
-L'accesso sicuro alle istanze Linux appena istanziate non avviene tramite credenziali statiche memorizzate nell'immagine, bensì tramite crittografia asimmetrica:
-\begin{itemize}
-    \item L'utente genera o importa in OpenStack una **coppia di chiavi** (\textbf{Keypair}), costituita da una chiave pubblica e da una chiave privata (generabile tramite la dashboard Horizon o mediante l'utility Unix \texttt{ssh-keygen}).
-    \item La **chiave pubblica** viene registrata su OpenStack e, in fase di bootstrap dell'istanza, iniettata all'interno del file \texttt{\textasciitilde/.ssh/authorized\_keys} del sistema operativo guest tramite il meccanismo di metadata service (\textbf{cloud-init}).
-    \item La **chiave privata** deve essere scaricata e conservata gelosamente dall'utente; essa funge da credenziale crittografica per l'accesso remoto via shell sicura (\texttt{ssh -i chiave.pem utente@ip}).
-\end{itemize}
-
-\subsection{Definizione Dei Profili Di Risorsa (Flavors)}
-
-La quantità di hardware virtuale assegnata a un'istanza è vincolata a un profilo rigido denominato **Flavor**. Un flavor quantifica e definisce:
-\begin{enumerate}[noitemsep]
-    \item Il numero di processori virtuali (**vCPU**).
-    \item La memoria volatile riservata (**RAM** in MB o GB).
-    \item La dimensione del disco di root principale (\textbf{Root Disk}).
-    \item Eventuali dischi ausiliari effimeri (\textbf{Ephemeral Disk}) e aree di swap.
-\end{enumerate}
-
-Per l'immagine CirrOS, ad esempio, si associa tipicamente il profilo minimale \texttt{m1.nano} (generalmente caratterizzato da 1 vCPU, \SI{64}{\mega\byte} o \SI{128}{\mega\byte} di RAM e \SI{1}{\giga\byte} di storage).
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Schermata della dashboard Horizon con la tabella riassuntiva delle istanze attive (Status, Task, Power State, Time since created) — Slide 25 / Pagina 25 del PDF
-
-\subsection{Il Principio Di Overcommit Di CPU E Memoria}
-
-I carichi di lavoro all'interno di un'infrastruttura cloud presentano tipicamente una natura stocastica: raramente tutte le macchine virtuali attive impegnano contemporaneamente il \SI{100}{\percent} dei cicli di clock della CPU o la totalità della RAM allocata. Per massimizzare il ritorno economico e l'efficienza di utilizzazione dei server fisici, OpenStack consente la sovra-allocazione controllata delle risorse fisiche, operazione nota come \textbf{Overcommitting}.
-
-\begin{theorem}[Rapporto Di Allocazione (Overcommit Ratio)]
-Dato un nodo di calcolo con $C_{\text{fisiche}}$ core fisici di calcolo e una quantità $M_{\text{fisica}}$ di memoria RAM installata, le risorse virtuali complessivamente allocabili dallo scheduler Nova sono determinate da:
-\begin{align}
-    \sum vCPU &\le C_{\text{fisiche}} \cdot R_{\text{CPU}} \\
-    \sum RAM_{\text{allocata}} &\le M_{\text{fisica}} \cdot R_{\text{RAM}}
-\end{align}
-dove $R_{\text{CPU}}$ e $R_{\text{RAM}}$ rappresentano i rispettivi tassi di overcommit definiti nella configurazione di Nova.
-\end{theorem}
-
-I valori predefiniti utilizzati dal servizio Compute in OpenStack sono:
-\begin{itemize}
-    \item \textbf{CPU Allocation Ratio}: $\mathbf{16:1}$. Significa che su un host fisico dotato di 16 core fisici (o thread hardware con Hyper-Threading abilitato), lo scheduler accetta di allocare fino a:
-    \[
-        16 \times 16 = 256 \text{ vCPU}
-    \]
-    \item \textbf{RAM Allocation Ratio}: $\mathbf{1.5:1}$. Su un server equipaggiato con \SI{64}{\giga\byte} di memoria fisica, Nova consentirà la creazione di istanze per un monte complessivo nominale di:
-    \[
-        64 \times 1.5 = \SI{96}{\giga\byte} \text{ di RAM virtuale}
-    \]
-\end{itemize}
-
-\subsubsection{Analisi Ingegneristica Dei Trade-Off}
-
-L'adozione dell'overcommit introduce un chiaro compromesso progettuale:
-\begin{itemize}
-    \item \textbf{Vantaggi}: drastico incremento della densità di macchine virtuali ospitate per singolo nodo server (\emph{instance packing}), con conseguente abbattimento dei costi di capitale (\textbf{CapEx}) e operativi (\textbf{OpEx}) legati a consumo energetico e raffreddamento.
-    \item \textbf{Svantaggi e Rischi}: qualora molteplici istanze concentrino picchi computazionali nello stesso istante, si genera contesa sulle cache del processore e sulla larghezza di banda del bus di memoria. Tale fenomeno, noto come problema del \emph{Noisy Neighbor}, causa una sensibile degradazione delle prestazioni e una variabilità della latenza di risposta. Nel caso della RAM, l'esaurimento della memoria fisica reale costringe il kernel Linux dell'host ad attivare lo swap su disco o a invocare l'\textbf{OOM Killer} (\emph{Out-Of-Memory Killer}), con il rischio di terminare bruscamente processi critici dell'ipervisore.
-\end{itemize}
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 6: PARTIZIONAMENTO E GERARCHIA DI ISOLAMENTO
-% ==============================================================================
-
-\section{Partizionamento E Gerarchia Di Isolamento Nel Cloud}
-
-La scalabilità e la resilienza di un'infrastruttura cloud dipendono dalla capacità di segmentare le risorse in domini operativi e domini di guasto indipendenti. OpenStack formalizza una suddivisione strutturata su tre livelli gerarchici: **Regions**, **Availability Zones (AZ)** e **Host Aggregates**.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Schema gerarchico del partizionamento: Region 1 e Region 2, suddivise in Availability Zone (AZ 1, AZ 2) e mappatura trasversale con Host Aggregates (SSD, High CPU, NIC 10GB) — Slide 29 / Pagina 29 del PDF
-
-\subsection{Regioni (Regions)}
-
-Una **Region** rappresenta un'installazione autonoma e completa di OpenStack, comprensiva dei propri endpoint API dedicati, del proprio database, del broker di messaggistica e del proprio pool indipendente di nodi di rete e calcolo.
-
-Le caratteristiche essenziali di una Region sono:
-\begin{itemize}
-    \item \textbf{Condivisione Di Keystone Ed Horizon}: pur possedendo infrastrutture computazionali fisicamente separate (spesso collocate in siti geografici o città distinte, ad esempio \texttt{us-east} ed \texttt{eu-west}), le diverse Regioni condividono un'unica istanza centralizzata del servizio di identità (\textbf{Keystone}) e dell'interfaccia grafica (\textbf{Horizon}).
-    \item L'Identity API v3 mappa le Region come entità strutturate ad albero, consentendo di istituire sotto-regioni gerarchiche. La prima regione creata assume di default la denominazione standard \texttt{RegionOne}.
-    \item Il traffico di rete tra regioni diverse transita necessariamente su reti pubbliche WAN e non beneficia dell'astrazione diretta di Layer 2 di Neutron.
-\end{itemize}
-
-\subsection{Zone Di Disponibilità (Availability Zones)}
-
-Un'\textbf{Availability Zone} (\textbf{AZ}) costituisce un raggruppamento logico di nodi di calcolo (\emph{compute nodes}) situati all'interno della medesima Region, isolati tra loro in termini di \textbf{domini di guasto} (\emph{fault domains}).
-
-\begin{itemize}
-    \item Tipicamente, zone di disponibilità differenti insistono su circuiti di alimentazione elettrica indipendenti, gruppi di continuità (UPS) distinti, generatori ausiliari dedicati, armadi rack separati e apparati di commutazione di rete ridondati.
-    \item \textbf{Visibilità per l'utente finale}: a differenza degli Host Aggregates, le Availability Zone sono esplicitamente **esposte agli utenti**. In fase di avvio di una VM, l'utente può esplicitare la zona desiderata:
-    \begin{lstlisting}[language=bash]
-openstack server create --flavor m1.small --image cirros \
-    --availability-zone AZ_1 web-server-01
-    \end{lstlisting}
-    Ciò consente la progettazione di architetture applicative ad alta affidabilità (\textbf{High Availability}): distribuendo repliche di un servizio su AZ differenti, il disservizio catastrofico di un intero rack o ramo elettrico non compromette la continuità operativa dell'applicazione.
-\end{itemize}
-
-\subsection{Aggregati Di Host (Host Aggregates)}
-
-Gli \textbf{Host Aggregates} rappresentano un meccanismo di categorizzazione logica interna dei nodi di calcolo, riservato all'amministrazione dell'infrastruttura.
-\begin{itemize}
-    \item \textbf{Invisibilità Agli Utenti}: gli aggregati di host non sono direttamente visibili o selezionabili dai tenant nei propri comandi di avvio istanza. Solo l'amministratore può crearli, modificarli ed associarvi nodi fisici.
-    \item \textbf{Uso Dei Metadati E Compute Scheduler}: ciascun aggregato viene arricchito con coppie chiave-valore di metadati (\emph{metadata}) descrittive delle caratteristiche hardware peculiari dei nodi associati (ad esempio: dischi a stato solido \texttt{SSD=true}, processori dedicati ad elevata frequenza di clock \texttt{High\_CPU=true}, o schede di rete ad alta velocità \texttt{NIC=10GB}).
-    \item \textbf{Binding Con I Flavor}: l'amministratore può associare le medesime chiavi di metadati (\emph{extra specs}) a specifici \emph{flavor}. Quando il modulo \texttt{nova-scheduler} deve posizionare un'istanza, legge i metadati richiesti dal flavor e restringe la scelta dell'hypervisor esclusivamente ai server fisici che appartengono all'aggregato provvisto di tale tag hardware.
-\end{itemize}
-
-\begin{figure}[H]
-\centering
-\begin{tabularx}{\textwidth}{p{3.5cm}p{3.5cm}X}
-\toprule
-\textbf{Livello Gerarchico} & \textbf{Visibilità Utente} & \textbf{Obiettivo Architetturale} \\
-\midrule
-\textbf{Region} & Visibile (tramite selezione endpoint) & Massima separazione geografica e indipendenza dei servizi API; condivisione dell'infrastruttura di autenticazione Keystone. \\
-\addlinespace
-\textbf{Availability Zone (AZ)} & Visibile (esposta in fase di provisioning) & Tolleranza ai guasti infrastrutturali fisici (energia, condizionamento, connettività di rack) per alta affidabilità applicativa. \\
-\addlinespace
-\textbf{Host Aggregate} & Invisibile (riservato all'amministratore) & Segmentazione interna e pilotaggio dello scheduler di calcolo su nodi con specifiche caratteristiche hardware tramite metadati. \\
-\bottomrule
-\end{tabularx}
-\caption{Confronto sinottico tra i livelli di partizionamento di OpenStack.}
-\end{figure}
-
-\newpage
-
-% ==============================================================================
-% SEZIONE 7: IL SERVIZIO DI IDENTITÀ KEYSTONE
-% ==============================================================================
-
-\section{Il Servizio Di Identità: Keystone}
-
-In un sistema cloud distribuito composto da decine di servizi cooperanti, la gestione dell'autenticazione, dell'autorizzazione e la scoperta dinamica degli endpoint costituiscono il prerequisito fondamentale di sicurezza. Tale responsabilità è interamente demandata a \textbf{Keystone}, il servizio di identità di riferimento per l'intero ecosistema OpenStack.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Architettura funzionale di Keystone: interfaccia API e backend per Identity, Catalog, Policy, Token e Resource — Slide 30 / Pagina 30 del PDF
-
-\subsection{Casi D'Uso Fondamentali E Competenze Chiave}
-
-Il ruolo operativo di Keystone si articola su quattro pilastri concettuali:
-\begin{enumerate}
-    \item \textbf{Autenticazione E Servizio Di Identità (Identity Service)}: valida le credenziali fornite dall'utente (coppie username/password, certificati crittografici X.509, chiavi API) interfacciandosi con molteplici backend di memorizzazione. Oltre al database relazionale interno SQL, Keystone supporta l'integrazione con directory aziendali esterne mediante il protocollo \textbf{LDAP} o Active Directory, oltre a protocolli di federazione d'identità (\textbf{SAML2}, \textbf{OpenID Connect}).
-    \item \textbf{Emissione E Convalida Dei Token (Token Service)}: all'atto di un'autenticazione andata a buon fine, il servizio genera un token crittografico effimero che rappresenta l'identità confermata del richiedente e l'insieme dei ruoli assegnati. Nelle successive interazioni verso gli altri moduli OpenStack (Nova, Neutron, Glance), il client non trasmette più le credenziali originarie, ma esibisce il token all'interno dell'header HTTP delle richieste.
-    \item \textbf{Registro Degli Endpoint (Service Catalog)}: funge da catalogo centrale in cui ogni servizio OpenStack registra la propria presenza e i propri URL di ascolto (\emph{endpoints}). Gli endpoint sono categorizzati in tre tipologie di accesso:
-    \begin{itemize}[noitemsep]
-        \item \emph{Public}: esposti su Internet o alla rete aziendale per l'accesso da parte degli utenti e delle CLI.
-        \item \emph{Internal}: utilizzati per la comunicazione ad alta velocità sulla rete di gestione riservata tra servizi interni.
-        \item \emph{Admin}: dedicati a operazioni di configurazione privilegiata e manutenzione infrastrutturale.
-    \end{itemize}
-    \item \textbf{Autorizzazione Basata Su Ruoli E Politiche (Policy Service)}: implementa un motore decisionale basato su \textbf{RBAC} (\emph{Role-Based Access Control}). Ciascun servizio OpenStack interroga il motore di policy (descritto formalmente tramite file JSON o YAML, quali \texttt{policy.yaml}) per determinare se il set di ruoli incapsulato nel token dell'utente consenta l'esecuzione della specifica azione API richiesta (es. riavviare un server, creare una subnet, eliminare un volume).
-\end{enumerate}
-
-\subsection{Architettura Interna Di Keystone}
-
-Per soddisfare tali requisiti in modo scalabile, Keystone è organizzato internamente come un insieme di micro-servizi modulari esposti tramite un'API gateway unificata:
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Elenco dei sotto-servizi architetturali di Keystone: Identity, Resource, Assignment, Token, Catalog, Policy — Slide 31 / Pagina 31 del PDF
-
-\begin{itemize}
-    \item \textbf{Identity Service}: modulo preposto alla gestione degli account utente e dei gruppi di appartenenza, interfacciato con i backend SQL o LDAP.
-    \item \textbf{Resource Service}: gestisce la gerarchia dei contenitori organizzativi all'interno del cloud, ossia i domini (\emph{Domains}) e i progetti o tenant (\emph{Projects/Tenants}).
-    \item \textbf{Assignment Service}: mantiene e governa l'associazione formale che lega un'identità (utente o gruppo) a un ruolo specifico all'interno di un determinato dominio o progetto.
-    \item \textbf{Token Service}: governa il ciclo di vita, il formato (es. token crittografici non persistiti di tipo \emph{Fernet}), la verifica e la revoca anticipata dei token emessi.
-    \item \textbf{Catalog Service}: archivio dei servizi registrati e della matrice di endpoint associati, fondamentale per consentire ai client la risoluzione dinamica delle rotte API.
-    \item \textbf{Policy Service}: motore formale di convalida delle regole RBAC, responsabile dell'applicazione uniforme dei vincoli di sicurezza su tutto l'ambiente cloud.
-\end{itemize}
-
-Grazie a questo impianto a servizi disaccoppiati, qualsiasi interazione nel datacenter OpenStack garantisce tracciabilità, isolamento multi-tenant e robustezza contro accessi non autorizzati.
-
-% CC -----------------------------------------------------------------------------------------------------------
-
-% ==============================================================================
-% CAPITOLO: ARCHITETTURA DI OPENSTACK KEYSTONE E MECCANISMI DI AUTENTICAZIONE
-% ==============================================================================
-
-\section{Architettura Di Keystone: Il Resource Service E La Struttura Gerarchica}
-
-All'interno dell'ecosistema OpenStack, il componente preposto alla gestione centralizzata dell'identità, dell'autenticazione, dell'autorizzazione e del catalogo dei servizi è \textbf{Keystone}. Prima di esaminare i flussi crittografici di autenticazione, è essenziale comprendere come le risorse organizzative e gli accessi siano strutturati concettualmente. La gestione di tali entità fa capo al \textbf{Resource Service}, il quale definisce e mantiene le relazioni tra domini e progetti.
-
-\subsection{Domini E Progetti: I Confini Dell'Isolamento Multi-Tenant}
-
-In un'infrastruttura di tipo \emph{Infrastructure as a Service} (IaaS), la segregazione delle risorse e delle responsabilità amministrative è un vincolo architetturale fondamentale. Keystone affronta tale esigenza introducendo una gerarchia esplicita:
-
-\begin{itemize}[noitemsep]
-    \item \textbf{Domini (Domains)}: rappresentano il contenitore di più alto livello per progetti, utenti e gruppi. Introdotti in modo strutturale con l'API Identity v3, i domini fungono da confini amministrativi completi (\emph{administrative boundaries}) e possono corrispondere a singole aziende, dipartimenti o tenant logici dell'operatore cloud. Ogni dominio definisce un proprio \emph{namespace} per i nomi delle entità in esso contenute. L'amministratore di sistema può delegare pieni privilegi di gestione a un \textbf{amministratore di dominio} (\emph{Domain Administrator}), il quale è autorizzato a creare utenti, gruppi e progetti all'interno del dominio assegnatogli, nonché ad attribuire i ruoli operativi. All'atto dell'installazione, Keystone predispone un dominio predefinito denominato formalmente \texttt{'Default'}.
-    \item \textbf{Progetti (Projects o Tenants)}: costituiscono l'unità fondamentale di possesso (\emph{base unit of ownership}) all'interno del cloud. Qualsiasi risorsa computazionale, di memorizzazione o di rete creata in OpenStack (come un'istanza computazionale Nova, un volume a blocchi Cinder o una rete Neutron) deve obbligatoriamente appartenere a uno specifico progetto. Ogni progetto deve essere vincolato a un unico dominio genitore. Se durante la creazione del progetto il dominio di riferimento viene omesso, l'entità viene associata d'ufficio al dominio predefinito \texttt{'Default'}. A seconda del modello operativo del fornitore di servizi, il concetto di progetto mappa direttamente su un account cliente, una divisione aziendale o un gruppo di lavoro.
-\end{itemize}
-
-\subsection{Politiche Di Unicità Degli Attributi Nell'API Identity v3}
-
-La transizione dall'API v2 alla v3 di Keystone ha trasformato il modello di visibilità e univocità degli identificatori. Nel modello v3, l'introduzione dei domini elimina il vincolo di unicità globale per la maggior parte delle entità, sostituendolo con una contestualizzazione basata sul \emph{namespace} del dominio di appartenenza.
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{l p{5cm} X}
-\toprule
-\textbf{Entità} & \textbf{Ambito di Unicità} & \textbf{Descrizione Operativa} \\
-\midrule
-\textbf{Domain Name} & Globale (\emph{globally unique}) & Identifica univocamente il dominio nell'intera istanza Keystone; non possono esistere due domini con il medesimo nome. \\
-\textbf{Project Name} & Locale al Dominio & Univoco esclusivamente all'interno del dominio genitore; domini distinti possono contenere progetti omonimi. \\
-\textbf{User Name} & Locale al Dominio & Identifica l'utente nel perimetro del suo dominio; utenti in domini diversi possono avere la stessa stringa identificativa. \\
-\textbf{Group Name} & Locale al Dominio & Univoco all'interno del dominio proprietario per l'aggregazione di utenti. \\
-\textbf{Role Name} & Locale al Dominio & Definisce l'insieme di privilegi ed è vincolato al dominio proprietario di definizione. \\
-\bottomrule
-\end{tabularx}
-\caption{Regole di unicità degli identificatori nominali nell'API Identity v3 di Keystone.}
-\end{table}
-
-Questo disaccoppiamento garantisce un isolamento architetturale ottimale: due organizzazioni indipendenti ospitate sulla medesima cloud possono nominare i propri progetti \texttt{"production"} o i propri utenti amministrativi \texttt{"admin"} senza collisioni logiche a livello di database.
-
-\newpage
-
-\section{Identity Service, Componenti Architetturali E Service Catalog}
-
-Il nucleo operativo di Keystone è costituito dall'\textbf{Identity Service}. Esso rappresenta il primo punto di contatto per qualsiasi entità (utente umano, script di automazione o microservizio di sistema) che debba operare sull'infrastruttura. L'Identity Service assolve a due compiti primari: la convalida delle credenziali di accesso e la gestione dell'anagrafica di utenti e gruppi.
-
-\subsection{Utenti E Gruppi Come Consumatori Di API}
-
-Nel contesto di Keystone:
-\begin{itemize}[noitemsep]
-    \item Un \textbf{Utente (User)} rappresenta il consumatore finale delle API, inteso come un individuo o un account di servizio programmabile. Ogni utente è posseduto da un singolo dominio specifico; pertanto, il suo nome è vincolato all'unicità locale e non globale.
-    \item Un \textbf{Gruppo (Group)} è un contenitore logico che aggrega più utenti appartenenti al medesimo dominio. L'utilità principale del gruppo risiede nella semplificazione dell'amministrazione dei privilegi: concedere o revocare un ruolo operativo a un gruppo (assegnato su un intero dominio o su un singolo progetto) riflette istantaneamente le autorizzazioni su tutti i membri presenti o futuri di quel gruppo.
-\end{itemize}
-
-\subsection{Componenti Interni Dell'Identity Service}
-
-L'architettura interna dell'Identity Service è modularizzata per garantire scalabilità e interoperabilità con infrastrutture enterprise preesistenti. Si suddivide in tre macro-componenti:
-
-\begin{enumerate}
-    \item \textbf{Server}: è il demone applicativo centrale che espone un'interfaccia di tipo RESTful su protocollo HTTP/HTTPS. Riceve le richieste di autenticazione e autorizzazione, coordina la validazione dei dati e restituisce i metadati di sicurezza.
-    \item \textbf{Moduli (WSGI Middleware)}: pipeline di intercettazione collocate a monte o a valle del server. Questi moduli esaminano le richieste HTTP in transito, estraggono le credenziali o i token contenuti negli header (ad esempio il campo \texttt{X-Auth-Token}) e le inoltrano al server centrale per la verifica crittografica e dei permessi.
-    \item \textbf{Driver}: componenti di astrazione dell'accesso ai dati integrati nel server centrale. Permettono all'Identity Service di interrogare sorgenti informative eterogenee, sia native interne (come un database relazionale SQL basato su MariaDB o PostgreSQL) sia esterne preesistenti nell'organizzazione.
-\end{enumerate}
-
-Un esempio primario di integrazione tramite driver è rappresentato dal protocollo \textbf{LDAP} (\emph{Lightweight Directory Access Protocol}). LDAP è uno standard applicativo aperto e vendor-neutral concepito per la gestione e la consultazione distribuita di servizi di directory su reti IP. Poiché un servizio di directory organizza le informazioni in modo gerarchico e ad alte prestazioni di lettura (analogamente a una rubrica aziendale strutturata), l'adozione di un driver LDAP consente a Keystone di validare gli account utente direttamente a partire da directory corporate come Microsoft Active Directory o OpenLDAP, evitando duplicazioni anagrafiche.
-
-\subsection{Il Service Catalog E La Segregazione Degli Endpoint Di Rete}
-
-Una volta che l'utente o il servizio ha autenticato la propria identità, deve essere in grado di localizzare e invocare i vari componenti di OpenStack (Nova per il calcolo, Glance per le immagini, Cinder per i volumi, Neutron per la rete). Questa funzionalità di \emph{service discovery} è implementata tramite il \textbf{Service Catalog} (catalogo dei servizi).
-
-Il catalogo è una tabella gestita da Keystone che associa a ciascun servizio registrato una serie di \textbf{endpoint} (punti di terminazione API identificati da URI di rete). Per ciascun servizio, l'architettura supporta endpoint distribuiti su tre tipologie distinte:
-
-\begin{itemize}[noitemsep]
-    \item \textbf{Endpoint Pubblici (\emph{Public})}: esposti verso reti esterne o non fidate (Internet). Consentono ai clienti e tenant di inviare comandi di gestione per le proprie risorse cloud.
-    \item \textbf{Endpoint Interni (\emph{Internal})}: accessibili esclusivamente all'interno della rete locale dell'infrastruttura. Sono riservati alla comunicazione est-ovest inter-servizio (ad esempio quando Nova deve richiedere un volume a Cinder o una rete a Neutron).
-    \item \textbf{Endpoint Amministrativi (\emph{Admin})}: dedicati alle operazioni ad alto privilegio, quali la creazione e la rimozione di utenti, tenant e quote. Per impostazione predefinita, le API invocate su questo endpoint consentono modifiche strutturali precluse alle interfacce pubbliche e interne.
-\end{itemize}
-
-In un'infrastruttura di produzione conforme ai moderni requisiti di sicurezza, queste tre classi di endpoint non condividono la medesima interfaccia fisica o logica di rete, ma risiedono su piani di indirizzamento e VLAN separati. Ciò garantisce che i vettori di attacco provenienti dall'esterno non possano raggiungere le interfacce amministrative o il traffico di controllo dei nodi computazionali.
-
-\newpage
-
-\section{Assignment Service E Gestione Dei Privilegi}
-
-Il completamento del modello di sicurezza in Keystone richiede il legame operativo tra l'identità (chi è l'utente) e le risorse accessibili (su cosa può operare). Tale associazione è governata dall'\textbf{Assignment Service}.
-
-\subsection{Definizione E Assegnazione Dei Ruoli}
-
-Un \textbf{Ruolo (Role)} incapsula una determinata personalità autorizzativa, a cui è associato un insieme strutturato di permessi e diritti di esecuzione all'interno dei file di policy (\texttt{policy.yaml} o \texttt{policy.json}) dei singoli microservizi OpenStack. Quando Keystone autentica con successo un utente, rilascia un token contenente la lista dei ruoli a lui assegnati. All'atto della ricezione del token, il servizio target interpreta tale vettore di ruoli e determina se consentire o vietare l'operazione richiesta.
-
-I ruoli presentano le seguenti caratteristiche operative:
-\begin{itemize}[noitemsep]
-    \item Possono essere concessi con ambito a livello di **intero dominio** (\emph{domain level}) oppure a livello di **singolo progetto** (\emph{project level}).
-    \item Possono essere associati direttamente a un **singolo utente** oppure a un **gruppo di utenti**.
-    \item Il nome del ruolo (\emph{Role Name}) è univoco nell'ambito del dominio proprietario che lo ha istanziato.
-\end{itemize}
-
-Per associare un utente a un progetto conferendogli un ruolo operativo, l'operatore impiega la riga di comando OpenStack. Il costrutto richiede di specificare la terna utente-progetto-ruolo:
-
-\begin{lstlisting}[language=bash]
-openstack role add --user USER_NAME --project PROJECT_NAME ROLE_NAME
-\end{lstlisting}
-
-L'esecuzione di tale comando istruisce l'Assignment Service a persistere l'associazione, facendo sì che ogni successivo token generato per quell'utente con ambito (\emph{scoped}) sul progetto indicato contenga il set di privilegi associato a \texttt{ROLE\_NAME}.
-
-% ==============================================================================
-% SEZIONE: EVOLUZIONE DEI TOKEN
-% ==============================================================================
-
-\section{L'Evoluzione Dei Meccanismi Di Autenticazione: Dalle Credenziali Ai Token}
-
-L'interazione con un'infrastruttura di controllo cloud distribuita avviene tramite scambi asincroni di messaggi basati sul paradigma REST sopra il protocollo HTTP. La gestione delle credenziali di sicurezza in tale ambiente impone stringenti trade-off di natura sistemistica.
-
-\subsection{Inadeguatezza Del Modello Username/Password Diretto}
-
-L'approccio più banale consisterebbe nel trasmettere le credenziali primitive (nome utente e password) a ogni singola invocazione di endpoint API. Questo pattern presenta criticità ingegneristiche inaccettabili:
-\begin{itemize}[noitemsep]
-    \item \textbf{Esposizione continua sul canale di rete}: ogni richiesta HTTP moltiplica la superficie di intercettazione; la compromissione di un singolo pacchetto espone permanentemente l'identità dell'utente.
-    \item \textbf{Persistenza insicura lato client}: per non costringere l'operatore o lo script a digitare manualmente la password per centinaia di micro-operazioni (creazione di VM, allocazione di porte di rete, montaggio dischi), le credenziali dovrebbero essere salvate in chiaro o memorizzate localmente in memoria, rendendole vulnerabili ad accessi non autorizzati sull'endpoint dell'amministratore.
-\end{itemize}
-
-\subsection{Il Principio Del Token Temporaneo}
-
-Per risolvere queste problematiche, Keystone implementa l'autenticazione basata su \textbf{Token}. Un token è un artefatto temporaneo rilasciato a fronte di una singola validazione iniziale delle credenziali. Esso possiede una finestra temporale di validità rigorosamente limitata (\emph{Time-to-Live}, TTL).
-
-I vantaggi architetturali del token sono duplici:
-\begin{enumerate}
-    \item L'esposizione delle credenziali primarie è ridotta al solo scambio iniziale con Keystone.
-    \item Qualora il token venga intercettato durante il transito di rete o sottratto da una cache locale compromessa, la finestra temporale a disposizione dell'attaccante per utilizzarlo prima della scadenza è estremamente ristretta.
-\end{enumerate}
-
-La generazione e la verifica di questi artefatti sono demandate al \textbf{Token Service}. Il formato crittografico del token generato da Keystone è definito globalmente all'interno del file di configurazione principale:
-
-\begin{lstlisting}[language=ini]
-# File di configurazione /etc/keystone/keystone.conf
-[token]
-provider = fernet
-\end{lstlisting}
-
-Nelle versioni storiche e moderne di OpenStack si sono succedute diverse generazioni di token: \textbf{UUID}, \textbf{PKI/PKIZ}, \textbf{Fernet} e infine \textbf{JWS} (introdotto nella release Stein). Attualmente, l'unico provider abilitato come predefinito e pienamente raccomandato in produzione è \textbf{Fernet}.
-
-\newpage
-
-\section{Token UUID: Architettura Stateful E Limiti Di Scalabilità}
-
-Il primo formato implementato in OpenStack è basato su identificatori univoci universali (\textbf{UUID}, \emph{Universally Unique Identifier}).
-
-\subsection{Formato E Flusso Operativo}
-
-I token UUID sono stringhe casuali generate conformemente allo standard **UUID versione 4**, aventi una dimensione fissa di 128 bit (16 byte), comunemente rappresentate in formato esadecimale a blocchi separati da trattini (36 caratteri, es. \texttt{12ea1917-4641-49dc-ad68-d0dc1eb30842}).
-
-Dal punto di vista architetturale, il token UUID è puramente referenziale: non contiene al proprio interno alcun metadato informativo o autorizzativo (\emph{opaque token}). Esso funge semplicemente da chiave primaria (\emph{handle}) puntatore a una riga registrata nel database relazionale di Keystone.
-
-Il ciclo di vita si articola in due fasi operative:
-
-\begin{enumerate}
-    \item \textbf{Fase 1: Acquisizione del token}
-    \begin{itemize}[noitemsep]
-        \item L'utente invia le proprie credenziali (username e password) all'endpoint di Keystone.
-        \item Keystone valida le credenziali interrogando il backend Identity (SQL o LDAP).
-        \item A fronte dell'esito positivo, Keystone genera un UUIDv4 casuale e memorizza nel proprio database persistente (tabella \texttt{token}) il token stesso, associandovi l'identità dell'utente, i ruoli, il progetto target e il timestamp di scadenza.
-        \item Il token viene restituito al client nel corpo o nell'header della risposta HTTP.
-    \end{itemize}
-    \item \textbf{Fase 2: Utilizzo e validazione}
-    \begin{itemize}[noitemsep]
-        \item L'utente formula una richiesta verso un servizio applicativo (ad esempio invia a Nova una richiesta di accensione VM), includendo il token nell'header HTTP: \texttt{X-Auth-Token: \$token}.
-        \item Il middleware WSGI del servizio ricevente intercetta la richiesta. Non potendo estrarre informazioni dal token UUID, invia una richiesta REST a Keystone (operazione di \emph{token validation}).
-        \item Keystone esegue una query sul proprio database SQL ricercando il record indicizzato dal valore UUID.
-        \item Se il record esiste, non è scaduto e non compare tra quelli revocati, Keystone restituisce al servizio ricevente l'esito positivo unitamente a tutti i metadati dell'utente e dei suoi ruoli. In caso contrario, risponde con un codice di errore HTTP 404/401.
-        \item Il servizio applicativo applica le sue regole di policy e processa la richiesta dell'utente.
-    \end{itemize}
-\end{enumerate}
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma del flusso di autenticazione e validazione dei token UUID tra User, Keystone, SQL DB e OpenStack API — Slide 39 / Pagina 10 del PDF
-
-\subsection{Criticità Architetturali Del Modello UUID}
-
-Sebbene semplice da implementare, il modello basato su token UUID evidenzia colli di bottiglia prestazionali che ne hanno precluso l'utilizzo su cloud su larga scala:
-
-\begin{itemize}
-    \item \textbf{Traffico di rete e amplificazione dei messaggi}: poiché i servizi consumatori non possono ispezionare il contenuto del token, \emph{ogni singola operazione} all'interno del cloud richiede una chiamata sincrona di validazione verso Keystone. Una chiamata complessa (come l'avvio di un'istanza che coinvolge Nova, Glance, Neutron e Cinder) scatena una cascata di validazioni di rete, sovraccaricando il control plane di Keystone.
-    \item \textbf{Degrado delle prestazioni del database relazionale (\emph{Database Bloat})}: ogni token creato deve essere salvato su disco. In installazioni con migliaia di utenti, nodi e microservizi che effettuano polling continuo, la tabella dei token cresce a dismisura. Le query di ricerca sul database per validare la stringa UUID richiedono scansioni di indici via via più lente, degradando i tempi di risposta dell'intera infrastruttura.
-    \item \textbf{Manutenzione complessa e pulizia dei record (\emph{Pruning})}: la persistenza di tutti i token impone l'esecuzione frequente di job di manutenzione batch (tramite il comando \texttt{keystone-manage token\_flush}) per eliminare i record scaduti o revocati, operazione che introduce contese di lock sul database.
-\end{itemize}
-
-\newpage
-
-\section{Token PKI E PKIZ: Firma Crittografica E Il Problema Del Payload}
-
-Per ovviare all'obbligo di contattare Keystone a ogni singola richiesta API, la comunità di OpenStack ha sviluppato i formati basati su crittografia a chiave pubblica: i token \textbf{PKI} (\emph{Public Key Infrastructure}) e la loro variante compressa \textbf{PKIZ}.
-
-\subsection{Architettura PKI E Convalida Distribuita}
-
-Nel modello PKI, Keystone cessa di essere un mero database di lookup e assume il ruolo di una vera e propria **Certification Authority (CA)**. All'atto dell'inizializzazione del servizio, vengono generati quattro elementi crittografici conformi allo standard X.509:
-\begin{itemize}[noitemsep]
-    \item La chiave privata della Certification Authority (\emph{CA Private Key}).
-    \item Il certificato pubblico della CA (\emph{CA Certificate}).
-    \item La chiave privata di firma del servizio Identity (\emph{Signing Private Key}).
-    \item Il certificato pubblico di firma (\emph{Signing Certificate}).
-\end{itemize}
-
-Questi file, gestiti tramite l'utility \texttt{keystone-manage}, risiedono nei percorsi specificati in \texttt{keystone.conf} e sono protetti da rigidi permessi di lettura riservati all'utente di sistema di Keystone.
-
-\usetikzlibrary{positioning, shapes.geometric, arrows.meta}
-
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}[
-        >=Stealth,
-        node distance=2.2cm,
-        auto,
-        block/.style={
-            rectangle,
-            draw=theoryblue,
-            fill=backcolour,
-            text width=3.8cm,
-            text centered,
-            rounded corners,
-            minimum height=1.2cm,
-            font=\small
-        },
-        cloud/.style={
-            shape=ellipse,
-            draw=theoryblue,
-            fill=white,
-            text centered,
-            minimum height=1.2cm,
-            font=\small
-        },
-        arrow/.style={
-            thick,
-            ->,
-            >=Stealth
-        }
-    ]
-
-        \node[cloud] (user) {Client / Utente};
-
-        \node[block, right=3.5cm of user] (keystone)
-            {\textbf{Keystone}\\Firma con Signing Private Key};
-
-        \node[block, above=1.5cm of user] (api)
-            {\textbf{OpenStack Service (Nova)}\\
-            Verifica con Signing Certificate locale};
-
-        \draw[arrow]
-            (user) --
-            node[below, font=\footnotesize] {1. Login (User/Pass)}
-            (keystone);
-
-        \draw[arrow]
-            (keystone) |-
-            node[above, near start, font=\footnotesize]
-            {2. Token PKI (documento CMS firmato)}
-            (user);
-
-        \draw[arrow]
-            (user) --
-            node[left, font=\footnotesize] {3. Richiesta API con Token}
-            (api);
-
-        \draw[arrow, dashed]
-            (api) --
-            node[right, font=\footnotesize]
-            {Cache certificati e CRL (una tantum)}
-            (keystone);
-
-    \end{tikzpicture}
-
-    \caption{Flusso architetturale della validazione distribuita nei token PKI.}
-\end{figure}
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma di interazione per l'autenticazione PKI/PKIZ con verifica locale tramite chiave pubblica presso l'API del servizio — Slide 44 / Pagina 15 del PDF
-
-Il token PKI non è un identificatore astratto, bensì un **documento crittografico strutturato** conforme alla specifica **Cryptographic Message Syntax (CMS)**, standard IETF per messaggi protetti mediante firma o cifratura. Al suo interno è serializzata la risposta di validazione completa di Keystone, comprendente:
-\begin{itemize}[noitemsep]
-    \item L'identità dell'utente, l'ID di dominio e di progetto.
-    \item L'intero set dei ruoli assegnati.
-    \item La data e l'ora esatta di scadenza.
-    \item L'intero **Service Catalog** (tutti i servizi del cloud, le regioni geografiche e gli URL degli endpoint pubblici, interni e di amministrazione).
-\end{itemize}
-
-Questo aggregato viene firmato digitalmente con la Signing Key di Keystone e codificato in formato testuale.
-
-\subsection{Meccanismo Di Verifica Locale}
-
-Il vantaggio cardine dei token PKI è l'eliminazione della richiesta sincrona di convalida verso Keystone:
-\begin{enumerate}
-    \item Ciascun servizio di OpenStack scarica localmente da Keystone, una tantum all'avvio, il certificato di firma, il certificato della CA e la lista di revoca dei certificati (\textbf{CRL}, \emph{Certificate Revocation List}).
-    \item Quando riceve una richiesta dall'utente, il servizio estrae il token PKI dall'header HTTP, converte il documento CMS e verifica crittograficamente la firma digitale impiegando il certificato di Keystone presente nella propria cache locale.
-    \item Se la firma è integra, il token non è scaduto e non compare nella CRL, il servizio considera la richiesta autorizzata senza inviare alcun byte di traffico di rete verso Keystone.
-\end{enumerate}
-
-\subsection{Il Limite Delle Dimensioni E L'Introduzione Di PKIZ}
-
-Nonostante l'eccellente disaccoppiamento di rete, i token PKI hanno introdotto un problema collaterale critico: la **dimensione del payload**.
-
-Poiché il token incorpora l'intero catalogo dei servizi:
-\begin{itemize}[noitemsep]
-    \item Un token PKI di base, configurato con un unico endpoint, ha un'impronta di circa \SI{1700}{\byte}.
-    \item All'aumentare dei servizi installati e delle regioni configurate, la dimensione cresce proporzionalmente, superando frequentemente la soglia di \SI{8}{\kilo\byte}.
-\end{itemize}
-
-Questa crescita dimensionale comporta anomalie operative severe:
-\begin{itemize}
-    \item La maggior parte dei server web (Apache HTTPD, Nginx) e dei bilanciatori di carico ha un limite predefinito per la dimensione massima degli header HTTP (solitamente configurato a \SI{8}{\kilo\byte}). Quando il token PKI supera tale soglia, le chiamate API vengono respinte con errori di tipo \texttt{HTTP 400 Bad Request} o \texttt{HTTP 494 Request Header Too Large}.
-    \item L'elevato volume di dati da trasmettere a ogni singola chiamata HTTP incrementa la latenza e consuma banda sul piano di controllo.
-\end{itemize}
-
-Per mitigare tale criticità, è stata introdotta la variante **PKIZ**. I token PKIZ mantengono inalterata la logica di firma e validazione del PKI tradizionale, ma applicano una compressione con l'algoritmo **zlib** al payload CMS prima della codifica finale. Tuttavia, anche con la compressione, all'espandersi dell'infrastruttura il payload tendeva rapidamente a superare i limiti di sicurezza degli header HTTP, rendendo la famiglia PKI/PKIZ insostenibile nei cluster di grandi dimensioni.
-
-\newpage
-
-\section{Token Fernet: Risoluzione Del Trade-Off Tra Persistenza E Dimensione}
-
-L'analisi dei fallimenti dei modelli precedenti ha portato alla progettazione dei token **Fernet**, che rappresentano il connubio ottimale tra leggerezza, assenza di persistenza su database e sicurezza crittografica.
-
-\subsection{Natura Effimera E Serializzazione MessagePack}
-
-A differenza dei token UUID e PKI, i token Fernet sono intrinsecamente **effimeri** (\emph{ephemeral} o \emph{non-persistent}):
-\begin{itemize}[noitemsep]
-    \item Non vengono in alcun modo memorizzati o indicizzati nel database relazionale di Keystone.
-    \item Di conseguenza, il database non subisce alcun fenomeno di espansione incontrollata (\emph{bloat}), eliminando radicalmente l'onere operativo di eseguire periodicamente script di pulizia (\emph{pruning}) dei token scaduti.
-    \item Non richiedono la replica sincrona di tabelle del database su cluster eterogenei; la validità di un token è verificata puramente mediante l'applicazione di algoritmi crittografici su chiavi simmetriche condivise.
-\end{itemize}
-
-Al fine di minimizzare l'ingombro del pacchetto, Fernet scarta i formati testuali verbosi (XML o JSON) per la serializzazione interna, adottando **MessagePack**. MessagePack è un formato di serializzazione binaria altamente ottimizzato che garantisce l'interscambio di strutture dati eterogenee con prestazioni e compattezza superiori rispetto a JSON. Ad esempio, piccoli interi vengono codificati in un singolo byte e le stringhe brevi richiedono un solo byte di overhead descrittivo.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Confronto binario tra formato JSON (27 byte) e MessagePack (18 byte) — Slide 47 / Pagina 18 del PDF
-
-Grazie all'impiego congiunto di MessagePack e della crittografia simmetrica, la dimensione totale di un token Fernet si mantiene rigorosamente **al di sotto della soglia dei 250 byte**, risolvendo alla radice le problematiche di saturazione degli header HTTP.
-
-\subsection{Struttura Crittografica Del Token Fernet}
-
-Un token Fernet applica una crittografia a chiave simmetrica basata sul costrutto crittografico standard Fernet. Ciascuna chiave (\textbf{Fernet Key}) è in realtà una composizione di due sotto-chiavi da 128 bit ciascuna:
-\begin{itemize}[noitemsep]
-    \item Una chiave da 128 bit per la cifratura/decifratura mediante l'algoritmo **AES-128** in modalità CBC (\emph{Cipher Block Chaining}).
-    \item Una chiave da 128 bit per la firma e verifica di integrità tramite **HMAC-SHA256**.
-\end{itemize}
-
-Il token serializzato è composto dai seguenti campi sequenziali, successivamente codificati mediante l'algoritmo **Base64 URL-safe**:
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{l l l X}
-\toprule
-\textbf{Campo} & \textbf{Valore / Tipo} & \textbf{Dimensione} & \textbf{Descrizione Operativa} \\
-\midrule
-\texttt{Version} & \texttt{0x80} & 8 bit (1 byte) & Specifica la versione del formato token Fernet. \\
-\texttt{Timestamp} & Intero 64 bit & 64 bit (8 byte) & Orario di generazione in formato UTC (tempo assoluto). \\
-\texttt{IV} & Vettore pseudocasuale & 128 bit (16 byte) & Vettore di Inizializzazione per la cifratura AES. \\
-\texttt{Ciphertext} & Dati cifrati con AES & Variabile & Payload compresso e imbottito (\emph{padding}) contenente i dati di autorizzazione. \\
-\texttt{HMAC} & Codice di autenticazione & 256 bit (32 byte) & Firma SHA256 calcolata sull'intero blocco precedente. \\
-\bottomrule
-\end{tabularx}
-\caption{Campi strutturali di un token crittografico Fernet.}
-\end{table}
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma di generazione del token Fernet con evidenza di Timestamp, IV, Payload cifrato con AES e HMAC — Slide 52 / Pagina 23 del PDF
-
-Il \textbf{Payload cifrato} contiene esclusivamente le informazioni strettamente necessarie a definire il contesto di sicurezza, serializzate in MessagePack:
-\begin{itemize}[noitemsep]
-    \item \textbf{Version}: definisce l'ambito di autorizzazione del token (\texttt{0} = unscoped, \texttt{1} = domain-scoped, \texttt{2} = project-scoped, \texttt{3} = trust-scoped, \texttt{4} = federated unscoped, \texttt{5} = federated project-scoped, \texttt{6} = federated domain-scoped).
-    \item \textbf{User ID}: identificatore univoco dell'utente autenticato.
-    \item \textbf{Methods}: lista dei metodi usati per l'autenticazione (es. password, token, oauth1, external).
-    \item \textbf{Project ID / Domain ID}: identificatore dell'entità su cui il token è contestualizzato.
-    \item \textbf{Expiration Time}: orario esatto in cui il token cessa di avere validità.
-    \item \textbf{Audit IDs}: lista contenente fino a due stringhe pseudocasuali univoche impiegate dai sistemi di tracciamento e audit log per correlare l'uso del token senza esporne il contenuto riservato.
-\end{itemize}
-
-Nel meccanismo dei \textbf{Trusts}, una delega esplicita consente a un utente (\emph{trustor}) di trasferire temporaneamente specifici privilegi a un altro utente (\emph{trustee}), abilitando l'impersonificazione controllata tramite token con scope \texttt{trust-scoped}.
-
-\subsection{Gestione Del Key Repository E Ciclo Di Vita Delle Chiavi}
-
-Poiché Keystone adotta crittografia simmetrica, la sicurezza dell'intero sistema si basa sulla corretta custodia e distribuzione delle chiavi. Le chiavi risiedono nel filesystem locale nel percorso definito dalla direttiva \texttt{key\_repository} (di norma \texttt{/etc/keystone/fernet-keys/}).
-
-All'interno di tale cartella, le chiavi assumono nomi puramente numerici interi non negativi e si distinguono in tre tipologie funzionali:
-
-\begin{enumerate}
-    \item \textbf{Primary Key}: esiste una sola chiave primaria nel repository. È l'unica chiave autorizzata sia a \textbf{cifrare} (generare nuovi token) sia a \textbf{decifrare}. Corrisponde sempre al file avente il \textbf{valore numerico più alto} presente nella directory.
-    \item \textbf{Secondary Keys}: chiavi storiche che in passato hanno ricoperto il ruolo di chiave primaria. Vengono mantenute esclusivamente per \textbf{decifrare} token emessi precedentemente e ancora in circolazione entro i termini di scadenza. Non sono mai impiegate per generare nuovi token.
-    \item \textbf{Staged Key}: chiave speciale preparatoria contraddistinta tassativamente dal nome numerico \texttt{0}. Ha il potere di decifrare i token ma non viene mai usata per cifrare finché permane nello stato di \emph{staged}. È destinata a essere promossa a nuova chiave primaria nella successiva rotazione.
-\end{enumerate}
-
-\subsection{Meccanica Della Rotazione Delle Chiavi}
-
-Il ciclo di vita naturale di ciascuna chiave Fernet segue rigorosamente il percorso:
-\[
-\text{Staged Key (0)} \xrightarrow{\text{rotazione}} \text{Primary Key (N+1)} \xrightarrow{\text{rotazioni successive}} \text{Secondary Key (demoted)}
-\]
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma dell'evoluzione degli indici delle chiavi Fernet durante due fasi consecutive di rotazione — Slide 51 / Pagina 22 del PDF
-
-La procedura operativa di rotazione si esegue mediante il comando:
-\begin{lstlisting}[language=bash]
-keystone-manage fernet_rotate --keystone-user keystone --keystone-group keystone
-\end{lstlisting}
-
-L'algoritmo di rotazione esegue i seguenti passaggi in sequenza transazionale:
-\begin{enumerate}[noitemsep]
-    \item Identifica il valore intero massimo attuale $N$ (la Primary Key corrente).
-    \item Promuove la Staged Key corrente (il file con nome \texttt{0}) rinominandola con indice $N+1$. Essa diviene la nuova \textbf{Primary Key} a cui compete la cifratura di tutti i nuovi token.
-    \item La vecchia chiave primaria di indice $N$ degrada automaticamente a \textbf{Secondary Key}.
-    \item Genera una nuova chiave crittografica casuale e la scrive sul filesystem assegnandole l'indice \texttt{0}, che assume il ruolo di nuova \textbf{Staged Key}.
-    \item Se il numero complessivo di chiavi secondarie eccede il limite configurato per coprire il TTL massimo dei token, le chiavi secondarie con gli indici più vecchi vengono rimosse dal filesystem.
-\end{enumerate}
-
-Questo meccanismo risolve brillantemente la sincronizzazione nei cluster multi-nodo. L'operatore può distribuire la nuova chiave su tutti i nodi Keystone dell'infrastruttura (ad esempio tramite rsync o pipeline Ansible) quando essa è ancora nello stato di Staged Key (\texttt{0}). Poiché la chiave \texttt{0} valida i token ma non ne emette di nuovi, la sua distribuzione non richiede tempi di convergenza istantanei né interruzioni del servizio; non appena la rotazione scatta sul nodo coordinatore e l'indice viene incrementato, tutti i nodi sono già in grado di validare immediatamente i messaggi crittografati con tale materiale.
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma di convalida dei token Fernet con l'ausilio di Memcached e repository di chiavi — Slide 54 / Pagina 26 del PDF
-
-% [IMMAGINE DEL FILE DI SLIDE CON NOME "CloudComputing_3.pdf"] Diagramma di flusso decisionale per la validazione di un token Fernet presso Keystone — Slide 55 / Pagina 27 del PDF
-
-\newpage
+% Introduzione Ad OpenStack E Modello Architetturale Spostata In 5) Non Affrontati A Lezione.tex
+% Comunicazione Inter-Servizio E Message-Oriented Middleware (MOM) Spostata In 5) Non Affrontati A Lezione.tex
+% Tassonomia Dei Servizi Fondamentali E Ausiliari Spostata In 5) Non Affrontati A Lezione.tex
+% Architettura Di Riferimento Dei Nodi E Layout Di Rete Spostata In 5) Non Affrontati A Lezione.tex
+% Gestione Operativa Delle Istanze E Overcommit Delle Risorse Spostata In 5) Non Affrontati A Lezione.tex
+% Partizionamento E Gerarchia Di Isolamento Nel Cloud Spostata In 5) Non Affrontati A Lezione.tex
+% Il Servizio Di Identità: Keystone Spostata In 5) Non Affrontati A Lezione.tex
+% Architettura Di Keystone: Il Resource Service E La Struttura Gerarchica Spostata In 5) Non Affrontati A Lezione.tex
+% Identity Service, Componenti Architetturali E Service Catalog Spostata In 5) Non Affrontati A Lezione.tex
+% Assignment Service E Gestione Dei Privilegi Spostata In 5) Non Affrontati A Lezione.tex
+% L'Evoluzione Dei Meccanismi Di Autenticazione: Dalle Credenziali Ai Token Spostata In 5) Non Affrontati A Lezione.tex
+% Token UUID: Architettura Stateful E Limiti Di Scalabilità Spostata In 5) Non Affrontati A Lezione.tex
+% Token PKI E PKIZ: Firma Crittografica E Il Problema Del Payload Spostata In 5) Non Affrontati A Lezione.tex
+% Token Fernet: Risoluzione Del Trade-Off Tra Persistenza E Dimensione Spostata In 5) Non Affrontati A Lezione.tex
 
 
 \end{document}

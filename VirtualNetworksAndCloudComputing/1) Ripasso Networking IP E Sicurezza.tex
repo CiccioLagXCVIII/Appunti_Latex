@@ -1,4 +1,4 @@
-﻿% AA Classe Del Documento
+% AA Classe Del Documento
 \documentclass[11pt, a4paper]{article}
 
 % AA Tipografia E Lingua
@@ -208,6 +208,7 @@
 \usepackage{pifont}
 
 % AA Riferimenti, Link Ipertestuali E Segnalibri
+\usepackage{xurl}
 \usepackage[unicode]{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -226,6 +227,8 @@
 \date{\today}
 
 \author{Francesco Lo Verde}
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \maketitle
 
@@ -1182,10 +1185,10 @@ La procedura di segnalazione ed ottimizzazione avviene secondo i seguenti passag
 \end{enumerate}
 
 \subsection{Applicazioni Diagnostiche Fondamentali: Ping E Tracert}
-I messaggi ICMP costituiscono le fondamenta operative di due tra i più importanti strumenti diagnostici della suite Internet: il comando `ping` e il comando `traceroute` (denominato `tracert` sui sistemi operativi Windows o apparati di rete specifici).
+I messaggi ICMP costituiscono le fondamenta operative di due tra i più importanti strumenti diagnostici della suite Internet: il comando \texttt{ping} e il comando \texttt{traceroute} (denominato \texttt{tracert} sui sistemi operativi Windows o apparati di rete specifici).
 
 \subsubsection{Diagnostica Di Raggiungibilità: Ping}
-Il comando `ping` (Packet Internet Groper) rappresenta un'applicazione leggera e universale, disponibile in qualsiasi sistema operativo, preposta a verificare la raggiungibilità a livello 3 di un nodo remoto e a stimare la qualità del collegamento calcolando il Round-Trip Time (RTT), ossia il tempo impiegato dal messaggio per compiere il percorso di andata e ritorno.
+Il comando \texttt{ping} (Packet Internet Groper) rappresenta un'applicazione leggera e universale, disponibile in qualsiasi sistema operativo, preposta a verificare la raggiungibilità a livello 3 di un nodo remoto e a stimare la qualità del collegamento calcolando il Round-Trip Time (RTT), ossia il tempo impiegato dal messaggio per compiere il percorso di andata e ritorno.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Output di sessione di Ping ed emissione ciclica di Echo Request ed Echo Reply per stimare la latenza RTT — Slide 28 / Pagina 28 del PDF
 
@@ -1197,7 +1200,7 @@ L'interazione si articola su principi rigorosi:
 \end{enumerate}
 
 \subsubsection{Mappatura Topologica Multi-Hop: Tracert}
-Lo strumento `traceroute` (`tracert`) assolve a una funzione più complessa: mappare sequenzialmente l'elenco esatto di tutti i router intermedi (\emph{hops}) attraversati lungo il cammino di instradamento che separa la sorgente dalla destinazione, rilevando latenze locali ed evidenziando eventuali anelli di instradamento.
+Lo strumento \texttt{traceroute} (\texttt{tracert}) assolve a una funzione più complessa: mappare sequenzialmente l'elenco esatto di tutti i router intermedi (\emph{hops}) attraversati lungo il cammino di instradamento che separa la sorgente dalla destinazione, rilevando latenze locali ed evidenziando eventuali anelli di instradamento.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Funzionamento del comando Tracert con sonde basate su decremento ed esaurimento incrementale del campo TTL — Slide 29 / Pagina 29 del PDF
 
@@ -1544,7 +1547,7 @@ La complessità funzionale di TCP si riflette direttamente nella conformazione d
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_3"] Struttura comparata degli header TCP (20 byte base) e UDP (8 byte base) — Slide 18 / Pagina 18 del PDF
 
-\subsubsection{Formato Dell'Header UDP ($8\text{ Byte}$)}
+\subsubsection{Formato Dell'Header UDP (\texorpdfstring{$8\text{ Byte}$}{8 Byte})}
 L'header UDP è elementare e richiede solo quattro campi da $16\text{ bit}$:
 \begin{itemize}[noitemsep]
     \item \textbf{Source Port} ($16\text{ bit}$): identifica l'applicazione mittente.
@@ -1553,7 +1556,7 @@ L'header UDP è elementare e richiede solo quattro campi da $16\text{ bit}$:
     \item \textbf{Checksum} ($16\text{ bit}$): codice di controllo d'errore calcolato sull'header, sul payload e su uno pseudo-header IP.
 \end{itemize}
 
-\subsubsection{Formato Dell'Header TCP ($20\text{--}60\text{ Byte}$)}
+\subsubsection{Formato Dell'Header TCP (\texorpdfstring{$20\text{--}60\text{ Byte}$}{20--60 Byte})}
 In assenza di opzioni, l'header TCP presenta una dimensione base di $20\text{ byte}$ ($160\text{ bit}$), strutturata nei seguenti campi:
 \begin{itemize}
     \item \textbf{Source Port} e \textbf{Destination Port} ($16\text{ bit}$ ciascuna): identificano i processi di origine e destinazione.
@@ -1884,7 +1887,7 @@ In questo nuovo contesto, per \textbf{identità} si intende il meccanismo formal
 
 \subsection{La Metodologia Zero-Trust}
 
-Per indirizzare la scomparsa del confine perimetrale, le moderne architetture adottano la metodologia **Zero-Trust**, il cui assioma fondamentale è: \emph{"Trust no one, verify everything"} (non fidarsi di nessuno, verificare ogni cosa). A differenza del modello tradizionale, nel paradigma Zero-Trust la collocazione topologica all'interno della rete privata non conferisce alcun privilegio di fiducia implicito.
+Per indirizzare la scomparsa del confine perimetrale, le moderne architetture adottano la metodologia \textbf{Zero-Trust}, il cui assioma fondamentale è: \emph{"Trust no one, verify everything"} (non fidarsi di nessuno, verificare ogni cosa). A differenza del modello tradizionale, nel paradigma Zero-Trust la collocazione topologica all'interno della rete privata non conferisce alcun privilegio di fiducia implicito.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Schema architetturale a tempio della metodologia Zero-Trust: base fondata su "Verify explicitly", "Least privileged access", "Assume breach" e sei colonne portanti (Identities, Devices, Applications, Data, Infrastructure, Networks) — Slide 3 / Pagina 4
 
@@ -1915,7 +1918,7 @@ La realizzazione pratica del modello Zero-Trust poggia su sei pilastri architett
 
 Nelle architetture tradizionali interamente basate su datacenter privati (\emph{on-premises}), l'organizzazione cliente detiene la responsabilità esclusiva (al 100\%) dell'intera catena tecnologica, dalla sicurezza fisica degli stabili e dell'alimentazione elettrica, fino alla cifratura dei dati applicativi e alla configurazione dei firewall logici.
 
-Con la transizione verso il cloud computing, tale onere viene suddiviso tra il fornitore del servizio cloud (\emph{Cloud Service Provider}, CSP) e l'organizzazione cliente secondo il **Modello Di Responsabilità Condivisa** (\emph{Shared Responsibility Model}). Questo modello definisce formalmente i confini operativi e legali della sicurezza, evitando ambiguità che potrebbero generare falle di protezione.
+Con la transizione verso il cloud computing, tale onere viene suddiviso tra il fornitore del servizio cloud (\emph{Cloud Service Provider}, CSP) e l'organizzazione cliente secondo il \textbf{Modello Di Responsabilità Condivisa} (\emph{Shared Responsibility Model}). Questo modello definisce formalmente i confini operativi e legali della sicurezza, evitando ambiguità che potrebbero generare falle di protezione.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Matrice del Modello di Responsabilità Condivisa tra fornitore (Microsoft/CSP) e cliente nei modelli SaaS, PaaS, IaaS e On-premises — Slide 4 / Pagina 5
 
@@ -1959,7 +1962,7 @@ Nel modello SaaS, l'intero stack applicativo e infrastrutturale è erogato e ges
 
 \subsection{Gli Elementi A Responsabilità Esclusiva Del Cliente}
 
-Indipendentemente dal modello di cloud adottato (da IaaS a SaaS), esistono tre componenti la cui responsabilità di protezione rimane **sempre e in ogni circostanza a carico del cliente**:
+Indipendentemente dal modello di cloud adottato (da IaaS a SaaS), esistono tre componenti la cui responsabilità di protezione rimane \textbf{sempre e in ogni circostanza a carico del cliente}:
 \begin{enumerate}[noitemsep]
     \item \textbf{Informazioni e Dati}: classificazione, cifratura e controllo dei permessi di accesso ai contenuti archiviati o elaborati;
     \item \textbf{Dispositivi (Mobile, Laptop, Desktop)}: sicurezza e stato di conformità dei terminali utilizzati per accedere ai servizi;
@@ -1974,7 +1977,7 @@ La comprensione delle modalità con cui gli attaccanti tentano di compromettere 
 
 \subsection{Violazione Dei Dati (Data Breach)}
 
-Una \textbf{violazione dei dati} (\emph{data breach}) si verifica quando dati confidenziali, riservati o protetti vengono esfiltrati, copiati o sottratti da un ambiente aziendale senza autorizzazione. Questa minaccia riguarda principalmente i **dati personali**, definiti come qualsiasi informazione relativa a una persona fisica identificata o identificabile, direttamente o indirettamente (dati anagrafici, numeri di documenti, credenziali bancarie, record sanitari).
+Una \textbf{violazione dei dati} (\emph{data breach}) si verifica quando dati confidenziali, riservati o protetti vengono esfiltrati, copiati o sottratti da un ambiente aziendale senza autorizzazione. Questa minaccia riguarda principalmente i \textbf{dati personali}, definiti come qualsiasi informazione relativa a una persona fisica identificata o identificabile, direttamente o indirettamente (dati anagrafici, numeri di documenti, credenziali bancarie, record sanitari).
 
 Le tecniche di attacco comunemente sfruttate per provocare un data breach includono:
 \begin{itemize}[leftmargin=*]
@@ -1987,13 +1990,13 @@ Le tecniche di attacco comunemente sfruttate per provocare un data breach includ
 
 \subsection{Attacchi All'Identità: Attacco A Dizionario E Forza Bruta}
 
-L'**attacco a dizionario** (\emph{dictionary attack}) è una forma specializzata di attacco a forza bruta (\emph{brute-force}) contro i meccanismi di autenticazione. L'attaccante tenta di violare un account provando in modo automatizzato una vasta sequenza di parole, frasi comuni o credenziali precedentemente compromesse e catalogate all'interno di elenchi predefiniti (\emph{wordlist} o dizionari). Ciascuna stringa candidata viene testata a fronte di un nome utente noto fino all'individuazione della corrispondenza corretta.
+L'\textbf{attacco a dizionario} (\emph{dictionary attack}) è una forma specializzata di attacco a forza bruta (\emph{brute-force}) contro i meccanismi di autenticazione. L'attaccante tenta di violare un account provando in modo automatizzato una vasta sequenza di parole, frasi comuni o credenziali precedentemente compromesse e catalogate all'interno di elenchi predefiniti (\emph{wordlist} o dizionari). Ciascuna stringa candidata viene testata a fronte di un nome utente noto fino all'individuazione della corrispondenza corretta.
 
 \subsection{Ransomware E Software Malevolo}
 
-Il termine generico **malware** identifica qualsiasi codice o applicazione progettata per recare danno, sottrarre dati o interrompere il corretto funzionamento di un dispositivo di calcolo. La principale motivazione dei criminali informatici è il tornaconto finanziario, perseguito tramite l'uso di botnet per sferrare attacchi coordinati, il furto di identità bancarie, la vendita di accessi o l'estorsione diretta.
+Il termine generico \textbf{malware} identifica qualsiasi codice o applicazione progettata per recare danno, sottrarre dati o interrompere il corretto funzionamento di un dispositivo di calcolo. La principale motivazione dei criminali informatici è il tornaconto finanziario, perseguito tramite l'uso di botnet per sferrare attacchi coordinati, il furto di identità bancarie, la vendita di accessi o l'estorsione diretta.
 
-Il **Ransomware** è una tipologia particolarmente pervasiva di malware che, una volta penetrata nel sistema target:
+Il \textbf{Ransomware} è una tipologia particolarmente pervasiva di malware che, una volta penetrata nel sistema target:
 \begin{enumerate}[noitemsep]
     \item Esegue la scansione dei dischi locali e delle condivisioni di rete;
     \item Cifra in modo irreversibile file, cartelle e database della vittima mediante algoritmi crittografici robusti;
@@ -2012,9 +2015,9 @@ Il **Ransomware** è una tipologia particolarmente pervasiva di malware che, una
 
 \subsection{Attacchi Di Interruzione Del Servizio (DoS E DDoS)}
 
-Un attacco **Denial of Service (DoS)** mira a compromettere la disponibilità di una risorsa informatica esaurendone intenzionalmente le capacità computazionali, di memoria o di banda passante.
+Un attacco \textbf{Denial of Service (DoS)} mira a compromettere la disponibilità di una risorsa informatica esaurendone intenzionalmente le capacità computazionali, di memoria o di banda passante.
 
-Nella variante distribuita, nota come **Distributed Denial of Service (DDoS)**, l'attaccante coordina simultaneamente decine o centinaia di migliaia di macchine precedentemente compromesse (organizzate in una \emph{botnet}) per inondare di traffico un target specifico. Qualsiasi interfaccia o servizio applicativo pubblicamente raggiungibile attraverso la rete Internet può costituire il bersaglio di un attacco DDoS. L'effetto finale è la completa saturazione dei buffer di rete, della capacità di elaborazione delle connessioni o dei socket di trasporto, rendendo l'applicazione irraggiungibile per gli utenti legittimi.
+Nella variante distribuita, nota come \textbf{Distributed Denial of Service (DDoS)}, l'attaccante coordina simultaneamente decine o centinaia di migliaia di macchine precedentemente compromesse (organizzate in una \emph{botnet}) per inondare di traffico un target specifico. Qualsiasi interfaccia o servizio applicativo pubblicamente raggiungibile attraverso la rete Internet può costituire il bersaglio di un attacco DDoS. L'effetto finale è la completa saturazione dei buffer di rete, della capacità di elaborazione delle connessioni o dei socket di trasporto, rendendo l'applicazione irraggiungibile per gli utenti legittimi.
 
 \newpage
 
@@ -2034,8 +2037,8 @@ I dati a riposo sono memorizzati in modo persistente su dispositivi fisici, qual
 \subsubsection{Cifratura Dei Dati In Transito (\emph{Encryption in Transit})}
 I dati in transito sono informazioni in movimento lungo una rete fisica o logica (attraverso la rete pubblica Internet o all'interno di reti private tra microservizi). La protezione in transito è tipicamente implementata a diversi livelli dello stack protocollare:
 \begin{itemize}[noitemsep]
-    \item A livello di trasporto e applicativo: tramite protocolli sicuri quali **HTTPS** (basato su **TLS**, \emph{Transport Layer Security});
-    \item A livello di rete: tramite tunnel **IPsec** o protocolli overlay cifrati.
+    \item A livello di trasporto e applicativo: tramite protocolli sicuri quali \textbf{HTTPS} (basato su \textbf{TLS}, \emph{Transport Layer Security});
+    \item A livello di rete: tramite tunnel \textbf{IPsec} o protocolli overlay cifrati.
 \end{itemize}
 Tale meccanismo impedisce ad osservatori esterni sul canale di ispezionare il payload o manipolare le sessioni attive.
 
@@ -2063,7 +2066,7 @@ Le funzioni di hash trovano applicazione fondamentale nella gestione e persisten
 Poiché le funzioni di hash sono deterministiche e gli algoritmi sono noti a livello pubblico, un attaccante che acquisisca un dump del database delle password può calcolare preventivamente l'hash di miliardi di parole di dizionario (eventualmente precompilando tali corrispondenze in strutture note come \emph{Rainbow Tables}). Non appena l'hash di una parola comune corrisponde a un valore memorizzato, l'attaccante scopre immediatamente la password della vittima.
 
 \subsubsection{Mitigazione Tramite Salting (\emph{Salt})}
-Per neutralizzare gli attacchi a dizionario e le tabelle precalcolate, le architetture moderne introducono una stringa casuale a lunghezza fissa denominata **salt** prima del calcolo dell'hash.
+Per neutralizzare gli attacchi a dizionario e le tabelle precalcolate, le architetture moderne introducono una stringa casuale a lunghezza fissa denominata \textbf{salt} prima del calcolo dell'hash.
 
 Dato un salt casuale $s$ generato univocamente per ciascun utente, la memorizzazione avviene calcolando:
 \begin{equation}
@@ -2109,11 +2112,11 @@ Sebbene lo spazio delle chiavi sia pari a $26! \approx 4 \times 10^{26}$ (renden
 
 \subsection{Il Problema Fondamentale Dello Scambio Delle Chiavi}
 
-Il limite architetturale principale della crittografia simmetrica risiede nel **problema della distribuzione delle chiavi**: come possono due entità remote (Alice e Bob) accordarsi in modo sicuro sul valore numerico del segreto $K_S$, in particolare se non hanno mai avuto un incontro fisico preliminare o se operano attraverso un canale pubblico completamente esposto all'intercettazione di Trudy?
+Il limite architetturale principale della crittografia simmetrica risiede nel \textbf{problema della distribuzione delle chiavi}: come possono due entità remote (Alice e Bob) accordarsi in modo sicuro sul valore numerico del segreto $K_S$, in particolare se non hanno mai avuto un incontro fisico preliminare o se operano attraverso un canale pubblico completamente esposto all'intercettazione di Trudy?
 
 \subsection{Data Encryption Standard (DES)}
 
-Introdotto come standard federale statunitense dal NIST nel 1977 e riconfermato nel 1993, il **Data Encryption Standard (DES)** è stato per decenni il riferimento per la cifratura simmetrica a blocchi.
+Introdotto come standard federale statunitense dal NIST nel 1977 e riconfermato nel 1993, il \textbf{Data Encryption Standard (DES)} è stato per decenni il riferimento per la cifratura simmetrica a blocchi.
 
 Le specifiche operative di DES comprendono:
 \begin{itemize}[noitemsep]
@@ -2143,7 +2146,7 @@ La dinamica operativa si articola nei seguenti passaggi:
 \subsubsection{Sicurezza E Superamento Del DES}
 Nonostante non siano mai stati scoperti attacchi analitici efficienti capaci di scardinare la struttura del cifrario, la dimensione ridotta dello spazio delle chiavi ($2^{56} \approx 7.2 \times 10^{16}$ combinazioni) ha condannato il DES all'obsolescenza. Con l'evoluzione della potenza di calcolo, la sfida \emph{DES Challenge} ha dimostrato la capacità di forzare una chiave DES mediante brute force in meno di un giorno.
 
-Per estendere la vita utile dei sistemi basati su DES senza riprogettare l'hardware, è stato introdotto il **Triple-DES (3DES)**, che applica l'algoritmo tre volte consecutive impiegando tre chiavi distinte da 56 bit:
+Per estendere la vita utile dei sistemi basati su DES senza riprogettare l'hardware, è stato introdotto il \textbf{Triple-DES (3DES)}, che applica l'algoritmo tre volte consecutive impiegando tre chiavi distinte da 56 bit:
 \[
 c = E_{K_3}\bigl(D_{K_2}(E_{K_1}(m))\bigr)
 \]
@@ -2151,7 +2154,7 @@ pur aumentando la sicurezza computazionale a 112 o 168 bit effettivi, il 3DES sc
 
 \subsection{Advanced Encryption Standard (AES)}
 
-A fronte dei limiti del DES, nel novembre 2001 il NIST ha standardizzato l'**Advanced Encryption Standard (AES)**, basato sull'algoritmo Rijndael.
+A fronte dei limiti del DES, nel novembre 2001 il NIST ha standardizzato l'\textbf{Advanced Encryption Standard (AES)}, basato sull'algoritmo Rijndael.
 
 Le proprietà fondamentali di AES sono:
 \begin{itemize}[leftmargin=*]
@@ -2175,8 +2178,8 @@ Nel modello asimmetrico:
     \item Mittente e destinatario non condividono alcun segreto a priori;
     \item Ciascuna entità (es. Bob) genera una coppia di chiavi complementari:
     \begin{itemize}
-        \item Una **chiave pubblica** $K_B^+$, resa nota a chiunque sulla rete;
-        \item Una **chiave privata** $K_B^-$, custodita rigorosamente segreta dal possessore.
+        \item Una \textbf{chiave pubblica} $K_B^+$, resa nota a chiunque sulla rete;
+        \item Una \textbf{chiave privata} $K_B^-$, custodita rigorosamente segreta dal possessore.
     \end{itemize}
 \end{itemize}
 
@@ -2195,12 +2198,12 @@ Affinché un sistema di crittografia asimmetrica sia valido e sicuro, devono sus
     \[
     K_B^-\bigl(K_B^+(m)\bigr) = m
     \]
-    \item \textbf{Sicurezza Unidirezionale (\emph{Trapdoor})}: conoscendo pubblicamente la chiave di cifratura $K_B^+$ e l'algoritmo di cifratura, deve essere **computazionalmente impossibile ricavare la chiave privata** $K_B^-$.
+    \item \textbf{Sicurezza Unidirezionale (\emph{Trapdoor})}: conoscendo pubblicamente la chiave di cifratura $K_B^+$ e l'algoritmo di cifratura, deve essere \textbf{computazionalmente impossibile ricavare la chiave privata} $K_B^-$.
 \end{enumerate}
 
 \subsection{Fondamenti Operativi Dell'Algoritmo RSA}
 
-L'algoritmo **RSA** opera interpretando qualsiasi messaggio non come una mera sequenza di caratteri, ma come un pattern di bit univocamente corrispondente a un numero intero positivo.
+L'algoritmo \textbf{RSA} opera interpretando qualsiasi messaggio non come una mera sequenza di caratteri, ma come un pattern di bit univocamente corrispondente a un numero intero positivo.
 
 Ad esempio, consideriamo il pattern di 8 bit:
 \[
@@ -2421,7 +2424,7 @@ m^{d \cdot e} \equiv m^{e \cdot d} \equiv m^{k \cdot \phi(n) + 1} \equiv \bigl(m
 Questa simmetria operativa ha un impatto concettuale rilevantissimo:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Cifratura per Riservatezza}: chiunque può applicare la chiave pubblica $K_B^+$ (essendo di pubblico dominio) per cifrare un dato, ma un'unica entità (il detentore di $K_B^-$) è matematicamente in grado di decifrarlo.
-    \item \textbf{Trasformazione per Autenticazione e Firma}: solo il detentore della chiave privata $K_B^-$ è in grado di calcolare la quantità $K_B^-(m)$. Chiunque nella rete, disponendo della chiave pubblica $K_B^+$, può verificare l'operazione calcolando $K_B^+\bigl(K_B^-(m)\bigr) = m$. Questa seconda modalità operativa costituisce la base algoritmica della **firma digitale** e dell'**autenticazione dell'entità**.
+    \item \textbf{Trasformazione per Autenticazione e Firma}: solo il detentore della chiave privata $K_B^-$ è in grado di calcolare la quantità $K_B^-(m)$. Chiunque nella rete, disponendo della chiave pubblica $K_B^+$, può verificare l'operazione calcolando $K_B^+\bigl(K_B^-(m)\bigr) = m$. Questa seconda modalità operativa costituisce la base algoritmica della \textbf{firma digitale} e dell'\textbf{autenticazione dell'entità}.
 \end{itemize}
 
 \newpage
@@ -2467,7 +2470,7 @@ Questo meccanismo ignora la natura non autenticata delle intestazioni standard n
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Fallimento di ap2.0: Trudy genera un pacchetto con IP sorgente contraffatto ("spoofing" dell'indirizzo di Alice) verso Bob — Slide 25 / Pagina 5
 
-L'attacco si concretizza nell'**IP Spoofing**: Trudy costruisce un datagramma impostando l'indirizzo sorgente su $\text{IP}_{\text{Alice}}$ e lo inoltra verso Bob. Bob esamina l'header IP, constata la corrispondenza con l'indirizzo legittimo di Alice e concede l'accesso, validando erroneamente un'identità contraffatta.
+L'attacco si concretizza nell'\textbf{IP Spoofing}: Trudy costruisce un datagramma impostando l'indirizzo sorgente su $\text{IP}_{\text{Alice}}$ e lo inoltra verso Bob. Bob esamina l'header IP, constata la corrispondenza con l'indirizzo legittimo di Alice e concede l'accesso, validando erroneamente un'identità contraffatta.
 
 \subsection{Protocollo ap3.0: Autenticazione Mediante Password Segreta}
 
@@ -2486,7 +2489,7 @@ Sebbene questo schema impedisca a un attaccante privo di credenziali di inventar
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Fallimento di ap3.0: Trudy intercetta e registra il pacchetto con la password e successivamente lo riproduce verso Bob — Slide 27 / Pagina 7
 
-Trudy, monitorando il traffico sul canale comune, registra l'intero pacchetto trasmesso da Alice (comprensivo di credenziali in chiaro). Successivamente, Trudy avvia una nuova sessione verso Bob trasmettendo una copia esatta del pacchetto catturato. Questo schema offensivo è noto come **attacco di riproduzione** o **replay attack** (\emph{playback attack}). Bob confronta la password ricevuta con quella attesa nel proprio database e convalida la sessione a favore di Trudy.
+Trudy, monitorando il traffico sul canale comune, registra l'intero pacchetto trasmesso da Alice (comprensivo di credenziali in chiaro). Successivamente, Trudy avvia una nuova sessione verso Bob trasmettendo una copia esatta del pacchetto catturato. Questo schema offensivo è noto come \textbf{attacco di riproduzione} o \textbf{replay attack} (\emph{playback attack}). Bob confronta la password ricevuta con quella attesa nel proprio database e convalida la sessione a favore di Trudy.
 
 \subsection{Protocollo ap3.1: Password Cifrata}
 
@@ -2508,7 +2511,7 @@ Poiché il testo cifrato risultante da una stringa statica (in assenza di parame
 
 \subsection{Protocollo ap4.0: Meccanismo Sfida-Risposta (\emph{Challenge-Response}) Con Nonce Simmetrico}
 
-Per sconfiggere definitivamente il playback attack, è indispensabile garantire la **freschezza** (\emph{liveness}) della sessione. Ciò si ottiene introducendo un **nonce**.
+Per sconfiggere definitivamente il playback attack, è indispensabile garantire la \textbf{freschezza} (\emph{liveness}) della sessione. Ciò si ottiene introducendo un \textbf{nonce}.
 
 \begin{theorem}[Definizione Di Nonce]
 Un \textbf{nonce} (\emph{number used once-in-a-lifetime}) è un valore numerico generato casualmente da una parte verificatrice, impiegato una sola volta nell'arco dell'intero ciclo di vita del protocollo crittografico, allo scopo di verificare che lo scambio informativo avvenga in tempo reale e prevenire attacchi di rigiocabilità.
@@ -2516,7 +2519,7 @@ Un \textbf{nonce} (\emph{number used once-in-a-lifetime}) è un valore numerico 
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Flusso del protocollo ap4.0: Alice invia "I am Alice", Bob risponde inviando il nonce casuale R, Alice restituisce R cifrato con la chiave simmetrica condivisa K_{A-B} — Slide 30 / Pagina 10
 
-Il protocollo **ap4.0** adotta uno schema **sfida-risposta** (\emph{challenge-response}) basato su una chiave crittografica simmetrica $K_{A-B}$ condivisa esclusivamente tra Alice e Bob:
+Il protocollo \textbf{ap4.0} adotta uno schema \textbf{sfida-risposta} (\emph{challenge-response}) basato su una chiave crittografica simmetrica $K_{A-B}$ condivisa esclusivamente tra Alice e Bob:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Inizializzazione}: Alice dichiara la propria intenzione di autenticarsi:
     \[
@@ -2536,7 +2539,7 @@ Il protocollo **ap4.0** adotta uno schema **sfida-risposta** (\emph{challenge-re
 Poiché il valore $R$ è unico per ogni sessione, un eventuale replay da parte di Trudy del messaggio $K_{A-B}(R)$ registrato in sessioni precedenti risulterà non valido, in quanto Bob avrà generato una sfida $R' \neq R$. Inoltre, poiché solo la vera Alice possiede la chiave segreta $K_{A-B}$, nessun altro soggetto può calcolare la risposta corretta.
 
 \subsubsection{Limiti Operativi Di ap4.0}
-Il limite intrinseco di ap4.0 risiede nella necessità di gestire **chiavi simmetriche condivise a priori** tra tutte le coppie di comunicanti. In una rete con $N$ entità eterogenee che devono potersi autenticare a vicenda, il numero totale di chiavi simmetriche da generare, scambiare e proteggere scala in modo quadratico:
+Il limite intrinseco di ap4.0 risiede nella necessità di gestire \textbf{chiavi simmetriche condivise a priori} tra tutte le coppie di comunicanti. In una rete con $N$ entità eterogenee che devono potersi autenticare a vicenda, il numero totale di chiavi simmetriche da generare, scambiare e proteggere scala in modo quadratico:
 \[
 \binom{N}{2} = \frac{N(N - 1)}{2} = \mathcal{O}(N^2)
 \]
@@ -2544,7 +2547,7 @@ Ciò rende lo schema ap4.0 non scalabile per ambienti cloud distribuiti ad alta 
 
 \subsection{Protocollo ap5.0: Autenticazione Asimmetrica A Chiave Pubblica}
 
-Per eliminare l'onere delle chiavi segrete condivise a coppie, il protocollo **ap5.0** adotta la crittografia a chiave asimmetrica coniugata al meccanismo del nonce.
+Per eliminare l'onere delle chiavi segrete condivise a coppie, il protocollo \textbf{ap5.0} adotta la crittografia a chiave asimmetrica coniugata al meccanismo del nonce.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Flusso del protocollo ap5.0: scambio sfida-risposta in cui Alice cifra il nonce R con la propria chiave privata K_A^-, e Bob verifica applicando la chiave pubblica K_A^+ — Slide 31 / Pagina 11
 
@@ -2558,11 +2561,11 @@ I passaggi del protocollo ap5.0 si articolano come segue:
     \[
     \text{Bob} \longrightarrow \text{Alice}: \quad R
     \]
-    \item Alice cifra la sfida $R$ impiegando la propria **chiave privata** $K_A^-$ e trasmette il valore ottenuto a Bob:
+    \item Alice cifra la sfida $R$ impiegando la propria \textbf{chiave privata} $K_A^-$ e trasmette il valore ottenuto a Bob:
     \[
     \text{Alice} \longrightarrow \text{Bob}: \quad K_A^-(R)
     \]
-    \item Bob richiede o recupera la **chiave pubblica** di Alice $K_A^+$:
+    \item Bob richiede o recupera la \textbf{chiave pubblica} di Alice $K_A^+$:
     \[
     \text{Bob} \longrightarrow \text{Alice}: \quad \text{``send me your public key''}
     \]
@@ -2578,9 +2581,9 @@ I passaggi del protocollo ap5.0 si articolano come segue:
 
 \subsection{La Falla Di Sicurezza Di ap5.0: Attacco Man-In-The-Middle (MITM)}
 
-Nonostante l'eleganza teorica, il protocollo ap5.0 presenta una vulnerabilità critica causata dall'**assenza di autenticazione del canale di distribuzione della chiave pubblica**: Bob non ha alcuna prova oggettiva che la chiave $K_A^+$ ricevuta appartenga effettivamente ad Alice.
+Nonostante l'eleganza teorica, il protocollo ap5.0 presenta una vulnerabilità critica causata dall'\textbf{assenza di autenticazione del canale di distribuzione della chiave pubblica}: Bob non ha alcuna prova oggettiva che la chiave $K_A^+$ ricevuta appartenga effettivamente ad Alice.
 
-Questa debolezza espone il protocollo al classico attacco **Man-In-The-Middle (MITM)**, in cui Trudy si interpone in modo invisibile tra Alice e Bob, spacciandosi per Alice agli occhi di Bob e per Bob agli occhi di Alice.
+Questa debolezza espone il protocollo al classico attacco \textbf{Man-In-The-Middle (MITM)}, in cui Trudy si interpone in modo invisibile tra Alice e Bob, spacciandosi per Alice agli occhi di Bob e per Bob agli occhi di Alice.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Rappresentazione completa dell'attacco Man-In-The-Middle su ap5.0: Trudy intercetta e sostituisce le chiavi pubbliche K_A^+ e K_B^+ con le proprie chiavi K_T^+ e K_T^-, decifrando e ricifrando ogni messaggio — Slide 32 / Pagina 12
 
@@ -2589,7 +2592,7 @@ L'attacco si articola nelle seguenti fasi:
     \item Alice invia l'inizializzazione: $\text{Alice} \to \text{Trudy}: \text{``I am Alice''}$. Trudy intercetta il pacchetto e lo inoltra a Bob: $\text{Trudy} \to \text{Bob}: \text{``I am Alice''}$.
     \item Bob risponde con il nonce $R$, destinato ad Alice. Trudy intercetta $R$ e lo invia ad Alice.
     \item Alice firma il nonce con la propria chiave privata calcolando $K_A^-(R)$ e lo trasmette. Trudy intercetta la risposta.
-    \item Bob richiede la chiave pubblica per validare la firma. In questo istante, **Trudy trasmette a Bob la propria chiave pubblica** $K_T^+$, dichiarando falsamente che appartiene ad Alice.
+    \item Bob richiede la chiave pubblica per validare la firma. In questo istante, \textbf{Trudy trasmette a Bob la propria chiave pubblica} $K_T^+$, dichiarando falsamente che appartiene ad Alice.
     \item Trudy sostituisce il nonce firmato da Alice con il proprio nonce firmato $K_T^-(R)$. Bob verifica la consistenza applicando la chiave ricevuta:
     \[
     K_T^+\bigl(K_T^-(R)\bigr) = R
@@ -2630,7 +2633,7 @@ Un meccanismo di firma digitale valido deve soddisfare due requisiti imprescindi
     \item \textbf{Non Falsificabilità (\emph{Nonforgeability})}: deve essere computazionalmente impossibile per chiunque altro (inclusa la parte ricevente) generare una firma valida attribuibile al mittente o modificare il documento firmato senza invalidare la firma stessa.
 \end{enumerate}
 
-Da tali proprietà discende direttamente il principio di **non ripudio** (\emph{non-repudiation}): il firmatario non può successivamente negare di aver generato e sottoscritto il documento. Qualora insorga una controversia legale, il destinatario può esibire il documento $m$ congiuntamente alla firma associata di fronte a un'autorità giudiziaria, dimostrando in modo inconfutabile la paternità della firma.
+Da tali proprietà discende direttamente il principio di \textbf{non ripudio} (\emph{non-repudiation}): il firmatario non può successivamente negare di aver generato e sottoscritto il documento. Qualora insorga una controversia legale, il destinatario può esibire il documento $m$ congiuntamente alla firma associata di fronte a un'autorità giudiziaria, dimostrando in modo inconfutabile la paternità della firma.
 
 \subsection{Firma Digitale Elementare Su Un Messaggio Completo}
 
@@ -2664,7 +2667,7 @@ Se l'uguaglianza è verificata, Alice ottiene tre conferme matematiche:
 
 La cifratura asimmetrica dell'intero corpo del messaggio descritta nel modello elementare presenta un collo di bottiglia prestazionale proibitivo. Gli algoritmi asimmetrici (come RSA) si basano su moltiplicazioni ed elevamenti a potenza tra numeri interi di grandi dimensioni (2048--4096 bit), risultando da tre a quattro ordini di grandezza più lenti rispetto ai cifrari simmetrici. Applicare RSA a documenti di grandi dimensioni (ad esempio file da centinaia di megabyte) provocherebbe un consumo inaccettabile di CPU e tempi di elaborazione incompatibili con le architetture real-time.
 
-La soluzione ingegneristica consiste nel disaccoppiare l'operazione di firma dal volume del messaggio, generando una **impronta digitale** (\emph{digital fingerprint}) o **digest** a dimensione fissa, computazionalmente leggero da produrre.
+La soluzione ingegneristica consiste nel disaccoppiare l'operazione di firma dal volume del messaggio, generando una \textbf{impronta digitale} (\emph{digital fingerprint}) o \textbf{digest} a dimensione fissa, computazionalmente leggero da produrre.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Schema del Message Digest: elaborazione di un messaggio di grande dimensione m tramite funzione di hash H per produrre un digest a dimensione fissa H(m) — Slide 36 / Pagina 16
 
@@ -2738,11 +2741,11 @@ Se $h_{\text{locale}} = h_{\text{ricevuto}}$, l'intero protocollo ha successo: v
 
 La trattazione dei protocolli di firma e autenticazione asimmetrica presuppone che il ricevente conosca con certezza assoluta la chiave pubblica legittima della controparte. Come dimostrato dall'attacco Man-In-The-Middle al protocollo ap5.0, in assenza di un meccanismo di associazione fidata tra un'identità e la sua chiave pubblica, l'intero edificio crittografico crolla.
 
-Questo problema viene risolto dall'introduzione delle **Autorità Di Certificazione** (\emph{Certification Authority}, CA) nell'ambito delle **Public Key Infrastructure (PKI)**.
+Questo problema viene risolto dall'introduzione delle \textbf{Autorità Di Certificazione} (\emph{Certification Authority}, CA) nell'ambito delle \textbf{Public Key Infrastructure (PKI)}.
 
 \subsection{Ruolo Della Certification Authority}
 
-Una Certification Authority è un'entità terza di fiducia (\emph{Trusted Third Party}) il cui scopo primario è **legare in modo crittograficamente inoppugnabile una specifica chiave pubblica all'identità di una determinata entità** $E$ (che può essere una persona fisica, un server web, un router o un microservizio cloud).
+Una Certification Authority è un'entità terza di fiducia (\emph{Trusted Third Party}) il cui scopo primario è \textbf{legare in modo crittograficamente inoppugnabile una specifica chiave pubblica all'identità di una determinata entità} $E$ (che può essere una persona fisica, un server web, un router o un microservizio cloud).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Processo di rilascio del certificato digitale: l'entità Bob registra la propria chiave pubblica K_B^+ fornendo prove di identità alla CA, la quale genera il certificato firmandolo con la propria chiave privata K_{CA}^- — Slide 39 / Pagina 19
 
@@ -2751,8 +2754,8 @@ Il processo di accreditamento e rilascio del certificato digitale segue un iter 
     \item L'entità $E$ (ad esempio Bob) genera autonomamente la propria coppia di chiavi $(K_B^+, K_B^-)$;
     \item Bob presenta la propria chiave pubblica $K_B^+$ alla CA, allegando una rigorosa prova di identità documentale o tecnica (\emph{proof of identity});
     \item La CA esegue la verifica della validità dell'identità di Bob;
-    \item La CA crea una struttura dati standardizzata (un **certificato digitale**) contenente l'identità di Bob, la sua chiave pubblica $K_B^+$, date di validità ed estensioni di conformità;
-    \item La CA appone la propria firma digitale sul certificato cifrandone il digest con la propria **chiave privata** $K_{\text{CA}}^-$:
+    \item La CA crea una struttura dati standardizzata (un \textbf{certificato digitale}) contenente l'identità di Bob, la sua chiave pubblica $K_B^+$, date di validità ed estensioni di conformità;
+    \item La CA appone la propria firma digitale sul certificato cifrandone il digest con la propria \textbf{chiave privata} $K_{\text{CA}}^-$:
     \begin{equation}
     \text{Certificato}_{\text{Bob}} = \Bigl(\text{Dati}_{\text{Bob}}, \, K_B^+, \, K_{\text{CA}}^-\bigl(H(\text{Dati}_{\text{Bob}} \parallel K_B^+)\bigr)\Bigr)
     \end{equation}
@@ -2769,7 +2772,7 @@ Quando un utente o un'applicazione (Alice) deve comunicare in modo sicuro con Bo
 La dinamica di verifica opera come segue:
 \begin{enumerate}[leftmargin=*]
     \item Alice acquisisce il certificato digitale di Bob (ricevendolo direttamente da Bob all'avvio della sessione TLS o prelevandolo da un repository pubblico);
-    \item Alice isola la firma apposta dalla CA sul certificato e vi applica la **chiave pubblica della CA** $K_{\text{CA}}^+$:
+    \item Alice isola la firma apposta dalla CA sul certificato e vi applica la \textbf{chiave pubblica della CA} $K_{\text{CA}}^+$:
     \[
     K_{\text{CA}}^+\Bigl(K_{\text{CA}}^-\bigl(H(\text{Dati} \parallel K_B^+)\bigr)\Bigr) = H(\text{Dati} \parallel K_B^+)
     \]
@@ -2791,13 +2794,13 @@ Vengono analizzati i tre scenari di progettazione per implementare una trasmissi
 
 Alice desidera inviare una mail confidenziale $m$ a Bob in modo tale che nessun intermediario (o server di posta di transito) possa leggerne il contenuto.
 
-Per ottimizzare le prestazioni, non è pensabile cifrare un messaggio di dimensioni consistenti con la chiave pubblica di Bob $K_B^+$. Si adotta quindi un approccio a **cifrario ibrido** (\emph{envelope encryption}).
+Per ottimizzare le prestazioni, non è pensabile cifrare un messaggio di dimensioni consistenti con la chiave pubblica di Bob $K_B^+$. Si adotta quindi un approccio a \textbf{cifrario ibrido} (\emph{envelope encryption}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Flusso di Secure E-Mail per sola confidenzialità: Alice cifra il messaggio m con una chiave simmetrica casuale K_S, cifra la chiave K_S con la chiave pubblica di Bob K_B^+, e invia la busta crittografica su Internet; Bob inverte il processo — Slide 41-42 / Pagine 21-22
 
 Il procedimento implementato da Alice si suddivide nei seguenti passi:
 \begin{enumerate}[leftmargin=*]
-    \item Alice genera localmente una **chiave simmetrica segreta casuale e monouso** $K_S$ (chiave di sessione);
+    \item Alice genera localmente una \textbf{chiave simmetrica segreta casuale e monouso} $K_S$ (chiave di sessione);
     \item Cifra il corpo del messaggio $m$ impiegando $K_S$ attraverso un cifrario simmetrico ad alte prestazioni (es. AES):
     \[
     c_{\text{msg}} = K_S(m)
@@ -2850,13 +2853,13 @@ Il flusso operativo è basato sulla firma digitale ottimizzata del digest:
 
 \subsection{Scenario 3: Schema Ibrido Completo A Tre Chiavi}
 
-Il terzo scenario rappresenta la configurazione ingegneristica completa: Alice intende garantire simultaneamente la **riservatezza** (\emph{secrecy}), l'**autenticazione del mittente** (\emph{sender authentication}) e l'**integrità del messaggio** (\emph{message integrity}), unita al non ripudio.
+Il terzo scenario rappresenta la configurazione ingegneristica completa: Alice intende garantire simultaneamente la \textbf{riservatezza} (\emph{secrecy}), l'\textbf{autenticazione del mittente} (\emph{sender authentication}) e l'\textbf{integrità del messaggio} (\emph{message integrity}), unita al non ripudio.
 
 Per soddisfare congiuntamente tutte queste proprietà su un messaggio arbitrariamente lungo in modo computazionalmente efficiente, Alice deve coordinare l'impiego sinergico di tre chiavi crittografiche distinte:
 \begin{itemize}[noitemsep]
-    \item La propria **chiave privata** $K_A^-$ (garantisce autenticazione, integrità e non ripudio);
-    \item La **chiave pubblica di Bob** $K_B^+$ (garantisce la confidenzialità della chiave simmetrica verso il solo destinatario);
-    \item Una **nuova chiave simmetrica effimera** $K_S$ generata appositamente per la sessione (garantisce l'efficienza della cifratura massiva).
+    \item La propria \textbf{chiave privata} $K_A^-$ (garantisce autenticazione, integrità e non ripudio);
+    \item La \textbf{chiave pubblica di Bob} $K_B^+$ (garantisce la confidenzialità della chiave simmetrica verso il solo destinatario);
+    \item Una \textbf{nuova chiave simmetrica effimera} $K_S$ generata appositamente per la sessione (garantisce l'efficienza della cifratura massiva).
 \end{itemize}
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "1) Ripasso_2"] Architettura di Secure E-Mail completa a tre chiavi: calcolo del digest H(m), firma con K_A^-, cifratura simmetrica del bundle con K_S, e incapsulamento della chiave K_S tramite la chiave pubblica di Bob K_B^+ — Slide 44 / Pagina 24
@@ -2909,7 +2912,6 @@ All'arrivo del messaggio composto $(C_1, C_2)$, Bob esegue il processo inverso p
     \]
     Calcola autonomamente $H(m)$ a partire dal testo $m$ recuperato e confronta i due digest. La corrispondenza attesta congiuntamente che il testo non è stato alterato, che è stato originato indiscutibilmente da Alice, e che nessun'altra entità al di fuori di Bob è stata in grado di leggerlo durante il transito.
 \end{enumerate}
-
 
 
 \end{document}

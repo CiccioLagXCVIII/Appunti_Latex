@@ -1,4 +1,4 @@
-﻿% AA Classe Del Documento
+% AA Classe Del Documento
 \documentclass[11pt, a4paper]{article}
 
 % AA Tipografia E Lingua
@@ -204,6 +204,7 @@
 \usepackage{pifont}
 
 % AA Riferimenti, Link Ipertestuali E Segnalibri
+\usepackage{xurl}
 \usepackage[unicode]{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -222,6 +223,8 @@
 \date{\today}
 
 \author{Francesco Lo Verde}
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \maketitle
 
@@ -313,7 +316,7 @@ I componenti logici che costituiscono il Master Node sono:
 Il \textbf{kube-apiserver} costituisce il componente cardine e il punto di accesso unificato a tutte le funzionalità del cluster.
 \begin{itemize}[noitemsep]
     \item Espone l'interfaccia di programmazione applicativa RESTful ufficiale di Kubernetes su protocollo HTTPS;
-    \item Intercetta tutte le comunicazioni in ingresso, siano esse inviate da client umani esterni (tramite la CLI `kubectl`), da dashboard grafiche di management o dai componenti interni dei nodi;
+    \item Intercetta tutte le comunicazioni in ingresso, siano esse inviate da client umani esterni (tramite la CLI \texttt{kubectl}), da dashboard grafiche di management o dai componenti interni dei nodi;
     \item Implementa le catene di elaborazione relative ad autenticazione (\emph{Authentication}), autorizzazione basata su ruoli (\emph{Role-Based Access Control}, RBAC) e mutazione/validazione delle richieste tramite \emph{Admission Controllers};
     \item È progettato per essere completamente \textbf{stateless}: non memorizza alcuno stato localmente, ma delega la persistenza a un database transazionale distribuito. Questa proprietà permette a \texttt{kube-apiserver} di scalare orizzontalmente in modo trasparente mediante l'interposizione di un bilanciatore di carico di rete (L4).
 \end{itemize}
@@ -593,7 +596,7 @@ kubectl exec -it nginx -- curl http://localhost:80
 \end{lstlisting}
 La richiesta ha successo, in quanto eseguita all'interno del medesimo network namespace del server web.
 
-Per finalità di collaudo, sviluppo o \emph{troubleshooting} di un Pod anomalo senza esporlo pubblicamente su Internet, Kubernetes mette a disposizione la funzionalità di **port-forwarding**:
+Per finalità di collaudo, sviluppo o \emph{troubleshooting} di un Pod anomalo senza esporlo pubblicamente su Internet, Kubernetes mette a disposizione la funzionalità di \textbf{port-forwarding}:
 
 \begin{lstlisting}[language=bash]
 # Sintassi generale:
@@ -1169,7 +1172,7 @@ Nell'ingegneria dell'automazione e della robotica, un ciclo di controllo (\emph{
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Diagramma del ciclo di controllo retroazionato tra stato desiderato e stato attuale — Slide 24 / Pagina 45 del PDF
 
-Gli **Oggetti Kubernetes** costituiscono entità persistenti che rappresentano la configurazione e lo stato del cluster. Ciascun oggetto contiene convenzionalmente due sezioni logiche fondamentali:
+Gli \textbf{Oggetti Kubernetes} costituiscono entità persistenti che rappresentano la configurazione e lo stato del cluster. Ciascun oggetto contiene convenzionalmente due sezioni logiche fondamentali:
 \begin{itemize}[noitemsep]
     \item \texttt{spec} (\emph{Specification}): Rappresenta lo \textbf{Stato Desiderato} prescritto dall'amministratore (quali immagini impiegare, numero di repliche, porte aperte, vincoli di tolleranza ai guasti);
     \item \texttt{status} (\emph{Status}): Rappresenta lo \textbf{Stato Attuale} osservato in tempo reale dai controller mediante l'API server.
@@ -1184,7 +1187,7 @@ kubectl get <object-type>/<object-name> -o yaml
 consentendo all'operatore di impiegare la risorsa estratta come modello dichiarativo da applicare successivamente tramite \texttt{kubectl apply -f}.
 
 \subsection{I Job: Esecuzione Di Carichi Di Lavoro Con Terminazione Finita}
-I Pod ordinari generati da controller di servizio sono progettati per rimanere in esecuzione continuativa (\emph{run-forever}). Tuttavia, molti carichi computazionali (operazioni di backup periodico, migrazione di schemi di database, calcoli scientifici per batch processing o scansioni di vulnerabilità) possiedono una durata finita. Per questi scenari si impiega la risorsa **Job**.
+I Pod ordinari generati da controller di servizio sono progettati per rimanere in esecuzione continuativa (\emph{run-forever}). Tuttavia, molti carichi computazionali (operazioni di backup periodico, migrazione di schemi di database, calcoli scientifici per batch processing o scansioni di vulnerabilità) possiedono una durata finita. Per questi scenari si impiega la risorsa \textbf{Job}.
 
 Un Job garantisce che uno o più Pod vengano istanziati e continuino a operare fino a quando un numero prefissato di essi non termina con esito positivo (codice di uscita zero).
 
@@ -1253,7 +1256,7 @@ pod-simple-job   3/3           35s        5m7s
 \subsection{ReplicationController E ReplicaSet}
 
 \subsubsection{Architettura Del ReplicationController}
-Il **ReplicationController** (RC) rappresenta il controller storico di prima generazione preposto a garantire che un numero specificato di repliche di un determinato Pod sia sempre attivo e operativo all'interno del cluster. Se un nodo si disconnette o un Pod viene espulso (\emph{evicted}), l'RC rileva immediatamente l'inconsistenza e alloca una nuova replica su un nodo sano.
+Il \textbf{ReplicationController} (RC) rappresenta il controller storico di prima generazione preposto a garantire che un numero specificato di repliche di un determinato Pod sia sempre attivo e operativo all'interno del cluster. Se un nodo si disconnette o un Pod viene espulso (\emph{evicted}), l'RC rileva immediatamente l'inconsistenza e alloca una nuova replica su un nodo sano.
 
 Un ReplicationController è composto strutturalmente da tre elementi cardine:
 \begin{enumerate}[noitemsep]
@@ -1307,7 +1310,7 @@ replicationcontroller/myapp-rc scaled
 \end{lstlisting}
 
 \subsubsection{L'Evoluzione A ReplicaSet E La Potenza Dei Set-Based Selectors}
-Nelle attuali versioni di Kubernetes, il ReplicationController è formalmente **deprecato** e integralmente sostituito dal **ReplicaSet** (RS). A livello comportamentale i due controller perseguono la medesima finalità, ma il ReplicaSet introduce una capacità espressiva notevolmente superiore nella definizione dei selettori di etichette:
+Nelle attuali versioni di Kubernetes, il ReplicationController è formalmente \textbf{deprecato} e integralmente sostituito dal \textbf{ReplicaSet} (RS). A livello comportamentale i due controller perseguono la medesima finalità, ma il ReplicaSet introduce una capacità espressiva notevolmente superiore nella definizione dei selettori di etichette:
 \begin{itemize}[noitemsep]
     \item \textbf{Selettori basati su uguaglianza (\emph{Equality-Based Selectors})}: Supportati sia da RC che da RS. Consentono unicamente il filtraggio basato su corrispondenza esatta (ad esempio: $\texttt{app} = \texttt{myapp}$ oppure $\texttt{tier} \neq \texttt{frontend}$). Un ReplicationController non è in grado di raggruppare sotto la medesima gestione Pod recanti etichette eterogenee;
     \item \textbf{Selettori basati su insiemi (\emph{Set-Based Selectors})}: Prerogativa esclusiva del ReplicaSet. Consentono di filtrare le etichette valutando l'appartenenza a insiemi discreti mediante il costrutto \texttt{matchExpressions}.
@@ -1375,7 +1378,7 @@ Tale approccio collassa qualora si orchestrino cluster distribuiti dotati di sta
     \item \textbf{Ordine sequenziale rigoroso} nelle fasi di bootstrap, arresto e aggiornamento progressivo.
 \end{enumerate}
 
-Per soddisfare questi requisiti si impiega la risorsa **StatefulSet**.
+Per soddisfare questi requisiti si impiega la risorsa \textbf{StatefulSet}.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Confronto strutturale tra Pod anonimi generati da ReplicaSet e Pod ordinati (A-0, A-1, A-2) gestiti da StatefulSet — Slide 29 / Pagina 50 del PDF
 
@@ -1390,7 +1393,7 @@ A differenza dei ReplicaSet, ciascun Pod generato da uno StatefulSet possiede un
     \item Se il nodo su cui opera il Pod \texttt{myapp-statefulset-0} si guasta, la nuova istanza rischedulata sul nuovo nodo assumerà \textbf{esattamente lo stesso identico nome} (\texttt{myapp-statefulset-0}).
 \end{itemize}
 
-Poiché l'indirizzo IP del nuovo Pod rischedulato può mutare, lo StatefulSet impone tassativamente l'associazione a un **Headless Service** (dichiarato tramite la direttiva \texttt{serviceName} e configurato con \texttt{clusterIP: None}). Il CoreDNS del cluster registra record DNS di tipo \texttt{A} statici dedicati a ciascuna replica individuale:
+Poiché l'indirizzo IP del nuovo Pod rischedulato può mutare, lo StatefulSet impone tassativamente l'associazione a un \textbf{Headless Service} (dichiarato tramite la direttiva \texttt{serviceName} e configurato con \texttt{clusterIP: None}). Il CoreDNS del cluster registra record DNS di tipo \texttt{A} statici dedicati a ciascuna replica individuale:
 \[
 \texttt{<nome-pod>.<nome-servizio>.<namespace>.svc.cluster.local}
 \]
@@ -1401,7 +1404,7 @@ Ad esempio:
 Anche qualora l'indirizzo IP cambi a seguito di una rischedulazione, il record DNS nominale viene aggiornato istantaneamente dal Control Plane, consentendo ai membri di un cluster quorum (ad es. leader ed eletti) di comunicare senza interruzione e senza ambiguità.
 
 \subsubsection{Gestione Dello Storage Con volumeClaimTemplates}
-La caratteristica più rilevante dello StatefulSet risiede nel meccanismo dei **volumeClaimTemplates**:
+La caratteristica più rilevante dello StatefulSet risiede nel meccanismo dei \textbf{volumeClaimTemplates}:
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Flusso di conservazione e associazione dello storage al fallimento e riavvio di una replica in uno StatefulSet — Slide 30 / Pagina 51 del PDF
 
@@ -1473,11 +1476,11 @@ kubectl delete pvc data-myapp-statefulset-0 \
 
 Nei sistemi distribuiti orchestrati da Kubernetes, la gestione delle applicazioni si divide concettualmente tra carichi di lavoro \emph{stateless} (privi di stato persistente proprio) e carichi \emph{stateful} (in cui ogni istanza mantiene uno stato locale, dati su disco o un ruolo architetturale ben definito all'interno di un cluster, come nei nodi master/replica di database relazionali o nei sistemi di consenso quorum-based quali Raft o Paxos).
 
-Per comprendere l'esigenza di un **Headless Service**, è necessario rinfrescare brevemente il meccanismo di instradamento di rete offerto da un canonico \textbf{Service} di tipo \texttt{ClusterIP}. In un Service tradizionale, il control plane alloca un indirizzo IP virtuale stabile (\emph{Virtual IP} o VIP) registrato nel componente \textbf{kube-proxy}. Quando un client interno al cluster risolve il nome DNS del Service, il DNS di cluster (CoreDNS) restituisce unicamente tale VIP. Il traffico inviato al VIP viene quindi intercettato a livello di kernel Linux (tramite regole di \texttt{iptables} o tabelle hash di \textbf{IPVS}) e distribuito in modo casuale o \emph{round-robin} verso uno dei Pod sottostanti (i cui endpoint sono mantenuti aggiornati nel registro di cluster). Questo comportamento è ideale per applicazioni disaccoppiate e fungibili, ma risulta distruttivo per carichi di lavoro gestiti da un **StatefulSet**, nei quali il client (o un nodo peer) non deve interagire con un'istanza qualsiasi, bensì con un Pod specifico e univoco.
+Per comprendere l'esigenza di un \textbf{Headless Service}, è necessario rinfrescare brevemente il meccanismo di instradamento di rete offerto da un canonico \textbf{Service} di tipo \texttt{ClusterIP}. In un Service tradizionale, il control plane alloca un indirizzo IP virtuale stabile (\emph{Virtual IP} o VIP) registrato nel componente \textbf{kube-proxy}. Quando un client interno al cluster risolve il nome DNS del Service, il DNS di cluster (CoreDNS) restituisce unicamente tale VIP. Il traffico inviato al VIP viene quindi intercettato a livello di kernel Linux (tramite regole di \texttt{iptables} o tabelle hash di \textbf{IPVS}) e distribuito in modo casuale o \emph{round-robin} verso uno dei Pod sottostanti (i cui endpoint sono mantenuti aggiornati nel registro di cluster). Questo comportamento è ideale per applicazioni disaccoppiate e fungibili, ma risulta distruttivo per carichi di lavoro gestiti da un \textbf{StatefulSet}, nei quali il client (o un nodo peer) non deve interagire con un'istanza qualsiasi, bensì con un Pod specifico e univoco.
 
 \subsection{Principio Di Funzionamento Di Un Headless Service}
 
-Uno **StatefulSet** assegna a ciascun Pod un'identità ordinale deterministica e immutabile (ad esempio \texttt{myapp-statefulset-0}, \texttt{myapp-statefulset-1}, \texttt{myapp-statefulset-2}), preservata anche in caso di riavvio o rischedulazione del container su un nodo fisico differente. Tuttavia, affinché questa identità univoca sia raggiungibile attraverso lo stack di rete, Kubernetes richiede che lo StatefulSet sia associato a un Service privo di ClusterIP, definito formalmente **Headless Service**.
+Uno \textbf{StatefulSet} assegna a ciascun Pod un'identità ordinale deterministica e immutabile (ad esempio \texttt{myapp-statefulset-0}, \texttt{myapp-statefulset-1}, \texttt{myapp-statefulset-2}), preservata anche in caso di riavvio o rischedulazione del container su un nodo fisico differente. Tuttavia, affinché questa identità univoca sia raggiungibile attraverso lo stack di rete, Kubernetes richiede che lo StatefulSet sia associato a un Service privo di ClusterIP, definito formalmente \textbf{Headless Service}.
 
 Un Headless Service viene dichiarato esplicitamente impostando all'interno della specifica il campo:
 \begin{lstlisting}[language=yaml]
@@ -1489,8 +1492,8 @@ Configurando \texttt{clusterIP: None}, il control plane disattiva l'assegnazione
 
 La cooperazione architetturale tra le due entità è vincolante:
 \begin{itemize}[noitemsep]
-    \item Lo **StatefulSet** garantisce la stabilità dei nomi e la persistenza dei volumi associati;
-    \item L'**Headless Service** fornisce l'infrastruttura DNS necessaria a risolvere tali identità in indirizzi IP fisici diretti.
+    \item Lo \textbf{StatefulSet} garantisce la stabilità dei nomi e la persistenza dei volumi associati;
+    \item L'\textbf{Headless Service} fornisce l'infrastruttura DNS necessaria a risolvere tali identità in indirizzi IP fisici diretti.
 \end{itemize}
 
 Senza il Service di supporto, i Pod dello StatefulSet possiederebbero nomi stabili all'interno del database dello scheduler, ma non esisterebbe alcun meccanismo per risolverli in modo deterministico via rete.
@@ -1543,21 +1546,21 @@ Ciascuna richiesta HTTP raggiungerà direttamente l'interfaccia di rete del Pod 
 
 Nei sistemi cloud-native si presenta frequentemente la necessità di eseguire servizi di infrastruttura a livello host, ovvero componenti software che non scalano in base al carico applicativo degli utenti finali, ma devono presenziare in maniera ubiqua su ogni singolo nodo worker del cluster. Esempi canonici comprendono demoni di memorizzazione distribuita (quali Ceph o GlusterFS), agenti di monitoraggio delle metriche hardware (come Prometheus Node Exporter) o demoni di raccolta ed esportazione dei log di sistema (come Fluentd o Logstash).
 
-Per rispondere a questo requisito architetturale, Kubernetes introduce il controller **DaemonSet**.
+Per rispondere a questo requisito architetturale, Kubernetes introduce il controller \textbf{DaemonSet}.
 
 \subsection{Ciclo Di Vita E Differenze Rispetto Ai ReplicaSet}
 
 La responsabilità primaria del controller DaemonSet consiste nel garantire che una copia di un determinato Pod sia in esecuzione su tutti i nodi del cluster (oppure su un sottoinsieme selezionato di essi). Il ciclo di vita dei Pod gestiti da un DaemonSet è rigidamente vincolato al ciclo di vita dei nodi sottostanti:
 \begin{enumerate}[noitemsep]
-    \item **Aggiunta di un nodo**: non appena un nuovo nodo entra a far parte del cluster e passa allo stato \texttt{Ready}, il controller DaemonSet pianifica e avvia immediatamente un'istanza del Pod sul nuovo host.
-    \item **Rimozione di un nodo**: quando un nodo viene rimosso dal cluster (o posto in \emph{drain}), i Pod associati vengono avviati alla \emph{garbage collection} e deallocati.
-    \item **Cancellazione del DaemonSet**: eliminando la risorsa DaemonSet, il control plane effettua la cancellazione atomica e la bonifica di tutti i Pod generati sui nodi.
+    \item \textbf{Aggiunta di un nodo}: non appena un nuovo nodo entra a far parte del cluster e passa allo stato \texttt{Ready}, il controller DaemonSet pianifica e avvia immediatamente un'istanza del Pod sul nuovo host.
+    \item \textbf{Rimozione di un nodo}: quando un nodo viene rimosso dal cluster (o posto in \emph{drain}), i Pod associati vengono avviati alla \emph{garbage collection} e deallocati.
+    \item \textbf{Cancellazione del DaemonSet}: eliminando la risorsa DaemonSet, il control plane effettua la cancellazione atomica e la bonifica di tutti i Pod generati sui nodi.
 \end{enumerate}
 
-La differenza concettuale tra un **ReplicaSet** e un **DaemonSet** risiede nel grado di accoppiamento con l'infrastruttura sottostante:
+La differenza concettuale tra un \textbf{ReplicaSet} e un \textbf{DaemonSet} risiede nel grado di accoppiamento con l'infrastruttura sottostante:
 \begin{itemize}[noitemsep]
-    \item Il **ReplicaSet** modella applicazioni completamente disaccoppiate dalla topologia dei nodi. L'obiettivo dell'algoritmo di schedulazione consiste nel mantenere costante il numero cardinale $N$ di repliche desiderate; lo scheduler sceglie liberamente i nodi in base a criteri di bilanciamento delle risorse, potendo allocare più copie del medesimo Pod su un singolo nodo e lasciandone altri privi di istanze.
-    \item Il **DaemonSet** modella applicazioni vincolate all'infrastruttura hardware o di sistema operativo. Non esiste un conteggio arbitrario di repliche specificabile dall'utente: il numero di Pod attivi è sempre proporzionale al numero di nodi ammissibili, con una e una sola istanza allocata per ciascun nodo.
+    \item Il \textbf{ReplicaSet} modella applicazioni completamente disaccoppiate dalla topologia dei nodi. L'obiettivo dell'algoritmo di schedulazione consiste nel mantenere costante il numero cardinale $N$ di repliche desiderate; lo scheduler sceglie liberamente i nodi in base a criteri di bilanciamento delle risorse, potendo allocare più copie del medesimo Pod su un singolo nodo e lasciandone altri privi di istanze.
+    \item Il \textbf{DaemonSet} modella applicazioni vincolate all'infrastruttura hardware o di sistema operativo. Non esiste un conteggio arbitrario di repliche specificabile dall'utente: il numero di Pod attivi è sempre proporzionale al numero di nodi ammissibili, con una e una sola istanza allocata per ciascun nodo.
 \end{itemize}
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Schema comparativo dell'allocazione dei Pod tra ReplicaSet (repliche multiple concentrate o distribuite su vincoli di carico) e DaemonSet (esattamente una replica per ciascun nodo del cluster) — Slide 56 / Pagina 3 del PDF
@@ -1568,7 +1571,7 @@ Sebbene l'impostazione predefinita preveda la copertura totale dei nodi del clus
 
 \subsection{Analisi Del Manifest Di Un DaemonSet: Raccolta Log Con Fluentd}
 
-Il seguente listato illustra la configurazione reale di un DaemonSet deputato alla raccolta dei log dei container tramite l'agente **Fluentd**, con montaggio diretto di percorsi del file system dell'host tramite volumi \texttt{hostPath}:
+Il seguente listato illustra la configurazione reale di un DaemonSet deputato alla raccolta dei log dei container tramite l'agente \textbf{Fluentd}, con montaggio diretto di percorsi del file system dell'host tramite volumi \texttt{hostPath}:
 
 \begin{lstlisting}[language=yaml]
 apiVersion: apps/v1
@@ -1611,7 +1614,7 @@ spec:
             path: /var/lib/docker/containers
 \end{lstlisting}
 
-I volumi di tipo \texttt{hostPath} collegano la directory host `/var/log` e `/var/lib/docker/containers` (quest'ultima montata rigorosamente in modalità di sola lettura \texttt{readOnly: true} per prevenire corruzioni accidentali) all'interno dell'ambiente isolato del container, consentendo a Fluentd di aggregare i flussi standard di output di tutti i processi in esecuzione sul nodo.
+I volumi di tipo \texttt{hostPath} collegano la directory host \texttt{/var/log} e \texttt{/var/lib/docker/containers} (quest'ultima montata rigorosamente in modalità di sola lettura \texttt{readOnly: true} per prevenire corruzioni accidentali) all'interno dell'ambiente isolato del container, consentendo a Fluentd di aggregare i flussi standard di output di tutti i processi in esecuzione sul nodo.
 
 I comandi operativi associati al ciclo di vita del componente sono:
 \begin{lstlisting}[language=bash]
@@ -1626,8 +1629,8 @@ kubectl delete daemonset fluentd-elasticsearch --namespace=kube-system
 
 La gestione delle risorse in Kubernetes supporta due paradigmi operativi distinti:
 \begin{itemize}[noitemsep]
-    \item **Approccio Imperativo (\texttt{kubectl create})**: indica al sistema \emph{cosa fare} nell'immediato. Il comando invia una richiesta diretta di creazione all'API Server; se la risorsa specificata nel file manifest esiste già all'interno dello stato del cluster, l'operazione fallisce sollevando un errore di collisione.
-    \item **Approccio Dichiarativo (\texttt{kubectl apply})**: definisce lo \emph{stato desiderato} del sistema. Il comando applica una strategia di riconciliazione basata su un algoritmo di unione a tre vie (\emph{three-way merge patch}) che confronta la configurazione corrente in esecuzione sul cluster, la configurazione registrata nell'ultima annotazione applicata e il nuovo file manifest locale. Se l'oggetto non esiste, viene creato; se esiste già, viene aggiornato in modo trasparente senza interrompere le proprietà immutate.
+    \item \textbf{Approccio Imperativo (\texttt{kubectl create})}: indica al sistema \emph{cosa fare} nell'immediato. Il comando invia una richiesta diretta di creazione all'API Server; se la risorsa specificata nel file manifest esiste già all'interno dello stato del cluster, l'operazione fallisce sollevando un errore di collisione.
+    \item \textbf{Approccio Dichiarativo (\texttt{kubectl apply})}: definisce lo \emph{stato desiderato} del sistema. Il comando applica una strategia di riconciliazione basata su un algoritmo di unione a tre vie (\emph{three-way merge patch}) che confronta la configurazione corrente in esecuzione sul cluster, la configurazione registrata nell'ultima annotazione applicata e il nuovo file manifest locale. Se l'oggetto non esiste, viene creato; se esiste già, viene aggiornato in modo trasparente senza interrompere le proprietà immutate.
 \end{itemize}
 
 \subsection{Ciclo Di Terminazione Ed Esecuzione Dei Lifecycle Hooks}
@@ -1638,13 +1641,13 @@ La corretta terminazione dei processi in un ambiente distribuito è cruciale per
 \]
 (il cui valore predefinito è di 30 secondi) stabilisce l'intervallo temporale massimo concesso a un Pod per completare le operazioni di \emph{graceful shutdown} prima che il runtime forzi la chiusura dei processi tramite l'invio del segnale non intercettabile \texttt{SIGKILL}.
 
-Kubernetes arricchisce la gestione del ciclo di vita esponendo due tipologie di **Lifecycle Hooks**:
+Kubernetes arricchisce la gestione del ciclo di vita esponendo due tipologie di \textbf{Lifecycle Hooks}:
 \begin{itemize}
-    \item **PostStart**: viene invocato immediatamente dopo l'avvio del container. Tale hook viene eseguito in modalità asincrona rispetto all'\texttt{ENTRYPOINT} del container (non vi è garanzia di quale dei due venga eseguito per primo). Tuttavia, la chiamata all'hook handler all'interno del contesto del Pod è sincrona: se il gestore del \texttt{PostStart} si blocca o entra in stallo, il Pod non raggiungerà mai lo stato \texttt{Running} e rimarrà bloccato nella fase di inizializzazione. All'hook non possono essere passati parametri da riga di comando.
-    \item **PreStop**: viene invocato immediatamente prima che il container venga terminato a seguito di una richiesta esplicita all'API (es. rischedulazione, aggiornamento del controller) o di eventi di gestione (fallimento dei probe di vitalità, preemption da parte di Pod a priorità più elevata, saturazione delle risorse del nodo).
+    \item \textbf{PostStart}: viene invocato immediatamente dopo l'avvio del container. Tale hook viene eseguito in modalità asincrona rispetto all'\texttt{ENTRYPOINT} del container (non vi è garanzia di quale dei due venga eseguito per primo). Tuttavia, la chiamata all'hook handler all'interno del contesto del Pod è sincrona: se il gestore del \texttt{PostStart} si blocca o entra in stallo, il Pod non raggiungerà mai lo stato \texttt{Running} e rimarrà bloccato nella fase di inizializzazione. All'hook non possono essere passati parametri da riga di comando.
+    \item \textbf{PreStop}: viene invocato immediatamente prima che il container venga terminato a seguito di una richiesta esplicita all'API (es. rischedulazione, aggiornamento del controller) o di eventi di gestione (fallimento dei probe di vitalità, preemption da parte di Pod a priorità più elevata, saturazione delle risorse del nodo).
 \end{itemize}
 
-La gestione temporale del \texttt{PreStop} è rigorosamente sequenziale e sincrona: il segnale operativo di arresto convenzionale (\texttt{SIGTERM}) **non viene inviato** fino a quando l'esecuzione dell'hook \texttt{PreStop} non è terminata con successo. L'intero budget di tempo a disposizione per la terminazione è vincolato dal periodo di grazia $T_{\text{grace}} = \texttt{terminationGracePeriodSeconds}$.
+La gestione temporale del \texttt{PreStop} è rigorosamente sequenziale e sincrona: il segnale operativo di arresto convenzionale (\texttt{SIGTERM}) \textbf{non viene inviato} fino a quando l'esecuzione dell'hook \texttt{PreStop} non è terminata con successo. L'intero budget di tempo a disposizione per la terminazione è vincolato dal periodo di grazia $T_{\text{grace}} = \texttt{terminationGracePeriodSeconds}$.
 
 Indicando con $T_{\text{hook}}$ la durata di esecuzione dell'hook \texttt{PreStop} e con $T_{\text{stop}}$ il tempo impiegato dal processo applicativo per arrestarsi fisiologicamente a valle della ricezione del segnale \texttt{SIGTERM}, la condizione di terminazione non traumatica è definita dalla disuguaglianza:
 \[
@@ -1663,11 +1666,11 @@ Qualora l'hook entri in loop infinito o la somma dei tempi ecceda la soglia conf
 
 Mentre i Pod ordinari gestiti da ReplicaSet o DaemonSet modellano servizi di lunga durata (\emph{long-running services}) progettati per rimanere costantemente in ascolto su una porta di rete, una frazione rilevante dei carichi computazionali aziendali consiste in elaborazioni a lotti (\emph{batch processing}), quali backup di database, aggregazioni periodiche di telemetria, invio di reportistica o pulizia di archivi temporanei.
 
-Nei sistemi operativi UNIX-like, tali attività vengono storicamente demandate al demone di sistema \textbf{cron}. In Kubernetes, questo paradigma viene formalizzato tramite due controller integrati: la risorsa base **Job** (che coordina l'esecuzione di Pod con ciclo di vita a completamento finito, riprovando l'avvio in caso di guasto fino al successo del processo) e la risorsa sovraordinata **CronJob**, che gestisce la pianificazione temporale dei Job stessi.
+Nei sistemi operativi UNIX-like, tali attività vengono storicamente demandate al demone di sistema \textbf{cron}. In Kubernetes, questo paradigma viene formalizzato tramite due controller integrati: la risorsa base \textbf{Job} (che coordina l'esecuzione di Pod con ciclo di vita a completamento finito, riprovando l'avvio in caso di guasto fino al successo del processo) e la risorsa sovraordinata \textbf{CronJob}, che gestisce la pianificazione temporale dei Job stessi.
 
 \subsection{Sintassi Dello Scheduling Temporale}
 
-Il controller CronJob adotta la sintassi standard del file `/etc/crontab`. L'espressione di pianificazione è articolata su cinque campi posizionali distinti, valutati da sinistra verso destra:
+Il controller CronJob adotta la sintassi standard del file \texttt{/etc/crontab}. L'espressione di pianificazione è articolata su cinque campi posizionali distinti, valutati da sinistra verso destra:
 \[
 \underbrace{\text{minuto}}_{(0-59)} \quad \underbrace{\text{ora}}_{(0-23)} \quad \underbrace{\text{giorno del mese}}_{(1-31)} \quad \underbrace{\text{mese}}_{(1-12)} \quad \underbrace{\text{giorno della settimana}}_{(0-6 \text{ o } 7, 0=\text{Dom})}
 \]
@@ -1679,11 +1682,11 @@ Si consideri a titolo esemplificativo la riga di comando Linux:
 
 La decodifica formale dei singoli parametri evidenzia quanto segue:
 \begin{itemize}[noitemsep]
-    \item **Minuto (\texttt{0})**: specifica che l'esecuzione deve avviarsi al minuto esatto zero dell'ora;
-    \item **Ora (\texttt{5})**: individua le ore 5:00 del mattino (il formato orario impiega la notazione h24);
-    \item **Giorno del mese (\texttt{*})**: il metacarattere asterisco funge da wildcard ("qualsiasi valore del dominio ammissibile"), svincolando l'esecuzione dalla data solare;
-    \item **Mese (\texttt{*})**: wildcard che estende la validità a tutti i dodici mesi dell'anno solare;
-    \item **Giorno della settimana (\texttt{1})**: specifica l'esecuzione nel primo giorno della settimana lavorativa, corrispondente al lunedì (essendo lo 0 e il 7 convenzionalmente associati alla domenica).
+    \item \textbf{Minuto (\texttt{0})}: specifica che l'esecuzione deve avviarsi al minuto esatto zero dell'ora;
+    \item \textbf{Ora (\texttt{5})}: individua le ore 5:00 del mattino (il formato orario impiega la notazione h24);
+    \item \textbf{Giorno del mese (\texttt{*})}: il metacarattere asterisco funge da wildcard ("qualsiasi valore del dominio ammissibile"), svincolando l'esecuzione dalla data solare;
+    \item \textbf{Mese (\texttt{*})}: wildcard che estende la validità a tutti i dodici mesi dell'anno solare;
+    \item \textbf{Giorno della settimana (\texttt{1})}: specifica l'esecuzione nel primo giorno della settimana lavorativa, corrispondente al lunedì (essendo lo 0 e il 7 convenzionalmente associati alla domenica).
 \end{itemize}
 L'intera espressione prescrive pertanto l'esecuzione del comando di archiviazione ogni lunedì alle ore 5:00 del mattino.
 
@@ -1720,7 +1723,7 @@ Si noti che per i carichi di tipo Job, il parametro \texttt{restartPolicy} non p
 
 Allo scoccare dell'intervallo temporale programmato, il controller CronJob istanzia un oggetto di tipo Job, il quale a sua volta crea il Pod esecutivo conformemente al \texttt{jobTemplate}.
 
-Una volta che il processo principale contenuto nel container esegue l'uscita con codice di terminazione zero (\texttt{exit code 0}), il Pod transita irreversibilmente nello stato **Completed** (fase \texttt{Succeeded}). Poiché il container non è più attivo e i relativi namespace di esecuzione sono stati chiusi, non è più possibile aprire sessioni interattive su di esso (il comando \texttt{kubectl exec} genererà un errore). Tuttavia, i registri di stdout e stderr vengono preservati all'interno del nodo per la consultazione diagnostica tramite \texttt{kubectl logs <pod-name>}.
+Una volta che il processo principale contenuto nel container esegue l'uscita con codice di terminazione zero (\texttt{exit code 0}), il Pod transita irreversibilmente nello stato \textbf{Completed} (fase \texttt{Succeeded}). Poiché il container non è più attivo e i relativi namespace di esecuzione sono stati chiusi, non è più possibile aprire sessioni interattive su di esso (il comando \texttt{kubectl exec} genererà un errore). Tuttavia, i registri di stdout e stderr vengono preservati all'interno del nodo per la consultazione diagnostica tramite \texttt{kubectl logs <pod-name>}.
 
 L'interrogazione dello stato mediante la CLI evidenzia la generazione sequenziale degli artefatti nel tempo:
 \begin{lstlisting}[language=bash]
@@ -1748,7 +1751,7 @@ I metadati generati associano a ciascun Job derivato un suffisso numerico progre
 
 \section{Il Controller Deployment E Le Strategie Di Rilascio}
 
-Nei data center moderni e nelle architetture cloud native, il deployment manuale o la gestione diretta di Pod e ReplicaSet elementari si rivela insufficiente per governare requisiti complessi quali la scalabilità dinamica, il rilascio continuo senza disservizio (\emph{zero-downtime}) e il rollback immediato a versioni precedenti in caso di regressione. Per assolvere a tali esigenze, Kubernetes espone il controller di livello più elevato: il **Deployment**.
+Nei data center moderni e nelle architetture cloud native, il deployment manuale o la gestione diretta di Pod e ReplicaSet elementari si rivela insufficiente per governare requisiti complessi quali la scalabilità dinamica, il rilascio continuo senza disservizio (\emph{zero-downtime}) e il rollback immediato a versioni precedenti in caso di regressione. Per assolvere a tali esigenze, Kubernetes espone il controller di livello più elevato: il \textbf{Deployment}.
 
 Un Deployment non gestisce direttamente i singoli Pod; esso opera come supervisore dichiarativo al di sopra dei ReplicaSet, definendo lo stato desiderato dell'applicazione. Quando viene creato o modificato un Deployment, il control plane istanzia o adatta un ReplicaSet sottostante, il quale ha l'onere operativo di creare e monitorare i Pod fisici.
 
@@ -1805,9 +1808,9 @@ La nomenclatura riflette il formalismo gerarchico:
 \]
 
 \begin{enumerate}[noitemsep]
-    \item **Deployment Name**: radice identificativa della risorsa controllore genitrice (ad esempio \texttt{nginx-deployment});
-    \item **Template Hash**: stringa alfanumerica (ad esempio \texttt{647677fc66}) derivata dall'applicazione di una funzione di hash crittografico deterministica applicata all'intero corpo della specifica del Pod Template (\texttt{spec.template}). Tale hash funge da chiave identificativa del ReplicaSet di pertinenza: qualora il template venga alterato dall'utente (modificando ad esempio la versione dell'immagine del container), il valore di hash varia, costringendo il Deployment a generare un \emph{nuovo} ReplicaSet parallelo e avviando la sequenza di rilascio;
-    \item **Random Suffix**: sequenza casuale generata dallo scheduler (ad esempio \texttt{6p45z}) per garantire la collision avoidance degli identificatori univoci all'interno dell'etcd cluster.
+    \item \textbf{Deployment Name}: radice identificativa della risorsa controllore genitrice (ad esempio \texttt{nginx-deployment});
+    \item \textbf{Template Hash}: stringa alfanumerica (ad esempio \texttt{647677fc66}) derivata dall'applicazione di una funzione di hash crittografico deterministica applicata all'intero corpo della specifica del Pod Template (\texttt{spec.template}). Tale hash funge da chiave identificativa del ReplicaSet di pertinenza: qualora il template venga alterato dall'utente (modificando ad esempio la versione dell'immagine del container), il valore di hash varia, costringendo il Deployment a generare un \emph{nuovo} ReplicaSet parallelo e avviando la sequenza di rilascio;
+    \item \textbf{Random Suffix}: sequenza casuale generata dallo scheduler (ad esempio \texttt{6p45z}) per garantire la collision avoidance degli identificatori univoci all'interno dell'etcd cluster.
 \end{enumerate}
 
 \subsection{Strategie Di Rilascio: Recreate Vs RollingUpdate}
@@ -1815,13 +1818,13 @@ La nomenclatura riflette il formalismo gerarchico:
 Nell'aggiornamento di una flotta applicativa da una versione iniziale $v_1$ a una nuova versione $v_2$, si possono adottare due strategie mutuamente esclusive:
 
 \begin{itemize}
-    \item **Recreate**: Kubernetes forza la terminazione e l'eliminazione istantanea di tutti i Pod associati alla versione $v_1$. Soltanto quando la flotta precedente è stata completamente smantellata, il controller avvia la creazione dei Pod attestati sulla versione $v_2$. Questa strategia comporta una disconnessione temporanea e inevitabile del servizio (\emph{downtime}), ma risulta necessaria qualora il software non supporti l'accesso concorrente di versioni eterogenee al medesimo schema di database relazionale o backend di memorizzazione.
-    \item **RollingUpdate**: rappresenta la modalità predefinita e preferibile. I Pod della versione $v_1$ vengono rimpiazzati con istanze della versione $v_2$ in modo incrementale e graduale, garantendo che una quota minima di Pod rimanga costantemente attiva e pronta a processare il traffico utente, azzerando i disservizi.
+    \item \textbf{Recreate}: Kubernetes forza la terminazione e l'eliminazione istantanea di tutti i Pod associati alla versione $v_1$. Soltanto quando la flotta precedente è stata completamente smantellata, il controller avvia la creazione dei Pod attestati sulla versione $v_2$. Questa strategia comporta una disconnessione temporanea e inevitabile del servizio (\emph{downtime}), ma risulta necessaria qualora il software non supporti l'accesso concorrente di versioni eterogenee al medesimo schema di database relazionale o backend di memorizzazione.
+    \item \textbf{RollingUpdate}: rappresenta la modalità predefinita e preferibile. I Pod della versione $v_1$ vengono rimpiazzati con istanze della versione $v_2$ in modo incrementale e graduale, garantendo che una quota minima di Pod rimanga costantemente attiva e pronta a processare il traffico utente, azzerando i disservizi.
 \end{itemize}
 
 \subsection{Formalizzazione Di \texttt{maxSurge} E \texttt{maxUnavailable}}
 
-La dinamica del **RollingUpdate** è governata analiticamente da due parametri chiave configurabili dall'amministratore (espressi come numeri interi assoluti o frazioni percentuali rispetto al campo \texttt{replicas}):
+La dinamica del \textbf{RollingUpdate} è governata analiticamente da due parametri chiave configurabili dall'amministratore (espressi come numeri interi assoluti o frazioni percentuali rispetto al campo \texttt{replicas}):
 
 \begin{itemize}
     \item \textbf{\texttt{maxUnavailable}}: esprime il numero massimo di Pod che possono risultare non operativi (non pronti o in fase di deallocazione) durante l'intera procedura di aggiornamento. Il valore predefinito è pari al 25\%. Se impostato a 0, il sistema non tollera alcuna degradazione della capacità minima di erogazione rispetto al numero nominale di repliche (imponendo conseguentemente $\texttt{maxSurge} > 0$).
@@ -1872,7 +1875,7 @@ Con $R=4$, $S=1$ e $U=1$:
 Nel momento in cui l'immagine del container viene aggiornata da \texttt{nginx:1.26.3} a \texttt{nginx:latest}, il controller avvia la sequenza temporale di riconciliazione registrata negli screenshot di laboratorio:
 
 \begin{enumerate}
-    \item **Stato Stazionario Iniziale**: sono attivi quattro Pod attestati sul vecchio ReplicaSet con hash identificativo \texttt{675d74594d}:
+    \item \textbf{Stato Stazionario Iniziale}: sono attivi quattro Pod attestati sul vecchio ReplicaSet con hash identificativo \texttt{675d74594d}:
 \begin{lstlisting}[language=bash]
 NAME                                     READY   STATUS    RESTARTS   AGE
 pod/rolling-nginx-675d74594d-4jrhz       1/1     Running   0          28s
@@ -1881,7 +1884,7 @@ pod/rolling-nginx-675d74594d-k924w       1/1     Running   0          27s
 pod/rolling-nginx-675d74594d-nrzv4       1/1     Running   0          27s
 \end{lstlisting}
 
-    \item **Innesco Del Rilascio**: conformemente a $\texttt{maxSurge}=1$ e $\texttt{maxUnavailable}=1$, il Deployment ordina al nuovo ReplicaSet (avente nuovo template hash \texttt{cd7586f65}) di creare due nuove istanze, portando contemporaneamente a terminazione una vecchia istanza per soddisfare i margini:
+    \item \textbf{Innesco Del Rilascio}: conformemente a $\texttt{maxSurge}=1$ e $\texttt{maxUnavailable}=1$, il Deployment ordina al nuovo ReplicaSet (avente nuovo template hash \texttt{cd7586f65}) di creare due nuove istanze, portando contemporaneamente a terminazione una vecchia istanza per soddisfare i margini:
 \begin{lstlisting}[language=bash]
 pod/rolling-nginx-675d74594d-4jrhz       0/1     Completed            0   2m27s
 pod/rolling-nginx-675d74594d-csjgx       1/1     Running              0   2m26s
@@ -1891,7 +1894,7 @@ pod/rolling-nginx-cd7586f65-pggqt        0/1     ContainerCreating    0   4s
 pod/rolling-nginx-cd7586f65-x56sv        0/1     ContainerCreating    0   4s
 \end{lstlisting}
 
-    \item **Progressione Concorrente**: non appena la prima istanza della nuova versione completa l'inizializzazione e passa in stato \texttt{Running 1/1} (es. \texttt{x56sv}), una seconda istanza precedente (\texttt{nrzv4}) riceve il segnale di terminazione, mentre viene avviato un ulteriore nuovo container (\texttt{d44cp}):
+    \item \textbf{Progressione Concorrente}: non appena la prima istanza della nuova versione completa l'inizializzazione e passa in stato \texttt{Running 1/1} (es. \texttt{x56sv}), una seconda istanza precedente (\texttt{nrzv4}) riceve il segnale di terminazione, mentre viene avviato un ulteriore nuovo container (\texttt{d44cp}):
 \begin{lstlisting}[language=bash]
 pod/rolling-nginx-675d74594d-csjgx       1/1     Running              0   2m36s
 pod/rolling-nginx-675d74594d-k924w       1/1     Running              0   2m36s
@@ -1901,7 +1904,7 @@ pod/rolling-nginx-cd7586f65-pggqt        0/1     ContainerCreating    0   14s
 pod/rolling-nginx-cd7586f65-x56sv        1/1     Running              0   14s
 \end{lstlisting}
 
-    \item **Convergenza Finale**: a rotazione, tutti i Pod della versione precedente vengono posti in \texttt{Terminating} e infine eliminati. Il Deployment converge al nuovo stato di equilibrio in cui l'intero set di 4 repliche appartiene esclusivamente al nuovo ReplicaSet:
+    \item \textbf{Convergenza Finale}: a rotazione, tutti i Pod della versione precedente vengono posti in \texttt{Terminating} e infine eliminati. Il Deployment converge al nuovo stato di equilibrio in cui l'intero set di 4 repliche appartiene esclusivamente al nuovo ReplicaSet:
 \begin{lstlisting}[language=bash]
 NAME                                     READY   STATUS    RESTARTS   AGE
 pod/rolling-nginx-cd7586f65-d44cp        1/1     Running   0          16s
@@ -1920,7 +1923,7 @@ L'intero ciclo si completa senza che l'applicazione abbia mai smesso di erogare 
 
 \section{Meccanismi Di Selezione: Label E Selector}
 
-In Kubernetes, il modello concettuale si basa su un disaccoppiamento radicale tra le risorse controllori e gli oggetti controllati. Un Deployment o un Service non mantengono un puntatore statico o un array di puntatori verso i Pod generati. L'associazione logica viene invece realizzata dinamicamente mediante coppie chiave-valore denominate **Labels** (Etichette) e meccanismi di interrogazione detti **Label Selectors**.
+In Kubernetes, il modello concettuale si basa su un disaccoppiamento radicale tra le risorse controllori e gli oggetti controllati. Un Deployment o un Service non mantengono un puntatore statico o un array di puntatori verso i Pod generati. L'associazione logica viene invece realizzata dinamicamente mediante coppie chiave-valore denominate \textbf{Labels} (Etichette) e meccanismi di interrogazione detti \textbf{Label Selectors}.
 
 Le etichette presentano proprietà strutturali specifiche:
 \begin{itemize}[noitemsep]
@@ -1939,7 +1942,7 @@ Operano mediante test di equivalenza diretta su singole stringhe (\emph{IS / IS 
 \begin{itemize}[noitemsep]
     \item \texttt{key = value} (o alternativamente \texttt{key == value}): seleziona tutti gli oggetti che contengono la chiave \texttt{key} associata esattamente al valore \texttt{value} specificato (es. \texttt{tier = frontend});
     \item \texttt{key != value}: seleziona gli oggetti che non possiedono tale chiave oppure che la possiedono associata a un valore disuguale (es. \texttt{tier != frontend});
-    \item **Congiunzione logica (AND)**: è possibile concatenare requisiti multipli separandoli da virgola. Ad esempio, l'espressione:
+    \item \textbf{Congiunzione logica (AND)}: è possibile concatenare requisiti multipli separandoli da virgola. Ad esempio, l'espressione:
     \[
     \texttt{tier != frontend, game = super-shooter-2}
     \]
@@ -1949,9 +1952,9 @@ Operano mediante test di equivalenza diretta su singole stringhe (\emph{IS / IS 
 \subsubsection{Selettori Basati Sugli Insiemi (Set-Based)}
 Consentono il filtraggio su domini finiti di valori mediante la logica insiemistica (\emph{IN / NOT IN / EXISTS}):
 \begin{itemize}[noitemsep]
-    \item **Operatore \texttt{In}**: verifica l'appartenenza del valore a una lista enumerata;
-    \item **Operatore \texttt{NotIn}**: esclude gli oggetti i cui valori appartengono all'insieme fornito;
-    \item **Operatore \texttt{Exists}**: verifica la mera presenza della chiave nei metadati, indipendentemente dal valore ad essa assegnato.
+    \item \textbf{Operatore \texttt{In}}: verifica l'appartenenza del valore a una lista enumerata;
+    \item \textbf{Operatore \texttt{NotIn}}: esclude gli oggetti i cui valori appartengono all'insieme fornito;
+    \item \textbf{Operatore \texttt{Exists}}: verifica la mera presenza della chiave nei metadati, indipendentemente dal valore ad essa assegnato.
 \end{itemize}
 
 Il seguente frammento YAML, tipico di una specifica di ReplicaSet o Deployment moderno, evidenzia l'interazione tra selettori equality-based (\texttt{matchLabels}) e set-based (\texttt{matchExpressions}):
@@ -1985,9 +1988,9 @@ In un'architettura multi-tenant o in cluster distribuiti condivisi, la convivenz
 
 Kubernetes supporta la limitazione su tre classi fondamentali di risorse computazionali:
 \begin{itemize}[noitemsep]
-    \item **CPU**: capacità computazionale di calcolo;
-    \item **Memory**: memoria ad accesso casuale primaria (RAM);
-    \item **Hugepages**: supporto per pagine di memoria a dimensionalità estesa (introdotto stabilmente a partire da Kubernetes v1.14).
+    \item \textbf{CPU}: capacità computazionale di calcolo;
+    \item \textbf{Memory}: memoria ad accesso casuale primaria (RAM);
+    \item \textbf{Hugepages}: supporto per pagine di memoria a dimensionalità estesa (introdotto stabilmente a partire da Kubernetes v1.14).
 \end{itemize}
 
 \subsection{Dicotomia Tra Requests E Limits}
@@ -1995,7 +1998,7 @@ Kubernetes supporta la limitazione su tre classi fondamentali di risorse computa
 Per ciascun container definito all'interno di un Pod, è possibile dichiarare due soglie per ogni risorsa:
 
 \begin{itemize}
-    \item \textbf{Requests (\emph{Soft Limit})}: quantifica la quantità minima di risorse richiesta dal container per operare. Il valore di \texttt{requests} rappresenta l'unità atomica considerata dallo **Scheduler** di Kubernetes per determinare la fattibilità del piazzamento su un determinato nodo worker. Uno scheduler posiziona un Pod su un nodo solo se la capacità residua non allocata del nodo è strettamente maggiore o uguale alla somma delle \texttt{requests} di tutti i container del Pod:
+    \item \textbf{Requests (\emph{Soft Limit})}: quantifica la quantità minima di risorse richiesta dal container per operare. Il valore di \texttt{requests} rappresenta l'unità atomica considerata dallo \textbf{Scheduler} di Kubernetes per determinare la fattibilità del piazzamento su un determinato nodo worker. Uno scheduler posiziona un Pod su un nodo solo se la capacità residua non allocata del nodo è strettamente maggiore o uguale alla somma delle \texttt{requests} di tutti i container del Pod:
     \[
     \sum_{\text{Pod } i} \text{requests}_{\text{cpu}, i} \le \text{Capacit\`a Allocabile}_{\text{cpu, nodo}}
     \]
@@ -2027,7 +2030,7 @@ Al contrario, se non viene specificato alcun limite di CPU, il container non pre
 La risorsa CPU in Kubernetes viene conteggiata in unità scalari di \emph{core}:
 \begin{itemize}[noitemsep]
     \item Un'unità intera di CPU (\texttt{1}) equivale esattamente a \textbf{1 vCPU} (o Virtual Core) presso i principali cloud provider (quali AWS, GCP, Azure), oppure a \textbf{1 hyperthread} hardware su architetture server bare-metal Intel/AMD dotate di multithreading simultaneo.
-    \item Poiché spesso un microservizio necessita di frazioni modeste di core, è consentito specificare il valore in forma decimale (es. \texttt{0.5}, che rappresenta mezzo core) oppure adottando l'unità dei **millicores** (espressa con il suffisso dimensionale \texttt{m}):
+    \item Poiché spesso un microservizio necessita di frazioni modeste di core, è consentito specificare il valore in forma decimale (es. \texttt{0.5}, che rappresenta mezzo core) oppure adottando l'unità dei \textbf{millicores} (espressa con il suffisso dimensionale \texttt{m}):
     \[
     1\,\text{CPU} = 1000\,\text{millicores (1000m)} \implies 0.5\,\text{CPU} \equiv 500\text{m}
     \]
@@ -2038,7 +2041,7 @@ La risorsa CPU in Kubernetes viene conteggiata in unità scalari di \emph{core}:
 
 La memoria viene dimensionata computazionalmente in byte ed è esprimibile attraverso due convenzioni sintattiche:
 \begin{itemize}
-    \item **Prefissi Decimali (Sistema Internazionale - SI)**: basati su potenze di dieci ($10^{3k}$):
+    \item \textbf{Prefissi Decimali (Sistema Internazionale - SI)}: basati su potenze di dieci ($10^{3k}$):
     \begin{center}
     \begin{tabular}{llr}
         \toprule
@@ -2054,7 +2057,7 @@ La memoria viene dimensionata computazionalmente in byte ed è esprimibile attra
     \end{tabular}
     \end{center}
 
-    \item **Prefissi Binari (IEEE/IEC)**: basati su potenze di due ($2^{10k}$), comunemente utilizzati per prevenire ambiguità nei sistemi operativi:
+    \item \textbf{Prefissi Binari (IEEE/IEC)}: basati su potenze di due ($2^{10k}$), comunemente utilizzati per prevenire ambiguità nei sistemi operativi:
     \begin{center}
     \begin{tabular}{llr}
         \toprule
@@ -2073,12 +2076,12 @@ La memoria viene dimensionata computazionalmente in byte ed è esprimibile attra
 
 \subsection{Meccanismi Kernel Di Isolamento Ed Enforcement: cgroups, CFS E OOM-Killer}
 
-All'atto pratico, l'agente locale **kubelet** non impone i limiti direttamente sui processi applicativi, bensì trasmette le direttive computazionali al motore di containerizzazione sottostante (**containerd** o **Docker**), il quale a sua volta configura i costrutti di isolamento nativi del kernel Linux: i **cgroups** (\emph{Control Groups}, storicamente differenziati nelle architetture \emph{cgroup v1} e nell'unificata \emph{cgroup v2}).
+All'atto pratico, l'agente locale \textbf{kubelet} non impone i limiti direttamente sui processi applicativi, bensì trasmette le direttive computazionali al motore di containerizzazione sottostante (\textbf{containerd} o \textbf{Docker}), il quale a sua volta configura i costrutti di isolamento nativi del kernel Linux: i \textbf{cgroups} (\emph{Control Groups}, storicamente differenziati nelle architetture \emph{cgroup v1} e nell'unificata \emph{cgroup v2}).
 
 L'imposizione dei limiti per le due risorse segue logiche fisiche diametralmente opposte, dipendenti dalla natura \emph{comprimibile} (\emph{compressible}) della CPU e \emph{non comprimibile} (\emph{incompressible}) della memoria:
 
 \subsubsection{Enforcement Della CPU E Throttling}
-La CPU è una risorsa comprimibile. L'allocazione della potenza di calcolo tra diversi cgroups è governata dal componente dello scheduler del kernel denominato **CFS** (\emph{Completely Fair Scheduler}).
+La CPU è una risorsa comprimibile. L'allocazione della potenza di calcolo tra diversi cgroups è governata dal componente dello scheduler del kernel denominato \textbf{CFS} (\emph{Completely Fair Scheduler}).
 Il runtime fissa convenzionalmente una finestra periodica temporale fondamentale di misura pari a $\tau = \SI{100}{\milli\second}$. La quota di calcolo $Q$ concessa al container in ogni finestra è determinata scalando la frazione di core configurata:
 \[
 \boxed{Q = (\text{CPU limit in core}) \times \SI{100}{\milli\second}}
@@ -2096,27 +2099,27 @@ La memoria RAM è una risorsa non comprimibile: una pagina di memoria fisica all
 Quando la quantità aggregata di memoria consumata dal container raggiunge la soglia rigida definita in \texttt{limits.memory}:
 \begin{enumerate}[noitemsep]
     \item Il kernel Linux tenta in prima istanza di recuperare spazio svuotando la memoria cache e i buffer liberabili associati al cgroup;
-    \item Se la richiesta di allocazione persiste e il cgroup sfora la quota, il gestore di memoria del kernel invoca l'**OOM-Killer** (\emph{Out-Of-Memory Killer});
+    \item Se la richiesta di allocazione persiste e il cgroup sfora la quota, il gestore di memoria del kernel invoca l'\textbf{OOM-Killer} (\emph{Out-Of-Memory Killer});
     \item L'OOM-Killer seleziona il processo con il più alto punteggio di rischio all'interno del cgroup e ne forza l'arresto immediato inviando un segnale \texttt{SIGKILL} (\emph{Exit Code 137});
     \item In Kubernetes, il Pod transita nello stato di errore \texttt{OOMKilled} e viene eventualmente riavviato dal kubelet se consentito dalla \texttt{restartPolicy}.
 \end{enumerate}
 
-Qualora un container non oltrepassi il proprio limite assoluto ma ecceda la quantità dichiarata in \texttt{requests}, e il nodo host nel suo complesso inizi a manifestare condizioni critiche di esaurimento memoria (\emph{node memory pressure}), il kubelet identifica tale container come candidato primario per l'**espulsione** (\emph{eviction}) dal nodo, al fine di salvaguardare la stabilità complessiva del sistema operativo ospitante.
+Qualora un container non oltrepassi il proprio limite assoluto ma ecceda la quantità dichiarata in \texttt{requests}, e il nodo host nel suo complesso inizi a manifestare condizioni critiche di esaurimento memoria (\emph{node memory pressure}), il kubelet identifica tale container come candidato primario per l'\textbf{espulsione} (\emph{eviction}) dal nodo, al fine di salvaguardare la stabilità complessiva del sistema operativo ospitante.
 
 \subsection{Pagine Di Memoria Estese: HugePages}
 
-Nei sistemi calcolatori tradizionali basati sull'architettura x86, la memoria virtuale è strutturata in pagine elementari gestite dalla \emph{Memory Management Unit} (MMU) con dimensione standard fissata a \textbf{4 KB}. La traduzione tra indirizzi logici generati dal software e indirizzi fisici su banchi RAM è coadiuvata dal registro **TLB** (\emph{Translation Lookaside Buffer}), una cache hardware associata alla CPU che memorizza le traduzioni virtuale-fisico più recenti.
+Nei sistemi calcolatori tradizionali basati sull'architettura x86, la memoria virtuale è strutturata in pagine elementari gestite dalla \emph{Memory Management Unit} (MMU) con dimensione standard fissata a \textbf{4 KB}. La traduzione tra indirizzi logici generati dal software e indirizzi fisici su banchi RAM è coadiuvata dal registro \textbf{TLB} (\emph{Translation Lookaside Buffer}), una cache hardware associata alla CPU che memorizza le traduzioni virtuale-fisico più recenti.
 
 Nelle applicazioni intensive (quali database di larga scala, algoritmi di calcolo ad alte prestazioni o workload di tipo High-Performance Computing / HPC), la necessità di mappare svariate decine di gigabyte di memoria comporta la generazione di tabelle delle pagine (\emph{page tables}) imponenti, saturando rapidamente la capacità limitata del TLB e causando continui fallimenti di lookup (\emph{TLB misses}), con pesanti penalizzazioni sulla latenza di accesso alla memoria.
 
 \subsubsection{Vantaggi Operativi Delle HugePages}
-Le **HugePages** consistono nell'allocazione di pagine di memoria a dimensionalità maggiorata, tipicamente pari a \textbf{2 MiB} (o \textbf{1 GiB} su architetture server):
+Le \textbf{HugePages} consistono nell'allocazione di pagine di memoria a dimensionalità maggiorata, tipicamente pari a \textbf{2 MiB} (o \textbf{1 GiB} su architetture server):
 \begin{itemize}[noitemsep]
-    \item **Abbattimento dei TLB Misses**: una singola entry nel TLB riferita a una pagina da 2 MiB copre lo stesso intervallo di memoria di ben 512 pagine convenzionali da 4 KB, aumentando drasticamente l'\emph{hit ratio} del TLB;
-    \item **Riduzione della Frammentazione della Memoria**: riduce l'overhead del sistema operativo dovuto alla frammentazione di blocchi contigui sparsi.
+    \item \textbf{Abbattimento dei TLB Misses}: una singola entry nel TLB riferita a una pagina da 2 MiB copre lo stesso intervallo di memoria di ben 512 pagine convenzionali da 4 KB, aumentando drasticamente l'\emph{hit ratio} del TLB;
+    \item \textbf{Riduzione della Frammentazione della Memoria}: riduce l'overhead del sistema operativo dovuto alla frammentazione di blocchi contigui sparsi.
 \end{itemize}
 
-A differenza della memoria convenzionale o della CPU, le HugePages **non supportano l'overcommit**: non è possibile richiedere più HugePages di quante siano fisicamente riservate a livello di kernel all'avvio. Inoltre, la richiesta di risorse HugePages impone contestualmente la presenza di un'esplicita dichiarazione di limiti di CPU o di memoria ordinaria.
+A differenza della memoria convenzionale o della CPU, le HugePages \textbf{non supportano l'overcommit}: non è possibile richiedere più HugePages di quante siano fisicamente riservate a livello di kernel all'avvio. Inoltre, la richiesta di risorse HugePages impone contestualmente la presenza di un'esplicita dichiarazione di limiti di CPU o di memoria ordinaria.
 
 \subsubsection{Manifest Di Un Pod Con HugePages}
 Qualora un Pod consumi HugePages di dimensioni eterogenee, deve utilizzare la notazione formale del volume \texttt{medium: HugePages-<size>}:
@@ -2155,7 +2158,7 @@ spec:
 \end{lstlisting}
 
 \subsubsection{Configurazione E Ispezione Sul Nodo Host}
-Sul nodo Linux è possibile verificare la disponibilità delle pagine estese ispezionando il file di pseudofs `/proc/meminfo`:
+Sul nodo Linux è possibile verificare la disponibilità delle pagine estese ispezionando il file di pseudofs \texttt{/proc/meminfo}:
 \begin{lstlisting}[language=bash]
 cat /proc/meminfo | grep -i huge
 # Output tipico:
@@ -2224,15 +2227,15 @@ pod/frontend created
 
 \subsection{Governance Del Cluster: Le Resource Quotas}
 
-Mentre i limiti a livello di singolo container salvaguardano i singoli nodi worker dal degrado locale, le politiche di multi-tenancy e condivisione sicura di un cluster richiedono strumenti di governo a grana più grossa. A tale scopo, Kubernetes implementa le **Resource Quotas**, incapsulate nell'oggetto API **ResourceQuota**.
+Mentre i limiti a livello di singolo container salvaguardano i singoli nodi worker dal degrado locale, le politiche di multi-tenancy e condivisione sicura di un cluster richiedono strumenti di governo a grana più grossa. A tale scopo, Kubernetes implementa le \textbf{Resource Quotas}, incapsulate nell'oggetto API \textbf{ResourceQuota}.
 
 Una ResourceQuota stabilisce un tetto massimo invalicabile sull'aggregato complessivo di risorse computazionali consumabili all'interno di un determinato \textbf{Namespace}. Essa consente a team infrastrutturali differenti di operare in autonomia nel medesimo cluster senza il rischio che un gruppo monopolizzi l'intera capacità computazionale.
 
 \subsubsection{Ruolo Dell'Admission Controller E Risposte Di Violazione}
-La conformità alle quote viene verificata in tempo reale e in modo sincrono prima della persistenza su etcd da un apposito **Admission Controller** integrato nell'API Server:
+La conformità alle quote viene verificata in tempo reale e in modo sincrono prima della persistenza su etcd da un apposito \textbf{Admission Controller} integrato nell'API Server:
 \begin{enumerate}[noitemsep]
     \item Ogni volta che un utente inoltra una richiesta di creazione o aggiornamento di un Pod (o di un controller che genera Pod), l'Admission Controller calcola la sommatoria tra le risorse già impegnate nel namespace e quelle richieste dal nuovo manifest.
-    \item Se la nuova allocazione provoca lo sforamento di uno qualsiasi dei vincoli imposti dalla quota, la richiesta API viene **rifiutata atomicamente**.
+    \item Se la nuova allocazione provoca lo sforamento di uno qualsiasi dei vincoli imposti dalla quota, la richiesta API viene \textbf{rifiutata atomicamente}.
     \item Il server HTTP interrompe la procedura restituendo al client il codice di stato:
     \[
     \boxed{\text{HTTP 403 FORBIDDEN}}
@@ -2269,7 +2272,7 @@ L'introduzione di una ResourceQuota su un namespace impone indirettamente a tutt
 
 Nei contesti aziendali e nelle infrastrutture cloud condivise tra team eterogenei, la gestione delle risorse computazionali non può essere demandata esclusivamente alla disciplina dei singoli sviluppatori. Sebbene la definizione puntuale di \texttt{requests} e \texttt{limits} a livello di singolo container consenta al kernel Linux di prevenire conflitti locali sui nodi worker, tale approccio non impedisce a un singolo gruppo di lavoro di saturare l'intera capacità computazionale del cluster instanziando un numero indefinito di repliche.
 
-Per realizzare un reale isolamento logico multi-tenant, Kubernetes introduce l'oggetto API **ResourceQuota**, applicato alla primitiva di partizionamento per eccellenza: il \textbf{Namespace}.
+Per realizzare un reale isolamento logico multi-tenant, Kubernetes introduce l'oggetto API \textbf{ResourceQuota}, applicato alla primitiva di partizionamento per eccellenza: il \textbf{Namespace}.
 
 \subsection{Definizione Operativa Di Una Quota Di CPU Su Namespace}
 
@@ -2297,13 +2300,13 @@ Nel manifest sopra riportato, la direttiva \texttt{spec.hard.limits.cpu: "1"} im
 
 Sebbene l'esempio illustri un vincolo focalizzato sulla CPU, la sezione \texttt{spec.hard} supporta la quantificazione combinata di molteplici metriche eterogenee, tra cui:
 \begin{itemize}[noitemsep]
-    \item **Memoria di sistema**: vincoli su \texttt{requests.memory} e \texttt{limits.memory} (es. limitando l'impegno aggregato a \texttt{4Gi});
-    \item **Capacità computazionale minima**: vincoli su \texttt{requests.cpu};
-    \item **Cardinalità degli oggetti**: limitazione numerica sul totale dei Pod istanziabili (campo \texttt{pods}), dei Service (campo \texttt{services}), o delle richieste di memorizzazione persistente (\texttt{persistentvolumeclaims});
-    \item **Memoria estesa**: vincoli puntuali sulle pagine HugePages (\texttt{hugepages-<size>}).
+    \item \textbf{Memoria di sistema}: vincoli su \texttt{requests.memory} e \texttt{limits.memory} (es. limitando l'impegno aggregato a \texttt{4Gi});
+    \item \textbf{Capacità computazionale minima}: vincoli su \texttt{requests.cpu};
+    \item \textbf{Cardinalità degli oggetti}: limitazione numerica sul totale dei Pod istanziabili (campo \texttt{pods}), dei Service (campo \texttt{services}), o delle richieste di memorizzazione persistente (\texttt{persistentvolumeclaims});
+    \item \textbf{Memoria estesa}: vincoli puntuali sulle pagine HugePages (\texttt{hugepages-<size>}).
 \end{itemize}
 
-Quando un utente tenta di distribuire un carico di lavoro che determina lo sforamento dei limiti stabiliti in \texttt{hard}, l'**Admission Controller** intercetta la richiesta HTTP a monte della persistenza su \textbf{etcd}, rigettandola con il codice d'errore standard \texttt{HTTP 403 Forbidden}.
+Quando un utente tenta di distribuire un carico di lavoro che determina lo sforamento dei limiti stabiliti in \texttt{hard}, l'\textbf{Admission Controller} intercetta la richiesta HTTP a monte della persistenza su \textbf{etcd}, rigettandola con il codice d'errore standard \texttt{HTTP 403 Forbidden}.
 
 \newpage
 
@@ -2315,19 +2318,19 @@ Quando un utente tenta di distribuire un carico di lavoro che determina lo sfora
 
 Uno dei principi cardine della progettazione di applicazioni moderne nel cloud (formalizzato dalla metodologia \emph{Twelve-Factor App}) impone la rigida separazione tra il codice sorgente (immutabile e racchiuso nell'immagine del container) e la configurazione specifica dell'ambiente di runtime (dinamica e suscettibile a modifiche tra gli stadi di sviluppo, test e produzione).
 
-Includere parametri applicativi, chiavi crittografiche o stringhe di connessione all'interno dell'immagine Docker comporterebbe gravi rischi di sicurezza e invaliderebbe il requisito di portabilità: per ogni variazione di un singolo flag o certificato, lo sviluppatore sarebbe costretto a ricompilare, ri-taggare e ridistribuire l'intero artefatto binario. Kubernetes risolve tale problematica introducendo due primitive native dedicate: i **ConfigMap** per le informazioni di configurazione non riservate e i **Secret** per i dati sensibili.
+Includere parametri applicativi, chiavi crittografiche o stringhe di connessione all'interno dell'immagine Docker comporterebbe gravi rischi di sicurezza e invaliderebbe il requisito di portabilità: per ogni variazione di un singolo flag o certificato, lo sviluppatore sarebbe costretto a ricompilare, ri-taggare e ridistribuire l'intero artefatto binario. Kubernetes risolve tale problematica introducendo due primitive native dedicate: i \textbf{ConfigMap} per le informazioni di configurazione non riservate e i \textbf{Secret} per i dati sensibili.
 
 \subsection{ConfigMap: Iniezione Dati E Proprietà Del Montaggio}
 
 I ConfigMap consentono di memorizzare dati di configurazione in formato chiave-valore e di renderli accessibili ai container all'avvio o durante l'esecuzione. I principali casi d'uso includono:
 \begin{itemize}[noitemsep]
-    \item **Variabili d'ambiente**: esportazione di parametri scalari direttamente nel runtime dei processi;
-    \item **File di configurazione**: montaggio di interi blocchi di testo come file fisici all'interno del file system del container;
-    \item **Argomenti da riga di comando**: passaggio dinamico di flag ai parametri \texttt{command} e \texttt{args} del manifest.
+    \item \textbf{Variabili d'ambiente}: esportazione di parametri scalari direttamente nel runtime dei processi;
+    \item \textbf{File di configurazione}: montaggio di interi blocchi di testo come file fisici all'interno del file system del container;
+    \item \textbf{Argomenti da riga di comando}: passaggio dinamico di flag ai parametri \texttt{command} e \texttt{args} del manifest.
 \end{itemize}
 
 \subsubsection{Comportamento Del File System Montato}
-Qualora un ConfigMap venga montato come volume all'interno di un percorso di directory del container, i file generati presentano la caratteristica fondamentale di essere **in sola lettura** (\emph{read-only by default}).
+Qualora un ConfigMap venga montato come volume all'interno di un percorso di directory del container, i file generati presentano la caratteristica fondamentale di essere \textbf{in sola lettura} (\emph{read-only by default}).
 
 Se il processo applicativo tenta di sovrascrivere o scrivere direttamente sui file montati dalla ConfigMap, l'operazione di I/O su disco fallirà a livello di permessi POSIX (oppure, in specifiche configurazioni di overlay file system, la modifica rimarrà confinata nello strato \emph{read-write} effimero del container locale). In nessun caso le modifiche apportate dall'applicazione sul file system locale verranno propagate retroattivamente all'oggetto ConfigMap originale presente nel control plane di Kubernetes.
 
@@ -2360,11 +2363,11 @@ A seconda della natura delle informazioni conservate, l'API Server prevede diver
 \end{tabularx}
 \end{center}
 
-Il tipo **Opaque** rappresenta la scelta più comune: il termine indica che Kubernetes tratta il payload come un blob "opaco" (non trasparente), senza effettuarne alcuna validazione sintattica interna o parsing di schema.
+Il tipo \textbf{Opaque} rappresenta la scelta più comune: il termine indica che Kubernetes tratta il payload come un blob "opaco" (non trasparente), senza effettuarne alcuna validazione sintattica interna o parsing di schema.
 
 \subsection{La Natura Di Base64 E Le Misure Di Sicurezza Reali}
 
-Un errore concettuale frequente risiede nel confondere l'offuscamento sintattico offerto dalla codifica **Base64** con un meccanismo di cifratura crittografica. Nei manifest YAML dei Secret, i campi del dizionario \texttt{data} devono essere tassativamente espressi in stringhe Base64 (RFC 4648).
+Un errore concettuale frequente risiede nel confondere l'offuscamento sintattico offerto dalla codifica \textbf{Base64} con un meccanismo di cifratura crittografica. Nei manifest YAML dei Secret, i campi del dizionario \texttt{data} devono essere tassativamente espressi in stringhe Base64 (RFC 4648).
 
 Tuttavia, la codifica Base64 non offre alcuna riservatezza: essa costituisce una mera traslitterazione biunivoca progettata per trasportare dati binari arbitrari all'interno di protocolli testuali senza corruzioni di codifica. Chiunque ottenga visibilità sul manifest può decodificare il dato in chiaro in modo banale:
 
@@ -2384,7 +2387,7 @@ echo "cGFzc3dvcmQxMjM=" | base64 -d
 Per garantire un reale livello di sicurezza enterprise, Kubernetes implementa due meccanismi ortogonali:
 
 \subsubsection{Cifratura A Riposo (Encryption At Rest)}
-Di default, i dati dei Secret vengono salvati in formato non cifrato all'interno del database di cluster **etcd**. Gli amministratori possono abilitare la cifratura a riposo configurando il componente \textbf{kube-apiserver} attraverso un file di configurazione di tipo \texttt{EncryptionConfiguration}. Ciò impone l'impiego di algoritmi crittografici simmetrici avanzati (quali AES-GCM o AES-CBC con chiavi a 256 bit) per cifrare il payload prima della scrittura fisica sui blocchi di memoria di etcd, impedendo l'accesso non autorizzato in caso di clonazione illecita dei dischi di storage.
+Di default, i dati dei Secret vengono salvati in formato non cifrato all'interno del database di cluster \textbf{etcd}. Gli amministratori possono abilitare la cifratura a riposo configurando il componente \textbf{kube-apiserver} attraverso un file di configurazione di tipo \texttt{EncryptionConfiguration}. Ciò impone l'impiego di algoritmi crittografici simmetrici avanzati (quali AES-GCM o AES-CBC con chiavi a 256 bit) per cifrare il payload prima della scrittura fisica sui blocchi di memoria di etcd, impedendo l'accesso non autorizzato in caso di clonazione illecita dei dischi di storage.
 
 \subsubsection{Controllo Degli Accessi Basato Su Ruoli (RBAC)}
 L'accesso in lettura e modifica ai Secret viene rigorosamente filtrato mediante le policy RBAC di cluster. Un'entità (utente o ServiceAccount) non può visualizzare o montare Secret a meno che non sia esplicitamente associata a un oggetto \texttt{Role} o \texttt{ClusterRole} autorizzante:
@@ -2501,7 +2504,7 @@ spec:
         secretName: my-secret
 \end{lstlisting}
 
-\paragraph{Confronto Di Sicurezza:} Sebbene l'esposizione come variabili d'ambiente risulti computazionalmente comoda, essa è considerata **meno sicura** rispetto al montaggio su file system. Le variabili d'ambiente di un processo Linux sono facilmente ispezionabili da comandi di sistema (es. leggendo il file pseudofs \texttt{/proc/\$PID/environ}), possono trapelare accidentalmente nei report diagnostici in caso di \emph{crash dump} o eccezioni del runtime, e risultano visibili tramite semplici comandi di ispezione del motore dei container (\texttt{docker inspect} o \texttt{crictl inspect}). Di conseguenza, per le informazioni altamente riservate (chiavi private, certificati, password), la prassi architetturale raccomanda l'uso esclusivo di volumi montati con restrizioni stringenti sui permessi POSIX.
+\paragraph{Confronto Di Sicurezza:} Sebbene l'esposizione come variabili d'ambiente risulti computazionalmente comoda, essa è considerata \textbf{meno sicura} rispetto al montaggio su file system. Le variabili d'ambiente di un processo Linux sono facilmente ispezionabili da comandi di sistema (es. leggendo il file pseudofs \texttt{/proc/\$PID/environ}), possono trapelare accidentalmente nei report diagnostici in caso di \emph{crash dump} o eccezioni del runtime, e risultano visibili tramite semplici comandi di ispezione del motore dei container (\texttt{docker inspect} o \texttt{crictl inspect}). Di conseguenza, per le informazioni altamente riservate (chiavi private, certificati, password), la prassi architetturale raccomanda l'uso esclusivo di volumi montati con restrizioni stringenti sui permessi POSIX.
 
 \newpage
 
@@ -2517,10 +2520,10 @@ L'infrastruttura di rete di Kubernetes è progettata per superare le rigidità e
 
 Nel governo di un cluster distribuito, l'architettura deve fornire una risposta solida a quattro classi distinte di connettività:
 \begin{enumerate}[noitemsep]
-    \item **Comunicazione Container-to-Container**: scambio dati a bassissima latenza tra processi cooperanti collocati all'interno della medesima entità logica atomica (risolto nativamente dal costrutto del **Pod** tramite interfaccia di \emph{loopback});
-    \item **Comunicazione Pod-to-Pod**: connettività flat e diretta tra carichi applicativi distribuiti sul medesimo nodo o su nodi differenti dell'infrastruttura;
-    \item **Comunicazione Pod-to-Service**: astrazione e bilanciamento del carico interno verso pool di Pod effimeri protetti da un'interfaccia stabile (gestito dalla risorsa **Service** e dal demone **kube-proxy**);
-    \item **Comunicazione External-to-Service**: instradamento, esposizione pubblica e ingresso del traffico proveniente dall'esterno del data center verso i servizi interni (gestito tramite Service di tipo \texttt{NodePort}, \texttt{LoadBalancer} o controller \textbf{Ingress}).
+    \item \textbf{Comunicazione Container-to-Container}: scambio dati a bassissima latenza tra processi cooperanti collocati all'interno della medesima entità logica atomica (risolto nativamente dal costrutto del \textbf{Pod} tramite interfaccia di \emph{loopback});
+    \item \textbf{Comunicazione Pod-to-Pod}: connettività flat e diretta tra carichi applicativi distribuiti sul medesimo nodo o su nodi differenti dell'infrastruttura;
+    \item \textbf{Comunicazione Pod-to-Service}: astrazione e bilanciamento del carico interno verso pool di Pod effimeri protetti da un'interfaccia stabile (gestito dalla risorsa \textbf{Service} e dal demone \textbf{kube-proxy});
+    \item \textbf{Comunicazione External-to-Service}: instradamento, esposizione pubblica e ingresso del traffico proveniente dall'esterno del data center verso i servizi interni (gestito tramite Service di tipo \texttt{NodePort}, \texttt{LoadBalancer} o controller \textbf{Ingress}).
 \end{enumerate}
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Schema topologico della rete del cluster Kubernetes che connette su piani distinti i Nodi fisici, i Pod con indirizzi propri e i Servizi astratti — Slide 87 / Pagina 9 del PDF
@@ -2530,18 +2533,18 @@ Nel governo di un cluster distribuito, l'architettura deve fornire una risposta 
 Kubernetes rifiuta l'approccio classico di Docker basato sulla mappatura statica delle porte host-to-container (\emph{port forwarding}) o sull'impiego massivo del NAT per la comunicazione interna. Al fine di standardizzare l'ecosistema, il modello impone a qualsiasi plugin di rete (\textbf{CNI}) il rispetto tassativo di tre requisiti fondamentali:
 
 \begin{enumerate}
-    \item **I Pod su un nodo possono comunicare con tutti i Pod presenti su qualsiasi nodo senza ricorrere a Network Address Translation (NAT)**: ciascun Pod ottiene un indirizzo IP instradabile a livello di cluster. Quando il Pod $A$ con indirizzo \texttt{10.244.1.5} invia un pacchetto IP al Pod $B$ con indirizzo \texttt{10.244.2.6}, il pacchetto transita sulla rete preservando immutati gli indirizzi di sorgente e di destinazione nell'header IP. Il destinatario riceve il pacchetto e rileva come mittente esattamente l'IP originale \texttt{10.244.1.5}.
-    \item **Gli agenti di sistema presenti su un nodo (ad esempio il demone \texttt{kubelet}) possono comunicare con tutti i Pod allocati su quel medesimo nodo senza NAT**: la macchina host dispone di visibilità e accesso diretto alla subnet dei Pod locali per eseguire compiti di monitoraggio, health check (\emph{liveness} e \emph{readiness probes}) e raccolta dei log.
-    \item **I Pod eseguiti all'interno del namespace di rete dell'host (\texttt{hostNetwork: true}) possono comunicare con tutti i Pod su tutti i nodi senza NAT**: se un carico opera direttamente nello stack dell'host, il suo traffico verso i restanti Pod del cluster non subisce mascheramenti di indirizzo intermedi.
+    \item \textbf{I Pod su un nodo possono comunicare con tutti i Pod presenti su qualsiasi nodo senza ricorrere a Network Address Translation (NAT)}: ciascun Pod ottiene un indirizzo IP instradabile a livello di cluster. Quando il Pod $A$ con indirizzo \texttt{10.244.1.5} invia un pacchetto IP al Pod $B$ con indirizzo \texttt{10.244.2.6}, il pacchetto transita sulla rete preservando immutati gli indirizzi di sorgente e di destinazione nell'header IP. Il destinatario riceve il pacchetto e rileva come mittente esattamente l'IP originale \texttt{10.244.1.5}.
+    \item \textbf{Gli agenti di sistema presenti su un nodo (ad esempio il demone \texttt{kubelet}) possono comunicare con tutti i Pod allocati su quel medesimo nodo senza NAT}: la macchina host dispone di visibilità e accesso diretto alla subnet dei Pod locali per eseguire compiti di monitoraggio, health check (\emph{liveness} e \emph{readiness probes}) e raccolta dei log.
+    \item \textbf{I Pod eseguiti all'interno del namespace di rete dell'host (\texttt{hostNetwork: true}) possono comunicare con tutti i Pod su tutti i nodi senza NAT}: se un carico opera direttamente nello stack dell'host, il suo traffico verso i restanti Pod del cluster non subisce mascheramenti di indirizzo intermedi.
 \end{enumerate}
 
 \subsection{Ripartizione Degli Spazi Di Indirizzamento (Non-Overlapping IP)}
 
 Affinché la rete operi in modo deterministico, il cluster richiede la configurazione di intervalli di indirizzi IP strettamente disgiunti, la cui allocazione è delegata a componenti distinti:
 \begin{itemize}[noitemsep]
-    \item **IP dei Nodi**: assegnati dall'infrastruttura di rete fisica, dal server DHCP del data center, dal provider cloud o dal componente **cloud-controller-manager**;
-    \item **IP dei Pod**: assegnati dinamicamente dal plugin di rete (**CNI**) attingendo da un blocco CIDR globale riservato al cluster (\emph{Pod CIDR}, ad esempio \texttt{10.244.0.0/16});
-    \item **IP dei Servizi (Virtual IP)**: generati e assegnati deterministicamente dal control plane tramite il componente **kube-apiserver** attingendo da un intervallo dedicato (\emph{Service CIDR}, ad esempio \texttt{10.96.0.0/12}).
+    \item \textbf{IP dei Nodi}: assegnati dall'infrastruttura di rete fisica, dal server DHCP del data center, dal provider cloud o dal componente \textbf{cloud-controller-manager};
+    \item \textbf{IP dei Pod}: assegnati dinamicamente dal plugin di rete (\textbf{CNI}) attingendo da un blocco CIDR globale riservato al cluster (\emph{Pod CIDR}, ad esempio \texttt{10.244.0.0/16});
+    \item \textbf{IP dei Servizi (Virtual IP)}: generati e assegnati deterministicamente dal control plane tramite il componente \textbf{kube-apiserver} attingendo da un intervallo dedicato (\emph{Service CIDR}, ad esempio \texttt{10.96.0.0/12}).
 \end{itemize}
 
 \subsection{Analisi Del Parametro \texttt{hostNetwork: true}}
@@ -2577,7 +2580,7 @@ Questa modalità riduce l'overhead di incapsulamento, ma degrada l'isolamento di
 
 \section{Networking Intra-Pod: Dal Modello Docker Al Pause Container}
 
-Per comprendere a fondo la genesi del costrutto architetturale del **Pod**, è indispensabile esaminare l'implementazione del networking offerta dal runtime Docker convenzionale su un singolo host Linux, evidenziandone i limiti strutturali che hanno spinto gli ingegneri di Google a progettare l'astrazione del Pod basata sul **Pause Container**.
+Per comprendere a fondo la genesi del costrutto architetturale del \textbf{Pod}, è indispensabile esaminare l'implementazione del networking offerta dal runtime Docker convenzionale su un singolo host Linux, evidenziandone i limiti strutturali che hanno spinto gli ingegneri di Google a progettare l'astrazione del Pod basata sul \textbf{Pause Container}.
 
 \subsection{Il Modello Docker Convenzionale Su Host Singolo}
 
@@ -2590,7 +2593,7 @@ In una tipica installazione Docker su una macchina Linux:
         \item L'altra estremità (es. associata al dispositivo host \texttt{vethXXX}) rimane agganciata al bridge \texttt{docker0} in modalità promiscua.
     \end{itemize}
     \item I processi interni al container possiedono una vista circoscritta: rilevano unicamente la propria interfaccia \texttt{veth0}, non hanno visibilità del bridge \texttt{docker0} né dell'interfaccia fisica \texttt{eth0} dell'host, e utilizzano \texttt{172.17.0.1} come default gateway per l'instradamento;
-    \item Quando il container trasmette traffico verso l'esterno (es. verso Internet), il kernel Linux dell'host applica regole di **Source NAT (SNAT)** o **Masquerading**, sostituendo l'indirizzo privato sorgente (\texttt{172.17.0.2}) con l'indirizzo IP pubblico o di rete locale dell'interfaccia fisica \texttt{eth0}. Al ritorno dei pacchetti di risposta, il kernel esegue l'operazione inversa (**Reverse NAT**), reindirizzando il frame al container appropriato.
+    \item Quando il container trasmette traffico verso l'esterno (es. verso Internet), il kernel Linux dell'host applica regole di \textbf{Source NAT (SNAT)} o \textbf{Masquerading}, sostituendo l'indirizzo privato sorgente (\texttt{172.17.0.2}) con l'indirizzo IP pubblico o di rete locale dell'interfaccia fisica \texttt{eth0}. Al ritorno dei pacchetti di risposta, il kernel esegue l'operazione inversa (\textbf{Reverse NAT}), reindirizzando il frame al container appropriato.
 \end{enumerate}
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Modello di connettività Docker locale su singolo host: scheda fisica eth0 collegata al bridge docker0, a cui si attesta la veth0 del container isolato — Slide 89 / Pagina 12 del PDF
@@ -2599,19 +2602,19 @@ In una tipica installazione Docker su una macchina Linux:
 
 Se su tale macchina si avvia un secondo container, Docker ripete la procedura: crea un nuovo namespace di rete, alloca una seconda coppia di interfacce \texttt{veth1} con IP \texttt{172.17.0.3} e la connette al bridge \texttt{docker0}.
 
-Sebbene i due container possano comunicare tra loro attraverso il bridge mediante i rispettivi indirizzi IP privati, questo approccio non soddisfa il requisito architetturale di **stack di rete condiviso** richiesto da Kubernetes. Se due processi altamente accoppiati (ad esempio un web server primario e un processo secondario di aggiornamento della cache, o un demone di log scraping \emph{sidecar}) devono operare congiuntamente, trattarli come nodi di rete separati costringe ad allocare indirizzi IP distinti, preclude la comunicazione mediante memoria condivisa o socket Unix locali, e impedisce la cooperazione trasparente sull'interfaccia di loopback.
+Sebbene i due container possano comunicare tra loro attraverso il bridge mediante i rispettivi indirizzi IP privati, questo approccio non soddisfa il requisito architetturale di \textbf{stack di rete condiviso} richiesto da Kubernetes. Se due processi altamente accoppiati (ad esempio un web server primario e un processo secondario di aggiornamento della cache, o un demone di log scraping \emph{sidecar}) devono operare congiuntamente, trattarli come nodi di rete separati costringe ad allocare indirizzi IP distinti, preclude la comunicazione mediante memoria condivisa o socket Unix locali, e impedisce la cooperazione trasparente sull'interfaccia di loopback.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Architettura con due container eseguiti in namespace di rete separati e connessi a docker0 mediante veth distinte — Slide 90 / Pagina 14 del PDF
 
 \subsection{La Condivisione Del Network Namespace E Il Trucco Dei Symlink In Linux}
 
-Il kernel Linux offre una notevole flessibilità nella gestione dei namespace. Un namespace di rete non è vincolato indissolubilmente a un singolo processo; esso è una risorsa di sistema rappresentata all'interno del file system sotto il percorso `/var/run/netns/`.
+Il kernel Linux offre una notevole flessibilità nella gestione dei namespace. Un namespace di rete non è vincolato indissolubilmente a un singolo processo; esso è una risorsa di sistema rappresentata all'interno del file system sotto il percorso \texttt{/var/run/netns/}.
 
 Quando si crea un namespace tramite comandi standard:
 \begin{lstlisting}[language=bash]
 sudo ip netns add ns1
 \end{lstlisting}
-il kernel registra il descrittore all'interno del file `/var/run/netns/ns1`.
+il kernel registra il descrittore all'interno del file \texttt{/var/run/netns/ns1}.
 
 Qualora si desideri che un secondo contesto condivida esattamente la medesima configurazione, le medesime tabelle di routing, lo stesso spazio delle porte e lo stesso IP, è possibile creare un collegamento simbolico:
 \begin{lstlisting}[language=bash]
@@ -2633,7 +2636,7 @@ si riscontra che i processi in esecuzione in \texttt{ns2} utilizzano in realtà 
 In questo modello a stack condiviso:
 \begin{itemize}[noitemsep]
     \item Tutti i container associati condividono lo stesso identico indirizzo IP (\texttt{172.17.0.2});
-    \item La comunicazione reciproca avviene in modalità **Layer-2/MAC** diretta oppure tramite interfaccia di **loopback** invocando semplicemente \texttt{localhost:<porta>};
+    \item La comunicazione reciproca avviene in modalità \textbf{Layer-2/MAC} diretta oppure tramite interfaccia di \textbf{loopback} invocando semplicemente \texttt{localhost:<porta>};
     \item Non interviene alcun processo di NAT all'interno del gruppo;
     \item Si applica il vincolo di collisione delle porte: due container nello stesso gruppo non possono effettuare il binding della medesima porta TCP/UDP (es. la porta 80).
 \end{itemize}
@@ -2642,17 +2645,17 @@ In questo modello a stack condiviso:
 
 La condivisione del namespace tra container solleva una criticità di gestione del ciclo di vita: se il container che "possiede" originariamente il namespace di rete dovesse arrestarsi, fallire o subire un riavvio, il kernel Linux deallocherebbe il namespace, provocando la disconnessione e la corruzione immediata di tutti gli altri container collegati.
 
-Per superare questo problema, Kubernetes introduce per ciascun Pod un container di infrastruttura dedicato e trasparente: il **Pause Container** (detto anche \emph{sandbox container}).
+Per superare questo problema, Kubernetes introduce per ciascun Pod un container di infrastruttura dedicato e trasparente: il \textbf{Pause Container} (detto anche \emph{sandbox container}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Diagramma del Sample Pod Network: il container "pause" funge da radice dell'infrastruttura di rete e ospita veth0, mentre container 1 e container 2 vi si agganciano per comunicare via localhost — Slide 92 / Pagina 17 del PDF
 
 \subsubsection{Caratteristiche E Funzioni Del Pause Container}
 Il container di pause assolve a compiti architetturali di fondamentale importanza:
 \begin{itemize}
-    \item **Creazione Delle Primitive Di Isolamento**: all'atto della schedulazione del Pod su un nodo, il runtime crea prima di tutto il pause container, istanziando i **cgroups**, i limiti di allocazione e i namespaces (in particolare il \textbf{Network Namespace} e l'\textbf{IPC Namespace});
-    \item **Condivisione Degli Spazi Di Indirizzamento**: tutti i container applicativi dichiarati nel manifest del Pod vengono avviati agganciandosi ai namespace già generati e detenuti dal pause container. Grazie alla condivisione dell'IPC namespace, i container possono utilizzare meccanismi standard di comunicazione tra processi Unix, quali code di messaggi POSIX o segmenti di memoria condivisa System V;
-    \item **Governo Del Ciclo Di Vita (Lifetime Management)**: il pause container non esegue codice applicativo. Il suo entrypoint è costituito da un binario minimale compilato in C che effettua unicamente la chiamata di sistema \texttt{pause()}, la quale pone il processo in stato di sospensione forzata in attesa della ricezione di un segnale di sistema (\texttt{SIGTERM}/\texttt{SIGINT}). Poiché il container rimane costantemente attivo e non fallisce mai, esso preserva l'esistenza del network namespace anche qualora i container applicativi adiacenti vadano in crash o vengano riavviati ripetutamente dallo scheduler;
-    \item **Consumo Risorse Nullo**: occupando una frazione trascurabile di memoria (tipicamente poche centinaia di kilobyte) e azzerando i cicli di calcolo su CPU, il container non impatta sulle prestazioni dell'host.
+    \item \textbf{Creazione Delle Primitive Di Isolamento}: all'atto della schedulazione del Pod su un nodo, il runtime crea prima di tutto il pause container, istanziando i \textbf{cgroups}, i limiti di allocazione e i namespaces (in particolare il \textbf{Network Namespace} e l'\textbf{IPC Namespace});
+    \item \textbf{Condivisione Degli Spazi Di Indirizzamento}: tutti i container applicativi dichiarati nel manifest del Pod vengono avviati agganciandosi ai namespace già generati e detenuti dal pause container. Grazie alla condivisione dell'IPC namespace, i container possono utilizzare meccanismi standard di comunicazione tra processi Unix, quali code di messaggi POSIX o segmenti di memoria condivisa System V;
+    \item \textbf{Governo Del Ciclo Di Vita (Lifetime Management)}: il pause container non esegue codice applicativo. Il suo entrypoint è costituito da un binario minimale compilato in C che effettua unicamente la chiamata di sistema \texttt{pause()}, la quale pone il processo in stato di sospensione forzata in attesa della ricezione di un segnale di sistema (\texttt{SIGTERM}/\texttt{SIGINT}). Poiché il container rimane costantemente attivo e non fallisce mai, esso preserva l'esistenza del network namespace anche qualora i container applicativi adiacenti vadano in crash o vengano riavviati ripetutamente dallo scheduler;
+    \item \textbf{Consumo Risorse Nullo}: occupando una frazione trascurabile di memoria (tipicamente poche centinaia di kilobyte) e azzerando i cicli di calcolo su CPU, il container non impatta sulle prestazioni dell'host.
 \end{itemize}
 
 \subsubsection{Ispezione Operativa Del Pause Container Con Containerd}
@@ -2708,43 +2711,43 @@ Se ci si limitasse ad adottare il motore di containerizzazione predefinito su en
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Schema del conflitto architetturale out-node: entrambi i nodi assegnano la subnet 172.17.0.0/24 in assenza di un sistema di gestione o rete di overlay — Slide 95 / Pagina 20 del PDF
 
-Per risolvere tale ambiguità e rispettare i requisiti di assenza di NAT, Kubernetes adotta un'infrastruttura di bridge dedicati (denominati storicamente **cbr0**, \emph{custom bridge}) e demanda interamente la topologia di rete a una specifica modulare denominata **Container Network Interface (CNI)**.
+Per risolvere tale ambiguità e rispettare i requisiti di assenza di NAT, Kubernetes adotta un'infrastruttura di bridge dedicati (denominati storicamente \textbf{cbr0}, \emph{custom bridge}) e demanda interamente la topologia di rete a una specifica modulare denominata \textbf{Container Network Interface (CNI)}.
 
 \subsection{La Specifica CNI (Container Network Interface)}
 
-Promossa all'interno della **Cloud Native Computing Foundation (CNCF)**, la specifica CNI standardizza le modalità con cui i runtime di container interagiscono con i moduli di rete.
+Promossa all'interno della \textbf{Cloud Native Computing Foundation (CNCF)}, la specifica CNI standardizza le modalità con cui i runtime di container interagiscono con i moduli di rete.
 
 Invece di incorporare protocolli di rete complessi all'interno del codice sorgente di Kubernetes, il control plane delega la configurazione delle interfacce a plugin esterni conformi alle direttive CNI. Un plugin CNI si assume la responsabilità di:
 \begin{itemize}[noitemsep]
     \item Inserire un'estremità della coppia di interfacce \texttt{veth} all'interno del namespace di rete del container;
     \item Collegare l'altra estremità della \texttt{veth} all'infrastruttura del nodo host (ad esempio collegandola a un bridge \texttt{cbr0}, inserendola nel kernel Open vSwitch o associandola a una policy di routing eBPF);
-    \item Allocare un indirizzo IP univoco a livello di cluster interfacciandosi con un modulo di gestione degli indirizzi denominato **IPAM** (\emph{IP Address Management});
+    \item Allocare un indirizzo IP univoco a livello di cluster interfacciandosi con un modulo di gestione degli indirizzi denominato \textbf{IPAM} (\emph{IP Address Management});
     \item Configurare le rotte statiche all'interno del namespace del Pod affinché il default gateway punti all'interfaccia host;
     \item Garantire la propagazione e la visibilità globale delle rotte verso tutti gli altri nodi del cluster.
 \end{itemize}
 
 \subsection{Flusso Dettagliato Di Schedulazione Del Pod E Configurazione CNI}
 
-L'interfaccia **CRI** (\emph{Container Runtime Interface}) costituisce il livello di astrazione che separa la logica di alto livello di Kubernetes dai motori di esecuzione fisici (\textbf{containerd}, \textbf{CRI-O}). Quando un Pod viene distribuito, l'interazione coordinata tra API Server, Scheduler, Kubelet, CRI e CNI si sviluppa attraverso i seguenti passi sequenziali:
+L'interfaccia \textbf{CRI} (\emph{Container Runtime Interface}) costituisce il livello di astrazione che separa la logica di alto livello di Kubernetes dai motori di esecuzione fisici (\textbf{containerd}, \textbf{CRI-O}). Quando un Pod viene distribuito, l'interazione coordinata tra API Server, Scheduler, Kubelet, CRI e CNI si sviluppa attraverso i seguenti passi sequenziali:
 
 \begin{enumerate}
-    \item **Creazione Del Manifest**: l'amministratore sottopone il manifest YAML del Pod all'API Server, che ne convalida la correttezza e ne salva lo stato su etcd.
-    \item **Scelta Del Nodo (Scheduling)**: il componente \textbf{kube-scheduler} rileva il Pod privo di assegnazione, valuta i requisiti di risorse (\texttt{requests}) e seleziona il nodo worker ottimale.
-    \item **Ricezione Del Task Da Kubelet**: il demone \textbf{kubelet} residente sul nodo target rileva l'assegnazione e ordina al runtime locale di creare l'ambiente operativo.
-    \item **Creazione Del Sandbox E Del Namespace**: il runtime CRI (es. containerd) avvia il pause container, istanziando il nuovo network namespace isolato (\texttt{netns}).
-    \item **Invocazione Del Plugin (\texttt{CNI ADD})**: attraverso chiamate standard CNI, il runtime invoca il comando \texttt{CNI ADD}, trasmettendo le informazioni di identificazione del Pod e il path del relativo network namespace.
-    \item **Creazione Della Coppia Veth**: il plugin CNI genera la coppia \texttt{veth}. Un'estremità entra nel namespace del Pod (venendo rinominata convenzionalmente \texttt{eth0}), mentre l'altra estremità rimane agganciata all'host (assumendo nomi identificativi quali \texttt{caliXXXX} per Calico o \texttt{vethXXXX} per bridge tradizionali).
-    \item **Assegnazione Dell'Indirizzo IP (IPAM)**: il sottomodulo IPAM alloca un IP non in conflitto attinto dal blocco CIDR riservato al nodo.
-    \item **Configurazione Di Rotte E Datapath**: il CNI configura l'indirizzo IP su \texttt{eth0}, attiva l'interfaccia di \texttt{loopback}, configura il default gateway del Pod e raccorda il lato host al piano dati (\emph{datapath}) del nodo.
-    \item **Messa In Sicurezza Di Rotte E Policy**: l'agente CNI aggiorna le regole di firewall locale (iptables/eBPF) e le tabelle di routing inter-nodo.
-    \item **Avvio Dei Container Applicativi**: una volta completata l'infrastruttura di rete del sandbox, il runtime avvia i container applicativi del Pod congiungendoli al namespace. Il Pod diviene pienamente raggiungibile da qualsiasi punto del cluster.
+    \item \textbf{Creazione Del Manifest}: l'amministratore sottopone il manifest YAML del Pod all'API Server, che ne convalida la correttezza e ne salva lo stato su etcd.
+    \item \textbf{Scelta Del Nodo (Scheduling)}: il componente \textbf{kube-scheduler} rileva il Pod privo di assegnazione, valuta i requisiti di risorse (\texttt{requests}) e seleziona il nodo worker ottimale.
+    \item \textbf{Ricezione Del Task Da Kubelet}: il demone \textbf{kubelet} residente sul nodo target rileva l'assegnazione e ordina al runtime locale di creare l'ambiente operativo.
+    \item \textbf{Creazione Del Sandbox E Del Namespace}: il runtime CRI (es. containerd) avvia il pause container, istanziando il nuovo network namespace isolato (\texttt{netns}).
+    \item \textbf{Invocazione Del Plugin (\texttt{CNI ADD})}: attraverso chiamate standard CNI, il runtime invoca il comando \texttt{CNI ADD}, trasmettendo le informazioni di identificazione del Pod e il path del relativo network namespace.
+    \item \textbf{Creazione Della Coppia Veth}: il plugin CNI genera la coppia \texttt{veth}. Un'estremità entra nel namespace del Pod (venendo rinominata convenzionalmente \texttt{eth0}), mentre l'altra estremità rimane agganciata all'host (assumendo nomi identificativi quali \texttt{caliXXXX} per Calico o \texttt{vethXXXX} per bridge tradizionali).
+    \item \textbf{Assegnazione Dell'Indirizzo IP (IPAM)}: il sottomodulo IPAM alloca un IP non in conflitto attinto dal blocco CIDR riservato al nodo.
+    \item \textbf{Configurazione Di Rotte E Datapath}: il CNI configura l'indirizzo IP su \texttt{eth0}, attiva l'interfaccia di \texttt{loopback}, configura il default gateway del Pod e raccorda il lato host al piano dati (\emph{datapath}) del nodo.
+    \item \textbf{Messa In Sicurezza Di Rotte E Policy}: l'agente CNI aggiorna le regole di firewall locale (iptables/eBPF) e le tabelle di routing inter-nodo.
+    \item \textbf{Avvio Dei Container Applicativi}: una volta completata l'infrastruttura di rete del sandbox, il runtime avvia i container applicativi del Pod congiungendoli al namespace. Il Pod diviene pienamente raggiungibile da qualsiasi punto del cluster.
 \end{enumerate}
 
 \subsection{Sincronizzazione Dinamica Dello Stato Tramite Meccanismo Di HTTP Watch}
 
 Affinché la rete distribuita converga in tempo reale, i demoni di rete CNI residenti sui nodi worker (ad esempio l'agente \texttt{flanneld} di Flannel o l'agente \texttt{felix} di Calico, generalmente distribuiti come DaemonSet di cluster) devono conoscere costantemente la mappa di allocazione delle subnet di tutti i restanti host del cluster.
 
-Invece di interrogare l'API Server mediante polling ciclico (che provocherebbe un overhead insostenibile all'aumentare dei nodi), l'agente CNI instaura una connessione persistente sfruttando la primitiva **HTTP Watch**:
+Invece di interrogare l'API Server mediante polling ciclico (che provocherebbe un overhead insostenibile all'aumentare dei nodi), l'agente CNI instaura una connessione persistente sfruttando la primitiva \textbf{HTTP Watch}:
 
 \begin{enumerate}
     \item L'agente avvia una connessione HTTP/HTTPS verso l'API Server emettendo una richiesta GET esplicita corredata dal parametro \texttt{watch=true}:
@@ -2752,7 +2755,7 @@ Invece di interrogare l'API Server mediante polling ciclico (che provocherebbe u
     \texttt{GET /api/v1/nodes?watch=true}
     \]
     \item Il \textbf{kube-apiserver} non chiude il canale socket; esso registra la richiesta all'interno del proprio registro eventi e risponde avviando uno stream continuo formattato in pacchetti JSON (\emph{chunked transfer encoding}).
-    \item Il kube-apiserver si registra contestualmente come osservatore (\emph{watcher}) sugli indici del backend distribuito **etcd**.
+    \item Il kube-apiserver si registra contestualmente come osservatore (\emph{watcher}) sugli indici del backend distribuito \textbf{etcd}.
     \item Nel momento esatto in cui un nuovo nodo viene annesso al cluster, o un'istanza viene rimossa, etcd notifica l'evento atomico all'API Server.
     \item L'API Server serializza l'evento e lo inoltra tempestivamente lungo la connessione HTTP aperta all'agente di nodo.
     \item L'agente riceve il flusso di eventi e aggiorna istantaneamente le tabelle di routing del kernel host, i tunnel di incapsulamento o le regole di filtraggio, garantendo una convergenza a latenza minima.
@@ -2766,15 +2769,15 @@ Invece di interrogare l'API Server mediante polling ciclico (che provocherebbe u
 
 \section{Tecnologie Di Rete A Confronto: Overlay Network Vs Direct Routing}
 
-La realizzazione pratica dei requisiti di connettività inter-node senza NAT si articola nell'ecosistema Kubernetes su due paradigmi architetturali alternativi: le **Reti Overlay** basate su incapsulamento e le soluzioni di **Instradamento Diretto (Direct Routing)** a livello 3 puro.
+La realizzazione pratica dei requisiti di connettività inter-node senza NAT si articola nell'ecosistema Kubernetes su due paradigmi architetturali alternativi: le \textbf{Reti Overlay} basate su incapsulamento e le soluzioni di \textbf{Instradamento Diretto (Direct Routing)} a livello 3 puro.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Orchestrazione_1"] Schema comparativo del flusso di traffico inter-node: a sinistra, traffico incapsulato in overlay VXLAN attraverso la rete fisica; a destra, instradamento diretto (Direct Routing) con rotte distribuite — Slide 98 / Pagina 26 del PDF
 
 \subsection{Paradigma 1: Reti Overlay (Flannel E Weave Net)}
 
-Nelle reti di tipo **Overlay**, i pacchetti di rete scambiati tra i Pod vengono "impacchettati" (incapsulati) all'interno di normali pacchetti di livello 4 (tipicamente pacchetti UDP) prima di essere immessi sull'infrastruttura di rete fisica sottostante. La rete fisica (detta \emph{underlay network}) osserva unicamente il traffico scambiato tra gli indirizzi IP dei nodi worker fisici, ignorando l'esistenza degli indirizzi IP privati dei Pod.
+Nelle reti di tipo \textbf{Overlay}, i pacchetti di rete scambiati tra i Pod vengono "impacchettati" (incapsulati) all'interno di normali pacchetti di livello 4 (tipicamente pacchetti UDP) prima di essere immessi sull'infrastruttura di rete fisica sottostante. La rete fisica (detta \emph{underlay network}) osserva unicamente il traffico scambiato tra gli indirizzi IP dei nodi worker fisici, ignorando l'esistenza degli indirizzi IP privati dei Pod.
 
-Il protocollo standard prevalente per questa implementazione è **VXLAN** (\emph{Virtual Extensible LAN}), affiancato da soluzioni moderne quali **WireGuard** per garantire la cifratura integrata del canale.
+Il protocollo standard prevalente per questa implementazione è \textbf{VXLAN} (\emph{Virtual Extensible LAN}), affiancato da soluzioni moderne quali \textbf{WireGuard} per garantire la cifratura integrata del canale.
 
 \subsubsection{Flannel}
 Flannel rappresenta una delle prime e più diffuse soluzioni di rete open source sviluppate per Kubernetes:
@@ -2789,31 +2792,31 @@ Flannel rappresenta una delle prime e più diffuse soluzioni di rete open source
 Weave è un altro noto add-on CNI che realizza una rete di overlay mesh peer-to-peer tra tutti i container del cluster. Si distingue storicamente per la semplicità di configurazione e la capacità di operare in ambienti distribuiti o multi-cloud eterogenei, offrendo il supporto nativo per la cifratura trasparente di tutto il traffico inter-nodo.
 
 \paragraph{Vantaggi E Limiti Delle Reti Overlay:}
-Il vantaggio primario risiede nell'indipendenza totale dall'infrastruttura di rete sottostante: l'overlay funziona su qualsiasi ambiente (cloud pubblico, on-premise, ambienti virtualizzati VMware) senza richiedere la cooperazione degli apparati di rete (switch/router) fisici. Il limite è rappresentato dall'**overhead computazionale e di frame**: l'incapsulamento dei pacchetti comporta consumo di cicli CPU per l'elaborazione degli header e riduce la \emph{Maximum Transmission Unit} (MTU) effettiva a disposizione del carico utile (un header VXLAN sottrae 50 byte al pacchetto), provocando potenziale frammentazione dei pacchetti se non opportunamente compensata.
+Il vantaggio primario risiede nell'indipendenza totale dall'infrastruttura di rete sottostante: l'overlay funziona su qualsiasi ambiente (cloud pubblico, on-premise, ambienti virtualizzati VMware) senza richiedere la cooperazione degli apparati di rete (switch/router) fisici. Il limite è rappresentato dall'\textbf{overhead computazionale e di frame}: l'incapsulamento dei pacchetti comporta consumo di cicli CPU per l'elaborazione degli header e riduce la \emph{Maximum Transmission Unit} (MTU) effettiva a disposizione del carico utile (un header VXLAN sottrae 50 byte al pacchetto), provocando potenziale frammentazione dei pacchetti se non opportunamente compensata.
 
 \subsection{Paradigma 2: Instradamento Diretto E Flat L3 (Project Calico)}
 
-Per eliminare l'overhead dell'incapsulamento e garantire le massime prestazioni di throughput e latenza, il progetto **Calico** implementa un'architettura di instradamento di **Livello 3 puro (Direct Routing)**.
+Per eliminare l'overhead dell'incapsulamento e garantire le massime prestazioni di throughput e latenza, il progetto \textbf{Calico} implementa un'architettura di instradamento di \textbf{Livello 3 puro (Direct Routing)}.
 
 Calico tratta ciascun nodo worker come se fosse un vero e proprio router di transito IP (\textbf{vRouter}). I pacchetti generati dai Pod non vengono incapsulati né subiscono NAT: essi viaggiano sulla rete locale esattamente come pacchetti IP nativi.
 
 \subsubsection{I Componenti Architetturali Di Calico}
 L'infrastruttura distribuita di Calico si fonda su tre moduli cooperanti:
 \begin{enumerate}
-    \item **Felix**: è l'agente primario installato come demone su ciascun nodo del cluster. Felix monitora l'API Server di Kubernetes, alloca gli indirizzi IP per i Pod locali, programma le tabelle di instradamento (\emph{routing tables}) nel kernel Linux del nodo e scrive direttamente le regole di filtraggio del firewall (utilizzando \texttt{iptables}, \texttt{ipset} o programmi \textbf{eBPF}) per applicare le **NetworkPolicy** di sicurezza.
-    \item **BIRD (BGP Routing Daemon)**: è un motore di instradamento dinamico open source che implementa il protocollo standard di routing su scala Internet: il **Border Gateway Protocol (BGP)**. BIRD raccoglie le rotte locali generate da Felix (es. "la subnet \texttt{10.244.1.0/24} appartiene al Nodo 1") e le propaga in tempo reale a tutti gli altri demoni BIRD degli altri nodi mediante sessioni di \emph{BGP peering} (architettura \emph{full-mesh} o basata su \emph{Route Reflectors} centralizzati, oppure effettuando il peering diretto con gli switch Top-of-Rack del data center).
-    \item **confd**: è un demone di sincronizzazione leggero che monitora il database etcd alla ricerca di variazioni nella configurazione di rete BGP, rigenerando dinamicamente i file di configurazione per il demone BIRD e forzandone il ricaricamento a caldo.
+    \item \textbf{Felix}: è l'agente primario installato come demone su ciascun nodo del cluster. Felix monitora l'API Server di Kubernetes, alloca gli indirizzi IP per i Pod locali, programma le tabelle di instradamento (\emph{routing tables}) nel kernel Linux del nodo e scrive direttamente le regole di filtraggio del firewall (utilizzando \texttt{iptables}, \texttt{ipset} o programmi \textbf{eBPF}) per applicare le \textbf{NetworkPolicy} di sicurezza.
+    \item \textbf{BIRD (BGP Routing Daemon)}: è un motore di instradamento dinamico open source che implementa il protocollo standard di routing su scala Internet: il \textbf{Border Gateway Protocol (BGP)}. BIRD raccoglie le rotte locali generate da Felix (es. "la subnet \texttt{10.244.1.0/24} appartiene al Nodo 1") e le propaga in tempo reale a tutti gli altri demoni BIRD degli altri nodi mediante sessioni di \emph{BGP peering} (architettura \emph{full-mesh} o basata su \emph{Route Reflectors} centralizzati, oppure effettuando il peering diretto con gli switch Top-of-Rack del data center).
+    \item \textbf{confd}: è un demone di sincronizzazione leggero che monitora il database etcd alla ricerca di variazioni nella configurazione di rete BGP, rigenerando dinamicamente i file di configurazione per il demone BIRD e forzandone il ricaricamento a caldo.
 \end{enumerate}
 
-\paragraph{Flessibilità Di Incapsulamento:} Qualora il traffico tra nodi debba attraversare segmenti di rete non cooperanti (ad esempio router intermedi che scartano pacchetti diretti a subnet non registrate nelle routing tables aziendali), Calico offre la modalità ibrida di incapsulamento **IP-in-IP** o **VXLAN**, garantendo il funzionamento su qualsiasi underlay network.
+\paragraph{Flessibilità Di Incapsulamento:} Qualora il traffico tra nodi debba attraversare segmenti di rete non cooperanti (ad esempio router intermedi che scartano pacchetti diretti a subnet non registrate nelle routing tables aziendali), Calico offre la modalità ibrida di incapsulamento \textbf{IP-in-IP} o \textbf{VXLAN}, garantendo il funzionamento su qualsiasi underlay network.
 
 \subsection{Integrazione Cloud Nativa: AWS VPC CNI}
 
 Nei contesti cloud proprietari (come Amazon Elastic Kubernetes Service - EKS), l'uso di overlay o BGP su larga scala può essere sostituito da plugin che integrano strettamente il networking di cluster con il software-defined network del fornitore:
 \begin{itemize}[noitemsep]
-    \item Il plugin **AWS VPC CNI** alloca indirizzi IP per i Pod prelevandoli direttamente dalla subnet del **Virtual Private Cloud (VPC)** di AWS;
+    \item Il plugin \textbf{AWS VPC CNI} alloca indirizzi IP per i Pod prelevandoli direttamente dalla subnet del \textbf{Virtual Private Cloud (VPC)} di AWS;
     \item Il plugin aggancia interfacce di rete elastiche secondarie (\textbf{ENI}) alle istanze EC2 e associa gli IP secondari ai singoli Pod;
-    \item In questo modo, i Pod diventano entità pienamente native della rete cloud aziendale: essi possono interagire con database gestiti (es. Amazon RDS) e servizi interni senza transitare da proxy o NAT, beneficiando nativamente delle regole di sicurezza e dei controlli di accesso definiti a livello di **AWS Security Groups** e policy IAM.
+    \item In questo modo, i Pod diventano entità pienamente native della rete cloud aziendale: essi possono interagire con database gestiti (es. Amazon RDS) e servizi interni senza transitare da proxy o NAT, beneficiando nativamente delle regole di sicurezza e dei controlli di accesso definiti a livello di \textbf{AWS Security Groups} e policy IAM.
 \end{itemize}
 
 \subsection{Quadro Sinottico Delle Soluzioni Di Networking In Kubernetes}
@@ -3293,7 +3296,7 @@ La gestione di questa illusione architetturale è demandata a \textbf{kube-proxy
 Nel corso dell'evoluzione di Kubernetes, kube-proxy ha adottato diverse modalità operative:
 \begin{enumerate}[noitemsep]
     \item \textbf{Userspace Proxy Mode (Storica)}: Kube-proxy apriva una porta reale in ascolto nello spazio utente sull'host per ciascun Service. Quando un client inviava traffico al ClusterIP, regole iptables rudimentali catturavano il pacchetto e lo ridirigevano a kube-proxy in user-space. Il processo leggeva i dati, selezionava un backend e ritrasmetteva la connessione al Pod reale. Questo approccio comportava un gravoso costo di \emph{context switch} continuo tra spazio kernel e spazio utente per ogni singolo pacchetto, limitando drasticamente la banda passante.
-    \item \textbf{Iptables Mode (Predefinita e Attuale)}: Kube-proxy cessa di essere un proxy nel percorso dati. Esso si limita a operare come controllore nel piano di controllo locale: ascolta le modifiche ai Service ed Endpoints dall'API server e programma direttamente una serie di catene e tabelle all'interno del sottosistema **Netfilter** del kernel Linux. Il pacchetto non abbandona mai lo spazio kernel.
+    \item \textbf{Iptables Mode (Predefinita e Attuale)}: Kube-proxy cessa di essere un proxy nel percorso dati. Esso si limita a operare come controllore nel piano di controllo locale: ascolta le modifiche ai Service ed Endpoints dall'API server e programma direttamente una serie di catene e tabelle all'interno del sottosistema \textbf{Netfilter} del kernel Linux. Il pacchetto non abbandona mai lo spazio kernel.
     \item \textbf{IPVS / eBPF Mode}: Nelle versioni avanzate per cluster su vastissima scala, la programmazione iptables (che opera con scansione sequenziale lineare $O(N)$) viene sostituita da hash table in IPVS o programmi eBPF caricati direttamente nei punti di aggancio del driver di rete, garantendo complessità di ricerca $O(1)$.
 \end{enumerate}
 
@@ -3385,7 +3388,7 @@ Nelle implementazioni moderne basate su \textbf{iptables} o \textbf{IPVS}, kube-
 \begin{itemize}[noitemsep]
     \item Kube-proxy agisce unicamente nel \textbf{piano di controllo locale} (\emph{control plane}), eseguito come \textbf{DaemonSet} su ciascun nodo del cluster.
     \item Interroga continuamente l'API server di Kubernetes per rilevare la creazione, l'aggiornamento o la distruzione di oggetti \texttt{Service} ed \texttt{Endpoints} (o \texttt{EndpointSlices}).
-    \item All'atto di ogni variazione topologica, programma e aggiorna istantaneamente le catene e le tabelle del framework **Netfilter** all'interno del kernel Linux.
+    \item All'atto di ogni variazione topologica, programma e aggiorna istantaneamente le catene e le tabelle del framework \textbf{Netfilter} all'interno del kernel Linux.
     \item L'intero ciclo di elaborazione dei pacchetti (traslazione degli indirizzi, selezione del backend e instradamento) viene eseguito nativamente dal sottosistema di rete del kernel a velocità di linea (\emph{wire-speed}).
 \end{itemize}
 
@@ -3460,7 +3463,7 @@ Consideriamo invece una richiesta originata da un host fisico o da una macchina 
 Per prevenire questo fenomeno di instradamento asimmetrico, la regola \texttt{KUBE-MARK-MASQ} intercetta il traffico non appartenente a \texttt{10.244.0.0/16} e attiva la riscrittura SNAT: l'indirizzo sorgente viene sostituito con l'indirizzo IP del nodo Kubernetes da cui transita il traffico. In tal modo, il Pod invierà obbligatoriamente la risposta al nodo, il quale potrà invertire sia lo SNAT sia il DNAT prima di recapitare i dati al client esterno.
 
 \subsection{Il Modulo Di Connessione Di Stato: Conntrack}
-L'intera architettura NAT di Kubernetes collasserebbe se il kernel non disponesse di una memoria di stato in grado di gestire i flussi bidirezionali. Tale funzione è garantita dal modulo **conntrack** (\emph{Connection Tracking}) del kernel Linux.
+L'intera architettura NAT di Kubernetes collasserebbe se il kernel non disponesse di una memoria di stato in grado di gestire i flussi bidirezionali. Tale funzione è garantita dal modulo \textbf{conntrack} (\emph{Connection Tracking}) del kernel Linux.
 
 Per ciascuna sessione attiva che attraversa il sottosistema di rete, conntrack alloca e mantiene una voce all'interno di una tabella hash in memoria, registrando:
 \begin{itemize}[noitemsep]
@@ -3491,7 +3494,7 @@ Una soluzione apparentemente intuitiva potrebbe consistere nell'assegnare al Clu
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Calico-Kubernetes-Services.pdf"] Schema del routing con rotta statica manuale verso un singolo nodo e relative criticità architetturali — Slide 130 / Pagina 7 del PDF
 
-Per risolvere tale problematica in maniera controllata e nativa, Kubernetes implementa le estensioni di servizio di Livello 4: **NodePort** e **LoadBalancer**.
+Per risolvere tale problematica in maniera controllata e nativa, Kubernetes implementa le estensioni di servizio di Livello 4: \textbf{NodePort} e \textbf{LoadBalancer}.
 
 \subsection{L'Oggetto Di Servizio NodePort}
 Il servizio di tipo \textbf{NodePort} rappresenta l'estensione primaria di un ClusterIP: quando viene creato un servizio NodePort, Kubernetes alloca automaticamente anche un sottostante ClusterIP (e il relativo set di Endpoints).
@@ -3575,7 +3578,7 @@ Il servizio LoadBalancer è una sovrastruttura che include tutte le proprietà d
 \begin{enumerate}[noitemsep]
     \item Kubernetes alloca internamente un ClusterIP.
     \item Kubernetes alloca una porta NodePort su tutti i nodi fisici.
-    \item Il componente **Cloud Controller Manager (CCM)** intercetta la risorsa e richiama, mediante chiamate API asincrone, l'infrastruttura del cloud provider (\textbf{AWS ELB/NLB}, \textbf{GCP Cloud Load Balancing}, \textbf{Azure Load Balancer}).
+    \item Il componente \textbf{Cloud Controller Manager (CCM)} intercetta la risorsa e richiama, mediante chiamate API asincrone, l'infrastruttura del cloud provider (\textbf{AWS ELB/NLB}, \textbf{GCP Cloud Load Balancing}, \textbf{Azure Load Balancer}).
     \item Il cloud provider alloca un bilanciatore di carico hardware/software esterno, gli assegna un indirizzo IP pubblico instradabile su Internet e configura i propri target pool per inoltrare il traffico verso le porte \texttt{NodePort} dei nodi worker.
 \end{enumerate}
 
@@ -3638,7 +3641,7 @@ A differenza di tutte le altre tipologie di servizio:
     \item Non viene allocato alcun indirizzo ClusterIP virtuale.
     \item Non vengono programmate regole Netfilter o iptables sul kernel dei nodi.
     \item \textbf{Kube-proxy viene interamente scavalcato} (\emph{bypass}).
-    \item La risoluzione opera esclusivamente a livello di server DNS interno (**CoreDNS**).
+    \item La risoluzione opera esclusivamente a livello di server DNS interno (\textbf{CoreDNS}).
 \end{itemize}
 
 \begin{lstlisting}[language=yaml, caption={Definizione di un servizio ExternalName (\texttt{external1.yml})}]
@@ -3674,7 +3677,7 @@ Il resolver del Pod client riceve il record CNAME ed esegue una risoluzione stan
 
 \section{Routing Applicativo Di Livello 7 Tramite La Risorsa Ingress}
 
-I limiti strutturali ed economici associati all'esposizione di molteplici servizi tramite LoadBalancer di Livello 4 hanno guidato la progettazione della risorsa **Ingress**. Ingress agisce come un punto di ingresso unico centralizzato al cluster, operando al **Livello 7 (Applicazione - HTTP/HTTPS)** dello stack OSI.
+I limiti strutturali ed economici associati all'esposizione di molteplici servizi tramite LoadBalancer di Livello 4 hanno guidato la progettazione della risorsa \textbf{Ingress}. Ingress agisce come un punto di ingresso unico centralizzato al cluster, operando al \textbf{Livello 7 (Applicazione - HTTP/HTTPS)} dello stack OSI.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Calico-Kubernetes-Services.pdf"] Schema del routing applicativo Layer 7 tramite Ingress verso molteplici servizi interni — Slide 139 / Pagina 18 del PDF
 
@@ -3834,7 +3837,7 @@ I campi \texttt{host} devono rispettare i criteri formali dei sottodomini DNS st
 \end{itemize}
 
 \subsection{Sicurezza E Terminazione TLS Mediante Oggetti Secret}
-Per implementare la cifratura HTTPS, l'Ingress si integra con la risorsa **Secret** di tipo \texttt{kubernetes.io/tls}.
+Per implementare la cifratura HTTPS, l'Ingress si integra con la risorsa \textbf{Secret} di tipo \texttt{kubernetes.io/tls}.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Calico-Kubernetes-Services.pdf"] Diagramma dell'integrazione tra Ingress e risorsa Secret per la terminazione TLS — Slide 147 / Pagina 29 del PDF
 
@@ -3895,7 +3898,7 @@ Sebbene ampiamente adottata, la specifica Ingress manifesta limiti strutturali r
     \item \textbf{Monolitismo dei ruoli}: Un unico file manifest unisce la configurazione infrastrutturale (indirizzi IP, porte, certificati TLS) e le regole di routing applicativo dello sviluppatore, violando la separazione delle responsabilità (\emph{Role-Based Access Control - RBAC}).
 \end{itemize}
 
-Per superare tali limitazioni, la comunità di Kubernetes ha introdotto la specifica **Gateway API** (evoluzione formale dello standard Ingress), imperniata su un'architettura modulare a tre livelli gerarchici.
+Per superare tali limitazioni, la comunità di Kubernetes ha introdotto la specifica \textbf{Gateway API} (evoluzione formale dello standard Ingress), imperniata su un'architettura modulare a tre livelli gerarchici.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Calico-Kubernetes-Services.pdf"] Schema architetturale della Gateway API con separazione dei ruoli tra Gateway, HTTPRoute e Service — Slide 148 / Pagina 32 del PDF
 
@@ -3946,7 +3949,7 @@ Grazie a questo disaccoppiamento, gli ingegneri infrastrutturali possono vincola
 
 \section{Scalabilità Dinamica: Horizontal Pod Autoscaler (HPA)}
 
-Nelle architetture cloud ad alto carico dinamico, l'allocazione statica delle repliche applicative è insufficiente: sottodimensionare il carico conduce al degrado del servizio (\emph{starvation} delle risorse e incremento delle code di attesa), mentre sovradimensionarlo comporta un ingiustificato dispendio economico. Per adeguare elasticamente le risorse al fabbisogno computazionale, Kubernetes integra il controller **Horizontal Pod Autoscaler (HPA)**.
+Nelle architetture cloud ad alto carico dinamico, l'allocazione statica delle repliche applicative è insufficiente: sottodimensionare il carico conduce al degrado del servizio (\emph{starvation} delle risorse e incremento delle code di attesa), mentre sovradimensionarlo comporta un ingiustificato dispendio economico. Per adeguare elasticamente le risorse al fabbisogno computazionale, Kubernetes integra il controller \textbf{Horizontal Pod Autoscaler (HPA)}.
 
 \subsection{Scaling Orizzontale vs. Scaling Verticale}
 È cruciale chiarire la divergenza teorica tra i due paradigmi di scalabilità:
@@ -3960,13 +3963,13 @@ L'autoscaling orizzontale può essere applicato esclusivamente a risorse replica
 \end{theorem}
 
 \subsection{Il Ciclo Di Controllo Chiuso Dell'HPA}
-L'HPA è implementato come un ciclo di controllo continuo a retroazione (\emph{feedback loop}) eseguito all'interno del **Kubernetes Controller Manager**.
+L'HPA è implementato come un ciclo di controllo continuo a retroazione (\emph{feedback loop}) eseguito all'interno del \textbf{Kubernetes Controller Manager}.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Calico-Kubernetes-Services.pdf"] Schema del ciclo di retroazione di HPA: Metrics Server, Controller, Replica Calculation e Scaling — Slide 149 / Pagina 33 del PDF
 
 L'algoritmo si articola in cinque fasi sequenziali iterate periodicamente (con frequenza predefinita tipica di 15 secondi):
 \begin{enumerate}
-    \item \textbf{Campionamento delle metriche}: Il controller HPA interroga l'infrastruttura di aggregazione delle metriche, primariamente il **Metrics Server**, che raccoglie l'utilizzo istantaneo di CPU e memoria aggregando i dati emessi dal sottosistema \textbf{cAdvisor} integrato nei Kubelet di ciascun nodo.
+    \item \textbf{Campionamento delle metriche}: Il controller HPA interroga l'infrastruttura di aggregazione delle metriche, primariamente il \textbf{Metrics Server}, che raccoglie l'utilizzo istantaneo di CPU e memoria aggregando i dati emessi dal sottosistema \textbf{cAdvisor} integrato nei Kubelet di ciascun nodo.
     \item \textbf{Elaborazione dello scostamento}: Il controllore calcola la media aritmetica dell'utilizzo della metrica tra tutti i Pod che concorrono al carico di lavoro e la confronta con il valore di soglia desiderato (\emph{target utilization}).
     \item \textbf{Computazione del numero di repliche desiderate}: Applicando una formula proporzionale a ciclo chiuso, l'HPA stima il numero ottimale di repliche necessarie a ricondurre l'utilizzo della metrica al valore obiettivo.
     \item \textbf{Attuazione dello scaling}: Qualora il valore computato differisca dal numero attuale di repliche (oltre una soglia di tolleranza predefinita, tipicamente il $10\%$, introdotta per prevenire oscillazioni repentine note come \emph{flapping} o \emph{thrashing}), il controller aggiorna il campo \texttt{spec.replicas} del Deployment.
@@ -4020,11 +4023,11 @@ ripristinando la conformazione minima iniziale nel pieno rispetto dei vincoli di
 
 \section{Scalabilità Dinamica Avanzata: Horizontal Pod Autoscaler (HPA)}
 
-Nelle architetture cloud-native distribuite, la capacità di reagire elasticamente alle fluttuazioni del carico di lavoro rappresenta un requisito essenziale per soddisfare gli accordi sul livello di servizio (\emph{Service Level Agreements}, SLA) minimizzando contestualmente i costi operativi infrastrutturali. In Kubernetes, tale funzionalità è demandata all'**Horizontal Pod Autoscaler (HPA)**, un controller a retroazione che adegua dinamicamente il numero di repliche dei carichi di lavoro applicativi.
+Nelle architetture cloud-native distribuite, la capacità di reagire elasticamente alle fluttuazioni del carico di lavoro rappresenta un requisito essenziale per soddisfare gli accordi sul livello di servizio (\emph{Service Level Agreements}, SLA) minimizzando contestualmente i costi operativi infrastrutturali. In Kubernetes, tale funzionalità è demandata all'\textbf{Horizontal Pod Autoscaler (HPA)}, un controller a retroazione che adegua dinamicamente il numero di repliche dei carichi di lavoro applicativi.
 
 \subsection{Richiamo Concettuale: Cicli Di Controllo Nei Sistemi Distribuiti}
 Un sistema di controllo a ciclo chiuso (\emph{closed-loop control system}) misura con regolarità lo stato osservabile di un processo, lo confronta con un valore di riferimento desiderato (\emph{setpoint}) e calcola un segnale di correzione atto ad annullare l'errore.
-In Kubernetes, questo principio è implementato dal **control loop** dell'HPA:
+In Kubernetes, questo principio è implementato dal \textbf{control loop} dell'HPA:
 \begin{itemize}[noitemsep]
     \item \textbf{Stato osservato}: L'utilizzo medio delle risorse computazionali (ad esempio, milli-core di CPU o byte di memoria RAM) oppure metriche applicative custom (come il numero di richieste HTTP al secondo o la profondità di una coda di messaggi).
     \item \textbf{Valore di riferimento}: La soglia target stabilita dichiarativamente nel manifest dell'HPA (es. il $60\%$ della richiesta di CPU dichiarata o un valore assoluto prefissato).
@@ -4034,26 +4037,26 @@ In Kubernetes, questo principio è implementato dal **control loop** dell'HPA:
 A differenza dello scaling verticale (\emph{Vertical Pod Autoscaler}, VPA), che altera i vincoli fisici di risorse (cgroups) assegnati ai singoli container imponendone storicamente il riavvio, lo scaling orizzontale preserva l'immutabilità dei Pod esistenti, istanziandone o terminandone di nuovi. L'HPA è pertanto ideale per microservizi \emph{stateless}. Esso \textbf{non è applicabile} a risorse vincolate alla topologia dei nodi fisici, come i \textbf{DaemonSet}.
 
 \subsection{Architettura Della Resource Metrics Pipeline}
-L'HPA non monitora direttamente i processi nei container: per assumere decisioni di dimensionamento, esso dipende da una catena architetturale gerarchica denominata **Resource Metrics Pipeline**, la quale campiona, normalizza ed espone i dati di telemetria.
+L'HPA non monitora direttamente i processi nei container: per assumere decisioni di dimensionamento, esso dipende da una catena architetturale gerarchica denominata \textbf{Resource Metrics Pipeline}, la quale campiona, normalizza ed espone i dati di telemetria.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Kubernetes-HPA-RBAC-Deployment.pdf"] Diagramma architetturale della Resource Metrics Pipeline da destra verso sinistra: cAdvisor, Kubelet Summary API, Metrics Server e API Server — Slide 151 / Pagina 3 del PDF
 
 L'architettura del flusso metrico si sviluppa attraverso i seguenti componenti:
 \begin{enumerate}
-    \item \textbf{cAdvisor (\emph{Container Advisor})}: È un demone di telemetria a basso livello integrato nativamente all'interno del binario del **Kubelet** su ciascun nodo worker. cAdvisor interroga direttamente le interfacce del kernel Linux (specificamente i sottosistemi di contabilità dei \textbf{cgroups}, quali \texttt{cpuacct} e \texttt{memory}) per raccogliere metriche storiche e istantanee sull'utilizzo di CPU, memoria, filesystem e interfacce di rete per ogni container attivo.
+    \item \textbf{cAdvisor (\emph{Container Advisor})}: È un demone di telemetria a basso livello integrato nativamente all'interno del binario del \textbf{Kubelet} su ciascun nodo worker. cAdvisor interroga direttamente le interfacce del kernel Linux (specificamente i sottosistemi di contabilità dei \textbf{cgroups}, quali \texttt{cpuacct} e \texttt{memory}) per raccogliere metriche storiche e istantanee sull'utilizzo di CPU, memoria, filesystem e interfacce di rete per ogni container attivo.
     \item \textbf{Kubelet (Summary API)}: L'agente di nodo raccoglie i campioni elaborati da cAdvisor e li rende disponibili all'interno del cluster attraverso endpoint HTTP interni protetti:
     \begin{itemize}[noitemsep]
         \item \texttt{/metrics/resource}: Espone le metriche ``core'' (CPU e memoria) formattate per il consumo standardizzato.
-        \item \texttt{/stats/summary}: Espone la **Summary API**, una vista aggregata e dettagliata dello stato del nodo e dei relativi Pod in formato JSON.
+        \item \texttt{/stats/summary}: Espone la \textbf{Summary API}, una vista aggregata e dettagliata dello stato del nodo e dei relativi Pod in formato JSON.
     \end{itemize}
     \item \textbf{Metrics Server}: È un componente di cluster (eseguito tipicamente come Deployment singolo nel namespace \texttt{kube-system}) che funge da aggregatore in-memory ad alte prestazioni. A intervalli periodici, il Metrics Server interroga l'endpoint \texttt{/metrics/resource} di ciascun Kubelet presente nel cluster, normalizza le misurazioni e le mantiene volatili in memoria (non implementa un database storico permanente).
-    \item \textbf{API Server (Metrics API)}: Il Metrics Server registra se stesso come un **API Service** aggregato (\texttt{metrics.k8s.io}). L'API Server centrale di Kubernetes funge da intermediario unico: riceve le chiamate esterne o interne, valida l'autenticazione/autorizzazione tramite RBAC e reindirizza le richieste alla Metrics API verso il Metrics Server.
+    \item \textbf{API Server (Metrics API)}: Il Metrics Server registra se stesso come un \textbf{API Service} aggregato (\texttt{metrics.k8s.io}). L'API Server centrale di Kubernetes funge da intermediario unico: riceve le chiamate esterne o interne, valida l'autenticazione/autorizzazione tramite RBAC e reindirizza le richieste alla Metrics API verso il Metrics Server.
 \end{enumerate}
 
 \subsubsection{Estensione Alle Metriche Avanzate E Custom Metrics}
 Mentre il Metrics Server gestisce unicamente le metriche ``core'' essenziali per il funzionamento di base dell'HPA e del comando \texttt{kubectl top}, la telemetria complessa (metriche di storage I/O, latenza di rete, \emph{Pressure Stall Information} - PSI o metriche applicative L7) richiede strumenti dedicati:
 \begin{itemize}[noitemsep]
-    \item \textbf{Prometheus}: Tramite appositi moduli di esportazione (come il \emph{Node Exporter} o sonde dirette sui Pod), estrae i dati dalla Summary API (accessibile localmente aprendo un canale sicuro con \texttt{kubectl proxy} all'indirizzo \texttt{http://localhost:8080/api/v1/nodes/\{node-name\}/proxy/stats/summary}).
+    \item \textbf{Prometheus}: Tramite appositi moduli di esportazione (come il \emph{Node Exporter} o sonde dirette sui Pod), estrae i dati dalla Summary API (accessibile localmente aprendo un canale sicuro con \texttt{kubectl proxy} all'indirizzo \nolinkurl{http://localhost:8080/api/v1/nodes/{node-name}/proxy/stats/summary}).
     \item \textbf{Custom Metrics API / External Metrics API}: Consentono all'HPA di ridimensionare i carichi di lavoro basandosi su parametri esterni al runtime (es. metriche esposte da ingress controller, code RabbitMQ o bilanciatori cloud).
 \end{itemize}
 
@@ -4114,7 +4117,7 @@ La legge di scala fondamentale è espressa da:
 \end{equation}
 
 \subsubsection{Banda Di Tolleranza E Smorzamento Delle Oscillazioni}
-Per evitare reazioni eccessive dovute a transitori microscopici o rumore nelle misurazioni, il control plane implementa una **banda di tolleranza globale** (configurabile, pari di default a $\varepsilon = 0.1$, ovvero il $10\%$):
+Per evitare reazioni eccessive dovute a transitori microscopici o rumore nelle misurazioni, il control plane implementa una \textbf{banda di tolleranza globale} (configurabile, pari di default a $\varepsilon = 0.1$, ovvero il $10\%$):
 \begin{equation}
     \text{Se } \left| \frac{M_{\text{curr}}}{M_{\text{target}}} - 1.0 \right| \le \varepsilon \implies R_{\text{desired}} = R_{\text{curr}}
 \end{equation}
@@ -4160,7 +4163,7 @@ resource:
 \end{lstlisting}
 
 \subsubsection{Prevenzione Del Flapping Tramite Il Blocco \texttt{behavior}}
-Nei sistemi distribuiti, una rapida oscillazione del carico può innescare il fenomeno del **flapping** (o \emph{thrashing}): la creazione immediata di Pod seguita, pochi secondi dopo, dalla loro distruzione, con conseguente spreco di cicli CPU per il bootstrap dei runtime e instabilità nel routing.
+Nei sistemi distribuiti, una rapida oscillazione del carico può innescare il fenomeno del \textbf{flapping} (o \emph{thrashing}): la creazione immediata di Pod seguita, pochi secondi dopo, dalla loro distruzione, con conseguente spreco di cicli CPU per il bootstrap dei runtime e instabilità nel routing.
 Per mitigare tale problematica, l'API \texttt{autoscaling/v2} espone il blocco \texttt{behavior}, che permette di definire politiche asimmetriche per le fasi di scale-up e scale-down.
 
 \begin{lstlisting}[language=yaml, caption={Configurazione predefinita del blocco \texttt{behavior} nell'HPA}]
@@ -4293,7 +4296,7 @@ L'HPA incrementa la flotta fino al limite massimo configurato (\texttt{maxReplic
 \section{Sicurezza E Controllo Degli Accessi: Il Modello RBAC Di Kubernetes}
 
 In contesti aziendali multi-tenant, in cui team eterogenei (sviluppatori, operatori di sistema, auditor di sicurezza) condividono la medesima infrastruttura di calcolo, l'accesso indiscriminato alle primitive di cluster rappresenta una grave vulnerabilità.
-Per regolare in modo deterministico le operazioni consentite, Kubernetes adotta un framework integrato denominato **Role-Based Access Control (RBAC)**.
+Per regolare in modo deterministico le operazioni consentite, Kubernetes adotta un framework integrato denominato \textbf{Role-Based Access Control (RBAC)}.
 
 \subsection{Principi Guida Del Controllo Degli Accessi}
 Il framework RBAC risponde ai seguenti requisiti di governance:
@@ -4326,8 +4329,8 @@ La validazione delle identità esterne può avvenire mediante quattro modalità:
 \begin{itemize}
     \item \textbf{Certificati Client X.509}: È il metodo più comune. L'utente genera una coppia di chiavi asimmetriche e invia una richiesta di firma (\textbf{CSR}, \emph{Certificate Signing Request}) all'autorità di certificazione del cluster (\textbf{Cluster CA}, memorizzata in \texttt{/etc/kubernetes/pki/ca.crt} e \texttt{ca.key} su installazioni \emph{kubeadm}). L'API server interpreta:
     \begin{itemize}[noitemsep]
-        \item Il campo **Common Name (CN)** come nome utente univoco (es. \texttt{CN=mario});
-        \item Il campo **Organization (O)** come gruppo di appartenenza (es. \texttt{O=sviluppatori}).
+        \item Il campo \textbf{Common Name (CN)} come nome utente univoco (es. \texttt{CN=mario});
+        \item Il campo \textbf{Organization (O)} come gruppo di appartenenza (es. \texttt{O=sviluppatori}).
     \end{itemize}
     \emph{Limitazione architetturale}: Kubernetes non supporta nativamente liste di revoca dei certificati (CRL) né il protocollo OCSP. Se una chiave privata viene compromessa, il certificato rimane valido fino alla sua naturale scadenza temporale.
     \item \textbf{OpenID Connect (OIDC)}: Lo standard de-facto per ambienti enterprise. Consente il Single Sign-On (SSO) federando l'autenticazione su \emph{Identity Provider} (IdP) quali Google Workspace, Microsoft Entra ID (Azure AD), Okta o Keycloak. L'utente esegue il login nel browser e riceve un \textbf{JSON Web Token (JWT)} firmato crittograficamente dall'IdP. Quando \texttt{kubectl} trasmette il token all'API server, quest'ultimo si limita a validare la firma digitale dell'IdP mediante la chiave pubblica esposta da quest'ultimo, ricavando i claim di identità ed i gruppi (\texttt{groups\_claim}) senza dover censire l'utente nel cluster.
@@ -4336,7 +4339,7 @@ La validazione delle identità esterne può avvenire mediante quattro modalità:
 \end{itemize}
 
 \subsubsection{Configurazione Del Contesto Locale In \texttt{kubectl}}
-L'accesso tramite certificati X.509 si formalizza nel file di configurazione locale (\texttt{\textasciitilde/.kube/config}) definendo un **Context**, ovvero l'unione di tre elementi:
+L'accesso tramite certificati X.509 si formalizza nel file di configurazione locale (\texttt{\textasciitilde/.kube/config}) definendo un \textbf{Context}, ovvero l'unione di tre elementi:
 \begin{lstlisting}[language=bash]
 # 1. Definizione delle credenziali utente (chiave e certificato firmato dalla CA)
 $ kubectl config set-credentials mario --client-certificate=mario.crt --client-key=mario.key
@@ -4351,16 +4354,16 @@ $ kubectl config use-context mario-context
 \subsection{Gestione Avanzata Dell'Identità Dei ServiceAccount: Pod-Bound Tokens}
 Nelle versioni storiche di Kubernetes (precedenti alla v1.21/v1.24), la creazione di un ServiceAccount generava automaticamente un token JWT statico a tempo indeterminato, memorizzato in una risorsa di tipo \texttt{Secret}. Se un attaccante esfiltrava tale Secret, otteneva un accesso permanente all'API server.
 
-Nelle versioni moderne, il modello è stato integralmente riscritto adottando i **Short-Lived Pod-Bound Tokens**:
+Nelle versioni moderne, il modello è stato integralmente riscritto adottando i \textbf{Short-Lived Pod-Bound Tokens}:
 \begin{itemize}[noitemsep]
     \item I token non risiedono più come Secret persistenti nel database etcd.
-    \item Il Kubelet richiede un token dinamico per ciascun Pod in fase di avvio mediante la **TokenRequest API**.
+    \item Il Kubelet richiede un token dinamico per ciascun Pod in fase di avvio mediante la \textbf{TokenRequest API}.
     \item La validità temporale del token è limitata (valore predefinito: \textbf{1 ora}).
     \item Il Kubelet monitora costantemente il ciclo di vita del token: al raggiungimento dell'$80\%$ della sua vita utile, provvede a rinnovarlo automaticamente senza imporre il riavvio del container.
 \end{itemize}
 
 \subsubsection{Meccanismo Dei Projected Volumes}
-Il token generato non viene più inserito tramite un comune secret-volume, bensì iniettato nel filesystem del container tramite un **Projected Volume**:
+Il token generato non viene più inserito tramite un comune secret-volume, bensì iniettato nel filesystem del container tramite un \textbf{Projected Volume}:
 \begin{lstlisting}[language=bash]
 /var/run/secrets/kubernetes.io/serviceaccount/
 |-- token        # Token JWT effimero e rinnovato automaticamente
@@ -4391,7 +4394,7 @@ Se si estrae e si decodifica il token JWT iniettato nel container, è possibile 
 }
 \end{lstlisting}
 
-Questo vincolo implica che il token è valido **esclusivamente** se presentato dal Pod con quello specifico UID univoco: qualora il Pod venga distrutto, il token cessa istantaneamente di essere riconosciuto dall'API server, neutralizzando l'impatto di un furto di credenziali.
+Questo vincolo implica che il token è valido \textbf{esclusivamente} se presentato dal Pod con quello specifico UID univoco: qualora il Pod venga distrutto, il token cessa istantaneamente di essere riconosciuto dall'API server, neutralizzando l'impatto di un furto di credenziali.
 
 \subsection{I Quattro Pilastri Del Modello RBAC}
 L'infrastruttura di autorizzazione poggia su quattro primitive complementari, differenziate in base al loro raggio d'azione (\emph{scope}):
@@ -4425,7 +4428,7 @@ Una regola di accesso definita all'interno di un \texttt{Role} o \texttt{Cluster
 \begin{enumerate}
     \item \textbf{\texttt{apiGroups}}: Definisce la famiglia logica a cui appartiene la risorsa per evitare collisioni di denominazione:
     \begin{itemize}[noitemsep]
-        \item \texttt{""} (stringa vuota): Identifica il **Core API Group**, che racchiude le primitive storiche di base: \texttt{pods}, \texttt{services}, \texttt{namespaces}, \texttt{nodes}, \texttt{configmaps}, \texttt{secrets}, \texttt{persistentvolumes}.
+        \item \texttt{""} (stringa vuota): Identifica il \textbf{Core API Group}, che racchiude le primitive storiche di base: \texttt{pods}, \texttt{services}, \texttt{namespaces}, \texttt{nodes}, \texttt{configmaps}, \texttt{secrets}, \texttt{persistentvolumes}.
         \item \texttt{"apps"}: Racchiude i controller di orchestrazione: \texttt{deployments}, \texttt{statefulsets}, \texttt{daemonsets}, \texttt{replicasets}.
         \item \texttt{"batch"}: Racchiude i carichi a termine: \texttt{jobs}, \texttt{cronjobs}.
         \item \texttt{"networking.k8s.io"}: Racchiude primitive di rete avanzate quali \texttt{ingresses} e \texttt{networkpolicies}.
@@ -4435,7 +4438,7 @@ Una regola di accesso definita all'interno di un \texttt{Role} o \texttt{Cluster
 \end{enumerate}
 
 \subsubsection{ClusterRole Come Template Di Namespace}
-Oltre a governare risorse prive di namespace (come \texttt{nodes}, \texttt{storageclasses} o \texttt{persistentvolumes}), un \texttt{ClusterRole} può essere referenziato all'interno di un comune **RoleBinding** di namespace. In tal caso, il ClusterRole agisce come un modello riutilizzabile: i permessi in esso dichiarati vengono concessi al soggetto \textbf{esclusivamente all'interno del namespace specifico} in cui risiede il RoleBinding. Questo pattern evita la duplicazione di decine di Role identici tra namespace distinti.
+Oltre a governare risorse prive di namespace (come \texttt{nodes}, \texttt{storageclasses} o \texttt{persistentvolumes}), un \texttt{ClusterRole} può essere referenziato all'interno di un comune \textbf{RoleBinding} di namespace. In tal caso, il ClusterRole agisce come un modello riutilizzabile: i permessi in esso dichiarati vengono concessi al soggetto \textbf{esclusivamente all'interno del namespace specifico} in cui risiede il RoleBinding. Questo pattern evita la duplicazione di decine di Role identici tra namespace distinti.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Kubernetes-HPA-RBAC-Deployment.pdf"] Diagramma del legame tra User/ServiceAccount, RoleBinding e Role all'interno di un Namespace — Slide 171 / Pagina 27 del PDF
 
@@ -4461,7 +4464,7 @@ $ kubectl auth can-i get pods --as=system:serviceaccount:default:deploy-automati
 \end{lstlisting}
 
 \subsubsection{Tracciamento Degli Accessi Tramite Audit Logging}
-Poiché gli utenti umani non risiedono in etcd, l'unico meccanismo forense per ricostruire la cronologia delle chiamate autenticate consiste nell'attivazione degli **Audit Logs** sul componente \textbf{kube-apiserver}.
+Poiché gli utenti umani non risiedono in etcd, l'unico meccanismo forense per ricostruire la cronologia delle chiamate autenticate consiste nell'attivazione degli \textbf{Audit Logs} sul componente \textbf{kube-apiserver}.
 Configurando una policy di audit, il server registra ciascuna transazione archiviando:
 \begin{itemize}[noitemsep]
     \item \texttt{user}: Il Common Name o l'identificativo che ha inviato la richiesta;
@@ -4519,7 +4522,7 @@ L'installazione e la gestione del ciclo di vita di un cluster Kubernetes rappres
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Kubernetes-HPA-RBAC-Deployment.pdf"] Panoramica degli strumenti di deployment del cluster con il logo ufficiale di Kubeadm — Slide 175 / Pagina 31 del PDF
 
 \subsection{Kubeadm: Il Tool Ufficiale Di Bootstrap Minimale}
-**Kubeadm** è lo strumento ufficiale manutenuto dal gruppo \emph{SIG Cluster Lifecycle} di Kubernetes, concepito per semplificare le operazioni di inizializzazione (\texttt{kubeadm init}) e annessione dei nodi worker (\texttt{kubeadm join}).
+\textbf{Kubeadm} è lo strumento ufficiale manutenuto dal gruppo \emph{SIG Cluster Lifecycle} di Kubernetes, concepito per semplificare le operazioni di inizializzazione (\texttt{kubeadm init}) e annessione dei nodi worker (\texttt{kubeadm join}).
 
 \subsubsection{Perimetro Operativo E Filosofia Di Progettazione}
 La filosofia ingegneristica di kubeadm è rigorosamente orientata alla realizzazione di un cluster essenziale e funzionale (\emph{Minimum Viable Cluster}):
@@ -4529,9 +4532,9 @@ La filosofia ingegneristica di kubeadm è rigorosamente orientata alla realizzaz
 \end{itemize}
 
 \subsection{Kubespray: Automazione Multi-Nodo Enterprise Basata Su Ansible}
-Per superare i limiti di kubeadm nell'automazione di infrastrutture complesse di livello enterprise (datacenter privati, scenari multi-cloud o ambienti bare-metal eterogenei), la comunità adotta **Kubespray**.
+Per superare i limiti di kubeadm nell'automazione di infrastrutture complesse di livello enterprise (datacenter privati, scenari multi-cloud o ambienti bare-metal eterogenei), la comunità adotta \textbf{Kubespray}.
 
-Kubespray è un framework di orchestrazione completo basato su playbook **Ansible**, che combina flessibilità dichiarativa e controllo granulare dell'infrastruttura:
+Kubespray è un framework di orchestrazione completo basato su playbook \textbf{Ansible}, che combina flessibilità dichiarativa e controllo granulare dell'infrastruttura:
 \begin{itemize}[noitemsep]
     \item \textbf{Automazione End-to-End}: Si occupa della preparazione dell'intero sistema operativo host (configurazione dei parametri del kernel come \texttt{sysctl net.bridge.bridge-nf-call-iptables=1}, disattivazione permanente dello spazio di swap, installazione e configurazione del runtime dei container come \texttt{containerd}).
     \item \textbf{Integrazione CNI Avanzata}: Permette di scegliere e configurare dichiarativamente, tramite variabili YAML d'inventario, il plugin di rete desiderato (Calico con instradamento BGP o incapsulamento IP-in-IP/VXLAN, Cilium con dataplane eBPF, Flannel), gestendone i parametri topologici fin dal primo bootstrap.

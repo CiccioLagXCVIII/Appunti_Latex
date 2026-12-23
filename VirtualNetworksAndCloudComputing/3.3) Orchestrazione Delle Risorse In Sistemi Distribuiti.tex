@@ -1,4 +1,4 @@
-﻿% AA Classe Del Documento
+% AA Classe Del Documento
 \documentclass[11pt, a4paper]{article}
 
 % AA Tipografia E Lingua
@@ -205,6 +205,7 @@
 \usepackage{pifont}
 
 % AA Riferimenti, Link Ipertestuali E Segnalibri
+\usepackage{xurl}
 \usepackage[unicode]{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -223,6 +224,8 @@
 \date{\today}
 
 \author{Francesco Lo Verde}
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \maketitle
 
@@ -264,7 +267,6 @@ Con i container, il packaging del software si standardizza: l'applicazione inclu
 
 Tuttavia, pur eliminando l'overhead di virtualizzazione dell'hardware, la containerizzazione sposta la complessità operativa sulla gestione del cluster di orchestrazione (ad esempio Kubernetes), richiedendo la configurazione manuale di controllori di replica, ingress controller, politiche di autoscaling orizzontale e allocazione statica di quote di risorse.
 
----
 
 \subsection{Il Paradigma Serverless: Definizione E Motivazioni Ingegneristiche}
 
@@ -323,16 +325,16 @@ Un'architettura serverless pura aderisce a un modello computazionale reattivo go
 \subsection{Analisi Dettagliata Dei Sette Postulati}
 
 \subsubsection{1. Functions As The Building Blocks}
-All'interno di un'architettura serverless, l'unità atomica di sviluppo, impacchettamento, deployment e scalabilità non è più l'intero server né un microservizio multi-funzionale, bensì la **singola funzione software**. Ciascuna funzione assolve a un compito applicativo univoco, delimitato e ben definito. L'esecuzione e la scalabilità di ogni funzione avvengono in modo totalmente isolato e disaccoppiato rispetto alle altre funzioni che compongono il sistema globale.
+All'interno di un'architettura serverless, l'unità atomica di sviluppo, impacchettamento, deployment e scalabilità non è più l'intero server né un microservizio multi-funzionale, bensì la \textbf{singola funzione software}. Ciascuna funzione assolve a un compito applicativo univoco, delimitato e ben definito. L'esecuzione e la scalabilità di ogni funzione avvengono in modo totalmente isolato e disaccoppiato rispetto alle altre funzioni che compongono il sistema globale.
 
 \subsubsection{2. No Servers, VMs, Or Containers}
 Dal punto di vista dell'utilizzatore del sistema, i concetti di server fisico, virtual machine, sistema operativo guest o configurazione del motore di container non devono emergere. Tutte le astrazioni di calcolo necessarie per ospitare, isolare ed eseguire le funzioni sono completamente gestite e operate dall'infrastruttura sottostante. L'utente non deve possedere alcuna consapevolezza o controllo sulla topologia dei nodi fisici o virtuali che erogano la potenza di calcolo.
 
 \subsubsection{3. No Storage (Ephemeral Workloads)}
-I carichi di lavoro serverless devono essere progettati come elaborazioni puramente **effimere** (\emph{ephemeral}). Ciascuna invocazione della funzione viene eseguita all'interno di un ambiente di esecuzione vergine e transitorio, privo di stato residuo derivante dalle elaborazioni precedenti. Qualsiasi file system locale temporaneo accessibile dalla funzione (ad esempio il mount in-memory `/tmp`) viene distrutto e riciclato alla chiusura del ciclo di vita dell'istanza. Qualora la logica di business richieda la conservazione, la persistenza o la condivisione di dati tra chiamate successive, l'applicazione deve interagire esplicitamente con servizi di archiviazione esterni disaccoppiati, tipicamente erogati secondo il modello \textbf{Database as a Service} (DBaaS) o \emph{Object Storage}.
+I carichi di lavoro serverless devono essere progettati come elaborazioni puramente \textbf{effimere} (\emph{ephemeral}). Ciascuna invocazione della funzione viene eseguita all'interno di un ambiente di esecuzione vergine e transitorio, privo di stato residuo derivante dalle elaborazioni precedenti. Qualsiasi file system locale temporaneo accessibile dalla funzione (ad esempio il mount in-memory \texttt{/tmp}) viene distrutto e riciclato alla chiusura del ciclo di vita dell'istanza. Qualora la logica di business richieda la conservazione, la persistenza o la condivisione di dati tra chiamate successive, l'applicazione deve interagire esplicitamente con servizi di archiviazione esterni disaccoppiati, tipicamente erogati secondo il modello \textbf{Database as a Service} (DBaaS) o \emph{Object Storage}.
 
 \subsubsection{4. Implicitly Fault-Tolerant Functions}
-Sia l'infrastruttura di gestione del framework serverless, sia le funzioni applicative distribuite devono essere nativamente **tolleranti ai guasti** (\emph{fault-tolerant}). Qualora un container esecutore o il nodo host sottostante subiscano un crash hardware o un'interruzione di connettività, la piattaforma deve rilevare l'anomalia in modo trasparente, riavviando l'esecuzione della funzione su un nodo integro o re-instradando la richiesta senza richiedere l'intervento dell'operatore o degradare l'affidabilità globale del servizio.
+Sia l'infrastruttura di gestione del framework serverless, sia le funzioni applicative distribuite devono essere nativamente \textbf{tolleranti ai guasti} (\emph{fault-tolerant}). Qualora un container esecutore o il nodo host sottostante subiscano un crash hardware o un'interruzione di connettività, la piattaforma deve rilevare l'anomalia in modo trasparente, riavviando l'esecuzione della funzione su un nodo integro o re-instradando la richiesta senza richiedere l'intervento dell'operatore o degradare l'affidabilità globale del servizio.
 
 \subsubsection{5. Scalability With The Request}
 L'infrastruttura di calcolo e le risorse di instradamento di rete devono garantire un accoppiamento dinamico e immediato tra la frequenza delle richieste in arrivo e le capacità computazionali allocate. Non è tollerabile che una piattaforma serverless fallisca la gestione del carico o rifiuti connessioni a causa dell'incremento repentino del volume di traffico (\emph{traffic spike}); il provisioning orizzontale di nuovi esecutori deve avvenire in modo elastico e reattivo.
@@ -375,11 +377,10 @@ Le proprietà di elasticità istantanea, costo proporzionale all'uso e natura \e
 }
 \end{figure}
 
----
 
 \subsection{Confronto Su Caso Studio: E-Commerce Monolitico, Microservizi E Serverless}
 
-Consideriamo la progettazione del backend di una piattaforma e-commerce, scomposta logicamente in quattro componenti: **Frontend**, **Backend applicativo**, **Database** e modulo di **Autenticazione/Sicurezza**.
+Consideriamo la progettazione del backend di una piattaforma e-commerce, scomposta logicamente in quattro componenti: \textbf{Frontend}, \textbf{Backend applicativo}, \textbf{Database} e modulo di \textbf{Autenticazione/Sicurezza}.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "Serverless Computing and OpenFaas.pdf"] Architettura di un sistema e-commerce basato su approccio a microservizi classici orchestrati su Kubernetes — Slide 9 / Pagina 9 del PDF
 
@@ -387,7 +388,7 @@ Consideriamo la progettazione del backend di una piattaforma e-commerce, scompos
 Nell'approccio a microservizi classico:
 \begin{itemize}[noitemsep]
     \item I componenti funzionali (frontend, autenticazione, logica di carrello, catalogo) sono isolati e confezionati come container Docker separati.
-    \item L'infrastruttura è governata da un orchestratore come **Kubernetes**, che gestisce il ciclo di vita dei Pod su un pool di nodi computazionali (VM o server bare-metal).
+    \item L'infrastruttura è governata da un orchestratore come \textbf{Kubernetes}, che gestisce il ciclo di vita dei Pod su un pool di nodi computazionali (VM o server bare-metal).
     \item Benché i componenti possano scalare indipendentemente aumentando il numero di repliche dei Pod, i server sottostanti devono rimanere costantemente accesi e presidiati dai team di Operations (\emph{DevOps/SRE}), comportando un costo infrastrutturale fisso anche a traffico nullo.
 \end{itemize}
 
@@ -397,12 +398,11 @@ Nell'approccio a microservizi classico:
 Nella riprogettazione interamente serverless:
 \begin{itemize}[noitemsep]
     \item La logica di backend dinamica viene polverizzata in singole funzioni scritte per piattaforme FaaS (come AWS Lambda, Google Cloud Functions o cluster OpenFaaS on-premises).
-    \item La componente Frontend statica (HTML, file JavaScript compilati, bundle CSS, asset grafici) non risiede su un web server Nginx o Apache permanentemente allocato, ma viene servita a basso costo tramite servizi di **Object Storage** (quali AWS S3 o Google Cloud Storage), integrati eventualmente con una rete CDN (\emph{Content Delivery Network}).
+    \item La componente Frontend statica (HTML, file JavaScript compilati, bundle CSS, asset grafici) non risiede su un web server Nginx o Apache permanentemente allocato, ma viene servita a basso costo tramite servizi di \textbf{Object Storage} (quali AWS S3 o Google Cloud Storage), integrati eventualmente con una rete CDN (\emph{Content Delivery Network}).
     \item Il modulo Database viene affidato a istanze scalabili e gestite dal fornitore (\emph{managed DB}).
     \item Con questo disaccoppiamento, l'intera applicazione garantisce robustezza, alta disponibilità e autogestione elastica senza richiedere l'allocazione statica di server host.
 \end{itemize}
 
----
 
 \subsection{Matrice Comparativa: Microservizi Vs Funzioni (FaaS)}
 
@@ -436,21 +436,20 @@ Sebbene sia i microservizi che le funzioni serverless possano sfruttare containe
 
 \section{Function As A Service (FaaS): Tassonomia Cloud E Modello Operativo}
 
-La tecnologia **Function as a Service (FaaS)** rappresenta l'implementazione computazionale più diffusa, pragmatica e rilevante all'interno del più ampio ecosistema serverless.
+La tecnologia \textbf{Function as a Service (FaaS)} rappresenta l'implementazione computazionale più diffusa, pragmatica e rilevante all'interno del più ampio ecosistema serverless.
 
 \subsection{Definizione E Modello Di Addebito}
 
-In una piattaforma FaaS, l'unità architetturale di rilascio, esecuzione e scalabilità coincide rigorosamente con la **funzione software**. Tali funzioni non si differenziano strutturalmente dalle funzioni canoniche definite nei linguaggi di programmazione standard: esse accettano argomenti formali in ingresso (spesso incapsulati in contesti di eventi o richieste HTTP) e restituiscono valori strutturati in uscita.
+In una piattaforma FaaS, l'unità architetturale di rilascio, esecuzione e scalabilità coincide rigorosamente con la \textbf{funzione software}. Tali funzioni non si differenziano strutturalmente dalle funzioni canoniche definite nei linguaggi di programmazione standard: esse accettano argomenti formali in ingresso (spesso incapsulati in contesti di eventi o richieste HTTP) e restituiscono valori strutturati in uscita.
 
-La discontinuità rispetto al cloud convenzionale risiede nel **modello di allocazione ed economico**:
+La discontinuità rispetto al cloud convenzionale risiede nel \textbf{modello di allocazione ed economico}:
 \begin{itemize}[noitemsep]
     \item Nel cloud computing tradizionale (IaaS/PaaS standard), l'utente provvede al noleggio di capacità (CPU, memoria, storage) su base oraria o mensile continua, a prescindere dal fatto che il software stia effettivamente elaborando traffico o sia inattivo.
-    \item Nel modello FaaS, il cliente viene addebitato **esclusivamente per la frazione temporale in cui la logica del codice è effettivamente in esecuzione** (spesso contabilizzata a scatti di centinaia o decine di millisecondi). All'arrivo dell'evento, la piattaforma istanzia la funzione, ne computa il risultato e spegne o congela l'ambiente esecutivo.
+    \item Nel modello FaaS, il cliente viene addebitato \textbf{esclusivamente per la frazione temporale in cui la logica del codice è effettivamente in esecuzione} (spesso contabilizzata a scatti di centinaia o decine di millisecondi). All'arrivo dell'evento, la piattaforma istanzia la funzione, ne computa il risultato e spegne o congela l'ambiente esecutivo.
 \end{itemize}
 
 \paragraph{Cenni storici:} La prima piattaforma FaaS disponibile al pubblico fu introdotta nel 2014 da \texttt{hook.io}, un progetto open-source concepito per ospitare webhooks e microservizi reattivi. Successivamente, i maggiori Cloud Service Provider hanno rilasciato le proprie soluzioni commerciali: Amazon Web Services con \textbf{AWS Lambda} (fine 2014), seguita da Google (\textbf{Google Cloud Functions}), Microsoft (\textbf{Azure Functions}), IBM (\textbf{IBM Cloud Functions}, basata su Apache OpenWhisk) e Oracle.
 
----
 
 \subsection{Tassonomia Delle Responsabilità Nel Cloud: IaaS, PaaS, SaaS E FaaS}
 
@@ -474,7 +473,6 @@ Per posizionare con chiarezza il FaaS all'interno della gerarchia delle tecnolog
 \label{tab:cloud_models}
 \end{table}
 
----
 
 \subsection{Le Quattro Proprietà Distintive Di Una Piattaforma FaaS}
 
@@ -495,13 +493,12 @@ Ogni sistema FaaS deve implementare nativamente quattro proprietà architettural
     \item \textbf{Managed (Amministrazione infrastrutturale integrata)}: L'utente FaaS non gestisce macchine, cluster o bilanciatori di carico. Il provisioning e la configurazione dei server sono presi in carico direttamente dal software di controllo della piattaforma.
 \end{enumerate}
 
-Le suddette proprietà accomunano sia i servizi gestiti proprietari dei cloud provider pubblici (AWS Lambda, Azure Functions, GCP Functions), sia i framework open-source e on-premises distribuibili internamente nei propri datacenter, tra cui spiccano **OpenFaaS**, **Apache OpenWhisk** e **Kubeless**.
+Le suddette proprietà accomunano sia i servizi gestiti proprietari dei cloud provider pubblici (AWS Lambda, Azure Functions, GCP Functions), sia i framework open-source e on-premises distribuibili internamente nei propri datacenter, tra cui spiccano \textbf{OpenFaaS}, \textbf{Apache OpenWhisk} e \textbf{Kubeless}.
 
----
 
 \subsection{La Convergenza Tra Kubernetes E Serverless}
 
-Nati nello stesso periodo storico (attorno al 2014), **Kubernetes** e il paradigma **Serverless** hanno inizialmente seguito percorsi paralleli. Con il tempo, Kubernetes si è affermato come il sistema di orchestrazione e gestione dei container di fatto standard nell'industria per carichi sia stateless (frontend, API server) che stateful (database, broker di messaggistica).
+Nati nello stesso periodo storico (attorno al 2014), \textbf{Kubernetes} e il paradigma \textbf{Serverless} hanno inizialmente seguito percorsi paralleli. Con il tempo, Kubernetes si è affermato come il sistema di orchestrazione e gestione dei container di fatto standard nell'industria per carichi sia stateless (frontend, API server) che stateful (database, broker di messaggistica).
 
 Lungi dall'essere in contrapposizione, le due tecnologie presentano una profonda sinergia architetturale:
 \begin{itemize}
@@ -518,11 +515,10 @@ Lungi dall'essere in contrapposizione, le due tecnologie presentano una profonda
 
 \section{OpenFaaS: Architettura, Standard OCI E Componenti Fondamentali}
 
-\textbf{OpenFaaS} (\emph{Functions as a Service}) è un framework open-source (con estensioni enterprise) scritto in linguaggio **Go**, progettato per costruire, distribuire ed eseguire funzioni serverless basate sull'impiego di container standard.
+\textbf{OpenFaaS} (\emph{Functions as a Service}) è un framework open-source (con estensioni enterprise) scritto in linguaggio \textbf{Go}, progettato per costruire, distribuire ed eseguire funzioni serverless basate sull'impiego di container standard.
 
-Inizialmente concepito nel 2016 per integrarsi strettamente con **Docker Swarm** (lo strumento nativo di clustering e orchestrazione di Docker), l'ecosistema di OpenFaaS è stato successivamente riprogettato per supportare ed eleggere **Kubernetes** come proprio motore di orchestrazione di riferimento. OpenFaaS include un'interfaccia web nativa denominata **OpenFaaS Portal** (per monitorare, testare e invocare le funzioni da browser) e una potente interfaccia da riga di comando denominata \textbf{\texttt{faas-cli}}.
+Inizialmente concepito nel 2016 per integrarsi strettamente con \textbf{Docker Swarm} (lo strumento nativo di clustering e orchestrazione di Docker), l'ecosistema di OpenFaaS è stato successivamente riprogettato per supportare ed eleggere \textbf{Kubernetes} come proprio motore di orchestrazione di riferimento. OpenFaaS include un'interfaccia web nativa denominata \textbf{OpenFaaS Portal} (per monitorare, testare e invocare le funzioni da browser) e una potente interfaccia da riga di comando denominata \textbf{\texttt{faas-cli}}.
 
----
 
 \subsection{Il Ruolo Degli Standard OCI (Open Container Initiative)}
 
@@ -535,9 +531,8 @@ L'OCI definisce tre specifiche cardine per garantire l'interoperabilità tra mot
     \item \textbf{Distribution Specification (\texttt{distribution-spec})}: Standardizza il protocollo di rete HTTP/API per il push, il pull e l'indicizzazione delle immagini tra i registri remoti (\emph{container registries}) e i nodi di calcolo.
 \end{enumerate}
 
-Grazie a questo ecosistema, in OpenFaaS **qualsiasi linguaggio di programmazione** può essere impiegato per definire una funzione: è sufficiente che il codice sia incapsulabile in un'immagine conforme agli standard OCI.
+Grazie a questo ecosistema, in OpenFaaS \textbf{qualsiasi linguaggio di programmazione} può essere impiegato per definire una funzione: è sufficiente che il codice sia incapsulabile in un'immagine conforme agli standard OCI.
 
----
 
 \subsection{Edizioni E Modelli Di Distribuzione Di OpenFaaS}
 
@@ -549,10 +544,9 @@ OpenFaaS è distribuito secondo diverse varianti licenziative e operative:
         \item \emph{OpenFaaS for Enterprises}: Dedicata a grandi organizzazioni o fornitori SaaS che richiedono funzionalità avanzate (multi-tenancy, supporto ad Active Directory/SSO, rate limiting distribuito, scalabilità avanzata).
     \end{itemize}
     \item \textbf{Community Edition (CE)}: Versione gratuita orientata a scopi didattici e sviluppo personale su Kubernetes, soggetta a un limite di prova di 60 giorni per utilizzi di tipo commerciale.
-    \item \textbf{\texttt{faasd}}: Variante leggera, completamente open-source, pensata per operare su una singola istanza virtuale o bare-metal (anche con risorse hardware limitate come un Raspberry Pi), **senza l'onere o la complessità di dover gestire un cluster Kubernetes o Docker Swarm**. Utilizza direttamente \texttt{containerd} e CNI (\emph{Container Network Interface}) per l'esecuzione dei container.
+    \item \textbf{\texttt{faasd}}: Variante leggera, completamente open-source, pensata per operare su una singola istanza virtuale o bare-metal (anche con risorse hardware limitate come un Raspberry Pi), \textbf{senza l'onere o la complessità di dover gestire un cluster Kubernetes o Docker Swarm}. Utilizza direttamente \texttt{containerd} e CNI (\emph{Container Network Interface}) per l'esecuzione dei container.
 \end{itemize}
 
----
 
 \subsection{Anatomia Dei Componenti Principali Di OpenFaaS}
 
@@ -694,7 +688,7 @@ L'architettura interna di OpenFaaS si articola su tre componenti fondamentali co
 \end{figure}
 
 \subsubsection{1. OpenFaaS API Gateway}
-L'**API Gateway** rappresenta la porta d'ingresso esclusiva di tutto il framework OpenFaaS verso il mondo esterno. Le sue mansioni ingegneristiche includono:
+L'\textbf{API Gateway} rappresenta la porta d'ingresso esclusiva di tutto il framework OpenFaaS verso il mondo esterno. Le sue mansioni ingegneristiche includono:
 \begin{itemize}[noitemsep]
     \item Esposizione delle rotte HTTP/REST per consentire l'interazione con l'utente (tramite web portal, chiamate REST o comandi CLI).
     \item Gestione del ciclo di vita CRUD delle funzioni: creazione, aggiornamento, rimozione delle definizioni.
@@ -704,16 +698,16 @@ L'**API Gateway** rappresenta la porta d'ingresso esclusiva di tutto il framewor
 \end{itemize}
 
 \subsubsection{2. Prometheus Integrato}
-Il sistema open-source di monitoraggio basato su serie temporali **Prometheus** è pre-integrato e rilasciato all'interno dei manifest o del chart Helm di OpenFaaS. Il server Prometheus effettua lo \emph{scraping} periodico delle metriche esposte dall'API Gateway in formato standard. Tali metriche non assolvono solo a scopi di osservabilità visuale per l'utente, ma costituiscono la base analitica su cui l'autoscaler prende decisioni di scaling orizzontale o di \emph{scale-to-zero}.
+Il sistema open-source di monitoraggio basato su serie temporali \textbf{Prometheus} è pre-integrato e rilasciato all'interno dei manifest o del chart Helm di OpenFaaS. Il server Prometheus effettua lo \emph{scraping} periodico delle metriche esposte dall'API Gateway in formato standard. Tali metriche non assolvono solo a scopi di osservabilità visuale per l'utente, ma costituiscono la base analitica su cui l'autoscaler prende decisioni di scaling orizzontale o di \emph{scale-to-zero}.
 
 \subsubsection{3. Function Watchdog (Il Micro-Server Di Adattamento)}
-Il **Function Watchdog** è una delle invenzioni architetturali più distintive di OpenFaaS. Si tratta di un server web estremamente compatto e performante, compilato staticamente in **Golang**, incorporato all'interno di ciascuna immagine container di funzione, posizionato logicamente tra l'API Gateway e la logica scritta dallo sviluppatore.
+Il \textbf{Function Watchdog} è una delle invenzioni architetturali più distintive di OpenFaaS. Si tratta di un server web estremamente compatto e performante, compilato staticamente in \textbf{Golang}, incorporato all'interno di ciascuna immagine container di funzione, posizionato logicamente tra l'API Gateway e la logica scritta dallo sviluppatore.
 
 Il suo principio di funzionamento si basa sull'astrazione degli stream di I/O dello standard POSIX:
 \begin{itemize}[noitemsep]
     \item Il Watchdog apre una porta TCP ed attende le richieste HTTP in ingresso inoltrate dal Gateway.
-    \item Alla ricezione della richiesta, il Watchdog effettua il \emph{marshalling} del payload HTTP e lo inoltra al processo applicativo dell'utente attraverso il canale di **standard input (\texttt{stdin})**.
-    \item Il processo utente elabora i dati ricevuti da standard input e scrive il risultato finale sul canale di **standard output (\texttt{stdout})**.
+    \item Alla ricezione della richiesta, il Watchdog effettua il \emph{marshalling} del payload HTTP e lo inoltra al processo applicativo dell'utente attraverso il canale di \textbf{standard input (\texttt{stdin})}.
+    \item Il processo utente elabora i dati ricevuti da standard input e scrive il risultato finale sul canale di \textbf{standard output (\texttt{stdout})}.
     \item Il Watchdog intercetta i dati emessi su \texttt{stdout}, serializza la risposta in formato HTTP conforme (aggiungendo opportuni header e codici di stato HTTP) e la trasmette al Gateway, che la recapita infine al client chiamante.
 \end{itemize}
 Questo modello consente di rendere serverless qualsiasi binario, eseguibile o script bash senza dover incorporare server HTTP complessi all'interno del codice utente. Nelle versioni avanzate (come il modello \emph{Classic Watchdog} e il moderno \emph{of-watchdog}), il Watchdog supporta anche l'invocazione mediante socket HTTP locali in-memory, eliminando l'overhead di fork del processo ad ogni chiamata.
@@ -731,17 +725,16 @@ La comprensione dell'architettura logica di OpenFaaS richiede la formalizzazione
 Come esposto nello schema architetturale:
 \begin{itemize}
     \item L'\textbf{OpenFaaS Gateway} non esegue direttamente i container applicativi: esso agisce come un router intelligente e gestore di API.
-    \item L'interfaccia con l'infrastruttura reale è delegata al componente **FaaS Provider** (ad esempio `faas-netes` nel caso di Kubernetes). Il FaaS Provider costituisce il ponte di traduzione: riceve istruzioni ad alto livello dal Gateway ed effettua le corrispondenti chiamate alle API dell'orchestratore per creare i Pod, istanziare i Service interni, gestire i controllori di replica e monitorarne lo stato vitale.
+    \item L'interfaccia con l'infrastruttura reale è delegata al componente \textbf{FaaS Provider} (ad esempio \texttt{faas-netes} nel caso di Kubernetes). Il FaaS Provider costituisce il ponte di traduzione: riceve istruzioni ad alto livello dal Gateway ed effettua le corrispondenti chiamate alle API dell'orchestratore per creare i Pod, istanziare i Service interni, gestire i controllori di replica e monitorarne lo stato vitale.
 \end{itemize}
 
 Ogni funzione registrata all'interno della piattaforma è rigorosamente definita da una terna fondamentale di metadati:
 \begin{enumerate}[noitemsep]
-    \item \textbf{\texttt{name}}: Identificativo univoco della funzione all'interno del cluster (ad esempio `startConversation` o `resizeImage`).
-    \item \textbf{\texttt{image}}: Il tag identificativo dell'immagine OCI/Docker (inclusivo di repository e versione, ad es. `registry.local:5000/myfunc:0.1`) reperibile all'interno di un registro container.
-    \item \textbf{\texttt{fprocess}}: Il comando specifico o binario eseguibile che deve essere lanciato all'interno del container dal Function Watchdog (ad esempio `node index.js`, `python3 handler.py` o `./mybinary`).
+    \item \textbf{\texttt{name}}: Identificativo univoco della funzione all'interno del cluster (ad esempio \texttt{startConversation} o \texttt{resizeImage}).
+    \item \textbf{\texttt{image}}: Il tag identificativo dell'immagine OCI/Docker (inclusivo di repository e versione, ad es. \texttt{registry.local:5000/myfunc:0.1}) reperibile all'interno di un registro container.
+    \item \textbf{\texttt{fprocess}}: Il comando specifico o binario eseguibile che deve essere lanciato all'interno del container dal Function Watchdog (ad esempio \texttt{node index.js}, \texttt{python3 handler.py} o \texttt{./mybinary}).
 \end{enumerate}
 
----
 
 \subsection{La Toolchain Di Sviluppo: Il Ciclo Di Vita Con \texttt{faas-cli}}
 
@@ -766,15 +759,15 @@ curl -X POST http://gateway.openfaas.local:8080/function/my-function -d "Hello O
 
 \subsubsection{Dinamica Interna Del Processo Di Esecuzione}
 \begin{enumerate}
-    \item Lo sviluppatore scrive la logica della funzione e le eventuali librerie dipendenti (ad esempio `requirements.txt` per Python o `package.json` per Node.js).
-    \item Con `faas-cli build`, il motore Docker/OCI locale compila l'immagine incorporando il runtime specificato, il Function Watchdog e il codice della funzione, impostando la variabile d'ambiente dell'handler `fprocess`.
-    \item Con `faas-cli push`, l'immagine binaria viene caricata su un **Container Registry** accessibile a tutti i nodi di calcolo dell'infrastruttura.
-    \item Tramite `faas-cli deploy`, una richiesta di configurazione viene inviata all'endpoint `/system/functions` dell'API Gateway.
-    \item Il Gateway trasmette la direttiva al **FaaS Provider**, il quale ordina al cluster Kubernetes di predisporre la definizione del deployment, effettuando il \emph{pull} dell'immagine dal registry.
+    \item Lo sviluppatore scrive la logica della funzione e le eventuali librerie dipendenti (ad esempio \texttt{requirements.txt} per Python o \texttt{package.json} per Node.js).
+    \item Con \texttt{faas-cli build}, il motore Docker/OCI locale compila l'immagine incorporando il runtime specificato, il Function Watchdog e il codice della funzione, impostando la variabile d'ambiente dell'handler \texttt{fprocess}.
+    \item Con \texttt{faas-cli push}, l'immagine binaria viene caricata su un \textbf{Container Registry} accessibile a tutti i nodi di calcolo dell'infrastruttura.
+    \item Tramite \texttt{faas-cli deploy}, una richiesta di configurazione viene inviata all'endpoint \texttt{/system/functions} dell'API Gateway.
+    \item Il Gateway trasmette la direttiva al \textbf{FaaS Provider}, il quale ordina al cluster Kubernetes di predisporre la definizione del deployment, effettuando il \emph{pull} dell'immagine dal registry.
     \item All'arrivo di una successiva richiesta HTTP destinata alla funzione, il Gateway intercetta l'evento, provvede (se la funzione è scalata a zero) ad avviare tempestivamente il container tramite il provider, e vi instrada il traffico.
 \end{enumerate}
 
-\paragraph{Estendibilità Del Backend:} È possibile implementare FaaS Provider personalizzati per qualsiasi sistema proprietario o ambiente di calcolo eterogeneo (bare-metal, hypervisor proprietari o sistemi embedded). OpenFaaS mette a disposizione un apposito **Golang SDK** che, integrato all'interno del proprio progetto software, permette di esporre un provider compatibile al 100\% con l'API Gateway standard.
+\paragraph{Estendibilità Del Backend:} È possibile implementare FaaS Provider personalizzati per qualsiasi sistema proprietario o ambiente di calcolo eterogeneo (bare-metal, hypervisor proprietari o sistemi embedded). OpenFaaS mette a disposizione un apposito \textbf{Golang SDK} che, integrato all'interno del proprio progetto software, permette di esporre un provider compatibile al 100\% con l'API Gateway standard.
 
 \newpage
 
@@ -850,10 +843,9 @@ Come sintetizzato nel diagramma:
 La presenza del server Prometheus integrato assolve a due precisi scopi operativi:
 \begin{enumerate}[noitemsep]
     \item \textbf{Alimentazione dei meccanismi di autoscaling e Scale-to-Zero}: I tassi di invocazione HTTP al secondo ($req/s$) e le metriche di inattività raccolte da Prometheus sono interrogati costantemente dal motore di scaling e dall'\textbf{Horizontal Pod Autoscaler (HPA)} di Kubernetes per calcolare il numero ottimale di repliche Pod da mantenere, azzerando le istanze qualora non si registrino chiamate per un intervallo temporale configurabile.
-    \item \textbf{Osservabilità E Visualizzazione Tramite Dashboard Grafana}: Prometheus esporta le metriche verso dashboard interattive **Grafana** (offerte ai clienti OpenFaaS Standard/Enterprise), garantendo al personale operativo la visibilità real-time su errori 4xx/5xx, saturazione di memoria e tempi di risposta al 95-esimo e 99-esimo percentile.
+    \item \textbf{Osservabilità E Visualizzazione Tramite Dashboard Grafana}: Prometheus esporta le metriche verso dashboard interattive \textbf{Grafana} (offerte ai clienti OpenFaaS Standard/Enterprise), garantendo al personale operativo la visibilità real-time su errori 4xx/5xx, saturazione di memoria e tempi di risposta al 95-esimo e 99-esimo percentile.
 \end{enumerate}
 
----
 
 \subsection{Modelli Di Invocazione: Sincrono Vs Asincrono Con NATS JetStream}
 
@@ -890,19 +882,19 @@ Le funzioni distribuite su OpenFaaS supportano due modelli di invocazione distin
 \subsubsection{Invocazione Sincrona (\emph{Synchronous Invocation})}
 Nell'invocazione sincrona convenzionale:
 \begin{itemize}[noitemsep]
-    \item Il client chiama l'endpoint `/function/<nome-funzione>` dell'API Gateway mantenendo aperta la connessione TCP.
+    \item Il client chiama l'endpoint \texttt{/function/<nome-funzione>} dell'API Gateway mantenendo aperta la connessione TCP.
     \item Il Gateway trasmette direttamente la chiamata all'istanza della funzione tramite il Watchdog.
     \item Il client rimane bloccato in attesa (\emph{blocking I/O}) finché il codice della funzione non ha completato l'elaborazione e il risultato non viene retrocesso lungo lo stack HTTP.
     \item Questo modello è adatto unicamente per operazioni a latenza ridotta (inferiori a pochi secondi), ma soffre di gravi limitazioni in presenza di job lunghi a causa di timeout di rete HTTP e saturazione del pool di thread del client chiamante.
 \end{itemize}
 
 \subsubsection{Invocazione Asincrona Mediante Accodamento (\emph{Queued Asynchronous Invocation})}
-Per superare i limiti delle elaborazioni prolungate, l'esecuzione di batch o la gestione di carichi di traffico impulsivi, OpenFaaS integra nativamente un'infrastruttura di accodamento basata sul broker di messaggistica **NATS JetStream** (\emph{JetStream for OpenFaaS}):
+Per superare i limiti delle elaborazioni prolungate, l'esecuzione di batch o la gestione di carichi di traffico impulsivi, OpenFaaS integra nativamente un'infrastruttura di accodamento basata sul broker di messaggistica \textbf{NATS JetStream} (\emph{JetStream for OpenFaaS}):
 \begin{enumerate}
-    \item **Inoltro della richiesta asincrona**: Il client indirizza la chiamata HTTP verso il percorso `/async-function/<nome-funzione>`.
-    \item **Ricezione e conferma istantanea**: L'API Gateway agisce come un **Producer**: intercetta la richiesta HTTP, ne serializza l'intero payload (inclusi header, query param e body) all'interno di un messaggio inoltrato su un topic dedicato di NATS JetStream, e risponde immediatamente al client con un codice di stato **HTTP 202 Accepted**.
-    \item **Disaccoppiamento della transazione**: Il client non rimane bloccato in attesa: la transazione HTTP tra client e funzione viene formalmente disaccoppiata nel tempo e nello spazio. Il chiamante può liberare le proprie risorse ed eventualmente sottoscrivere canali di notifica \emph{out-of-band} (es. webhook di ritorno) per recepire l'esito finale.
-    \item **Consumo controllato tramite Queue-Worker**: Un componente dedicato, denominato **Queue-Worker**, opera come **Subscriber** nei confronti di NATS JetStream. Il Queue-Worker estrae i messaggi dalla coda in base alla capacità computazionale residua del cluster, deserializza la richiesta HTTP originale e invoca direttamente la funzione associata.
+    \item \textbf{Inoltro della richiesta asincrona}: Il client indirizza la chiamata HTTP verso il percorso \texttt{/async-function/<nome-funzione>}.
+    \item \textbf{Ricezione e conferma istantanea}: L'API Gateway agisce come un \textbf{Producer}: intercetta la richiesta HTTP, ne serializza l'intero payload (inclusi header, query param e body) all'interno di un messaggio inoltrato su un topic dedicato di NATS JetStream, e risponde immediatamente al client con un codice di stato \textbf{HTTP 202 Accepted}.
+    \item \textbf{Disaccoppiamento della transazione}: Il client non rimane bloccato in attesa: la transazione HTTP tra client e funzione viene formalmente disaccoppiata nel tempo e nello spazio. Il chiamante può liberare le proprie risorse ed eventualmente sottoscrivere canali di notifica \emph{out-of-band} (es. webhook di ritorno) per recepire l'esito finale.
+    \item \textbf{Consumo controllato tramite Queue-Worker}: Un componente dedicato, denominato \textbf{Queue-Worker}, opera come \textbf{Subscriber} nei confronti di NATS JetStream. Il Queue-Worker estrae i messaggi dalla coda in base alla capacità computazionale residua del cluster, deserializza la richiesta HTTP originale e invoca direttamente la funzione associata.
 \end{enumerate}
 
 Questo meccanismo di accodamento protegge l'infrastruttura di calcolo sottostante da condizioni di saturazione improvvisa (\emph{traffic spikes}), garantendo che le richieste vengano memorizzate in modo duraturo all'interno del broker e smaltite ordinatamente al ritmo massimo consentito dai limiti di scalabilità del cluster.
@@ -1143,7 +1135,10 @@ Nel modello del Classic Watchdog, il binario compilato costituisce l'\texttt{ENT
 
 La sequenza esecutiva nel modello a forking segue una transizione di stato rigida:
 \[
-\text{Ricezione Evento} \;\longrightarrow\; \text{Fork Processo Figlio} \;\longrightarrow\; \text{Passaggio Payload (stdin)} \;\longrightarrow\; \text{Attesa Terminazione} \;\longrightarrow\; \text{Teardown Figlio}
+\begin{gathered}
+\text{Ricezione Evento} \;\longrightarrow\; \text{Fork Processo Figlio} \;\longrightarrow\; \text{Passaggio Payload (stdin)} \\
+\;\longrightarrow\; \text{Attesa Terminazione} \;\longrightarrow\; \text{Teardown Figlio}
+\end{gathered}
 \]
 
 Il processo padre e il processo figlio condividono una convenzione sullo stato di terminazione (\emph{exit status}). Un valore di uscita pari a zero (\texttt{exit code 0}) segnala che l'esecuzione si è conclusa regolarmente senza errori non gestiti. Qualora il processo termini con un valore diverso da zero o venga abbattuto da un segnale di sistema (\emph{signal termination}, es. \texttt{SIGSEGV} o \texttt{SIGKILL}), il Watchdog rileva tale anomalia e traduce il fallimento in un opportuno codice di errore HTTP (es. \texttt{500 Internal Server Error}).
@@ -1295,7 +1290,7 @@ L'ecosistema OpenFaaS mette a disposizione connettori modulari per i principali 
 \end{itemize}
 
 \subsection{Approfondimento: Integrazione Con Apache Kafka E Il connector-sdk}
-Per comprendere nel dettaglio il meccanismo di instradamento degli eventi, è opportuno analizzare l'interazione con un cluster **Apache Kafka**.
+Per comprendere nel dettaglio il meccanismo di instradamento degli eventi, è opportuno analizzare l'interazione con un cluster \textbf{Apache Kafka}.
 
 \subsubsection{Richiamo Dei Concetti Fondamentali Di Apache Kafka}
 Kafka è una piattaforma di streaming distribuito basata sul paradigma log ad alte prestazioni:
@@ -1311,7 +1306,7 @@ Kafka è una piattaforma di streaming distribuito basata sul paradigma log ad al
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "OpenFaaS_watchdog_connectors_autoscaling.pdf"] Architettura di dettaglio del Kafka Connector e OpenFaaS: query a /system/functions, costruzione della Function Map e invocazione di /function/email-welcome tramite Gateway — Slide 12 / Pagina 12 del PDF
 
 \subsubsection{Dinamica Di Risoluzione Dei Topic E connector-sdk}
-Il connettore di Kafka viene realizzato sfruttando il **connector-sdk**, una libreria sviluppata in linguaggio Go che incapsula e astrae la complessità dell'interazione con OpenFaaS:
+Il connettore di Kafka viene realizzato sfruttando il \textbf{connector-sdk}, una libreria sviluppata in linguaggio Go che incapsula e astrae la complessità dell'interazione con OpenFaaS:
 \begin{enumerate}
     \item All'avvio e a intervalli periodici prefissati, il connettore interroga l'endpoint di sistema del Gateway:
     \begin{lstlisting}[language=bash]
@@ -1449,7 +1444,7 @@ Tuttavia, poiché è impostato un limite minimo di funzionamento (\texttt{com.op
     N_{\text{actual}} = \max(N_{\text{desired}}, N_{\text{min}}) = \max(0, 1) = 1\text{ replica}.
 \end{equation*}
 
-\subsubsection{Caso 3: Concorrenza Con Headroom Di Sicurezza ($\rho_{\text{target}} < 1$)}
+\subsubsection{Caso 3: Concorrenza Con Headroom Di Sicurezza (\texorpdfstring{$\rho_{\text{target}} < 1$}{rho\_target < 1})}
 Si progetti un sistema con un tetto massimo di $100$ richieste per pod, introducendo un margine prudenziale del $30\%$ ($\rho_{\text{target}} = 0.7$):
 \begin{itemize}[noitemsep]
     \item $L_{\text{target}} = 100$ richieste.

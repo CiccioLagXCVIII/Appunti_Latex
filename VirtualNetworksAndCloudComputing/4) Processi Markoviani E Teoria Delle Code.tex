@@ -1,4 +1,4 @@
-﻿% AA Classe Del Documento
+% AA Classe Del Documento
 \documentclass[11pt, a4paper]{article}
 
 % AA Tipografia E Lingua
@@ -50,7 +50,7 @@
 % AA Grafica E Disegno Vettoriale
 % BB Gestione Figure E Posizionamento
 \usepackage{graphicx}
-\graphicspath{{./Images/Orchestrazione/}}
+\graphicspath{{./Images/Markov/}}
 \usepackage{subcaption}
 \usepackage{float}
 
@@ -205,24 +205,27 @@
 \usepackage{pifont}
 
 % AA Riferimenti, Link Ipertestuali E Segnalibri
+\usepackage{xurl}
 \usepackage[unicode]{hyperref}
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
     urlcolor=blue,
     citecolor=blue,
-    pdftitle={3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti},
+    pdftitle={4) Processi Markoviani E Teoria Delle Code},
     pdfauthor={Francesco Lo Verde},
     pdfpagemode=FullScreen,
 }
 \usepackage{bookmark}
 
 % AA Metadati Del Documento
-\title{3.3) Orchestrazione Delle Risorse In Sistemi Distribuiti}
+\title{4) Processi Markoviani E Teoria Delle Code}
 
 \date{\today}
 
 \author{Francesco Lo Verde}
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \maketitle
 
@@ -1336,7 +1339,7 @@ Poiché la somma di tutti i sottointervalli copre l'intero asse: $\sum_{i} \alph
 \]
 Se ora consideriamo $k$ variabili aleatorie indipendenti e \textbf{uniformemente distribuite} sull'intervallo $[0, t]$, la probabilità che ciascuna cada nei rispettivi intervallini $\beta_i$ è data dal rapporto tra le misure di Lebesgue $\beta_i / t$. Moltiplicando per le $k!$ possibili permutazioni con cui tali arrivi possono presentarsi in ordine cronologico ordinato, ritroviamo esattamente la medesima espressione:
 \[
-    \boxed{\text{Dato l'evento di } k \text{ arrivi in } [0, t], \text{ le epoche di arrivo sono distribuite come statistiche d'ordine uniformi su } [0, t]}
+    \boxed{\parbox{0.88\linewidth}{\centering Dato l'evento di $k$ arrivi in $[0, t]$, le epoche di arrivo sono distribuite come statistiche d'ordine uniformi su $[0, t]$.}}
 \]
 
 \subsection{Accumulo Di Arrivi e Distribuzione Di Erlang-\texorpdfstring{$k$}{k}}
@@ -1580,7 +1583,7 @@ Applicando la condizione di normalizzazione della probabilità complessiva $\sum
 \[
 p_0 \sum_{k=0}^{\infty} \rho^k = \frac{p_0}{1-\rho} = 1 \quad \implies \quad p_0 = 1 - \rho
 \]
-Di conseguenza, la probabilità limite stazionaria $p_k$ di riscontrare esattamente $k$ utenti nel sistema assume la forma analitica di una **distribuzione geometrica** modificata con parametro $\rho$:
+Di conseguenza, la probabilità limite stazionaria $p_k$ di riscontrare esattamente $k$ utenti nel sistema assume la forma analitica di una \textbf{distribuzione geometrica} modificata con parametro $\rho$:
 \[
 \boxed{p_k = (1 - \rho)\rho^k, \quad k \ge 0}
 \]
@@ -1605,7 +1608,7 @@ Il numero medio di utenti presenti nel sistema è pertanto:
 \[
 \boxed{\bar{k} = \frac{\rho}{1 - \rho}}
 \]
-Applicando la fondamentale **Legge di Little** ($\bar{k} = \lambda T$), la quale correla in condizioni stazionarie il numero medio di entità presenti in un sistema arbitrario con il loro tempo medio di permanenza complessivo $T$, si ricava:
+Applicando la fondamentale \textbf{Legge di Little} ($\bar{k} = \lambda T$), la quale correla in condizioni stazionarie il numero medio di entità presenti in un sistema arbitrario con il loro tempo medio di permanenza complessivo $T$, si ricava:
 \[
 \boxed{T = \frac{\bar{k}}{\lambda} = \frac{\rho}{\lambda (1 - \rho)} = \frac{\frac{1}{\mu}}{1 - \rho} = \frac{1}{\mu - \lambda}}
 \]
@@ -1756,16 +1759,16 @@ che nelle slide viene presentata esplicitando il fattore di normalizzazione risp
 I modelli di accodamento a singolo servitore trovano estesa applicazione nell'ingegneria del software e nelle infrastrutture distribuite cloud:
 
 \begin{itemize}
-    \item **Sistemi di Osservabilità e Monitoraggio**: Piattaforme open source standard de facto quali **Prometheus** e **Grafana** raccolgono flussi massivi di metriche serie storiche prodotte da container e nodi fisici. Quando uno \emph{scraper} interroga periodicamente gli endpoint applicativi per immagazzinare i campioni su time-series database (TSDB), il modello $\mathrm{M/M/1}$ descrive la coda di ingestione delle richieste di scrittura. Permette di stimare la latenza di inserimento, determinare il throughput massimo sostenibile dal database senza perdita di consistenza temporale e calibrare gli intervalli di campionamento.
-    \item **Servizi di Assistenza Clienti e Call Center Mono-Operatore**: Un unico operatore gestisce chiamate che sopraggiungono secondo un processo di Poisson con frequenza media nota; la durata di ogni sessione risolutiva è modellata mediante una distribuzione esponenziale. Il formalismo analitico fornisce gli strumenti per garantire accordi sui livelli di servizio (SLA) quantificando la percentuale di utenti che attende meno di una soglia prestabilita.
-    \item **Gestione Delle Richieste Su Cloud Storage**: Nodi di archiviazione a singolo thread o istanze di storage cloud (ad es. microservizi dedicati alla persistenza su dischi a blocchi o bucket a oggetti) gestiscono code di richieste di upload, download e manipolazione metadati. Con arrivi stocastici e tempi di trasmissione esponenziali, l'analisi del percentile $s_r$ previene il degradamento del servizio dimensionando correttamente la capacità di I/O.
+    \item \textbf{Sistemi di Osservabilità e Monitoraggio}: Piattaforme open source standard de facto quali \textbf{Prometheus} e \textbf{Grafana} raccolgono flussi massivi di metriche serie storiche prodotte da container e nodi fisici. Quando uno \emph{scraper} interroga periodicamente gli endpoint applicativi per immagazzinare i campioni su time-series database (TSDB), il modello $\mathrm{M/M/1}$ descrive la coda di ingestione delle richieste di scrittura. Permette di stimare la latenza di inserimento, determinare il throughput massimo sostenibile dal database senza perdita di consistenza temporale e calibrare gli intervalli di campionamento.
+    \item \textbf{Servizi di Assistenza Clienti e Call Center Mono-Operatore}: Un unico operatore gestisce chiamate che sopraggiungono secondo un processo di Poisson con frequenza media nota; la durata di ogni sessione risolutiva è modellata mediante una distribuzione esponenziale. Il formalismo analitico fornisce gli strumenti per garantire accordi sui livelli di servizio (SLA) quantificando la percentuale di utenti che attende meno di una soglia prestabilita.
+    \item \textbf{Gestione Delle Richieste Su Cloud Storage}: Nodi di archiviazione a singolo thread o istanze di storage cloud (ad es. microservizi dedicati alla persistenza su dischi a blocchi o bucket a oggetti) gestiscono code di richieste di upload, download e manipolazione metadati. Con arrivi stocastici e tempi di trasmissione esponenziali, l'analisi del percentile $s_r$ previene il degradamento del servizio dimensionando correttamente la capacità di I/O.
 \end{itemize}
 
 \newpage
 
 % MODELLO M/M/INIFINITO
 
-\section{Modello M/M/$\infty$: Coda A Risorse Infinite}
+\section{Modello M/M/\texorpdfstring{$\infty$}{infinito}: Coda A Risorse Infinite}
 
 \subsection{Catena Di Nascita E Morte E Distribuzione Di Poisson}
 
@@ -1792,7 +1795,7 @@ Sostituendo l'espressione di $P_0$ nella relazione generale per $P_k$, si pervie
 \[
 \boxed{P_k = \frac{\left( \frac{\lambda}{\mu} \right)^k}{k!} e^{-\frac{\lambda}{\mu}}, \quad k = 0, 1, 2, \dots}
 \]
-La distribuzione degli stati a regime di un sistema $\mathrm{M/M/\infty}$ è pertanto una pura **distribuzione di Poisson** con valore atteso pari a $A_o = \frac{\lambda}{\mu}$.
+La distribuzione degli stati a regime di un sistema $\mathrm{M/M/\infty}$ è pertanto una pura \textbf{distribuzione di Poisson} con valore atteso pari a $A_o = \frac{\lambda}{\mu}$.
 
 Il numero medio di utenti attivi all'interno del sistema (corrispondente al numero medio di servitori contemporaneamente occupati) e il tempo medio di permanenza sono:
 \[
@@ -1804,8 +1807,8 @@ Il tempo medio di sistema $T$ coincide rigorosamente con il tempo medio di servi
 
 L'astrazione della coda $\mathrm{M/M/\infty}$ modella accuratamente scenari ad elasticità quasi istantanea e ad alta concorrenza:
 \begin{itemize}
-    \item **Piattaforme di Serverless Computing**: In architetture basate su FaaS (\emph{Function-as-a-Service}, es. AWS Lambda, Google Cloud Functions, Knative su Kubernetes), le istanze di esecuzione delle funzioni vengono allocate dinamicamente on-demand al manifestarsi dell'evento di trigger. Supponendo che il pool di nodi sottostante disponga di capacità sufficiente da azzerare i tempi di accodamento, il modello $\mathrm{M/M/\infty}$ descrive la concorrenza istantanea del sistema, consentendo di stimare il numero medio di micro-container $\bar{N} = \lambda/\mu$ attivati contemporaneamente per gestire il traffico.
-    \item **Servizi di Video Streaming Distribuiti**: Grandi piattaforme CDN (\emph{Content Delivery Network}) come YouTube o Netflix servono milioni di stream video paralleli instradandoli verso cluster geograficamente distribuiti. L'enorme scalarità dell'infrastruttura fa sì che ogni sessione utente riceva un canale di streaming indipendente; il sistema si comporta come una linea a capacità virtualmente illimitata con ritardi di accesso trascurabili.
+    \item \textbf{Piattaforme di Serverless Computing}: In architetture basate su FaaS (\emph{Function-as-a-Service}, es. AWS Lambda, Google Cloud Functions, Knative su Kubernetes), le istanze di esecuzione delle funzioni vengono allocate dinamicamente on-demand al manifestarsi dell'evento di trigger. Supponendo che il pool di nodi sottostante disponga di capacità sufficiente da azzerare i tempi di accodamento, il modello $\mathrm{M/M/\infty}$ descrive la concorrenza istantanea del sistema, consentendo di stimare il numero medio di micro-container $\bar{N} = \lambda/\mu$ attivati contemporaneamente per gestire il traffico.
+    \item \textbf{Servizi di Video Streaming Distribuiti}: Grandi piattaforme CDN (\emph{Content Delivery Network}) come YouTube o Netflix servono milioni di stream video paralleli instradandoli verso cluster geograficamente distribuiti. L'enorme scalarità dell'infrastruttura fa sì che ogni sessione utente riceva un canale di streaming indipendente; il sistema si comporta come una linea a capacità virtualmente illimitata con ritardi di accesso trascurabili.
 \end{itemize}
 
 \newpage
@@ -1867,7 +1870,7 @@ La metrica fondamentale nel modello $\mathrm{M/M/m}$ consiste nella probabilità
 \begin{align*}
 P[\text{queue}] &= \sum_{k=m}^{\infty} P_k = \sum_{k=m}^{\infty} P_0 \frac{(m\rho)^k}{m! \, m^{k-m}} = P_0 \frac{(m\rho)^m}{m!} \sum_{k=m}^{\infty} \rho^{k-m} = P_0 \frac{(m\rho)^m}{m!} \frac{1}{1 - \rho}
 \end{align*}
-Sostituendo l'espressione precedentemente ricavata per $P_0$, si ottiene la celebre **Formula di Erlang-C**:
+Sostituendo l'espressione precedentemente ricavata per $P_0$, si ottiene la celebre \textbf{Formula di Erlang-C}:
 \[
 \boxed{C\left(m, \frac{\lambda}{\mu}\right) = P[\text{queue}] = \frac{\frac{(m\rho)^m}{m!} \frac{1}{1 - \rho}}{\sum_{k=0}^{m-1} \frac{(m\rho)^k}{k!} + \frac{(m\rho)^m}{m!} \frac{1}{1 - \rho}}}
 \]
@@ -1899,8 +1902,8 @@ Ciò evidenzia che, pur lavorando con un fattore di saturazione dell'operatore s
 
 Nelle infrastrutture cloud native, il modello $\mathrm{M/M/m}$ (spesso indicato nella letteratura dei sistemi come $\mathrm{M/M/c}$) costituisce la base algoritmica per:
 \begin{itemize}
-    \item **Autoscaling Orizzontale in Kubernetes (HPA)**: Il controller dell'\textbf{Horizontal Pod Autoscaler} incrementa o decrementa il numero di repliche di un Pod per soddisfare vincoli di utilizzo medio delle risorse CPU/RAM o soglie di latenza su metriche personalizzate. Attraverso il modello $\mathrm{M/M/c}$, è possibile anticipare il comportamento asintotico delle code HTTP/gRPC determinando a priori il numero esatto $m$ di Pod da istanziare per garantire che la probabilità di accodamento non ecceda una data soglia di SLA.
-    \item **Politiche Avanzate di Bilanciamento del Carico**: I proxy di \emph{ingress} o i componenti di \emph{Service Mesh} (ad es. Envoy, Istio) distribuiscono il traffico tra $m$ istanze applicative. Rispetto a strategie statiche e prive di stato (\emph{Round-Robin}), l'analisi delle code a più servitori dimostra come strategie reattive basate sullo stato della coda (\emph{Least Connections}) riducano la dispersione del tempo di risposta quando i tempi di esecuzione variano sensibilmente.
+    \item \textbf{Autoscaling Orizzontale in Kubernetes (HPA)}: Il controller dell'\textbf{Horizontal Pod Autoscaler} incrementa o decrementa il numero di repliche di un Pod per soddisfare vincoli di utilizzo medio delle risorse CPU/RAM o soglie di latenza su metriche personalizzate. Attraverso il modello $\mathrm{M/M/c}$, è possibile anticipare il comportamento asintotico delle code HTTP/gRPC determinando a priori il numero esatto $m$ di Pod da istanziare per garantire che la probabilità di accodamento non ecceda una data soglia di SLA.
+    \item \textbf{Politiche Avanzate di Bilanciamento del Carico}: I proxy di \emph{ingress} o i componenti di \emph{Service Mesh} (ad es. Envoy, Istio) distribuiscono il traffico tra $m$ istanze applicative. Rispetto a strategie statiche e prive di stato (\emph{Round-Robin}), l'analisi delle code a più servitori dimostra come strategie reattive basate sullo stato della coda (\emph{Least Connections}) riducano la dispersione del tempo di risposta quando i tempi di esecuzione variano sensibilmente.
 \end{itemize}
 
 \newpage
@@ -1911,13 +1914,13 @@ Nelle infrastrutture cloud native, il modello $\mathrm{M/M/m}$ (spesso indicato 
 
 \subsection{Ipotesi Di Sistema A Perdita Pura}
 
-Il modello $\mathrm{M/M/m/m/\infty}$ (spesso abbreviato in $\mathrm{M/M/m/m}$) descrive un sistema a **perdita pura** (\emph{loss system}). Le ipotesi fondanti del modello comprendono:
+Il modello $\mathrm{M/M/m/m/\infty}$ (spesso abbreviato in $\mathrm{M/M/m/m}$) descrive un sistema a \textbf{perdita pura} (\emph{loss system}). Le ipotesi fondanti del modello comprendono:
 \begin{enumerate}[noitemsep]
     \item Gli intertempi di arrivo sono variabili esponenziali i.i.d. di parametro $\lambda$;
     \item I tempi di servizio sono variabili esponenziali i.i.d. di parametro $\mu$;
     \item I processi di arrivo e di servizio sono statisticamente mutuamente indipendenti;
     \item Il sistema dispone di $m$ servitori paralleli indipendenti e identici;
-    \item **Capacità di coda nulla**: il sistema non ammette alcun buffer di attesa; una richiesta in arrivo che rilevi tutti gli $m$ servitori occupati viene immediatamente scartata e persa irreversibilmente.
+    \item \textbf{Capacità di coda nulla}: il sistema non ammette alcun buffer di attesa; una richiesta in arrivo che rilevi tutti gli $m$ servitori occupati viene immediatamente scartata e persa irreversibilmente.
 \end{enumerate}
 Lo spazio degli stati è strettamente finito: $\mathcal{S} = \{0, 1, 2, \dots, m\}$. La catena di Markov a tempo continuo associata è ergodica per qualunque valore finito e positivo di $\lambda$ e $\mu$.
 
@@ -1951,7 +1954,7 @@ da cui si ricava la distribuzione limite troncata:
 
 \subsection{Formula Di Erlang-B E Proprietà Ricorsiva}
 
-In virtù del fatto che gli arrivi seguono una distribuzione di Poisson, il tasso di offerta è insensibile allo stato del sistema. Di conseguenza, la probabilità di perdita o blocco del servizio $\Pi_p$ coincide con la probabilità che il sistema si trovi al completo della capacità ($k=m$), formalizzata dalla classica **Formula di Erlang-B** (o funzione di Erlang di prima specie di ordine $m$ e argomento $A_o$, denotata con $E_{1,m}(A_o)$):
+In virtù del fatto che gli arrivi seguono una distribuzione di Poisson, il tasso di offerta è insensibile allo stato del sistema. Di conseguenza, la probabilità di perdita o blocco del servizio $\Pi_p$ coincide con la probabilità che il sistema si trovi al completo della capacità ($k=m$), formalizzata dalla classica \textbf{Formula di Erlang-B} (o funzione di Erlang di prima specie di ordine $m$ e argomento $A_o$, denotata con $E_{1,m}(A_o)$):
 \[
 \boxed{\Pi_p = S_p = E_{1,m}(A_o) = \frac{\frac{A_o^m}{m!}}{\sum_{j=0}^m \frac{A_o^j}{j!}}}
 \]
@@ -1967,7 +1970,7 @@ avendo come condizione iniziale per un singolo servitore ($m=1$):
 \]
 
 \subsubsection{Proprietà Di Insensibilità Di Erlang}
-Un risultato teorico di primaria importanza (teorema di insensibilità) stabilisce che la formula di Erlang-B e la corrispondente distribuzione stazionaria rimangono rigorosamente valide per **qualsiasi distribuzione generale dei tempi di servizio**, a patto che siano indipendenti e identicamente distribuite con media finita $1/\mu$. Il sistema a perdita $\mathrm{M/G/m/m}$ presenta dunque le medesime probabilità di blocco del sistema puramente markoviano $\mathrm{M/M/m/m}$.
+Un risultato teorico di primaria importanza (teorema di insensibilità) stabilisce che la formula di Erlang-B e la corrispondente distribuzione stazionaria rimangono rigorosamente valide per \textbf{qualsiasi distribuzione generale dei tempi di servizio}, a patto che siano indipendenti e identicamente distribuite con media finita $1/\mu$. Il sistema a perdita $\mathrm{M/G/m/m}$ presenta dunque le medesime probabilità di blocco del sistema puramente markoviano $\mathrm{M/M/m/m}$.
 
 \subsection{Parametri Prestazionali Del Sistema A Perdita}
 
@@ -1994,7 +1997,7 @@ L'analisi quantitativa mostra che, a parità di carico offerto $A_o$, la probabi
 
 \subsection{Efficienza Di Utilizzazione E Vantaggi Della Condivisione}
 
-Un principio cardine delle reti di telecomunicazione e delle architetture cloud risiede nel fatto che, **fissata la probabilità di rifiuto** $\Pi_p$ (ad esempio $\Pi_p = 0{,}01$, corrispondente a un tasso di perdita dell'1\%), un sistema di grandi dimensioni gestito ad accesso condiviso garantisce un'utilizzazione del singolo servitore marcatamente superiore rispetto alla frammentazione delle medesime risorse in pool isolati.
+Un principio cardine delle reti di telecomunicazione e delle architetture cloud risiede nel fatto che, \textbf{fissata la probabilità di rifiuto} $\Pi_p$ (ad esempio $\Pi_p = 0{,}01$, corrispondente a un tasso di perdita dell'1\%), un sistema di grandi dimensioni gestito ad accesso condiviso garantisce un'utilizzazione del singolo servitore marcatamente superiore rispetto alla frammentazione delle medesime risorse in pool isolati.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "estrattoSlideLezione.pdf"] Andamento del coefficiente di utilizzazione rho in funzione del carico offerto Ao a parità di probabilità di blocco dell'1% — Slide 97 / Pagina 31 del PDF
 
@@ -2020,9 +2023,9 @@ Valutiamo l'impatto architetturale della suddivisione di tale traffico aggregato
 \begin{table}[H]
 \centering
 \caption{Confronto di dimensionamento Erlang-B per la suddivisione del traffico DHCP in sottoreti isolate.}
-\begin{tabularx}{\textwidth}{cccccc}
+\begin{tabularx}{\textwidth}{*{6}{>{\centering\arraybackslash}X}}
 \toprule
-\textbf{Numero Subnet} ($n$) & \textbf{Carico per Subnet} ($A_{oi}$) & \textbf{Indirizzi/Subnet} ($m_i$) & \textbf{Indirizzi Totali} ($m = m_i \cdot n$) & \textbf{Blocco Effettivo} ($\Pi_p$) & \textbf{Utilizzo} ($\rho$) \\
+\textbf{Numero Subnet} ($n$) & \textbf{Carico per Subnet} ($A_{oi}$) & \textbf{Indirizzi / Subnet} ($m_i$) & \textbf{Indirizzi Totali} ($m = m_i \cdot n$) & \textbf{Blocco Effettivo} ($\Pi_p$) & \textbf{Utilizzo} ($\rho$) \\
 \midrule
 1   & 100 & 117 & \textbf{117} & 0{,}0098 & 0{,}8463 \\
 2   & 50  & 64  & \textbf{128} & 0{,}0084 & 0{,}7747 \\
@@ -2035,7 +2038,7 @@ Valutiamo l'impatto architetturale della suddivisione di tale traffico aggregato
 \end{tabularx}
 \end{table}
 
-I dati analitici confermano in modo inequivocabile il principio di **risparmio di scala**:
+I dati analitici confermano in modo inequivocabile il principio di \textbf{risparmio di scala}:
 \begin{enumerate}
     \item Unico pool centralizzato ($n=1$): per servire $100\text{ Erl}$ sono necessari appena $117$ indirizzi complessivi, garantendo un'utilizzazione del pool dell'$84{,}6\%$.
     \item Frammentazione estrema ($n=100$ subnet isolate con $1\text{ Erl}$ ciascuna): per mantenere la probabilità di rifiuto sotto l'1\%, ogni subnet necessita di $5$ indirizzi ($m_i=5$), portando il totale a $500$ indirizzi IP dedicati. Di conseguenza, l'efficienza globale di impiego dello spazio di indirizzamento precipita a un modesto $19{,}9\%$.
@@ -2318,7 +2321,7 @@ Il throughput effettivo del sistema espresso in pacchetti al secondo risulta per
 
 \subsection{Applicazione Operativa: Edge Computing E Nodi Gateway IoT}
 
-I modelli di accodamento a capacità finita come l'$\text{M/M/1/}K$ trovano impiego primario nella progettazione e ottimizzazione delle architetture di **Edge Computing** applicate all'**Internet of Things (IoT)**.
+I modelli di accodamento a capacità finita come l'$\text{M/M/1/}K$ trovano impiego primario nella progettazione e ottimizzazione delle architetture di \textbf{Edge Computing} applicate all'\textbf{Internet of Things (IoT)}.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Esempi applicativi ed edge gateway IoT modellati mediante code a capacità limitata — Slide 112 / Pagina 13 del PDF
 
@@ -2333,7 +2336,7 @@ Nei contesti di computazione distribuita periferica:
 
 \section{Proprietà PASTA (Poisson Arrivals See Time Averages)}
 
-Nello studio probabilistico dei sistemi di servizio, assume un'importanza basilare distinguere la proporzione di tempo che il sistema trascorre in un dato stato dalla frazione di utenti che, giungendo al sistema, trovano tale stato. La proprietà **PASTA** (\emph{Poisson Arrivals See Time Averages}) sancisce l'equivalenza fondamentale tra queste due differenti prospettive di osservazione.
+Nello studio probabilistico dei sistemi di servizio, assume un'importanza basilare distinguere la proporzione di tempo che il sistema trascorre in un dato stato dalla frazione di utenti che, giungendo al sistema, trovano tale stato. La proprietà \textbf{PASTA} (\emph{Poisson Arrivals See Time Averages}) sancisce l'equivalenza fondamentale tra queste due differenti prospettive di osservazione.
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Definizione introduttiva della proprietà PASTA su catene markoviane stazionarie — Slide 113 / Pagina 14 del PDF
 
@@ -2547,7 +2550,7 @@ Antitrasformando $D(s) = \frac{\lambda}{s + \lambda}$ nel dominio del tempo si r
 \[
 \boxed{d(t) = \lambda e^{-\lambda t}, \quad \text{per } t \ge 0}
 \]
-Questo risultato costituisce la tesi del **Teorema di Burke**:
+Questo risultato costituisce la tesi del \textbf{Teorema di Burke}:
 \begin{theorem}[Teorema di Burke]
 In un sistema $M/M/1$ (ed estendibile al caso $M/M/m$) stabile ($\lambda < \mu$):
 \begin{enumerate}
@@ -2563,7 +2566,7 @@ Il teorema di Burke implica che in qualsiasi rete di code orientata priva di ane
 
 \subsection{Teorema Di Jackson Per Reti Di Code Aperte}
 
-Il teorema di Burke non è direttamente applicabile quando la topologia di rete presenta anelli di re-instradamento o retroazione (\emph{feedback loop}): se un pacchetto può essere re-immesso in una coda già visitata, gli inter-arrivi effettivi a quella coda non sono più indipendenti e perdono la natura poissoniana microscopica. Questa criticità viene risolta dal fondamentale **Teorema di Jackson** (1957) per **reti di code aperte** (\emph{open queueing networks}).
+Il teorema di Burke non è direttamente applicabile quando la topologia di rete presenta anelli di re-instradamento o retroazione (\emph{feedback loop}): se un pacchetto può essere re-immesso in una coda già visitata, gli inter-arrivi effettivi a quella coda non sono più indipendenti e perdono la natura poissoniana microscopica. Questa criticità viene risolta dal fondamentale \textbf{Teorema di Jackson} (1957) per \textbf{reti di code aperte} (\emph{open queueing networks}).
 
 % [IMMAGINE DEL FILE DI SLIDE CON NOME "slides_valutazione_prestazioni.pdf"] Condizioni operative per una rete aperta di Jackson a K stazioni di servizio — Slide 126 / Pagina 27 del PDF
 
@@ -2589,7 +2592,7 @@ Affinché la rete sia ergodica e stabile, il carico effettivo a ogni nodo deve e
 
 \subsubsection{Soluzione In Forma Prodotto (\emph{Product-Form Solution})}
 
-Sia $\bm{n} = (n_1, n_2, \dots, n_K)$ il vettore di stato congiunto del sistema, dove $n_k \ge 0$ indica il numero totale di utenti presenti al nodo $k$ (tra attesa e servizio). Il teorema di Jackson stabilisce che la distribuzione stazionaria congiunta ammette una **soluzione in forma prodotto**:
+Sia $\bm{n} = (n_1, n_2, \dots, n_K)$ il vettore di stato congiunto del sistema, dove $n_k \ge 0$ indica il numero totale di utenti presenti al nodo $k$ (tra attesa e servizio). Il teorema di Jackson stabilisce che la distribuzione stazionaria congiunta ammette una \textbf{soluzione in forma prodotto}:
 \[
 \boxed{p(n_1, n_2, \dots, n_K) = \prod_{k=1}^K p_k(n_k)}
 \]
@@ -2671,7 +2674,7 @@ Nelle slide di riferimento vengono evidenziati due campi di applicazione operati
 
 \subsubsection{1. Gestione Del Traffico Nei Service Mesh (Istio, Linkerd)}
 
-Nei paradigmi architetturali a microservizi basati su container, le comunicazioni inter-servizio orizzontali (\emph{East-West traffic}) sono intermediate da proxy sidecar (ad esempio Envoy) coordinati da un **Service Mesh** come Istio o Linkerd:
+Nei paradigmi architetturali a microservizi basati su container, le comunicazioni inter-servizio orizzontali (\emph{East-West traffic}) sono intermediate da proxy sidecar (ad esempio Envoy) coordinati da un \textbf{Service Mesh} come Istio o Linkerd:
 \begin{itemize}[noitemsep]
     \item \textbf{Problematica}: le chiamate API REST o gRPC tra decine di microservizi possono manifestare colli di bottiglia e amplificazioni della latenza dovute a servizi intermedi sovraccarichi o a code di instradamento sbilanciate.
     \item \textbf{Modellazione con $\text{M/G/1}$}: le richieste HTTP in arrivo a un microservizio sono generate dall'aggregazione di molti client (processo approssimativamente di Poisson), ma il tempo di elaborazione della logica di business e delle query database ha una distribuzione generale non esponenziale. L'uso di code $\text{M/G/1}$ consente al control plane del service mesh di stimare analiticamente la latenza attesa e i tempi di accodamento, ottimizzando algoritmi di bilanciamento del carico a minima latenza (\emph{least request}, \emph{peak EWMA}) e configurando soglie di \emph{circuit breaking} adeguate.
@@ -2684,7 +2687,6 @@ In ambiente Kubernetes, le applicazioni che necessitano di conservare lo stato (
     \item \textbf{Problematica}: l'accesso concorrente a dischi condivisi di rete o a storage software-defined (Ceph, EBS, Longhorn) genera code di richieste I/O di lettura e scrittura. Se non governate, tali contese inducono starvation e picchi di ritardo che degradano le transazioni applicative.
     \item \textbf{Modellazione con $\text{M/G/1}$}: le richieste di I/O generate dalle istanze database possono essere modellate come arrivi di Poisson, mentre la durata dell'accesso fisico (tempo di \emph{seek}, latenza di rete dello storage distribuito, scrittura su memorie a blocchi) possiede una distribuzione generale $G$. Il modello analitico consente di stimare accuratamente il tempo di attesa per le operazioni di I/O, dimensionando in modo ottimale il throughput IOPS allocato alle \textbf{Persistent Volume Claim (PVC)} e ai corrispondenti \textbf{Persistent Volumes (PV)} per soddisfare i requisiti di Service Level Agreement (SLA).
 \end{itemize}
-
 
 
 \end{document}
